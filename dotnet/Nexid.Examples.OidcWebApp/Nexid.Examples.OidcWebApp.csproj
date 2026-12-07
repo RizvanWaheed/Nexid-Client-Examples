@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Server-side web app: OpenID Connect (code + PKCE + client secret), cookie session, token refresh, API calls. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+  </ItemGroup>
+</Project>

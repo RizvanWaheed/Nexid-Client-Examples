@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "printWidth": 120,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "avoid",
+  "bracketSameLine": false,
+  "singleAttributePerLine": false,
+  "overrides": [
+    { "files": "*.html", "options": { "parser": "angular", "htmlWhitespaceSensitivity": "css", "printWidth": 120 } },
+    { "files": "*.scss", "options": { "singleQuote": false } }
+  ]
+}

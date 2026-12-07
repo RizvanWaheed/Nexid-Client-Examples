@@ -1,0 +1,13 @@
+<h1>Orders API</h1>
+<p>
+  @for (c of calls; track c.path + c.method) {
+    <button type="button" (click)="call(c.path, c.method)">{{ c.method }} {{ c.path }}</button>
+  }
+</p>
+
+@for (r of results(); track $index) {
+  <h3 [class.ok]="r.status >= 200 && r.status < 300">{{ r.method }} {{ r.path }} → {{ r.status || 'no response' }}</h3>
+  <pre>{{ r.body }}</pre>
+} @empty {
+  <p class="muted">Call the API with the access token.</p>
+}

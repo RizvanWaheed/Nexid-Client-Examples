@@ -1,0 +1,16 @@
+<section>
+  <h2>Token log</h2>
+  @if (auth.events().length === 0) {
+    <p class="muted">Nothing yet. Sign in, then wait for the renewal or use the buttons above.</p>
+  } @else {
+    <ol class="log">
+      @for (event of auth.events(); track $index) {
+        <li [class]="event.kind">
+          <time>{{ event.at | date: 'HH:mm:ss' }}</time>
+          <span class="kind">{{ event.kind }}</span>
+          {{ event.text }}
+        </li>
+      }
+    </ol>
+  }
+</section>

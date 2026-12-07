@@ -1,0 +1,7 @@
+@if (error(); as message) {
+  <h1>Sign-in failed</h1>
+  <pre>{{ message }}</pre>
+  <button class="primary" type="button" (click)="retry()">Try again</button>
+} @else {
+  <p>Signing in…</p>
+}

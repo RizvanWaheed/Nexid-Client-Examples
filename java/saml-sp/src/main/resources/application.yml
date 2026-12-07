@@ -1,0 +1,22 @@
+# Nexid example · SAML 2.0 service provider in Spring Boot (http://localhost:7204), registered by the seed as
+# "Examples · SAML SP (java)": entity id urn:nexid:examples:saml:java, ACS http://localhost:7204/login/saml2/sso/nexid.
+spring:
+  config:
+    import: "optional:file:../.env[.properties],optional:file:../../.env[.properties]"
+  security:
+    saml2:
+      relyingparty:
+        registration:
+          nexid:
+            entity-id: ${NEXID_SAML_SP_ENTITY_ID_JAVA}
+            # Default ACS {baseUrl}/login/saml2/sso/{registrationId}, HTTP-POST
+            assertingparty:
+              # Entity id, signing certificates and SSO/SLO endpoints of Nexid, read at start-up
+              metadata-uri: ${NEXID_SAML_IDP_METADATA}
+server:
+  port: 7204
+  servlet:
+    session:
+      cookie:
+        name: NEXID_EXAMPLE_JAVA_SAML
+        http-only: true

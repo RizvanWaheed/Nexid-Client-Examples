@@ -1,0 +1,31 @@
+{
+    "name": "nexid/examples-php",
+    "description": "PHP 8.3 clients of Nexid: OIDC web app, Orders API, SAML SP, client credentials, device flow, LDAP, RADIUS, SCIM and Authorization.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.3",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "ext-session": "*",
+        "firebase/php-jwt": "^6.11",
+        "onelogin/php-saml": "^4.2"
+    },
+    "suggest": {
+        "ext-ldap": "Needed by bin/ldap.php"
+    },
+    "autoload": {
+        "psr-4": { "Nexid\\Examples\\": "src/" }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform-check": true
+    },
+    "scripts": {
+        "web": "@php -S localhost:7601 web/index.php",
+        "api": "@php -S localhost:7602 api/index.php",
+        "saml": "@php -S localhost:7604 saml/index.php",
+        "lint": "find src web api saml bin -name '*.php' -print0 | xargs -0 -n1 php -l"
+    }
+}

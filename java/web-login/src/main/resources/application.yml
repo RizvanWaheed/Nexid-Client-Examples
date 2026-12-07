@@ -1,0 +1,31 @@
+# Nexid example · OIDC web login (http://localhost:7201), client "Examples · Orders web" written to examples/.env by the seed.
+spring:
+  config:
+    # KEY=value lines of examples/.env as properties (run from examples/java or from this module)
+    import: "optional:file:../.env[.properties],optional:file:../../.env[.properties]"
+  security:
+    oauth2:
+      client:
+        registration:
+          nexid:
+            provider: nexid
+            client-id: ${NEXID_WEB_CLIENT_ID}
+            client-secret: ${NEXID_WEB_CLIENT_SECRET}
+            client-authentication-method: client_secret_basic
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"   # http://localhost:7201/login/oauth2/code/nexid
+            scope: openid, profile, email, roles, groups, offline_access, authz.entitlements
+        provider:
+          nexid:
+            issuer-uri: ${NEXID_ISSUER}       # discovery: endpoints and JWKS
+            user-name-attribute: sub
+server:
+  port: 7201
+  servlet:
+    session:
+      cookie:
+        name: NEXID_EXAMPLE_JAVA
+        http-only: true
+        same-site: lax
+nexid:
+  orders-api: ${ORDERS_API_URL:http://localhost:7202}

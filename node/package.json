@@ -1,0 +1,38 @@
+{
+  "name": "nexid-examples-node",
+  "private": true,
+  "description": "Node.js / TypeScript clients of Nexid: Express web app (OIDC), NestJS API (JWT + AuthZEN), SAML SP, CLI clients.",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "web": "node dist/web-express/main.js",
+    "api": "node dist/api-nestjs/main.js",
+    "saml": "node dist/saml-sp/main.js",
+    "client-credentials": "node dist/clients/client-credentials.js",
+    "device": "node dist/clients/device.js",
+    "ldap": "node dist/clients/ldap.js",
+    "radius": "node dist/clients/radius.js",
+    "scim": "node dist/clients/scim.js",
+    "authz": "node dist/clients/authz.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.6.0",
+    "@nestjs/core": "^12.6.0",
+    "@nestjs/platform-express": "^12.6.0",
+    "@node-saml/node-saml": "^5.1.0",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "jose": "^6.1.0",
+    "ldapts": "^8.0.0",
+    "openid-client": "^6.8.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/express-session": "^1.18.2",
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.2"
+  }
+}

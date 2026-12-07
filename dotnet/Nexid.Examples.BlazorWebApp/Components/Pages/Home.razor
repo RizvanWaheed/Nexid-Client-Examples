@@ -1,0 +1,24 @@
+@page "/"
+
+<h1>Nexid example · Blazor Web App</h1>
+<AuthorizeView>
+    <Authorized>
+        <p>Signed in as <strong>@context.User.Identity?.Name</strong> (@context.User.FindFirst("email")?.Value).</p>
+        <p>Roles: @string.Join(", ", context.User.FindAll("role").Select(c => c.Value)) ·
+           Groups: @string.Join(", ", context.User.FindAll("groups").Select(c => c.Value)) ·
+           Sign-in methods (amr): @string.Join(", ", context.User.FindAll("amr").Select(c => c.Value))</p>
+        <AuthorizeView Roles="approver" Context="approver">
+            <p class="ok">You hold the application role <code>approver</code> (role claim of the ID token).</p>
+        </AuthorizeView>
+        <table>
+            @foreach (var claim in context.User.Claims.GroupBy(c => c.Type))
+            {
+                <tr><td>@claim.Key</td><td>@string.Join(", ", claim.Select(c => c.Value))</td></tr>
+            }
+        </table>
+    </Authorized>
+    <NotAuthorized>
+        <p>This app signs in with OpenID Connect and renders on the server, so it can call the Orders API with your access token.</p>
+        <p><a href="/signin">Sign in with Nexid</a> — alice@acme.test, bob@acme.test or carol@acme.test.</p>
+    </NotAuthorized>
+</AuthorizeView>

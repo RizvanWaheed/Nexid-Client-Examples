@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SCIM 2.0 provisioning client (what an HR system, Entra ID or Okta does): users, groups, lifecycle. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+  </ItemGroup>
+</Project>

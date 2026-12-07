@@ -1,0 +1,25 @@
+@page "/orders"
+@attribute [Authorize]
+@inject OrdersApiClient Api
+
+<h1>Orders API</h1>
+<p class="muted">Each button calls http://localhost:7002 with your access token; the API asks Nexid Authorization.</p>
+
+<form method="post" @formname="orders" @onsubmit='() => Call(() => Api.GetAsync("orders"))'><AntiforgeryToken /><button>GET /orders</button></form>
+<form method="post" @formname="approve-1001" @onsubmit='() => Call(() => Api.PostAsync("orders/o-1001/approve"))'><AntiforgeryToken /><button>Approve o-1001 (2 500)</button></form>
+<form method="post" @formname="approve-1002" @onsubmit='() => Call(() => Api.PostAsync("orders/o-1002/approve"))'><AntiforgeryToken /><button>Approve o-1002 (25 000)</button></form>
+<form method="post" @formname="export-1001" @onsubmit='() => Call(() => Api.GetAsync("orders/o-1001/export"))'><AntiforgeryToken /><button>Export o-1001</button></form>
+<form method="post" @formname="document" @onsubmit='() => Call(() => Api.GetAsync("documents/q3-forecast"))'><AntiforgeryToken /><button>GET /documents/q3-forecast</button></form>
+<form method="post" @formname="me" @onsubmit='() => Call(() => Api.GetAsync("me"))'><AntiforgeryToken /><button>GET /me</button></form>
+
+@if (result is not null)
+{
+    <h2>@result.Method @result.Path → <span class="@(result.Succeeded ? "ok" : "err")">@(result.Status == 0 ? "unreachable" : result.Status.ToString())</span></h2>
+    <pre>@result.Body</pre>
+}
+
+@code {
+    private ApiCallResult? result;
+
+    private async Task Call(Func<Task<ApiCallResult>> call) => result = await call();
+}

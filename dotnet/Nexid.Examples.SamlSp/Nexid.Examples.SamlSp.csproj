@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- SAML 2.0 service provider (Sustainsys.Saml2): SP-initiated SSO with Nexid as identity provider. -->
+  <ItemGroup>
+    <PackageReference Include="Sustainsys.Saml2.AspNetCore2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+  </ItemGroup>
+</Project>
