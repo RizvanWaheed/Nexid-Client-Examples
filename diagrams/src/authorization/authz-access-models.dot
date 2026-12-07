@@ -1,0 +1,46 @@
+// The four access-control models, one service each, and what each stores and answers
+digraph authz_access_models {
+  rankdir=TB; ranksep=0.45; nodesep=0.3; compound=true;
+  label=<<b>Access-control models</b><br/><font point-size="9" color="#6A6E73">one microservice per model · each answers Permit, Deny, NotApplicable or Indeterminate · the decision point combines them</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#2E7D32" fontsize=9.5 margin="0.12,0.06"];
+  edge [color="#2E7D32" fontsize=8.5];
+
+  subgraph cluster_rbac { label=<<b>RBAC</b> · authz-rbac  <font point-size="9">who has which role, where</font>>; style="rounded,filled"; fillcolor="#EAF6EC"; color="#2E7D32"; margin=10;
+    role [label=<<b>Role</b><br/><font point-size="8.5">permissions type:action, *:*</font>>];
+    inh [label=<<b>Inheritance</b><br/><font point-size="8.5">editor → viewer (acyclic)</font>>];
+    asg [label=<<b>Assignment</b><br/><font point-size="8.5">subject · role · scope /org/acme · expiresAt</font>>];
+    sod [label=<<b>Separation of duty</b><br/><font point-size="8.5">at most N of these roles</font>>];
+    role -> inh [arrowhead=none]; role -> asg [label=" assigned"]; sod -> asg [label=" guards" style=dashed];
+    rans [label=<<i>Permit</i> or <i>NotApplicable</i> (never Deny)> shape=plaintext style="" fontcolor="#1B4D1F"];
+    asg -> rans [style=dotted arrowhead=none];
+  }
+  subgraph cluster_groups { label=<<b>Groups</b> · authz-groups  <font point-size="9">what membership grants</font>>; style="rounded,filled"; fillcolor="#EAF6EC"; color="#2E7D32"; margin=10;
+    grp [label=<<b>Group</b><br/><font point-size="8.5">static · dynamic (NAEL rule) · synced</font>>];
+    mem [label=<<b>Membership</b><br/><font point-size="8.5">user, client or group (nesting ≤ 32)</font>>];
+    gnt [label=<<b>Grant</b><br/><font point-size="8.5">permit / deny · type:action @ scope</font>>];
+    grp -> mem [label=" has"]; grp -> gnt [label=" is granted"];
+    gans [label=<<i>Deny overrides Permit</i>> shape=plaintext style="" fontcolor="#1B4D1F"];
+    gnt -> gans [style=dotted arrowhead=none];
+  }
+  subgraph cluster_abac { label=<<b>ABAC</b> · authz-abac  <font point-size="9">conditions over attributes</font>>; style="rounded,filled"; fillcolor="#EAF6EC"; color="#2E7D32"; margin=10;
+    pol [label=<<b>Policy</b><br/><font point-size="8.5">targets types, actions · algorithm</font>>];
+    rule [label=<<b>Rule</b><br/><font point-size="8.5">effect · NAEL condition</font>>];
+    obl [label=<<b>Obligation</b><br/><font point-size="8.5">watermark, notify_owner …</font>>];
+    attr [label=<<b>Attributes</b><br/><font point-size="8.5">subject · resource · action · context · env</font>>];
+    pol -> rule [label=" contains"]; rule -> obl [label=" returns"]; attr -> rule [label=" read by" style=dashed];
+    aans [label=<<i>missing attribute → Indeterminate</i>> shape=plaintext style="" fontcolor="#1B4D1F"];
+    rule -> aans [style=dotted arrowhead=none];
+  }
+  subgraph cluster_rebac { label=<<b>ReBAC</b> · authz-rebac  <font point-size="9">relationships (Zanzibar)</font>>; style="rounded,filled"; fillcolor="#EAF6EC"; color="#2E7D32"; margin=10;
+    sch [label=<<b>Schema</b><br/><font point-size="8.5">definition · relation · permission (+ &amp; − →)</font>>];
+    tup [label=<<b>Relationship</b><br/><font point-size="8.5">document:q3#viewer@group:fin#member</font>>];
+    chk [label=<<b>Check · expand · lookup</b><br/><font point-size="8.5">at a revision (MVCC)</font>>];
+    sch -> tup [label=" validates"]; tup -> chk [label=" read by"];
+    rbans [label=<<i>bounded: depth 50, 10 000 lookups</i>> shape=plaintext style="" fontcolor="#1B4D1F"];
+    chk -> rbans [style=dotted arrowhead=none];
+  }
+
+  pdp [label=<<b>authz-decision</b><br/><font point-size="9">bindings per resource type · combining algorithm · only Permit allows</font>> fillcolor="#2E7D32" fontcolor="#FFFFFF" color="#1B4D1F"];
+  { rank=same; role; grp; pol; sch; }
+  rans -> pdp [ltail=cluster_rbac]; gans -> pdp [ltail=cluster_groups]; aans -> pdp [ltail=cluster_abac]; rbans -> pdp [ltail=cluster_rebac];
+}

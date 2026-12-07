@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Swarm - Nexid 1.5.0</title>
+<meta name="description" content="Get started with Nexid on a Docker Swarm cluster behind NGINX.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="docker-compose.html">Docker Compose</a></li><li><a href="aspire.html">Aspire</a></li><li><a href="docker-swarm.html" class="current" aria-current="page">Docker Swarm</a></li><li><a href="kubernetes.html">Kubernetes</a></li><li><a href="client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="../server/configuration.html">Configuring Nexid</a></li><li><a href="../server/production.html">Configuring Nexid for production</a></li><li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="../server/containers.html">Running Nexid in containers</a></li><li><a href="../server/hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="../server/reverse-proxy.html">Using a reverse proxy</a></li><li><a href="../server/tls.html">Configuring TLS</a></li><li><a href="../server/database.html">Configuring the database</a></li><li><a href="../server/caching.html">Configuring caching</a></li><li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="../server/authorization.html">Configuring authorization</a></li><li><a href="../server/ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="../server/radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="../server/kerberos.html">Configuring Kerberos</a></li><li><a href="../server/localization.html">Configuring languages</a></li><li><a href="../server/health.html">Enabling health checks</a></li><li><a href="../server/observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Getting started</span></nav>
+    <header class="guide-head"><h1>Docker Swarm</h1><p class="lead">Get started with Nexid on a Docker Swarm cluster behind NGINX.</p></header>
+    <article class="content"><p>This guide deploys Nexid on a three-node Docker Swarm cluster, with an external PostgreSQL server and NGINX in front. The result is a minimal production-shaped installation. Harden it afterwards with <a href="../server/production.html">Configuring Nexid for production</a>.</p>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2>
+<div class="block-title">Prerequisites</div>
+<ul>
+<li>Three Linux hosts running Docker Engine 24 or later, joined in a Swarm with three managers. The examples use <code>10.0.10.11</code>–<code>13</code>.</li>
+<li>A database reachable from the nodes, with an empty database <code>nexid</code> and an account <code>nexid</code> that owns it: PostgreSQL 15+ (default), SQL Server 2019+ / Always On, Oracle 19c+ or MySQL 8.0.16+. For an engine other than PostgreSQL, set <code>DB_PROVIDER</code> and <code>DB_CONNECTION</code> when you deploy the stack (see <a href="../server/database.html">Configuring the database</a>).</li>
+<li>An NGINX host (or a Keepalived pair) with a TLS certificate for your public host name, for example <code>id.example.com</code>.</li>
+<li>A container registry the nodes can pull from.</li>
+</ul>
+<h2 id="build-and-publish-the-images"><a class="anchor" href="#build-and-publish-the-images" aria-hidden="true">#</a>Build and publish the images</h2>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nb">export</span><span class="w"> </span><span class="nv">REGISTRY</span><span class="o">=</span>registry.example.com/nexid<span class="w"> </span><span class="nv">TAG</span><span class="o">=</span><span class="m">1</span>.0.0
+<span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span>gateway<span class="w"> </span>session<span class="w"> </span>password<span class="w"> </span>totp<span class="w"> </span>passkey<span class="w"> </span>federation<span class="w"> </span>ldap<span class="w"> </span>kerberos<span class="w"> </span>appregistry<span class="w"> </span>oauth<span class="w"> </span>oidc<span class="w"> </span>saml<span class="w"> </span>wsfed<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>ldapserver<span class="w"> </span>radius<span class="w"> </span>scim<span class="w"> </span>directory<span class="w"> </span>tenant<span class="w"> </span>governance<span class="w"> </span>audit<span class="w"> </span>privacy<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">PUSH</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>./scripts/build-image.sh<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$TAG</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>See <a href="../server/containers.html">Running Nexid in containers</a> for what each image contains.</p>
+<h2 id="create-the-secrets"><a class="anchor" href="#create-the-secrets" aria-hidden="true">#</a>Create the secrets</h2>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_internal_key<span class="w"> </span>-
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'%s'</span><span class="w"> </span><span class="s1">'DbPassw0rdLettersAndDigitsOnly'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_db_password<span class="w"> </span>-
+<span class="nb">export</span><span class="w"> </span><span class="nv">OIDC_CERT_PASSWORD</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">24</span><span class="k">)</span><span class="s2">"</span>
+scripts/generate-signing-cert.sh<span class="w"> </span>scripts/out<span class="w"> </span><span class="s2">"</span><span class="nv">$OIDC_CERT_PASSWORD</span><span class="s2">"</span>
+docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_oidc_signing<span class="w"> </span>scripts/out/signing.pfx
+docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_ldaps_cert<span class="w"> </span>ldap.example.com.pfx<span class="w">      </span><span class="c1"># LDAPS certificate (PKCS#12)</span>
+docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_krb5_keytab<span class="w"> </span>http.keytab<span class="w">              </span><span class="c1"># see Configuring Kerberos</span>
+docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_krb5_conf<span class="w"> </span>krb5.conf
+</code></pre></div>
+<div class="admonition important"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Important</span></div><div class="adm-body"><p>Use only letters and digits in the database password. The entrypoint substitutes it into the connection string, so separators like <code>;</code> or <code>=</code> would break it.</p>
+</div></div>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>The stack file declares every secret as external, so all six must exist before you deploy. If you don't use Kerberos yet, create placeholder secrets and add the real keytab later.</p>
+</div></div>
+<h2 id="deploy-the-stack"><a class="anchor" href="#deploy-the-stack" aria-hidden="true">#</a>Deploy the stack</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li><p>Set the variables the stack file reads:</p>
+<pre class="bash"><code>export REGISTRY TAG \
+       PG_HOST=10.0.20.10 PUBLIC_ORIGIN=https://id.example.com BASE_DOMAIN=id.example.com \
+       SMTP_HOST=smtp.example.com OIDC_CERT_PASSWORD LDAPS_CERT_PASSWORD=&#39;…&#39; \
+       LDAP_PUBLIC_HOST=ldap.example.com RADIUS_PUBLIC_HOST=radius.example.com</code></pre></li>
+<li><p>Deploy:</p>
+<pre class="bash"><code>docker stack deploy --with-registry-auth -c deploy/docker-stack.yml nexid</code></pre>
+<p>To deploy only some modules, write a stack with just those services and deploy that file instead (see <a href="../server/deployment-profiles.html">Deploying only the modules you need</a>):</p>
+<pre class="bash"><code>python3 scripts/select-modules.py oidc,totp,saml,authz-rbac -o deploy/docker-stack.selected.yml
+docker stack deploy --with-registry-auth -c deploy/docker-stack.selected.yml nexid</code></pre></li>
+<li><p>Watch the services converge:</p>
+<pre class="bash"><code>docker stack services nexid</code></pre></li>
+</ol>
+<h2 id="put-nginx-in-front"><a class="anchor" href="#put-nginx-in-front" aria-hidden="true">#</a>Put NGINX in front</h2>
+<p>Install <code>deploy/nginx.conf</code> on the NGINX host. Adjust the <code>upstream nexid_gateway</code> server list and the certificate paths, then reload NGINX. <a href="../server/reverse-proxy.html">Using a reverse proxy</a> explains each directive.</p>
+<h2 id="create-the-first-tenant"><a class="anchor" href="#create-the-first-tenant" aria-hidden="true">#</a>Create the first tenant</h2>
+<p>On an empty database, the <code>tenant</code> service creates the first tenant when <code>Nexid:Bootstrap:AdminPassword</code> is set. Add it to the <code>tenant</code> service for the first start only:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>docker<span class="w"> </span>service<span class="w"> </span>update<span class="w"> </span>--env-add<span class="w"> </span><span class="nv">Nexid__Bootstrap__Slug</span><span class="o">=</span>acme<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-add<span class="w"> </span><span class="nv">Nexid__Bootstrap__AdminEmail</span><span class="o">=</span>admin@example.com<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--env-add<span class="w"> </span><span class="nv">Nexid__Bootstrap__AdminPassword</span><span class="o">=</span><span class="s1">'a-long-temporary-passphrase'</span><span class="w"> </span>nexid_tenant
+<span class="c1"># after you have signed in and changed the password:</span>
+docker<span class="w"> </span>service<span class="w"> </span>update<span class="w"> </span>--env-rm<span class="w"> </span>Nexid__Bootstrap__AdminPassword<span class="w"> </span>nexid_tenant
+</code></pre></div>
+<h2 id="verify-the-installation"><a class="anchor" href="#verify-the-installation" aria-hidden="true">#</a>Verify the installation</h2>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>curl<span class="w"> </span>-fsS<span class="w"> </span>https://id.example.com/.well-known/openid-configuration<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.issuer
+curl<span class="w"> </span>-fsS<span class="w"> </span>https://id.example.com/saml/acme/metadata<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-c<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<p>Then sign in at <code>https://id.example.com/login?tenant=acme</code>.</p>
+<h2 id="next-steps"><a class="anchor" href="#next-steps" aria-hidden="true">#</a>Next steps</h2>
+<ul>
+<li><a href="../server/production.html">Configuring Nexid for production</a></li>
+<li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li>
+<li><a href="../../books/server-admin.html">Server Administration Guide</a></li>
+</ul>
+<h2 id="authorization-services"><a class="anchor" href="#authorization-services" aria-hidden="true">#</a>Authorization services</h2>
+<p>The stack runs <code>authz-decision</code>, <code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code> and <code>authz-rebac</code> (images <code>nexid-authz-*</code>, built from the same Dockerfile with <code>--target service</code>). Create their key first:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_authz_internal_key<span class="w"> </span>-
+</code></pre></div>
+<p><code>oauth</code> and <code>tenant</code> also mount this secret, to request token entitlements and to edit the access profile from the console. See <a href="../server/authorization.html">Configuring authorization</a>.</p>
+</article>
+    <nav class="pager"><a class="prev" href="aspire.html"><small>Previous</small>Aspire</a><a class="next" href="kubernetes.html"><small>Next</small>Kubernetes</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/getting-started/docker-swarm.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#before-you-start">Before you start</a></li><li><a href="#build-and-publish-the-images">Build and publish the images</a></li><li><a href="#create-the-secrets">Create the secrets</a></li><li><a href="#deploy-the-stack">Deploy the stack</a></li><li><a href="#put-nginx-in-front">Put NGINX in front</a></li><li><a href="#create-the-first-tenant">Create the first tenant</a></li><li><a href="#verify-the-installation">Verify the installation</a></li><li><a href="#next-steps">Next steps</a></li><li><a href="#authorization-services">Authorization services</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

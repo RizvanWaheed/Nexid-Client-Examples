@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring Nexid - Nexid 1.5.0</title>
+<meta name="description" content="Understand how to configure and start Nexid.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/mermaid.min.js" defer></script>
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="configuration.html" class="current" aria-current="page">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring Nexid</h1><p class="lead">Understand how to configure and start Nexid.</p></header>
+    <article class="content"><p>Every Nexid service is an ASP.NET Core application and reads standard .NET configuration. This guide explains where configuration comes from, how settings are named, and which settings belong to which service. For the full list of keys, see <a href="../../reference/all-configuration.html">All configuration</a>. For the value every key has when you do not set it, and the file that sets it, see the <a href="../../configuration/index.html">Configuration</a> tab.</p>
+<h2 id="configuration-sources"><a class="anchor" href="#configuration-sources" aria-hidden="true">#</a>Configuration sources</h2>
+<p>Each service reads these sources, in order. Later sources override earlier ones.</p>
+<ol type="1">
+<li>The default in code: the initializer of the property in its <code>*Options</code> class.</li>
+<li><code>appsettings.json</code> in the image. Only the authorization services ship one; the identity services rely on their defaults in code.</li>
+<li><code>appsettings.{ASPNETCORE_ENVIRONMENT}.json</code>, if present (<code>appsettings.Development.json</code> for <code>dotnet run</code>).</li>
+<li>User secrets, in development only.</li>
+<li>Environment variables.</li>
+<li>Command-line arguments.</li>
+</ol>
+<div class="admonition tip"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Tip</span></div><div class="adm-body"><p><a href="../../configuration/server.html">Server settings</a> lists, for every key, its default in code, the values in <code>appsettings.json</code> and <code>appsettings.Development.json</code>, and what <code>docker-compose.yml</code> and <code>deploy/docker-stack.yml</code> set. Values that no setting changes (token lifetimes, retry counts, size limits) are on <a href="../../configuration/fixed-in-code.html">Fixed in code</a>.</p>
+</div></div>
+<p>In containers, use <strong>environment variables</strong>. Replace each <code>:</code> in a key with a double underscore:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Environment variable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:PublicOrigin</code></td>
+<td><code>Nexid__PublicOrigin</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:RequireSecureBind</code></td>
+<td><code>Nexid__LdapServer__RequireSecureBind</code></td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:WebAuthn:Origins</code> (a list)</td>
+<td><code>Nexid__WebAuthn__Origins__0</code>, <code>Nexid__WebAuthn__Origins__1</code></td>
+</tr>
+<tr class="even">
+<td><code>ConnectionStrings:Nexid</code></td>
+<td><code>ConnectionStrings__Nexid</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="shared-and-service-specific-settings"><a class="anchor" href="#shared-and-service-specific-settings" aria-hidden="true">#</a>Shared and service-specific settings</h2>
+<p>Some settings must be identical on every service. Others apply to a single service.</p>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">flowchart LR
+    subgraph Shared[&quot;Same value on every service&quot;]
+        A[&quot;ConnectionStrings:Nexid&quot;]
+        B[&quot;Cache:* (shared cache)&quot;]
+        C[&quot;Nexid:PublicOrigin, Nexid:BaseDomain&quot;]
+        D[&quot;Nexid:Internal:SigningKey (secret)&quot;]
+        E[&quot;Nexid:Smtp:*&quot;]
+    end
+    subgraph Specific[&quot;Service-specific&quot;]
+        F[&quot;oidc, oauth: Nexid:Signing:*&quot;]
+        G[&quot;passkey: Nexid:WebAuthn:*&quot;]
+        H[&quot;ldapserver: Nexid:LdapServer:*&quot;]
+        I[&quot;radius: Nexid:Radius:*&quot;]
+        J[&quot;audit: Nexid:Retention:*&quot;]
+        K[&quot;tenant: Nexid:Bootstrap:*&quot;]
+        L[&quot;kerberos: KRB5_KTNAME, KRB5_CONFIG&quot;]
+    end
+</pre></div></figure>
+<p>In <code>deploy/docker-stack.yml</code> the shared settings are defined once, in the <code>x-service</code> anchor, and every service inherits them. Service-specific settings are added in each service's own <code>environment</code> block.</p>
+<h2 id="secrets"><a class="anchor" href="#secrets" aria-hidden="true">#</a>Secrets</h2>
+<p>Never put secrets in environment variables that you commit. In Docker Swarm, keep them as Docker secrets, which are mounted as files under <code>/run/secrets</code>. The container entrypoint, <code>scripts/swarm-entrypoint.sh</code>, loads two of them into configuration before it starts the service:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Secret file variable</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NEXID_INTERNAL_KEY_FILE</code></td>
+<td><code>Nexid__Internal__SigningKey</code></td>
+</tr>
+<tr class="even">
+<td><code>NEXID_DB_PASSWORD_FILE</code></td>
+<td>the <code>__FROM_FILE__</code> placeholder in <code>ConnectionStrings__Nexid</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Certificate secrets (<code>nexid_oidc_signing</code>, <code>nexid_ldaps_cert</code>) are referenced by their path, for example <code>Nexid__Signing__SigningCertificatePath=/run/secrets/nexid_oidc_signing</code>. See <a href="keys-and-secrets.html">Managing keys and secrets</a>.</p>
+<h2 id="development-and-production-mode"><a class="anchor" href="#development-and-production-mode" aria-hidden="true">#</a>Development and production mode</h2>
+<p><code>ASPNETCORE_ENVIRONMENT</code> selects the mode.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th><code>Development</code></th>
+<th><code>Production</code> (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Token signing</td>
+<td>Development certificates from the user certificate store (run one replica of <code>oidc</code> and <code>oauth</code>)</td>
+<td><code>Nexid:Signing:SigningCertificatePath</code> required, or start-up fails</td>
+</tr>
+<tr class="even">
+<td>Internal key</td>
+<td>Built-in development key if none is set</td>
+<td><code>Nexid:Internal:SigningKey</code> required, or start-up fails</td>
+</tr>
+<tr class="odd">
+<td>E-mail</td>
+<td>Written to the log when <code>Nexid:Smtp:Host</code> is empty</td>
+<td>Same. Configure an SMTP relay</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Warning</span></div><div class="adm-body"><p>Never run <code>Development</code> on a reachable server. Anyone who knows the development internal key can mint service tokens.</p>
+</div></div>
+<h2 id="example"><a class="anchor" href="#example" aria-hidden="true">#</a>Example</h2>
+<p>A minimal production configuration for one service, as environment variables:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">ASPNETCORE_ENVIRONMENT</span><span class="o">=</span>Production
+<span class="nv">ConnectionStrings__Nexid</span><span class="o">=</span><span class="s2">"Host=pg.internal;Database=nexid;Username=nexid;Password=__FROM_FILE__"</span>
+<span class="nv">NEXID_DB_PASSWORD_FILE</span><span class="o">=</span>/run/secrets/nexid_db_password
+<span class="nv">NEXID_INTERNAL_KEY_FILE</span><span class="o">=</span>/run/secrets/nexid_internal_key
+<span class="nv">Cache__Kind</span><span class="o">=</span>Redis
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>redis:6379
+<span class="nv">Nexid__PublicOrigin</span><span class="o">=</span>https://id.example.com
+<span class="nv">Nexid__BaseDomain</span><span class="o">=</span>id.example.com
+<span class="nv">Nexid__AllowPublicSignup</span><span class="o">=</span><span class="nb">false</span>
+<span class="nv">Nexid__Smtp__Host</span><span class="o">=</span>smtp.example.com
+<span class="nv">Nexid__Smtp__From</span><span class="o">=</span>no-reply@example.com
+</code></pre></div>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="../../reference/all-configuration.html">All configuration</a></li>
+<li><a href="../../configuration/index.html">Default configuration</a>: defaults in code and appsettings, and the web console's settings</li>
+<li><a href="production.html">Configuring Nexid for production</a></li>
+<li><a href="hostname.html">Configuring the hostname and tenant routing</a></li>
+</ul>
+</article>
+    <nav class="pager"><span></span><a class="next" href="production.html"><small>Next</small>Configuring Nexid for production</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/configuration.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#configuration-sources">Configuration sources</a></li><li><a href="#shared-and-service-specific-settings">Shared and service-specific settings</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#development-and-production-mode">Development and production mode</a></li><li><a href="#example">Example</a></li><li><a href="#additional-resources">Additional resources</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

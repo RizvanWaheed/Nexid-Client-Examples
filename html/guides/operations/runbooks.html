@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operational runbooks - Nexid 1.5.0</title>
+<meta name="description" content="Step-by-step procedures for routine and incident operations.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="../server/configuration.html">Configuring Nexid</a></li><li><a href="../server/production.html">Configuring Nexid for production</a></li><li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="../server/containers.html">Running Nexid in containers</a></li><li><a href="../server/hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="../server/reverse-proxy.html">Using a reverse proxy</a></li><li><a href="../server/tls.html">Configuring TLS</a></li><li><a href="../server/database.html">Configuring the database</a></li><li><a href="../server/caching.html">Configuring caching</a></li><li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="../server/authorization.html">Configuring authorization</a></li><li><a href="../server/ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="../server/radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="../server/kerberos.html">Configuring Kerberos</a></li><li><a href="../server/localization.html">Configuring languages</a></li><li><a href="../server/health.html">Enabling health checks</a></li><li><a href="../server/observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="runbooks.html" class="current" aria-current="page">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Operations</span></nav>
+    <header class="guide-head"><h1>Operational runbooks</h1><p class="lead">Step-by-step procedures for routine and incident operations.</p></header>
+    <article class="content"><p>These procedures cover recurring operational tasks. Each assumes the stack is named <code>nexid</code>.</p>
+<h2 id="runbook-index"><a class="anchor" href="#runbook-index" aria-hidden="true">#</a>Runbook index</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rotate OIDC signing certificate</td>
+<td>Create the new PKCS#12 and a new secret version. Update <code>oidc</code> and <code>oauth</code> to the new secret in a quiet period (rolling update). Clients refresh the JWKS automatically. Access tokens signed by the old key are rejected afterwards, so users may need to sign in again</td>
+</tr>
+<tr class="even">
+<td>Rotate a tenant's SAML key</td>
+<td>Admin → SAML federation → Rotate now (the previous key stays in metadata). Ask SPs that pin certificates to update</td>
+</tr>
+<tr class="odd">
+<td>Replace LDAPS certificate</td>
+<td><code>docker secret create nexid_ldaps_cert_v2 …</code>, update the service secret mapping, <code>docker service update</code></td>
+</tr>
+<tr class="even">
+<td>New Kerberos keytab</td>
+<td>Export with the new kvno, create the secret version, update the <code>kerberos</code> service</td>
+</tr>
+<tr class="odd">
+<td>Revoke everything for a user</td>
+<td>Suspend the user (Admin → Users). The <code>session</code> service revokes browser sessions and <code>oauth</code> revokes refresh tokens and grants. Every protocol refuses the user on the next policy decision</td>
+</tr>
+<tr class="even">
+<td>Dead letters</td>
+<td>Inspect <code>bus.dead_letters</code>, fix the cause, then re-publish the original event (by <code>event_id</code>, while it is still in <code>bus.events</code>) or apply the change manually</td>
+</tr>
+<tr class="odd">
+<td>Moving a busy service to its own DB</td>
+<td>Restore its schema to a new server and point its connection string there. <code>bus</code> must stay shared</td>
+</tr>
+<tr class="even">
+<td>Lost Redis</td>
+<td>Restart it. Users retry an in-flight passkey or RADIUS challenge step. Authorization entitlements and decision-cache entries are recomputed on demand</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inspect-and-replay-dead-letters"><a class="anchor" href="#inspect-and-replay-dead-letters" aria-hidden="true">#</a>Inspect and replay dead letters</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li><p>List the failed events:</p>
+<pre class="sql"><code>SELECT d.id, d.consumer, d.type, d.error, d.failed_at, e.payload
+FROM bus.dead_letters d LEFT JOIN bus.events e ON e.id = d.event_id
+ORDER BY d.failed_at DESC LIMIT 50;</code></pre></li>
+<li><p>Fix the cause, usually a bug or a missing dependency shown in <code>error</code>.</p></li>
+<li><p>Re-apply the effect. Either act again in the admin console (for example, revoke the user's sessions again), or publish the original payload again as a new event of the same <code>type</code>. Every consumer of that type then processes it again, so make sure the effect is idempotent. <code>bus.events</code> keeps payloads for <code>Nexid:Retention:BusEventDays</code> only.</p></li>
+</ol>
+<h2 id="revoke-all-access-of-a-user-immediately"><a class="anchor" href="#revoke-all-access-of-a-user-immediately" aria-hidden="true">#</a>Revoke all access of a user immediately</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>In the admin console, open <strong>Users</strong> and select the user.</li>
+<li>Click <strong>Suspend</strong> and enter a reason.</li>
+</ol>
+<p>Nexid then publishes <code>UserStatusChanged</code>. In response:</p>
+<ul>
+<li>the <code>session</code> service revokes every browser session</li>
+<li><code>oauth</code> revokes refresh tokens and grants</li>
+<li>if you deprovision instead of suspending, <code>governance</code> also cancels the user's pending access requests</li>
+</ul>
+<p>Every protocol (OIDC, SAML, WS-Fed, LDAP, RADIUS, Kerberos) asks the policy decision point on each sign-in, and it refuses suspended users. Tokens and SAML sessions that were already issued to applications stay valid until they expire, so keep their lifetimes short.</p>
+<h2 id="unlock-an-administrator-who-lost-every-factor"><a class="anchor" href="#unlock-an-administrator-who-lost-every-factor" aria-hidden="true">#</a>Unlock an administrator who lost every factor</h2>
+<p>Another tenant administrator opens the user and clicks <strong>Reset MFA</strong>, which removes the authenticator app and passkeys. If no administrator can sign in, reset it in the database as a break-glass procedure and record it in your change log.</p>
+<h2 id="authorization-services"><a class="anchor" href="#authorization-services" aria-hidden="true">#</a>Authorization services</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tokens carry <code>authz_mode=api</code> although the organisation delivers by token or cache</td>
+<td>the token endpoint could not reach <code>authz-decision</code> within <code>Nexid:Authorization:TimeoutMilliseconds</code>, or an enabled model failed (no partial entitlements)</td>
+<td>check <code>authz-decision</code> and the engines' <code>/health/ready</code>; <code>oauth</code> logs <code>Token entitlements unavailable</code> / <code>degraded to api</code>. Tokens issued after recovery carry the entitlements again</td>
+</tr>
+<tr class="even">
+<td><code>oauth</code>/<code>tenant</code> never call the authorization services</td>
+<td>no key outside Development (<code>Nexid:Authorization:SigningKey</code> / <code>nexid_authz_internal_key</code>) or <code>Nexid:Authorization:Enabled=false</code></td>
+<td>mount the secret on both services and redeploy</td>
+</tr>
+<tr class="odd">
+<td>Engines answer <code>503 profile_unavailable</code></td>
+<td><code>authz-decision</code> unreachable for more than 15 minutes</td>
+<td>restore <code>authz-decision</code>; engines recover within 30 s</td>
+</tr>
+<tr class="even">
+<td><code>403 model_disabled</code></td>
+<td>the organisation has not enabled that model</td>
+<td>Admin → Settings → Access control</td>
+</tr>
+<tr class="odd">
+<td><code>401</code> from the authorization APIs with a valid Nexid token</td>
+<td>token without the audience <code>nexid-authz</code> (no <code>authz.*</code> scope requested), wrong <code>Authz:Authentication:Authority</code>, or containers cannot fetch JWKS</td>
+<td>request an <code>authz.*</code> scope; set <code>Authz__Authentication__BackchannelAddress=http://gateway:8080</code></td>
+</tr>
+<tr class="even">
+<td>Decisions slow</td>
+<td>an engine at its 1.5 s timeout (Indeterminate → deny)</td>
+<td><code>POST /v1/decision/explain</code> shows per-engine results; scale the engine, check ReBAC check limits</td>
+</tr>
+<tr class="odd">
+<td>Revoke access immediately</td>
+<td>token delivery keeps entitlements until the token is refreshed</td>
+<td>revoke in the model (role assignment, membership, tuple), then revoke the user's refresh tokens; cache and API delivery are stale-checked against model revisions at once</td>
+</tr>
+<tr class="even">
+<td>Rotate <code>nexid_authz_internal_key</code></td>
+<td>—</td>
+<td>create the new secret, update the five <code>authz-*</code> services, <code>oauth</code> and <code>tenant</code> in one rolling update (service tokens live 2 minutes, so a short overlap fails a few internal calls, which degrade safely)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li>
+<li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li>
+</ul>
+</article>
+    <nav class="pager"><span></span><span></span></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/operations/runbooks.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#runbook-index">Runbook index</a></li><li><a href="#inspect-and-replay-dead-letters">Inspect and replay dead letters</a></li><li><a href="#revoke-all-access-of-a-user-immediately">Revoke all access of a user immediately</a></li><li><a href="#unlock-an-administrator-who-lost-every-factor">Unlock an administrator who lost every factor</a></li><li><a href="#authorization-services">Authorization services</a></li><li><a href="#additional-resources">Additional resources</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+// CI/CD pipeline with quality gates
+digraph cicd_pipeline {
+  rankdir=LR; ranksep=0.35; nodesep=0.25;
+  label=<<b>CI/CD pipeline</b><br/><font point-size="9" color="#6A6E73">every stage is a gate · failure stops the pipeline · production deploys are rolling with automatic rollback</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" fontsize=9.5 margin="0.12,0.06"];
+
+  commit [label="Commit / PR" shape=oval fillcolor="#F2F2F2"];
+  subgraph cluster_ci { label=<<b>Continuous integration</b>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; margin=10;
+    build [label=<<b>Build</b><br/><font point-size="8">dotnet build -warnaserror<br/>npm ci · ng build</font>>];
+    test [label=<<b>Test</b><br/><font point-size="8">dotnet test · LayerRulesTests<br/>protocol and unit suites</font>>];
+    docs [label=<<b>Docs</b><br/><font point-size="8">gen_reference · gen_diagrams<br/>build_site (link check)</font>>]; }
+  subgraph cluster_pkg { label=<<b>Package</b>>; style="rounded,filled"; fillcolor="#F1EAFB55"; color="#6A3BB8"; margin=10;
+    img [label=<<b>Images</b><br/><font point-size="8">build-image.sh × 21<br/>targets service / gateway / kerberos</font>>];
+    scan [label=<<b>Scan + SBOM</b><br/><font point-size="8">CVE gate, licence check</font>>];
+    push [label=<<b>Push</b><br/><font point-size="8">registry/nexid-*:TAG</font>> shape=box3d]; }
+  subgraph cluster_cd { label=<<b>Continuous delivery</b>>; style="rounded,filled"; fillcolor="#EEF7EE55"; color="#3E8635"; margin=10;
+    stg [label=<<b>Staging</b><br/><font point-size="8">stack deploy · smoke: discovery,<br/>SAML metadata, ldapsearch, radtest</font>>];
+    appr [label="Approval" shape=diamond fillcolor="#FFFDE7" color="#C9A800" style="filled"];
+    prod [label=<<b>Production</b><br/><font point-size="8">rolling, start-first<br/>failure_action: rollback</font>> fillcolor="#EEF7EE" color="#3E8635"];
+    mon [label=<<b>Observe 30 min</b><br/><font point-size="8">5xx · event lag · dead letters</font>>]; }
+
+  commit -> build -> test -> docs -> img -> scan -> push -> stg -> appr -> prod -> mon;
+  rb [label="docker service rollback" shape=box style="rounded,filled,dashed" fillcolor="#FDEDEC" color="#C9190B"];
+  mon -> rb [style=dashed color="#C9190B" label=<<font color="#C9190B" point-size="8">regression</font>>];
+}

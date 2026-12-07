@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure - Nexid 1.5.0</title>
+<meta name="description" content="Deployment, network zones, high availability, disaster recovery, CI/CD and key distribution.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-diagram" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="index.html" class="active">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Diagrams"><div class="side-cat">Diagrams</div><ul><li><a href="index.html">Overview and catalogue<span class="count">94</span></a></li><li><a href="architecture.html">Architecture<span class="count">9</span></a></li><li><a href="microservices.html">Microservices<span class="count">9</span></a></li><li><a href="infrastructure.html" class="current" aria-current="page">Infrastructure<span class="count">7</span></a></li><li><a href="database.html">Database and ERD<span class="count">27</span></a></li><li><a href="flows.html">Flows and processes<span class="count">10</span></a></li><li><a href="behaviour.html">Behaviour<span class="count">9</span></a></li><li><a href="security.html">Security<span class="count">4</span></a></li><li><a href="engineering.html">Engineering<span class="count">3</span></a></li><li><a href="authorization.html">Authorization<span class="count">16</span></a></li></ul></aside>
+  <main id="main" class="guide-main diagrams-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Diagrams</a><span class="sep">›</span><span>Infrastructure</span></nav>
+    <header class="guide-head"><h1>Infrastructure</h1><p class="lead">Deployment, network zones, high availability, disaster recovery, CI/CD and key distribution.</p></header>
+    <article class="content"><h2 id="deployment"><a class="anchor" href="#deployment" aria-hidden="true">#</a>Deployment</h2>
+<p>A UML deployment view of the production stack.</p>
+<figure class="figure" id="fig-deployment-swarm"><div class="diagram static" data-title="Deployment diagram · Docker Swarm" data-name="deployment-swarm"><svg width="2148" height="1387" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1611.00 1040.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="deployment-swarm-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1022)">
+<title>deployment_swarm</title>
+<text text-anchor="start" x="177.5" y="-992.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Deployment diagram · Docker Swarm</text>
+<text text-anchor="start" x="8" y="-982.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">«device» hosts · «execution environment» Docker Engine · «artifact» container tasks · global = one task per node · ×n = replicas</text>
+<g id="deployment-swarm-clust1" class="cluster">
+<title>cluster_lb</title>
+<polygon fill="#fff4e5" stroke="#e07a00" points="274,-892 274,-968 970.5,-968 970.5,-892 274,-892"/>
+<text text-anchor="start" x="282" y="-956.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">«device» lb&#45;1, lb&#45;2</text>
+<text text-anchor="start" x="382" y="-956.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="389" y="-956.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Linux · NGINX · Keepalived · VIP 203.0.113.10</text>
+</g>
+<g id="deployment-swarm-clust2" class="cluster">
+<title>cluster_swarm</title>
+<path fill="transparent" stroke="#0066cc" stroke-dasharray="5,2" d="M622.5,-8C622.5,-8 1154.5,-8 1154.5,-8 1160.5,-8 1166.5,-14 1166.5,-20 1166.5,-20 1166.5,-872 1166.5,-872 1166.5,-878 1160.5,-884 1154.5,-884 1154.5,-884 622.5,-884 622.5,-884 616.5,-884 610.5,-878 610.5,-872 610.5,-872 610.5,-20 610.5,-20 610.5,-14 616.5,-8 622.5,-8"/>
+<text text-anchor="start" x="618.5" y="-872.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«execution environment» Docker Swarm</text>
+<text text-anchor="start" x="838.5" y="-872.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="845.5" y="-872.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">3 managers (Raft quorum) · overlay network &quot;backend&quot; (encrypted IPsec)</text>
+</g>
+<g id="deployment-swarm-clust3" class="cluster">
+<title>cluster_n1</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="783.5,-616 783.5,-850 992.5,-850 992.5,-616 783.5,-616"/>
+<text text-anchor="start" x="791.5" y="-838.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«device» node&#45;1</text>
+<text text-anchor="start" x="882.5" y="-838.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="889.5" y="-838.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">10.0.10.11 · manager</text>
+</g>
+<g id="deployment-swarm-clust4" class="cluster">
+<title>cluster_n2</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="788.5,-368 788.5,-602 987.5,-602 987.5,-368 788.5,-368"/>
+<text text-anchor="start" x="796.5" y="-590.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«device» node&#45;2</text>
+<text text-anchor="start" x="889.5" y="-590.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="896.5" y="-590.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">10.0.10.12 · manager</text>
+</g>
+<g id="deployment-swarm-clust5" class="cluster">
+<title>cluster_n3</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="706.5,-66 706.5,-354 1069.5,-354 1069.5,-66 706.5,-66"/>
+<text text-anchor="start" x="714.5" y="-342.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«device» node&#45;3</text>
+<text text-anchor="start" x="807.5" y="-342.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="814.5" y="-342.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">10.0.10.13 · manager</text>
+</g>
+<g id="deployment-swarm-clust6" class="cluster">
+<title>cluster_db</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" points="1264,-516 1264,-637 1567,-637 1567,-516 1264,-516"/>
+<text text-anchor="start" x="1272" y="-625.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">«device» database hosts</text>
+<text text-anchor="start" x="1408" y="-625.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="1415" y="-625.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">PostgreSQL 17 · Patroni / repmgr</text>
+</g>
+<g id="deployment-swarm-edge1" class="edge">
+<title>inet&#45;&gt;ng</title>
+<path fill="none" stroke="#6a6e73" d="M151.05,-920C189.38,-920 236.37,-920 276.63,-920"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="276.8,-922.45 283.8,-920 276.8,-917.55 276.8,-922.45"/>
+<text text-anchor="middle" x="217.5" y="-922.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 443 · 636 · 1812</text>
+</g>
+<g id="deployment-swarm-edge3" class="edge">
+<title>ng&#45;&gt;ka</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M450.24,-920C550.85,-920 719.56,-920 815.18,-920"/>
+</g>
+<g id="deployment-swarm-edge2" class="edge">
+<title>ng&#45;&gt;g2</title>
+<path fill="none" stroke="#6a6e73" d="M370.62,-901.85C382.23,-828.66 436.15,-553.17 604.71,-429.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="606.25,-431.08 610.5,-425 603.39,-427.1 606.25,-431.08"/>
+<text text-anchor="middle" x="537.5" y="-571.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> round robin to node:8080</text>
+</g>
+<g id="deployment-swarm-edge17" class="edge">
+<title>s2&#45;&gt;pgp</title>
+<path fill="none" stroke="#6a6e73" d="M1166.5,-556C1205.4,-556 1240.82,-556 1266.56,-556"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1266.85,-558.45 1273.85,-556 1266.85,-553.55 1266.85,-558.45"/>
+<text text-anchor="middle" x="1213" y="-558.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> Npgsql 5432</text>
+</g>
+<g id="deployment-swarm-edge18" class="edge">
+<title>pgp&#45;&gt;pgs</title>
+<path fill="none" stroke="#6a6e73" d="M1345.25,-553.91C1376.2,-552.05 1421.95,-549.3 1457.39,-547.16"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1457.94,-549.59 1464.78,-546.72 1457.65,-544.69 1457.94,-549.59"/>
+<text text-anchor="middle" x="1405" y="-554.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> WAL stream</text>
+</g>
+<g id="deployment-swarm-edge19" class="edge">
+<title>pgp&#45;&gt;wal</title>
+<path fill="none" stroke="#6a6e73" d="M1345.25,-561.75C1379.68,-567.44 1432.42,-576.17 1468.91,-582.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1468.67,-584.65 1475.98,-583.37 1469.47,-579.81 1468.67,-584.65"/>
+<text text-anchor="middle" x="1405" y="-578.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> archive</text>
+</g>
+<g id="deployment-swarm-node1" class="node">
+<title>inet</title>
+<path fill="#ffffff" stroke="#8a8d90" stroke-width="1.1" stroke-dasharray="5,2" d="M139,-938C139,-938 12,-938 12,-938 6,-938 0,-932 0,-926 0,-926 0,-914 0,-914 0,-908 6,-902 12,-902 12,-902 139,-902 139,-902 145,-902 151,-908 151,-914 151,-914 151,-926 151,-926 151,-932 145,-938 139,-938"/>
+<text text-anchor="start" x="6" y="-918.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Internet / corporate networks</text>
+</g>
+<g id="deployment-swarm-node2" class="node">
+<title>ng</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="450,-938 284,-938 284,-902 450,-902 450,-938"/>
+<text text-anchor="start" x="330.5" y="-922.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">«artifact» nginx</text>
+<text text-anchor="start" x="290" y="-913.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">http 443/80 · stream 636, 389, 1812/udp</text>
+</g>
+<g id="deployment-swarm-node3" class="node">
+<title>ka</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="960.5,-938 815.5,-938 815.5,-902 960.5,-902 960.5,-938"/>
+<text text-anchor="start" x="839" y="-922.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">«artifact» keepalived</text>
+<text text-anchor="start" x="821.5" y="-913.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">VRRP · MASTER 150 / BACKUP 100</text>
+</g>
+<g id="deployment-swarm-node4" class="node">
+<title>g1</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="951,-660 825,-660 825,-624 951,-624 951,-660"/>
+<text text-anchor="start" x="831" y="-640.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="871" y="-640.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="875" y="-640.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 8080</text>
+</g>
+<g id="deployment-swarm-node5" class="node">
+<title>l1</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="963,-714 813,-714 813,-678 963,-678 963,-714"/>
+<text text-anchor="start" x="819" y="-694.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldapserver</text>
+<text text-anchor="start" x="869" y="-694.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="873" y="-694.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 389/636</text>
+</g>
+<g id="deployment-swarm-node6" class="node">
+<title>r1</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="952.5,-768 823.5,-768 823.5,-732 952.5,-732 952.5,-768"/>
+<text text-anchor="start" x="829.5" y="-748.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">radius</text>
+<text text-anchor="start" x="858.5" y="-748.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="862.5" y="-748.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 1812/udp</text>
+</g>
+<g id="deployment-swarm-node7" class="node">
+<title>s1</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="984.5,-822 791.5,-822 791.5,-786 984.5,-786 984.5,-822"/>
+<text text-anchor="start" x="850.5" y="-806.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">replicated tasks</text>
+<text text-anchor="start" x="797.5" y="-797.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">session · appregistry · directory · oidc · oauth …</text>
+</g>
+<g id="deployment-swarm-node8" class="node">
+<title>g2</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="951,-412 825,-412 825,-376 951,-376 951,-412"/>
+<text text-anchor="start" x="831" y="-392.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="871" y="-392.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="875" y="-392.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 8080</text>
+</g>
+<g id="deployment-swarm-node9" class="node">
+<title>l2</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="933.5,-466 842.5,-466 842.5,-430 933.5,-430 933.5,-466"/>
+<text text-anchor="start" x="848.5" y="-446.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldapserver</text>
+<text text-anchor="start" x="898.5" y="-446.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="902.5" y="-446.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="deployment-swarm-node10" class="node">
+<title>r2</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="923,-520 853,-520 853,-484 923,-484 923,-520"/>
+<text text-anchor="start" x="859" y="-500.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">radius</text>
+<text text-anchor="start" x="888" y="-500.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="892" y="-500.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="deployment-swarm-node11" class="node">
+<title>s2</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="968.5,-574 807.5,-574 807.5,-538 968.5,-538 968.5,-574"/>
+<text text-anchor="start" x="850.5" y="-558.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">replicated tasks</text>
+<text text-anchor="start" x="813.5" y="-549.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">saml · wsfed · scim · password · totp …</text>
+</g>
+<g id="deployment-swarm-node12" class="node">
+<title>g3</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="951,-110 825,-110 825,-74 951,-74 951,-110"/>
+<text text-anchor="start" x="831" y="-90.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="871" y="-90.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="875" y="-90.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 8080</text>
+</g>
+<g id="deployment-swarm-node13" class="node">
+<title>l3</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="933.5,-164 842.5,-164 842.5,-128 933.5,-128 933.5,-164"/>
+<text text-anchor="start" x="848.5" y="-144.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldapserver</text>
+<text text-anchor="start" x="898.5" y="-144.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="902.5" y="-144.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="deployment-swarm-node14" class="node">
+<title>r3</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="923,-218 853,-218 853,-182 923,-182 923,-218"/>
+<text text-anchor="start" x="859" y="-198.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">radius</text>
+<text text-anchor="start" x="888" y="-198.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="892" y="-198.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="deployment-swarm-node15" class="node">
+<title>s3</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="985.5,-272 790.5,-272 790.5,-236 985.5,-236 985.5,-272"/>
+<text text-anchor="start" x="850.5" y="-256.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">replicated tasks</text>
+<text text-anchor="start" x="796.5" y="-247.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">governance · audit · privacy · kerberos · redis ×1</text>
+</g>
+<g id="deployment-swarm-node16" class="node">
+<title>a3</title>
+<polygon fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" points="1061.5,-326 714.5,-326 714.5,-290 1061.5,-290 1061.5,-326"/>
+<text text-anchor="start" x="843.5" y="-310.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authorization tasks</text>
+<text text-anchor="start" x="720.5" y="-301.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">authz&#45;decision · authz&#45;rbac · authz&#45;groups · authz&#45;abac · authz&#45;rebac (×2 each, spread)</text>
+</g>
+<g id="deployment-swarm-node17" class="node">
+<title>secrets</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1063,-58 707,-58 707,-22 1069,-22 1069,-52 1063,-58"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="1063,-58 1063,-52 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="1069,-52 1063,-52 "/>
+<text text-anchor="start" x="829" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">«artifact» Docker secrets</text>
+<text text-anchor="start" x="713" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">internal key · authz internal key · db password · oidc signing · ldaps cert · krb5 keytab / conf</text>
+</g>
+<g id="deployment-swarm-node18" class="node">
+<title>pgp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1345,-570.73C1345,-572.53 1329.09,-574 1309.5,-574 1289.91,-574 1274,-572.53 1274,-570.73 1274,-570.73 1274,-541.27 1274,-541.27 1274,-539.47 1289.91,-538 1309.5,-538 1329.09,-538 1345,-539.47 1345,-541.27 1345,-541.27 1345,-570.73 1345,-570.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1345,-570.73C1345,-568.92 1329.09,-567.45 1309.5,-567.45 1289.91,-567.45 1274,-568.92 1274,-570.73"/>
+<text text-anchor="start" x="1291" y="-558.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">primary</text>
+<text text-anchor="start" x="1280" y="-549.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">10.0.20.10:5432</text>
+</g>
+<g id="deployment-swarm-node19" class="node">
+<title>pgs</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1557,-558.73C1557,-560.53 1536.38,-562 1511,-562 1485.62,-562 1465,-560.53 1465,-558.73 1465,-558.73 1465,-529.27 1465,-529.27 1465,-527.47 1485.62,-526 1511,-526 1536.38,-526 1557,-527.47 1557,-529.27 1557,-529.27 1557,-558.73 1557,-558.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1557,-558.73C1557,-556.92 1536.38,-555.45 1511,-555.45 1485.62,-555.45 1465,-556.92 1465,-558.73"/>
+<text text-anchor="start" x="1491.5" y="-546.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">standby</text>
+<text text-anchor="start" x="1471" y="-537.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">streaming replication</text>
+</g>
+<g id="deployment-swarm-node20" class="node">
+<title>wal</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1546,-607 1543,-611 1522,-611 1519,-607 1476,-607 1476,-571 1546,-571 1546,-607"/>
+<text text-anchor="start" x="1482" y="-591.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">WAL archive</text>
+<text text-anchor="start" x="1483.5" y="-582.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">object storage</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 1.</span> Deployment diagram · Docker Swarm<span class="fig-meta"></span></figcaption></figure>
+<h2 id="cloud-architecture-view"><a class="anchor" href="#cloud-architecture-view" aria-hidden="true">#</a>Cloud architecture view</h2>
+<p>The same topology drawn with infrastructure icons.</p>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">architecture-beta
+    group edge(internet)[Edge]
+    group swarm(cloud)[Docker Swarm]
+    group data(database)[Data tier]
+
+    service users(internet)[Users and devices]
+    service lb(server)[NGINX and Keepalived] in edge
+    service gw(server)[Gateway global] in swarm
+    service svc(server)[21 identity services] in swarm
+    service authz(server)[5 authorization services] in swarm
+    service lst(server)[LDAP and RADIUS listeners] in swarm
+    service cache(disk)[Redis] in swarm
+    service pg(database)[Database primary] in data
+    service standby(database)[Database standby or AG secondary] in data
+
+    users:R --&gt; L:lb
+    lb:R --&gt; L:gw
+    lb:B --&gt; T:lst
+    gw:R --&gt; L:svc
+    svc:B --&gt; T:cache
+    svc:R --&gt; L:pg
+    gw:B --&gt; T:authz
+    authz:R --&gt; L:pg
+    pg:B --&gt; T:standby
+</pre></div><figcaption><span class="fig-n">Figure 2.</span> Cloud architecture view<span class="fig-meta"> · Architecture</span></figcaption></figure>
+<h2 id="network-zones"><a class="anchor" href="#network-zones" aria-hidden="true">#</a>Network zones</h2>
+<p>Which flows cross which boundary, on which port.</p>
+<figure class="figure" id="fig-network-zones"><div class="diagram static" data-title="Network zones and allowed flows" data-name="network-zones"><svg width="1860" height="680" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1395.00 510.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="network-zones-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 492)">
+<title>network_zones</title>
+<text text-anchor="start" x="173.5" y="-462.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Network zones and allowed flows</text>
+<text text-anchor="start" x="8" y="-452.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">default deny between zones · only the listed ports cross a boundary · /internal is never reachable from outside the overlay</text>
+<g id="network-zones-clust1" class="cluster">
+<title>cluster_untrusted</title>
+<path fill="#fdedec" fill-opacity="0.533333" stroke="#c9190b" d="M24,-179C24,-179 120,-179 120,-179 126,-179 132,-185 132,-191 132,-191 132,-363 132,-363 132,-369 126,-375 120,-375 120,-375 24,-375 24,-375 18,-375 12,-369 12,-363 12,-363 12,-191 12,-191 12,-185 18,-179 24,-179"/>
+<text text-anchor="start" x="20" y="-363.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b0d06">Untrusted · Internet</text>
+</g>
+<g id="network-zones-clust2" class="cluster">
+<title>cluster_corp</title>
+<path fill="#fff4e5" fill-opacity="0.533333" stroke="#e07a00" d="M20,-8C20,-8 1121,-8 1121,-8 1127,-8 1133,-14 1133,-20 1133,-20 1133,-134 1133,-134 1133,-140 1127,-146 1121,-146 1121,-146 20,-146 20,-146 14,-146 8,-140 8,-134 8,-134 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="start" x="16" y="-134.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b3a00">Corporate network</text>
+</g>
+<g id="network-zones-clust3" class="cluster">
+<title>cluster_dmz</title>
+<path fill="#fffde7" stroke="#c9a800" d="M252,-237C252,-237 394,-237 394,-237 400,-237 406,-243 406,-249 406,-249 406,-305 406,-305 406,-311 400,-317 394,-317 394,-317 252,-317 252,-317 246,-317 240,-311 240,-305 240,-305 240,-249 240,-249 240,-243 246,-237 252,-237"/>
+<text text-anchor="start" x="248" y="-305.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#5c4d00">DMZ</text>
+<text text-anchor="start" x="275" y="-305.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#5c4d00"> &#160;</text>
+<text text-anchor="start" x="282" y="-305.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#5c4d00">load balancers</text>
+</g>
+<g id="network-zones-clust4" class="cluster">
+<title>cluster_app</title>
+<path fill="#e7f1fa" fill-opacity="0.533333" stroke="#0066cc" d="M527,-300C527,-300 1134.5,-300 1134.5,-300 1140.5,-300 1146.5,-306 1146.5,-312 1146.5,-312 1146.5,-426 1146.5,-426 1146.5,-432 1140.5,-438 1134.5,-438 1134.5,-438 527,-438 527,-438 521,-438 515,-432 515,-426 515,-426 515,-312 515,-312 515,-306 521,-300 527,-300"/>
+<text text-anchor="start" x="523" y="-426.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">Application zone · Swarm nodes</text>
+</g>
+<g id="network-zones-clust5" class="cluster">
+<title>cluster_overlay</title>
+<path fill="#ffffff" stroke="#0066cc" d="M715,-312C715,-312 1122.5,-312 1122.5,-312 1128.5,-312 1134.5,-318 1134.5,-324 1134.5,-324 1134.5,-376 1134.5,-376 1134.5,-382 1128.5,-388 1122.5,-388 1122.5,-388 715,-388 715,-388 709,-388 703,-382 703,-376 703,-376 703,-324 703,-324 703,-318 709,-312 715,-312"/>
+<text text-anchor="start" x="711" y="-376.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">overlay &quot;backend&quot;</text>
+<text text-anchor="start" x="813" y="-376.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="820" y="-376.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">encrypted, not published</text>
+</g>
+<g id="network-zones-clust6" class="cluster">
+<title>cluster_data</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M1051,-206C1051,-206 1339,-206 1339,-206 1345,-206 1351,-212 1351,-218 1351,-218 1351,-280 1351,-280 1351,-286 1345,-292 1339,-292 1339,-292 1051,-292 1051,-292 1045,-292 1039,-286 1039,-280 1039,-280 1039,-218 1039,-218 1039,-212 1045,-206 1051,-206"/>
+<text text-anchor="start" x="1047" y="-280.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Data zone</text>
+</g>
+<g id="network-zones-edge1" class="edge">
+<title>br&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M103.59,-317.77C138.77,-309.59 197.35,-295.98 244.99,-284.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="245.67,-287.26 251.94,-283.29 244.56,-282.49 245.67,-287.26"/>
+<text text-anchor="middle" x="191.5" y="-304.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp</text>
+</g>
+<g id="network-zones-edge2" class="edge">
+<title>saas&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M109.58,-267C145.08,-267 199.73,-267 244.71,-267"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.84,-269.45 251.84,-267 244.84,-264.55 244.84,-269.45"/>
+<text text-anchor="middle" x="191.5" y="-269.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp</text>
+</g>
+<g id="network-zones-edge3" class="edge">
+<title>scimc&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M111.21,-218C146.68,-226.24 200.24,-238.7 244.5,-248.98"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.14,-251.42 251.51,-250.61 245.25,-246.64 244.14,-251.42"/>
+<text text-anchor="middle" x="191.5" y="-243.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp</text>
+</g>
+<g id="network-zones-edge4" class="edge">
+<title>nas&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M87.61,-114.1C114.81,-145.51 175.25,-210.08 240,-245 241.65,-245.89 243.33,-246.74 245.04,-247.56"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.4,-249.96 251.79,-250.57 246.4,-245.48 244.4,-249.96"/>
+<text text-anchor="middle" x="191.5" y="-231.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">1812/udp</text>
+</g>
+<g id="network-zones-edge5" class="edge">
+<title>lapp&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M116.92,-56.04C122.31,-59.25 127.5,-62.9 132,-67 149.09,-82.59 221.5,-231.11 240,-245 241.71,-246.29 243.5,-247.5 245.34,-248.64"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.48,-250.97 251.79,-252.25 246.87,-246.69 244.48,-250.97"/>
+<text text-anchor="middle" x="191.5" y="-217.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">636 · 389/tcp</text>
+</g>
+<g id="network-zones-edge6" class="edge">
+<title>lb&#45;&gt;gw</title>
+<path fill="none" stroke="#4f5255" d="M341.67,-285.1C360.95,-303.82 393.56,-332.57 427,-349 466.13,-368.23 515.48,-378.43 548.63,-383.51"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="548.58,-385.98 555.86,-384.58 549.29,-381.14 548.58,-385.98"/>
+<text text-anchor="middle" x="460.5" y="-382.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">8080/tcp</text>
+<text text-anchor="middle" x="460.5" y="-373.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">(LB subnet only)</text>
+</g>
+<g id="network-zones-edge7" class="edge">
+<title>lb&#45;&gt;lsr</title>
+<path fill="none" stroke="#4f5255" d="M394.08,-283.88C433.1,-293.28 481.39,-304.92 519.7,-314.15"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="519.36,-316.59 526.74,-315.84 520.51,-311.82 519.36,-316.59"/>
+<text text-anchor="middle" x="460.5" y="-318.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">389 · 636/tcp</text>
+<text text-anchor="middle" x="460.5" y="-309.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">1812/udp</text>
+</g>
+<g id="network-zones-edge8" class="edge">
+<title>gw&#45;&gt;svc</title>
+<path fill="none" stroke="#4f5255" d="M617.19,-380.71C640.73,-374.93 674.71,-366.59 705.8,-358.96"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="706.58,-361.29 712.79,-357.24 705.41,-356.53 706.58,-361.29"/>
+</g>
+<g id="network-zones-edge9" class="edge">
+<title>lsr&#45;&gt;svc</title>
+<path fill="none" stroke="#4f5255" d="M646.16,-333C664.79,-333.95 685.69,-335.02 705.44,-336.03"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="705.54,-338.49 712.66,-336.4 705.79,-333.6 705.54,-338.49"/>
+</g>
+<g id="network-zones-edge13" class="edge">
+<title>svc&#45;&gt;ad</title>
+<path fill="none" stroke="#4f5255" d="M861.43,-312C877.01,-295.2 871.75,-279.85 888,-258 929.27,-202.52 942.07,-188.99 997,-147 1013.39,-134.47 1033.2,-123 1050.15,-114.12"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1051.64,-116.11 1056.74,-110.73 1049.39,-111.76 1051.64,-116.11"/>
+<text text-anchor="middle" x="926" y="-269.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">636/tcp LDAPS</text>
+<text text-anchor="middle" x="926" y="-260.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">(LDAP connectors)</text>
+</g>
+<g id="network-zones-edge14" class="edge">
+<title>svc&#45;&gt;siem</title>
+<path fill="none" stroke="#4f5255" d="M860.44,-312C887.86,-278.82 866.18,-251.5 888,-209 924.34,-138.22 931.89,-112.73 997,-67 1014.13,-54.97 1036.49,-47.75 1054.77,-43.53"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1055.48,-45.88 1061.8,-42 1054.44,-41.09 1055.48,-45.88"/>
+<text text-anchor="middle" x="926" y="-211.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp webhooks</text>
+</g>
+<g id="network-zones-edge10" class="edge">
+<title>svc&#45;&gt;redis</title>
+<path fill="none" stroke="#4f5255" d="M855.28,-340C914.43,-340 997.04,-340 1046.26,-340"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1046.28,-342.45 1053.28,-340 1046.28,-337.55 1046.28,-342.45"/>
+</g>
+<g id="network-zones-edge11" class="edge">
+<title>svc&#45;&gt;pg</title>
+<path fill="none" stroke="#4f5255" d="M873.28,-312C934.82,-291.72 1001.78,-268.81 1044.28,-254.15"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1045.14,-256.44 1050.96,-251.84 1043.54,-251.81 1045.14,-256.44"/>
+<text text-anchor="middle" x="926" y="-307.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">5432/tcp</text>
+</g>
+<g id="network-zones-edge15" class="edge">
+<title>svc&#45;&gt;out</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M865.48,-312C926.83,-274.9 928.13,-236.73 997,-201 999.78,-199.56 1002.65,-198.19 1005.59,-196.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1007.02,-198.95 1012.54,-194.01 1005.14,-194.43 1007.02,-198.95"/>
+</g>
+<g id="network-zones-edge12" class="edge">
+<title>pg&#45;&gt;bk</title>
+<path fill="none" stroke="#4f5255" d="M1127.14,-239C1158.91,-239 1204.98,-239 1240.42,-239"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1240.82,-241.45 1247.82,-239 1240.82,-236.55 1240.82,-241.45"/>
+</g>
+<g id="network-zones-node1" class="node">
+<title>br</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M91.5,-343C91.5,-343 51.5,-343 51.5,-343 45.5,-343 39.5,-337 39.5,-331 39.5,-331 39.5,-319 39.5,-319 39.5,-313 45.5,-307 51.5,-307 51.5,-307 91.5,-307 91.5,-307 97.5,-307 103.5,-313 103.5,-319 103.5,-319 103.5,-331 103.5,-331 103.5,-337 97.5,-343 91.5,-343"/>
+<text text-anchor="middle" x="71.5" y="-322.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Browsers</text>
+</g>
+<g id="network-zones-node2" class="node">
+<title>saas</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M97.5,-285C97.5,-285 45.5,-285 45.5,-285 39.5,-285 33.5,-279 33.5,-273 33.5,-273 33.5,-261 33.5,-261 33.5,-255 39.5,-249 45.5,-249 45.5,-249 97.5,-249 97.5,-249 103.5,-249 109.5,-255 109.5,-261 109.5,-261 109.5,-273 109.5,-273 109.5,-279 103.5,-285 97.5,-285"/>
+<text text-anchor="middle" x="71.5" y="-270" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">SaaS SPs</text>
+<text text-anchor="middle" x="71.5" y="-259" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">partner IdPs</text>
+</g>
+<g id="network-zones-node3" class="node">
+<title>scimc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M99,-227C99,-227 44,-227 44,-227 38,-227 32,-221 32,-215 32,-215 32,-203 32,-203 32,-197 38,-191 44,-191 44,-191 99,-191 99,-191 105,-191 111,-197 111,-203 111,-203 111,-215 111,-215 111,-221 105,-227 99,-227"/>
+<text text-anchor="middle" x="71.5" y="-206.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">SCIM clients</text>
+</g>
+<g id="network-zones-node4" class="node">
+<title>nas</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M104,-114C104,-114 39,-114 39,-114 33,-114 27,-108 27,-102 27,-102 27,-90 27,-90 27,-84 33,-78 39,-78 39,-78 104,-78 104,-78 110,-78 116,-84 116,-90 116,-90 116,-102 116,-102 116,-108 110,-114 104,-114"/>
+<text text-anchor="middle" x="71.5" y="-99" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">VPN / Wi&#45;Fi /</text>
+<text text-anchor="middle" x="71.5" y="-88" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">firewalls (NAS)</text>
+</g>
+<g id="network-zones-node5" class="node">
+<title>lapp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M111,-56C111,-56 32,-56 32,-56 26,-56 20,-50 20,-44 20,-44 20,-32 20,-32 20,-26 26,-20 32,-20 32,-20 111,-20 111,-20 117,-20 123,-26 123,-32 123,-32 123,-44 123,-44 123,-50 117,-56 111,-56"/>
+<text text-anchor="middle" x="71.5" y="-35.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">LDAP applications</text>
+</g>
+<g id="network-zones-node6" class="node">
+<title>ad</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1109,-114C1109,-114 1069,-114 1069,-114 1063,-114 1057,-108 1057,-102 1057,-102 1057,-90 1057,-90 1057,-84 1063,-78 1069,-78 1069,-78 1109,-78 1109,-78 1115,-78 1121,-84 1121,-90 1121,-90 1121,-102 1121,-102 1121,-108 1115,-114 1109,-114"/>
+<text text-anchor="middle" x="1089" y="-93.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">AD / KDC</text>
+</g>
+<g id="network-zones-node7" class="node">
+<title>siem</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1104,-56C1104,-56 1074,-56 1074,-56 1068,-56 1062,-50 1062,-44 1062,-44 1062,-32 1062,-32 1062,-26 1068,-20 1074,-20 1074,-20 1104,-20 1104,-20 1110,-20 1116,-26 1116,-32 1116,-32 1116,-44 1116,-44 1116,-50 1110,-56 1104,-56"/>
+<text text-anchor="middle" x="1089" y="-35.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">SIEM</text>
+</g>
+<g id="network-zones-node8" class="node">
+<title>lb</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M382,-285C382,-285 264,-285 264,-285 258,-285 252,-279 252,-273 252,-273 252,-261 252,-261 252,-255 258,-249 264,-249 264,-249 382,-249 382,-249 388,-249 394,-255 394,-261 394,-261 394,-273 394,-273 394,-279 388,-285 382,-285"/>
+<text text-anchor="start" x="296.5" y="-273" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">NGINX VIP</text>
+<text text-anchor="start" x="261" y="-264.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">TLS termination · /internal → 404</text>
+<text text-anchor="start" x="275.5" y="-256.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">X&#45;Nexid&#45;Context cleared</text>
+</g>
+<g id="network-zones-node9" class="node">
+<title>gw</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M605,-406C605,-406 568,-406 568,-406 562,-406 556,-400 556,-394 556,-394 556,-382 556,-382 556,-376 562,-370 568,-370 568,-370 605,-370 605,-370 611,-370 617,-376 617,-382 617,-382 617,-394 617,-394 617,-400 611,-406 605,-406"/>
+<text text-anchor="start" x="565" y="-390" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">gateway</text>
+<text text-anchor="start" x="565.5" y="-381.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">host :8080</text>
+</g>
+<g id="network-zones-node10" class="node">
+<title>lsr</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M634,-348C634,-348 539,-348 539,-348 533,-348 527,-342 527,-336 527,-336 527,-324 527,-324 527,-318 533,-312 539,-312 539,-312 634,-312 634,-312 640,-312 646,-318 646,-324 646,-324 646,-336 646,-336 646,-342 640,-348 634,-348"/>
+<text text-anchor="start" x="541" y="-332" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ldapserver · radius</text>
+<text text-anchor="start" x="536" y="-323.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">host :389/:636 · :1812/udp</text>
+</g>
+<g id="network-zones-node11" class="node">
+<title>svc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M843,-358C843,-358 725,-358 725,-358 719,-358 713,-352 713,-346 713,-346 713,-334 713,-334 713,-328 719,-322 725,-322 725,-322 843,-322 843,-322 849,-322 855,-328 855,-334 855,-334 855,-346 855,-346 855,-352 849,-358 843,-358"/>
+<text text-anchor="start" x="762.5" y="-342" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">services</text>
+<text text-anchor="start" x="722" y="-333.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">:8080 /internal/* + service token</text>
+</g>
+<g id="network-zones-node12" class="node">
+<title>redis</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1124.5,-354.73C1124.5,-356.53 1108.59,-358 1089,-358 1069.41,-358 1053.5,-356.53 1053.5,-354.73 1053.5,-354.73 1053.5,-325.27 1053.5,-325.27 1053.5,-323.47 1069.41,-322 1089,-322 1108.59,-322 1124.5,-323.47 1124.5,-325.27 1124.5,-325.27 1124.5,-354.73 1124.5,-354.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1124.5,-354.73C1124.5,-352.92 1108.59,-351.45 1089,-351.45 1069.41,-351.45 1053.5,-352.92 1053.5,-354.73"/>
+<text text-anchor="middle" x="1089" y="-337.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">redis :6379</text>
+</g>
+<g id="network-zones-node13" class="node">
+<title>pg</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1127,-255.98C1127,-258.06 1109.97,-259.75 1089,-259.75 1068.03,-259.75 1051,-258.06 1051,-255.98 1051,-255.98 1051,-222.02 1051,-222.02 1051,-219.94 1068.03,-218.25 1089,-218.25 1109.97,-218.25 1127,-219.94 1127,-222.02 1127,-222.02 1127,-255.98 1127,-255.98"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1127,-255.98C1127,-253.9 1109.97,-252.21 1089,-252.21 1068.03,-252.21 1051,-253.9 1051,-255.98"/>
+<text text-anchor="middle" x="1089" y="-242" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">PostgreSQL</text>
+<text text-anchor="middle" x="1089" y="-231" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">:5432 (TLS)</text>
+</g>
+<g id="network-zones-node14" class="node">
+<title>bk</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1339,-257 1336,-261 1315,-261 1312,-257 1248,-257 1248,-221 1339,-221 1339,-257"/>
+<text text-anchor="middle" x="1293.5" y="-236.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Backups / WAL</text>
+</g>
+<g id="network-zones-node15" class="node">
+<title>out</title>
+<path fill="#f7f7f8" stroke="#4f5255" stroke-width="1.1" stroke-dasharray="5,2" d="M1169,-194C1169,-194 1009,-194 1009,-194 1003,-194 997,-188 997,-182 997,-182 997,-170 997,-170 997,-164 1003,-158 1009,-158 1009,-158 1169,-158 1169,-158 1175,-158 1181,-164 1181,-170 1181,-170 1181,-182 1181,-182 1181,-188 1175,-194 1169,-194"/>
+<text text-anchor="start" x="1045" y="-182" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Egress (allow&#45;list)</text>
+<text text-anchor="start" x="1006" y="-173.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">SMTP 587 · api.pwnedpasswords.com 443</text>
+<text text-anchor="start" x="1026" y="-165.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">IdP discovery and metadata 443</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 3.</span> Network zones and allowed flows<span class="fig-meta"></span></figcaption></figure>
+<h2 id="high-availability"><a class="anchor" href="#high-availability" aria-hidden="true">#</a>High availability</h2>
+<figure class="figure" id="fig-ha-failover"><div class="diagram static" data-title="High availability and failover" data-name="ha-failover"><svg width="992" height="483" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 744.00 362.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="ha-failover-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<title>ha_failover</title>
+<text text-anchor="start" x="149" y="-314.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">High availability and failover</text>
+<text text-anchor="start" x="8" y="-304.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">no single point of failure at any tier · green: active · amber: standby / takes over · red dashed: failure path</text>
+<g id="ha-failover-clust1" class="cluster">
+<title>cluster_t1</title>
+<path fill="#fff4e5" fill-opacity="0.333333" stroke="#e07a00" d="M240,-214C240,-214 523,-214 523,-214 529,-214 535,-220 535,-226 535,-226 535,-278 535,-278 535,-284 529,-290 523,-290 523,-290 240,-290 240,-290 234,-290 228,-284 228,-278 228,-278 228,-226 228,-226 228,-220 234,-214 240,-214"/>
+<text text-anchor="start" x="236" y="-278.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tier 1 · entry</text>
+<text text-anchor="start" x="302" y="-278.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="309" y="-278.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">VRRP failover 1–3 s</text>
+</g>
+<g id="ha-failover-clust2" class="cluster">
+<title>cluster_t2</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M20,-111C20,-111 542,-111 542,-111 548,-111 554,-117 554,-123 554,-123 554,-175 554,-175 554,-181 548,-187 542,-187 542,-187 20,-187 20,-187 14,-187 8,-181 8,-175 8,-175 8,-123 8,-123 8,-117 14,-111 20,-111"/>
+<text text-anchor="start" x="16" y="-175.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tier 2 · stateless services</text>
+<text text-anchor="start" x="153" y="-175.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="160" y="-175.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">NGINX max_fails=3 · Swarm reschedules · start&#45;first updates</text>
+</g>
+<g id="ha-failover-clust3" class="cluster">
+<title>cluster_t3</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M100,-8C100,-8 688,-8 688,-8 694,-8 700,-14 700,-20 700,-20 700,-72 700,-72 700,-78 694,-84 688,-84 688,-84 100,-84 100,-84 94,-84 88,-78 88,-72 88,-72 88,-20 88,-20 88,-14 94,-8 100,-8"/>
+<text text-anchor="start" x="96" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tier 3 · state</text>
+<text text-anchor="start" x="163" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="170" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Patroni/repmgr promotes the standby · Npgsql reconnects · consumers resume from offsets</text>
+</g>
+<g id="ha-failover-edge5" class="edge">
+<title>lb1&#45;&gt;lb2</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M321.64,-242C338.94,-242 359.53,-242 379.19,-242"/>
+<text text-anchor="start" x="339.5" y="-247.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">VRRP</text>
+</g>
+<g id="ha-failover-edge1" class="edge">
+<title>lb1&#45;&gt;n1</title>
+<path fill="none" stroke="#6a6e73" d="M310.7,-223.87C342,-206.4 390.57,-179.3 423.98,-160.66"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="425.53,-162.6 430.45,-157.05 423.14,-158.32 425.53,-162.6"/>
+</g>
+<g id="ha-failover-edge2" class="edge">
+<title>lb1&#45;&gt;n2</title>
+<path fill="none" stroke="#6a6e73" d="M277.46,-223.87C275.02,-207.47 271.32,-182.58 268.59,-164.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="271.01,-163.78 267.56,-157.22 266.16,-164.5 271.01,-163.78"/>
+</g>
+<g id="ha-failover-edge3" class="edge">
+<title>lb1&#45;&gt;n3</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M242.5,-223.94C220.34,-213.64 191.84,-200.03 167,-187 151.23,-178.73 134.1,-169.03 119.6,-160.59"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="120.83,-158.48 113.55,-157.06 118.36,-162.71 120.83,-158.48"/>
+<text text-anchor="start" x="198" y="-197.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">marked down</text>
+</g>
+<g id="ha-failover-edge4" class="edge">
+<title>lb2&#45;&gt;n1</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="1,5" d="M453.53,-223.87C454.97,-207.62 457.17,-183.02 458.8,-164.66"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="461.28,-164.41 459.47,-157.22 456.4,-163.97 461.28,-164.41"/>
+</g>
+<g id="ha-failover-edge6" class="edge">
+<title>n1&#45;&gt;pgp</title>
+<path fill="none" stroke="#6a6e73" d="M447.94,-120.87C435.22,-104.18 415.79,-78.7 401.69,-60.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="403.32,-58.3 397.13,-54.22 399.42,-61.27 403.32,-58.3"/>
+</g>
+<g id="ha-failover-edge8" class="edge">
+<title>n1&#45;&gt;rd</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M481.36,-120.87C501.7,-103.75 533.05,-77.36 555.14,-58.77"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="556.77,-60.6 560.54,-54.22 553.61,-56.85 556.77,-60.6"/>
+</g>
+<g id="ha-failover-edge7" class="edge">
+<title>n2&#45;&gt;pgp</title>
+<path fill="none" stroke="#6a6e73" d="M285.19,-120.87C305.36,-103.75 336.45,-77.36 358.35,-58.77"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="359.96,-60.61 363.71,-54.22 356.79,-56.88 359.96,-60.61"/>
+</g>
+<g id="ha-failover-edge10" class="edge">
+<title>n2&#45;&gt;pgs</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="1,5" d="M246.68,-120.87C228.45,-103.82 200.4,-77.58 180.53,-59"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="182.2,-57.21 175.41,-54.22 178.85,-60.79 182.2,-57.21"/>
+<text text-anchor="start" x="224" y="-94.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">after promotion</text>
+</g>
+<g id="ha-failover-edge9" class="edge">
+<title>pgp&#45;&gt;pgs</title>
+<path fill="none" stroke="#6a6e73" d="M324.85,-36C293.69,-36 255.38,-36 223.23,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.05,-33.55 216.05,-36 223.05,-38.45 223.05,-33.55"/>
+<text text-anchor="start" x="230.5" y="-41.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">streaming replication</text>
+</g>
+<g id="ha-failover-node1" class="node">
+<title>lb1</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M309.5,-260C309.5,-260 250.5,-260 250.5,-260 244.5,-260 238.5,-254 238.5,-248 238.5,-248 238.5,-236 238.5,-236 238.5,-230 244.5,-224 250.5,-224 250.5,-224 309.5,-224 309.5,-224 315.5,-224 321.5,-230 321.5,-236 321.5,-236 321.5,-248 321.5,-248 321.5,-254 315.5,-260 309.5,-260"/>
+<text text-anchor="start" x="247.5" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">lb&#45;1</text>
+<text text-anchor="start" x="266.5" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> MASTER</text>
+<text text-anchor="start" x="261.5" y="-235.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">holds VIP</text>
+</g>
+<g id="ha-failover-node2" class="node">
+<title>lb2</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M512.5,-260C512.5,-260 391.5,-260 391.5,-260 385.5,-260 379.5,-254 379.5,-248 379.5,-248 379.5,-236 379.5,-236 379.5,-230 385.5,-224 391.5,-224 391.5,-224 512.5,-224 512.5,-224 518.5,-224 524.5,-230 524.5,-236 524.5,-236 524.5,-248 524.5,-248 524.5,-254 518.5,-260 512.5,-260"/>
+<text text-anchor="start" x="419" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">lb&#45;2</text>
+<text text-anchor="start" x="439" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> BACKUP</text>
+<text text-anchor="start" x="388.5" y="-235.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">takes VIP when lb&#45;1 or nginx fails</text>
+</g>
+<g id="ha-failover-node3" class="node">
+<title>n1</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M532.5,-157C532.5,-157 389.5,-157 389.5,-157 383.5,-157 377.5,-151 377.5,-145 377.5,-145 377.5,-133 377.5,-133 377.5,-127 383.5,-121 389.5,-121 389.5,-121 532.5,-121 532.5,-121 538.5,-121 544.5,-127 544.5,-133 544.5,-133 544.5,-145 544.5,-145 544.5,-151 538.5,-157 532.5,-157"/>
+<text text-anchor="start" x="444" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">node&#45;1</text>
+<text text-anchor="start" x="386.5" y="-132.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">gateway · ldapserver · radius · replicas</text>
+</g>
+<g id="ha-failover-node4" class="node">
+<title>n2</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M336.5,-157C336.5,-157 193.5,-157 193.5,-157 187.5,-157 181.5,-151 181.5,-145 181.5,-145 181.5,-133 181.5,-133 181.5,-127 187.5,-121 193.5,-121 193.5,-121 336.5,-121 336.5,-121 342.5,-121 348.5,-127 348.5,-133 348.5,-133 348.5,-145 348.5,-145 348.5,-151 342.5,-157 336.5,-157"/>
+<text text-anchor="start" x="247.5" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">node&#45;2</text>
+<text text-anchor="start" x="190.5" y="-132.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">gateway · ldapserver · radius · replicas</text>
+</g>
+<g id="ha-failover-node5" class="node">
+<title>n3</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" stroke-dasharray="5,2" d="M140,-157C140,-157 30,-157 30,-157 24,-157 18,-151 18,-145 18,-145 18,-133 18,-133 18,-127 24,-121 30,-121 30,-121 140,-121 140,-121 146,-121 152,-127 152,-133 152,-133 152,-145 152,-145 152,-151 146,-157 140,-157"/>
+<text text-anchor="start" x="48" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">node&#45;3</text>
+<text text-anchor="start" x="84" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> </text>
+<text text-anchor="start" x="88" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#c9190b">(failed)</text>
+<text text-anchor="start" x="27" y="-132.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">tasks rescheduled to node&#45;1/2</text>
+</g>
+<g id="ha-failover-node6" class="node">
+<title>pgp</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M443,-50.73C443,-52.53 416.56,-54 384,-54 351.44,-54 325,-52.53 325,-50.73 325,-50.73 325,-21.27 325,-21.27 325,-19.47 351.44,-18 384,-18 416.56,-18 443,-19.47 443,-21.27 443,-21.27 443,-50.73 443,-50.73"/>
+<path fill="none" stroke="#3e8635" stroke-width="1.1" d="M443,-50.73C443,-48.92 416.56,-47.45 384,-47.45 351.44,-47.45 325,-48.92 325,-50.73"/>
+<text text-anchor="start" x="334" y="-34.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">PostgreSQL primary</text>
+</g>
+<g id="ha-failover-node7" class="node">
+<title>pgs</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M216,-50.73C216,-52.53 189.56,-54 157,-54 124.44,-54 98,-52.53 98,-50.73 98,-50.73 98,-21.27 98,-21.27 98,-19.47 124.44,-18 157,-18 189.56,-18 216,-19.47 216,-21.27 216,-21.27 216,-50.73 216,-50.73"/>
+<path fill="none" stroke="#e07a00" stroke-width="1.1" d="M216,-50.73C216,-48.92 189.56,-47.45 157,-47.45 124.44,-47.45 98,-48.92 98,-50.73"/>
+<text text-anchor="start" x="107" y="-38" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">PostgreSQL standby</text>
+<text text-anchor="start" x="120" y="-29.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">promoted on failure</text>
+</g>
+<g id="ha-failover-node8" class="node">
+<title>rd</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M689.5,-50.73C689.5,-52.53 640.87,-54 581,-54 521.13,-54 472.5,-52.53 472.5,-50.73 472.5,-50.73 472.5,-21.27 472.5,-21.27 472.5,-19.47 521.13,-18 581,-18 640.87,-18 689.5,-19.47 689.5,-21.27 689.5,-21.27 689.5,-50.73 689.5,-50.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M689.5,-50.73C689.5,-48.92 640.87,-47.45 581,-47.45 521.13,-47.45 472.5,-48.92 472.5,-50.73"/>
+<text text-anchor="start" x="567" y="-38" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Redis</text>
+<text text-anchor="start" x="481.5" y="-29.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">ephemeral: only in&#45;flight passkey/RADIUS steps lost</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 4.</span> High availability and failover<span class="fig-meta"></span></figcaption></figure>
+<h2 id="disaster-recovery"><a class="anchor" href="#disaster-recovery" aria-hidden="true">#</a>Disaster recovery</h2>
+<figure class="figure" id="fig-dr-backup"><div class="diagram static" data-title="Backup and disaster recovery" data-name="dr-backup"><svg width="1727" height="572" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1295.00 429.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="dr-backup-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 411)">
+<title>dr_backup</title>
+<text text-anchor="start" x="112" y="-381.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Backup and disaster recovery</text>
+<text text-anchor="start" x="8" y="-371.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">RPO ≤ 5 min (continuous WAL) · RTO ≤ 1 h (PITR + stack deploy) · restore tested monthly</text>
+<g id="dr-backup-clust1" class="cluster">
+<title>cluster_prod</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M20,-153C20,-153 721,-153 721,-153 727,-153 733,-159 733,-165 733,-165 733,-345 733,-345 733,-351 727,-357 721,-357 721,-357 20,-357 20,-357 14,-357 8,-351 8,-345 8,-345 8,-165 8,-165 8,-159 14,-153 20,-153"/>
+<text text-anchor="start" x="16" y="-345.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Production site</text>
+</g>
+<g id="dr-backup-clust2" class="cluster">
+<title>cluster_store</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M244,-8C244,-8 485,-8 485,-8 491,-8 497,-14 497,-20 497,-20 497,-133 497,-133 497,-139 491,-145 485,-145 485,-145 244,-145 244,-145 238,-145 232,-139 232,-133 232,-133 232,-20 232,-20 232,-14 238,-8 244,-8"/>
+<text text-anchor="start" x="240" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Backup storage</text>
+<text text-anchor="start" x="325" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="332" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">encrypted, separate account / region</text>
+</g>
+<g id="dr-backup-clust3" class="cluster">
+<title>cluster_dr</title>
+<path fill="#eef7ee" fill-opacity="0.333333" stroke="#3e8635" d="M590.5,-63C590.5,-63 1239,-63 1239,-63 1245,-63 1251,-69 1251,-75 1251,-75 1251,-133 1251,-133 1251,-139 1245,-145 1239,-145 1239,-145 590.5,-145 590.5,-145 584.5,-145 578.5,-139 578.5,-133 578.5,-133 578.5,-75 578.5,-75 578.5,-69 584.5,-63 590.5,-63"/>
+<text text-anchor="start" x="586.5" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Recovery site</text>
+</g>
+<g id="dr-backup-edge1" class="edge">
+<title>pg&#45;&gt;base</title>
+<path fill="none" stroke="#6a6e73" d="M131.27,-164.7C177.83,-151.1 244.38,-131.66 294.23,-117.09"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="295.12,-119.39 301.15,-115.07 293.75,-114.68 295.12,-119.39"/>
+<text text-anchor="middle" x="186.5" y="-158.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> nightly</text>
+</g>
+<g id="dr-backup-edge2" class="edge">
+<title>pg&#45;&gt;walarc</title>
+<path fill="none" stroke="#6a6e73" d="M94.58,-162.99C122.5,-137.64 177.17,-91.78 232,-67 249.92,-58.9 270.22,-52.77 289.4,-48.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="290.13,-50.55 296.4,-46.59 289.03,-45.77 290.13,-50.55"/>
+<text text-anchor="middle" x="186.5" y="-115.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> every segment</text>
+</g>
+<g id="dr-backup-edge5" class="edge">
+<title>vault&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M705.52,-290.87C714.95,-287.11 724.42,-282.81 733,-278 810.6,-234.49 885.16,-158.75 920.19,-120.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="922.17,-121.98 925.07,-115.16 918.54,-118.69 922.17,-121.98"/>
+<text text-anchor="middle" x="784.5" y="-272.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 3 recreate secrets</text>
+</g>
+<g id="dr-backup-edge6" class="edge">
+<title>git&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M702.82,-224.45C712.93,-220.48 723.33,-216.23 733,-212 774.33,-193.9 784.39,-188.6 824,-167 852.04,-151.71 883.03,-133.09 906.07,-118.9"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="907.38,-120.97 912.04,-115.2 904.8,-116.8 907.38,-120.97"/>
+</g>
+<g id="dr-backup-edge7" class="edge">
+<title>reg&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M697.54,-166.56C745.4,-152.88 817.69,-132.23 871.07,-116.98"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="871.76,-119.33 877.82,-115.05 870.41,-114.62 871.76,-119.33"/>
+<text text-anchor="middle" x="784.5" y="-153.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> pull</text>
+</g>
+<g id="dr-backup-edge3" class="edge">
+<title>base&#45;&gt;npg</title>
+<path fill="none" stroke="#6a6e73" d="M443.37,-96.16C486.87,-95.69 540.28,-95.12 581.2,-94.68"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="581.46,-97.13 588.43,-94.61 581.41,-92.23 581.46,-97.13"/>
+<text text-anchor="middle" x="528" y="-97.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 1 restore</text>
+</g>
+<g id="dr-backup-edge4" class="edge">
+<title>walarc&#45;&gt;npg</title>
+<path fill="none" stroke="#6a6e73" d="M431.71,-49.82C477.01,-59.2 536.55,-71.54 581.22,-80.79"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="580.9,-83.22 588.25,-82.24 581.89,-78.43 580.9,-83.22"/>
+<text text-anchor="middle" x="528" y="-75.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 2 replay</text>
+</g>
+<g id="dr-backup-edge8" class="edge">
+<title>npg&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M703.69,-94.58C741.86,-94.97 793.29,-95.49 838.52,-95.95"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="838.7,-98.41 845.72,-96.03 838.75,-93.51 838.7,-98.41"/>
+<text text-anchor="middle" x="784.5" y="-97.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 4</text>
+</g>
+<g id="dr-backup-edge9" class="edge">
+<title>stack&#45;&gt;verify</title>
+<path fill="none" stroke="#6a6e73" d="M1038.22,-97C1053.03,-97 1068.22,-97 1082.7,-97"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1082.75,-99.45 1089.75,-97 1082.75,-94.55 1082.75,-99.45"/>
+<text text-anchor="middle" x="1064" y="-99.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 5</text>
+</g>
+<g id="dr-backup-node1" class="node">
+<title>pg</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M131,-195.73C131,-197.53 105.68,-199 74.5,-199 43.32,-199 18,-197.53 18,-195.73 18,-195.73 18,-166.27 18,-166.27 18,-164.47 43.32,-163 74.5,-163 105.68,-163 131,-164.47 131,-166.27 131,-166.27 131,-195.73 131,-195.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M131,-195.73C131,-193.92 105.68,-192.45 74.5,-192.45 43.32,-192.45 18,-193.92 18,-195.73"/>
+<text text-anchor="middle" x="74.5" y="-178.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">PostgreSQL primary</text>
+</g>
+<g id="dr-backup-node2" class="node">
+<title>vault</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="717,-327 569,-327 569,-291 723,-291 723,-321 717,-327"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="717,-327 717,-321 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="723,-321 717,-321 "/>
+<text text-anchor="middle" x="646" y="-312" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Secrets vault</text>
+<text text-anchor="middle" x="646" y="-301" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(originals of Docker secrets)</text>
+</g>
+<g id="dr-backup-node3" class="node">
+<title>git</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="705.5,-265.5 702.5,-269.5 681.5,-269.5 678.5,-265.5 586.5,-265.5 586.5,-224.5 705.5,-224.5 705.5,-265.5"/>
+<text text-anchor="middle" x="646" y="-253.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Git repository</text>
+<text text-anchor="middle" x="646" y="-242.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">stack file, nginx.conf,</text>
+<text text-anchor="middle" x="646" y="-231.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Keepalived, env</text>
+</g>
+<g id="dr-backup-node4" class="node">
+<title>reg</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="697.5,-199 598.5,-199 594.5,-195 594.5,-163 693.5,-163 697.5,-167 697.5,-199"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="693.5,-195 594.5,-195 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="693.5,-195 693.5,-163 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="693.5,-195 697.5,-199 "/>
+<text text-anchor="middle" x="646" y="-184" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Container registry</text>
+<text text-anchor="middle" x="646" y="-173" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">immutable tags</text>
+</g>
+<g id="dr-backup-node5" class="node">
+<title>base</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="443,-115 440,-119 419,-119 416,-115 285,-115 285,-79 443,-79 443,-115"/>
+<text text-anchor="middle" x="364" y="-100" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Nightly base backup</text>
+<text text-anchor="middle" x="364" y="-89" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">pg_basebackup / pgBackRest</text>
+</g>
+<g id="dr-backup-node6" class="node">
+<title>walarc</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="431.5,-54 428.5,-58 407.5,-58 404.5,-54 296.5,-54 296.5,-18 431.5,-18 431.5,-54"/>
+<text text-anchor="middle" x="364" y="-33.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Continuous WAL archive</text>
+</g>
+<g id="dr-backup-node7" class="node">
+<title>npg</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M703.5,-110.98C703.5,-113.06 677.73,-114.75 646,-114.75 614.27,-114.75 588.5,-113.06 588.5,-110.98 588.5,-110.98 588.5,-77.02 588.5,-77.02 588.5,-74.94 614.27,-73.25 646,-73.25 677.73,-73.25 703.5,-74.94 703.5,-77.02 703.5,-77.02 703.5,-110.98 703.5,-110.98"/>
+<path fill="none" stroke="#3e8635" stroke-width="1.1" d="M703.5,-110.98C703.5,-108.9 677.73,-107.21 646,-107.21 614.27,-107.21 588.5,-108.9 588.5,-110.98"/>
+<text text-anchor="middle" x="646" y="-97" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">New primary</text>
+<text text-anchor="middle" x="646" y="-86" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(PITR to target time)</text>
+</g>
+<g id="dr-backup-node8" class="node">
+<title>stack</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1026,-115C1026,-115 858,-115 858,-115 852,-115 846,-109 846,-103 846,-103 846,-91 846,-91 846,-85 852,-79 858,-79 858,-79 1026,-79 1026,-79 1032,-79 1038,-85 1038,-91 1038,-91 1038,-103 1038,-103 1038,-109 1032,-115 1026,-115"/>
+<text text-anchor="middle" x="942" y="-100" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">docker stack deploy</text>
+<text text-anchor="middle" x="942" y="-89" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">same image tag, same secret names</text>
+</g>
+<g id="dr-backup-node9" class="node">
+<title>verify</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M1229,-115C1229,-115 1102,-115 1102,-115 1096,-115 1090,-109 1090,-103 1090,-103 1090,-91 1090,-91 1090,-85 1096,-79 1102,-79 1102,-79 1229,-79 1229,-79 1235,-79 1241,-85 1241,-91 1241,-91 1241,-103 1241,-103 1241,-109 1235,-115 1229,-115"/>
+<text text-anchor="start" x="1150" y="-103" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Verify</text>
+<text text-anchor="start" x="1099" y="-94.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">OIDC discovery · audit chain verify</text>
+<text text-anchor="start" x="1116" y="-86.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">event lag · sample sign&#45;in</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 5.</span> Backup and disaster recovery<span class="fig-meta"></span></figcaption></figure>
+<h2 id="cicd-pipeline"><a class="anchor" href="#cicd-pipeline" aria-hidden="true">#</a>CI/CD pipeline</h2>
+<figure class="figure" id="fig-cicd-pipeline"><div class="diagram static" data-title="CI/CD pipeline" data-name="cicd-pipeline"><svg width="2444" height="208" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1832.95 156.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="cicd-pipeline-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 138)">
+<title>cicd_pipeline</title>
+<text text-anchor="start" x="183.5" y="-108.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">CI/CD pipeline</text>
+<text text-anchor="start" x="8" y="-98.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">every stage is a gate · failure stops the pipeline · production deploys are rolling with automatic rollback</text>
+<g id="cicd-pipeline-clust1" class="cluster">
+<title>cluster_ci</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M120.6,-8C120.6,-8 544.6,-8 544.6,-8 550.6,-8 556.6,-14 556.6,-20 556.6,-20 556.6,-72 556.6,-72 556.6,-78 550.6,-84 544.6,-84 544.6,-84 120.6,-84 120.6,-84 114.6,-84 108.6,-78 108.6,-72 108.6,-72 108.6,-20 108.6,-20 108.6,-14 114.6,-8 120.6,-8"/>
+<text text-anchor="start" x="116.6" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Continuous integration</text>
+</g>
+<g id="cicd-pipeline-clust2" class="cluster">
+<title>cluster_pkg</title>
+<path fill="#f1eafb" fill-opacity="0.333333" stroke="#6a3bb8" d="M585.6,-8C585.6,-8 998.6,-8 998.6,-8 1004.6,-8 1010.6,-14 1010.6,-20 1010.6,-20 1010.6,-72 1010.6,-72 1010.6,-78 1004.6,-84 998.6,-84 998.6,-84 585.6,-84 585.6,-84 579.6,-84 573.6,-78 573.6,-72 573.6,-72 573.6,-20 573.6,-20 573.6,-14 579.6,-8 585.6,-8"/>
+<text text-anchor="start" x="581.6" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Package</text>
+</g>
+<g id="cicd-pipeline-clust3" class="cluster">
+<title>cluster_cd</title>
+<path fill="#eef7ee" fill-opacity="0.333333" stroke="#3e8635" d="M1039.6,-8C1039.6,-8 1598.95,-8 1598.95,-8 1604.95,-8 1610.95,-14 1610.95,-20 1610.95,-20 1610.95,-72 1610.95,-72 1610.95,-78 1604.95,-84 1598.95,-84 1598.95,-84 1039.6,-84 1039.6,-84 1033.6,-84 1027.6,-78 1027.6,-72 1027.6,-72 1027.6,-20 1027.6,-20 1027.6,-14 1033.6,-8 1039.6,-8"/>
+<text text-anchor="start" x="1035.6" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Continuous delivery</text>
+</g>
+<g id="cicd-pipeline-edge1" class="edge">
+<title>commit&#45;&gt;build</title>
+<path fill="none" stroke="#6a6e73" d="M86.77,-36C94.69,-36 103.13,-36 111.53,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="111.57,-38.45 118.57,-36 111.57,-33.55 111.57,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge2" class="edge">
+<title>build&#45;&gt;test</title>
+<path fill="none" stroke="#6a6e73" d="M233.77,-36C240.22,-36 246.84,-36 253.43,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="253.54,-38.45 260.54,-36 253.54,-33.55 253.54,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge3" class="edge">
+<title>test&#45;&gt;docs</title>
+<path fill="none" stroke="#6a6e73" d="M387,-36C393.39,-36 399.93,-36 406.43,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="406.45,-38.45 413.45,-36 406.45,-33.55 406.45,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge4" class="edge">
+<title>docs&#45;&gt;img</title>
+<path fill="none" stroke="#6a6e73" d="M546.85,-36C556.39,-36 566.32,-36 576.16,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="576.31,-38.45 583.31,-36 576.31,-33.55 576.31,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge5" class="edge">
+<title>img&#45;&gt;scan</title>
+<path fill="none" stroke="#6a6e73" d="M740.71,-36C747.22,-36 753.74,-36 760.1,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="760.47,-38.45 767.47,-36 760.47,-33.55 760.47,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge6" class="edge">
+<title>scan&#45;&gt;push</title>
+<path fill="none" stroke="#6a6e73" d="M876.64,-36C883.18,-36 889.87,-36 896.43,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="896.48,-38.45 903.48,-36 896.48,-33.55 896.48,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge7" class="edge">
+<title>push&#45;&gt;stg</title>
+<path fill="none" stroke="#6a6e73" d="M1000.83,-36C1010.16,-36 1020.2,-36 1030.32,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1030.33,-38.45 1037.33,-36 1030.33,-33.55 1030.33,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge8" class="edge">
+<title>stg&#45;&gt;appr</title>
+<path fill="none" stroke="#6a6e73" d="M1194.72,-36C1201.21,-36 1207.69,-36 1213.96,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1214.21,-38.45 1221.21,-36 1214.21,-33.55 1214.21,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge9" class="edge">
+<title>appr&#45;&gt;prod</title>
+<path fill="none" stroke="#6a6e73" d="M1318.1,-36C1324.5,-36 1331.14,-36 1337.71,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1337.8,-38.45 1344.8,-36 1337.8,-33.55 1337.8,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge10" class="edge">
+<title>prod&#45;&gt;mon</title>
+<path fill="none" stroke="#6a6e73" d="M1449.1,-36C1455.5,-36 1462.12,-36 1468.73,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1468.88,-38.45 1475.88,-36 1468.88,-33.55 1468.88,-38.45"/>
+</g>
+<g id="cicd-pipeline-edge11" class="edge">
+<title>mon&#45;&gt;rb</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M1600.99,-36C1621.59,-36 1644.67,-36 1665.74,-36"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="1665.81,-38.45 1672.81,-36 1665.81,-33.55 1665.81,-38.45"/>
+<text text-anchor="start" x="1618.95" y="-38.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">regression</text>
+</g>
+<g id="cicd-pipeline-node1" class="node">
+<title>commit</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="43.3" cy="-36" rx="43.1" ry="18"/>
+<text text-anchor="middle" x="43.3" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Commit / PR</text>
+</g>
+<g id="cicd-pipeline-node2" class="node">
+<title>build</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M221.6,-54C221.6,-54 130.6,-54 130.6,-54 124.6,-54 118.6,-48 118.6,-42 118.6,-42 118.6,-30 118.6,-30 118.6,-24 124.6,-18 130.6,-18 130.6,-18 221.6,-18 221.6,-18 227.6,-18 233.6,-24 233.6,-30 233.6,-30 233.6,-42 233.6,-42 233.6,-48 227.6,-54 221.6,-54"/>
+<text text-anchor="start" x="164.6" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Build</text>
+<text text-anchor="start" x="127.6" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">dotnet build &#45;warnaserror</text>
+<text text-anchor="start" x="144.1" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">npm ci · ng build</text>
+</g>
+<g id="cicd-pipeline-node3" class="node">
+<title>test</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M374.6,-54C374.6,-54 272.6,-54 272.6,-54 266.6,-54 260.6,-48 260.6,-42 260.6,-42 260.6,-30 260.6,-30 260.6,-24 266.6,-18 272.6,-18 272.6,-18 374.6,-18 374.6,-18 380.6,-18 386.6,-24 386.6,-30 386.6,-30 386.6,-42 386.6,-42 386.6,-48 380.6,-54 374.6,-54"/>
+<text text-anchor="start" x="313.1" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Test</text>
+<text text-anchor="start" x="269.6" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">dotnet test · LayerRulesTests</text>
+<text text-anchor="start" x="279.6" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">protocol and unit suites</text>
+</g>
+<g id="cicd-pipeline-node4" class="node">
+<title>docs</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M534.6,-54C534.6,-54 425.6,-54 425.6,-54 419.6,-54 413.6,-48 413.6,-42 413.6,-42 413.6,-30 413.6,-30 413.6,-24 419.6,-18 425.6,-18 425.6,-18 534.6,-18 534.6,-18 540.6,-18 546.6,-24 546.6,-30 546.6,-30 546.6,-42 546.6,-42 546.6,-48 540.6,-54 534.6,-54"/>
+<text text-anchor="start" x="468.1" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Docs</text>
+<text text-anchor="start" x="422.6" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">gen_reference · gen_diagrams</text>
+<text text-anchor="start" x="438.1" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">build_site (link check)</text>
+</g>
+<g id="cicd-pipeline-node5" class="node">
+<title>img</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M728.6,-54C728.6,-54 595.6,-54 595.6,-54 589.6,-54 583.6,-48 583.6,-42 583.6,-42 583.6,-30 583.6,-30 583.6,-24 589.6,-18 595.6,-18 595.6,-18 728.6,-18 728.6,-18 734.6,-18 740.6,-24 740.6,-30 740.6,-30 740.6,-42 740.6,-42 740.6,-48 734.6,-54 728.6,-54"/>
+<text text-anchor="start" x="644.6" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Images</text>
+<text text-anchor="start" x="624.1" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">build&#45;image.sh × 21</text>
+<text text-anchor="start" x="592.6" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">targets service / gateway / kerberos</text>
+</g>
+<g id="cicd-pipeline-node6" class="node">
+<title>scan</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M864.6,-54C864.6,-54 779.6,-54 779.6,-54 773.6,-54 767.6,-48 767.6,-42 767.6,-42 767.6,-30 767.6,-30 767.6,-24 773.6,-18 779.6,-18 779.6,-18 864.6,-18 864.6,-18 870.6,-18 876.6,-24 876.6,-30 876.6,-30 876.6,-42 876.6,-42 876.6,-48 870.6,-54 864.6,-54"/>
+<text text-anchor="start" x="790.1" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Scan + SBOM</text>
+<text text-anchor="start" x="776.6" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">CVE gate, licence check</text>
+</g>
+<g id="cicd-pipeline-node7" class="node">
+<title>push</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1000.6,-54 907.6,-54 903.6,-50 903.6,-18 996.6,-18 1000.6,-22 1000.6,-54"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="996.6,-50 903.6,-50 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="996.6,-50 996.6,-18 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="996.6,-50 1000.6,-54 "/>
+<text text-anchor="start" x="940.1" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Push</text>
+<text text-anchor="start" x="912.6" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">registry/nexid&#45;*:TAG</text>
+</g>
+<g id="cicd-pipeline-node8" class="node">
+<title>stg</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1182.6,-54C1182.6,-54 1049.6,-54 1049.6,-54 1043.6,-54 1037.6,-48 1037.6,-42 1037.6,-42 1037.6,-30 1037.6,-30 1037.6,-24 1043.6,-18 1049.6,-18 1049.6,-18 1182.6,-18 1182.6,-18 1188.6,-18 1194.6,-24 1194.6,-30 1194.6,-30 1194.6,-42 1194.6,-42 1194.6,-48 1188.6,-54 1182.6,-54"/>
+<text text-anchor="start" x="1098.1" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Staging</text>
+<text text-anchor="start" x="1053.1" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">stack deploy · smoke: discovery,</text>
+<text text-anchor="start" x="1046.6" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">SAML metadata, ldapsearch, radtest</text>
+</g>
+<g id="cicd-pipeline-node9" class="node">
+<title>appr</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1269.78,-54 1221.43,-36 1269.78,-18 1318.12,-36 1269.78,-54"/>
+<text text-anchor="middle" x="1269.78" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approval</text>
+</g>
+<g id="cicd-pipeline-node10" class="node">
+<title>prod</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M1436.95,-54C1436.95,-54 1356.95,-54 1356.95,-54 1350.95,-54 1344.95,-48 1344.95,-42 1344.95,-42 1344.95,-30 1344.95,-30 1344.95,-24 1350.95,-18 1356.95,-18 1356.95,-18 1436.95,-18 1436.95,-18 1442.95,-18 1448.95,-24 1448.95,-30 1448.95,-30 1448.95,-42 1448.95,-42 1448.95,-48 1442.95,-54 1436.95,-54"/>
+<text text-anchor="start" x="1370.95" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Production</text>
+<text text-anchor="start" x="1364.45" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">rolling, start&#45;first</text>
+<text text-anchor="start" x="1353.95" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">failure_action: rollback</text>
+</g>
+<g id="cicd-pipeline-node11" class="node">
+<title>mon</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1588.95,-54C1588.95,-54 1487.95,-54 1487.95,-54 1481.95,-54 1475.95,-48 1475.95,-42 1475.95,-42 1475.95,-30 1475.95,-30 1475.95,-24 1481.95,-18 1487.95,-18 1487.95,-18 1588.95,-18 1588.95,-18 1594.95,-18 1600.95,-24 1600.95,-30 1600.95,-30 1600.95,-42 1600.95,-42 1600.95,-48 1594.95,-54 1588.95,-54"/>
+<text text-anchor="start" x="1500.95" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Observe 30 min</text>
+<text text-anchor="start" x="1484.95" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">5xx · event lag · dead letters</text>
+</g>
+<g id="cicd-pipeline-node12" class="node">
+<title>rb</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" stroke-dasharray="5,2" d="M1784.95,-54C1784.95,-54 1684.95,-54 1684.95,-54 1678.95,-54 1672.95,-48 1672.95,-42 1672.95,-42 1672.95,-30 1672.95,-30 1672.95,-24 1678.95,-18 1684.95,-18 1684.95,-18 1784.95,-18 1784.95,-18 1790.95,-18 1796.95,-24 1796.95,-30 1796.95,-30 1796.95,-42 1796.95,-42 1796.95,-48 1790.95,-54 1784.95,-54"/>
+<text text-anchor="middle" x="1734.95" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">docker service rollback</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 6.</span> CI/CD pipeline<span class="fig-meta"></span></figcaption></figure>
+<h2 id="keys-and-secrets"><a class="anchor" href="#keys-and-secrets" aria-hidden="true">#</a>Keys and secrets</h2>
+<figure class="figure" id="fig-key-hierarchy"><div class="diagram static" data-title="Key and token hierarchy" data-name="key-hierarchy"><svg width="1347" height="1013" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1010.00 760.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="key-hierarchy-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 742)">
+<title>key_hierarchy</title>
+<text text-anchor="start" x="136.5" y="-712.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Key and token hierarchy</text>
+<text text-anchor="start" x="8" y="-702.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">operator&#45;provided secrets (left) · platform&#45;managed keys (middle) · what they protect (right)</text>
+<g id="key-hierarchy-clust1" class="cluster">
+<title>cluster_op</title>
+<path fill="#fffde7" stroke="#c9a800" d="M20,-248C20,-248 245,-248 245,-248 251,-248 257,-254 257,-260 257,-260 257,-572 257,-572 257,-578 251,-584 245,-584 245,-584 20,-584 20,-584 14,-584 8,-578 8,-572 8,-572 8,-260 8,-260 8,-254 14,-248 20,-248"/>
+<text text-anchor="start" x="16" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Docker secrets</text>
+<text text-anchor="start" x="98" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="105" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">operator, vault</text>
+</g>
+<g id="key-hierarchy-clust2" class="cluster">
+<title>cluster_pf</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M26,-8C26,-8 617,-8 617,-8 623,-8 629,-14 629,-20 629,-20 629,-124 629,-124 629,-130 623,-136 617,-136 617,-136 26,-136 26,-136 20,-136 14,-130 14,-124 14,-124 14,-20 14,-20 14,-14 20,-8 26,-8"/>
+<text text-anchor="start" x="22" y="-124.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Platform&#45;managed</text>
+<text text-anchor="start" x="125" y="-124.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="132" y="-124.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">stored in PostgreSQL</text>
+</g>
+<g id="key-hierarchy-clust3" class="cluster">
+<title>cluster_use</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M397,-144C397,-144 954,-144 954,-144 960,-144 966,-150 966,-156 966,-156 966,-676 966,-676 966,-682 960,-688 954,-688 954,-688 397,-688 397,-688 391,-688 385,-682 385,-676 385,-676 385,-156 385,-156 385,-150 391,-144 397,-144"/>
+<text text-anchor="start" x="393" y="-676.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Protects</text>
+</g>
+<g id="key-hierarchy-edge1" class="edge">
+<title>ik&#45;&gt;ctx</title>
+<path fill="none" stroke="#6a6e73" d="M184.98,-554.08C235.44,-571.3 314.79,-597.04 385,-614 399.89,-617.6 415.74,-620.91 431.32,-623.88"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="431.13,-626.33 438.46,-625.22 432.03,-621.52 431.13,-626.33"/>
+</g>
+<g id="key-hierarchy-edge2" class="edge">
+<title>ik&#45;&gt;svt</title>
+<path fill="none" stroke="#6a6e73" d="M185.38,-542.74C252.58,-551.48 370.54,-566.82 450.32,-577.19"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="450.18,-579.64 457.44,-578.11 450.81,-574.78 450.18,-579.64"/>
+</g>
+<g id="key-hierarchy-edge3" class="edge">
+<title>os&#45;&gt;tok</title>
+<path fill="none" stroke="#6a6e73" d="M185.79,-490.8C255.48,-499.86 379.22,-515.94 458.75,-526.28"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="458.56,-528.73 465.82,-527.2 459.2,-523.87 458.56,-528.73"/>
+</g>
+<g id="key-hierarchy-edge4" class="edge">
+<title>os&#45;&gt;code</title>
+<path fill="none" stroke="#6a6e73" d="M185.79,-484C249.11,-484 357.04,-484 435.89,-484"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="435.95,-486.45 442.95,-484 435.95,-481.55 435.95,-486.45"/>
+<text text-anchor="middle" x="321" y="-486.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> encrypt</text>
+</g>
+<g id="key-hierarchy-edge5" class="edge">
+<title>lc&#45;&gt;tls</title>
+<path fill="none" stroke="#6a6e73" d="M180.56,-380C254.98,-380 399.49,-380 478.56,-380"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="479,-382.45 486,-380 479,-377.55 479,-382.45"/>
+</g>
+<g id="key-hierarchy-edge6" class="edge">
+<title>kt&#45;&gt;spn</title>
+<path fill="none" stroke="#6a6e73" d="M185.38,-328C255.87,-328 382.19,-328 461.73,-328"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="461.8,-330.45 468.8,-328 461.8,-325.55 461.8,-330.45"/>
+</g>
+<g id="key-hierarchy-edge7" class="edge">
+<title>dbp&#45;&gt;conn</title>
+<path fill="none" stroke="#6a6e73" d="M187.86,-276C260.7,-276 389.83,-276 467.97,-276"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="468.36,-278.45 475.36,-276 468.36,-273.55 468.36,-278.45"/>
+</g>
+<g id="key-hierarchy-edge8" class="edge">
+<title>ak&#45;&gt;azt</title>
+<path fill="none" stroke="#2e7d32" d="M247.05,-432C290.77,-432 341.32,-432 387.66,-432"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="387.77,-434.45 394.77,-432 387.77,-429.55 387.77,-434.45"/>
+</g>
+<g id="key-hierarchy-edge11" class="edge">
+<title>dp&#45;&gt;sk</title>
+<path fill="none" stroke="#6a6e73" d="M202.26,-40.64C268.56,-45.12 369.31,-51.92 442.28,-56.84"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="442.55,-59.32 449.7,-57.34 442.88,-54.43 442.55,-59.32"/>
+<text text-anchor="middle" x="321" y="-54.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> encrypts private key</text>
+</g>
+<g id="key-hierarchy-edge10" class="edge">
+<title>dp&#45;&gt;ck</title>
+<path fill="none" stroke="#6a6e73" d="M202.02,-46.12C220.25,-49.97 239.69,-55.14 257,-62 272.48,-68.14 369.53,-133.83 385,-140 396.57,-144.62 408.93,-148.62 421.4,-152.08"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="420.93,-154.49 428.32,-153.95 422.2,-149.76 420.93,-154.49"/>
+</g>
+<g id="key-hierarchy-edge12" class="edge">
+<title>sk&#45;&gt;as</title>
+<path fill="none" stroke="#6a6e73" d="M586.71,-81.12C641.52,-100.52 728.33,-131.24 785.59,-151.51"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="785.01,-153.9 792.43,-153.93 786.65,-149.28 785.01,-153.9"/>
+</g>
+<g id="key-hierarchy-edge13" class="edge">
+<title>hs&#45;&gt;auth</title>
+<path fill="none" stroke="#6a6e73" d="M167.5,-106C214.93,-130.39 304.24,-173.65 385,-198 405.6,-204.21 428.28,-209.11 449.59,-212.91"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="449.44,-215.37 456.75,-214.15 450.28,-210.54 449.44,-215.37"/>
+</g>
+<g id="key-hierarchy-node1" class="node">
+<title>ik</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M173,-554C173,-554 92,-554 92,-554 86,-554 80,-548 80,-542 80,-542 80,-530 80,-530 80,-524 86,-518 92,-518 92,-518 173,-518 173,-518 179,-518 185,-524 185,-530 185,-530 185,-542 185,-542 185,-548 179,-554 173,-554"/>
+<text text-anchor="start" x="89" y="-538.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_internal_key</text>
+<text text-anchor="start" x="100.5" y="-529.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">≥ 256&#45;bit HMAC</text>
+</g>
+<g id="key-hierarchy-node2" class="node">
+<title>os</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M173.5,-502C173.5,-502 91.5,-502 91.5,-502 85.5,-502 79.5,-496 79.5,-490 79.5,-490 79.5,-478 79.5,-478 79.5,-472 85.5,-466 91.5,-466 91.5,-466 173.5,-466 173.5,-466 179.5,-466 185.5,-472 185.5,-478 185.5,-478 185.5,-490 185.5,-490 185.5,-496 179.5,-502 173.5,-502"/>
+<text text-anchor="start" x="88.5" y="-486.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_oidc_signing</text>
+<text text-anchor="start" x="105.5" y="-477.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RSA PKCS#12</text>
+</g>
+<g id="key-hierarchy-node3" class="node">
+<title>lc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M168.5,-398C168.5,-398 96.5,-398 96.5,-398 90.5,-398 84.5,-392 84.5,-386 84.5,-386 84.5,-374 84.5,-374 84.5,-368 90.5,-362 96.5,-362 96.5,-362 168.5,-362 168.5,-362 174.5,-362 180.5,-368 180.5,-374 180.5,-374 180.5,-386 180.5,-386 180.5,-392 174.5,-398 168.5,-398"/>
+<text text-anchor="start" x="93.5" y="-378.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_ldaps_cert</text>
+</g>
+<g id="key-hierarchy-node4" class="node">
+<title>kt</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M173,-346C173,-346 92,-346 92,-346 86,-346 80,-340 80,-334 80,-334 80,-322 80,-322 80,-316 86,-310 92,-310 92,-310 173,-310 173,-310 179,-310 185,-316 185,-322 185,-322 185,-334 185,-334 185,-340 179,-346 173,-346"/>
+<text text-anchor="start" x="89" y="-326.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_krb5_keytab</text>
+</g>
+<g id="key-hierarchy-node5" class="node">
+<title>dbp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M175.5,-294C175.5,-294 89.5,-294 89.5,-294 83.5,-294 77.5,-288 77.5,-282 77.5,-282 77.5,-270 77.5,-270 77.5,-264 83.5,-258 89.5,-258 89.5,-258 175.5,-258 175.5,-258 181.5,-258 187.5,-264 187.5,-270 187.5,-270 187.5,-282 187.5,-282 187.5,-288 181.5,-294 175.5,-294"/>
+<text text-anchor="start" x="86.5" y="-274.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_db_password</text>
+</g>
+<g id="key-hierarchy-node6" class="node">
+<title>ak</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M235,-450C235,-450 30,-450 30,-450 24,-450 18,-444 18,-438 18,-438 18,-426 18,-426 18,-420 24,-414 30,-414 30,-414 235,-414 235,-414 241,-414 247,-420 247,-426 247,-426 247,-438 247,-438 247,-444 241,-450 235,-450"/>
+<text text-anchor="start" x="73.5" y="-434.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_authz_internal_key</text>
+<text text-anchor="start" x="27" y="-425.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">≥ 256&#45;bit HMAC · authorization services + oauth, tenant</text>
+</g>
+<g id="key-hierarchy-node7" class="node">
+<title>dp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M190,-54C190,-54 75,-54 75,-54 69,-54 63,-48 63,-42 63,-42 63,-30 63,-30 63,-24 69,-18 75,-18 75,-18 190,-18 190,-18 196,-18 202,-24 202,-30 202,-30 202,-42 202,-42 202,-48 196,-54 190,-54"/>
+<text text-anchor="start" x="74" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Data Protection key rings</text>
+<text text-anchor="start" x="72" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">one per service · rotate 90 days</text>
+</g>
+<g id="key-hierarchy-node8" class="node">
+<title>sk</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M607,-81C607,-81 462,-81 462,-81 456,-81 450,-75 450,-69 450,-69 450,-57 450,-57 450,-51 456,-45 462,-45 462,-45 607,-45 607,-45 613,-45 619,-51 619,-57 619,-57 619,-69 619,-69 619,-75 613,-81 607,-81"/>
+<text text-anchor="start" x="468.5" y="-65.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Tenant SAML / WS&#45;Fed keys</text>
+<text text-anchor="start" x="459" y="-56.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RSA · auto&#45;rotate 30 days before expiry</text>
+</g>
+<g id="key-hierarchy-node9" class="node">
+<title>hs</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M229,-106C229,-106 36,-106 36,-106 30,-106 24,-100 24,-94 24,-94 24,-82 24,-82 24,-76 30,-70 36,-70 36,-70 229,-70 229,-70 235,-70 241,-76 241,-82 241,-82 241,-94 241,-94 241,-100 235,-106 229,-106"/>
+<text text-anchor="start" x="96" y="-90.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Hashed secrets</text>
+<text text-anchor="start" x="33" y="-81.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">client secrets · SCIM tokens · LDAP service accounts</text>
+</g>
+<g id="key-hierarchy-node10" class="node">
+<title>ctx</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M618.5,-658C618.5,-658 450.5,-658 450.5,-658 444.5,-658 438.5,-652 438.5,-646 438.5,-646 438.5,-634 438.5,-634 438.5,-628 444.5,-622 450.5,-622 450.5,-622 618.5,-622 618.5,-622 624.5,-622 630.5,-628 630.5,-634 630.5,-634 630.5,-646 630.5,-646 630.5,-652 624.5,-658 618.5,-658"/>
+<text text-anchor="middle" x="534.5" y="-637.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Gateway context token (HS256, 2 min)</text>
+</g>
+<g id="key-hierarchy-node11" class="node">
+<title>svt</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M599.5,-606C599.5,-606 469.5,-606 469.5,-606 463.5,-606 457.5,-600 457.5,-594 457.5,-594 457.5,-582 457.5,-582 457.5,-576 463.5,-570 469.5,-570 469.5,-570 599.5,-570 599.5,-570 605.5,-570 611.5,-576 611.5,-582 611.5,-582 611.5,-594 611.5,-594 611.5,-600 605.5,-606 599.5,-606"/>
+<text text-anchor="middle" x="534.5" y="-585.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Service tokens nexid:{service}</text>
+</g>
+<g id="key-hierarchy-node12" class="node">
+<title>tok</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M591,-554C591,-554 478,-554 478,-554 472,-554 466,-548 466,-542 466,-542 466,-530 466,-530 466,-524 472,-518 478,-518 478,-518 591,-518 591,-518 597,-518 603,-524 603,-530 603,-530 603,-542 603,-542 603,-548 597,-554 591,-554"/>
+<text text-anchor="middle" x="534.5" y="-533.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ID / access tokens · JWKS</text>
+</g>
+<g id="key-hierarchy-node13" class="node">
+<title>code</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M614,-502C614,-502 455,-502 455,-502 449,-502 443,-496 443,-490 443,-490 443,-478 443,-478 443,-472 449,-466 455,-466 455,-466 614,-466 614,-466 620,-466 626,-472 626,-478 626,-478 626,-490 626,-490 626,-496 620,-502 614,-502"/>
+<text text-anchor="middle" x="534.5" y="-481.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authorization codes · refresh tokens</text>
+</g>
+<g id="key-hierarchy-node14" class="node">
+<title>tls</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M571,-398C571,-398 498,-398 498,-398 492,-398 486,-392 486,-386 486,-386 486,-374 486,-374 486,-368 492,-362 498,-362 498,-362 571,-362 571,-362 577,-362 583,-368 583,-374 583,-374 583,-386 583,-386 583,-392 577,-398 571,-398"/>
+<text text-anchor="middle" x="534.5" y="-377.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">LDAPS / StartTLS</text>
+</g>
+<g id="key-hierarchy-node15" class="node">
+<title>spn</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M588,-346C588,-346 481,-346 481,-346 475,-346 469,-340 469,-334 469,-334 469,-322 469,-322 469,-316 475,-310 481,-310 481,-310 588,-310 588,-310 594,-310 600,-316 600,-322 600,-322 600,-334 600,-334 600,-340 594,-346 588,-346"/>
+<text text-anchor="middle" x="534.5" y="-325.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SPNEGO ticket validation</text>
+</g>
+<g id="key-hierarchy-node16" class="node">
+<title>conn</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M581.5,-294C581.5,-294 487.5,-294 487.5,-294 481.5,-294 475.5,-288 475.5,-282 475.5,-282 475.5,-270 475.5,-270 475.5,-264 481.5,-258 487.5,-258 487.5,-258 581.5,-258 581.5,-258 587.5,-258 593.5,-264 593.5,-270 593.5,-270 593.5,-282 593.5,-282 593.5,-288 587.5,-294 581.5,-294"/>
+<text text-anchor="middle" x="534.5" y="-273.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Database connections</text>
+</g>
+<g id="key-hierarchy-node17" class="node">
+<title>ck</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M635.5,-190C635.5,-190 433.5,-190 433.5,-190 427.5,-190 421.5,-184 421.5,-178 421.5,-178 421.5,-166 421.5,-166 421.5,-160 427.5,-154 433.5,-154 433.5,-154 635.5,-154 635.5,-154 641.5,-154 647.5,-160 647.5,-166 647.5,-166 647.5,-178 647.5,-178 647.5,-184 641.5,-190 635.5,-190"/>
+<text text-anchor="middle" x="534.5" y="-174.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Cookies · protocol state · encrypted columns</text>
+<text text-anchor="middle" x="534.5" y="-164.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(IdP secrets, RADIUS secrets, bind password)</text>
+</g>
+<g id="key-hierarchy-node18" class="node">
+<title>as</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M944,-190C944,-190 745,-190 745,-190 739,-190 733,-184 733,-178 733,-178 733,-166 733,-166 733,-160 739,-154 745,-154 745,-154 944,-154 944,-154 950,-154 956,-160 956,-166 956,-166 956,-178 956,-178 956,-184 950,-190 944,-190"/>
+<text text-anchor="middle" x="844.5" y="-169.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SAML assertions · WS&#45;Fed tokens · metadata</text>
+</g>
+<g id="key-hierarchy-node19" class="node">
+<title>auth</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M600,-242C600,-242 469,-242 469,-242 463,-242 457,-236 457,-230 457,-230 457,-218 457,-218 457,-212 463,-206 469,-206 469,-206 600,-206 600,-206 606,-206 612,-212 612,-218 612,-218 612,-230 612,-230 612,-236 606,-242 600,-242"/>
+<text text-anchor="middle" x="534.5" y="-221.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Client and token authentication</text>
+</g>
+<g id="key-hierarchy-node20" class="node">
+<title>azt</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M662,-450C662,-450 407,-450 407,-450 401,-450 395,-444 395,-438 395,-438 395,-426 395,-426 395,-420 401,-414 407,-414 407,-414 662,-414 662,-414 668,-414 674,-420 674,-426 674,-426 674,-438 674,-438 674,-444 668,-450 662,-450"/>
+<text text-anchor="middle" x="534.5" y="-434.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authorization service tokens nexid&#45;authz&#45;internal</text>
+<text text-anchor="middle" x="534.5" y="-424.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(engines ↔ decision · token entitlements · access profile)</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 7.</span> Key and token hierarchy<span class="fig-meta"></span></figcaption></figure>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../diagrams/infrastructure.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#deployment">Deployment</a></li><li><a href="#cloud-architecture-view">Cloud architecture view</a></li><li><a href="#network-zones">Network zones</a></li><li><a href="#high-availability">High availability</a></li><li><a href="#disaster-recovery">Disaster recovery</a></li><li><a href="#cicd-pipeline">CI/CD pipeline</a></li><li><a href="#keys-and-secrets">Keys and secrets</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

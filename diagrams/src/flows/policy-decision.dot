@@ -1,0 +1,32 @@
+// Policy decision point (PolicyDecisionPoint.cs) as a flowchart
+digraph policy_decision {
+  rankdir=TB; ranksep=0.35; nodesep=0.5;
+  label=<<b>Policy decision flowchart</b><br/><font point-size="9" color="#6A6E73">POST /internal/applications/{id}/decide · evaluated on every protocol hop (OIDC, SAML, WS-Fed, LDAP bind, RADIUS, Kerberos) · order as in PolicyDecisionPoint.cs</font>>;
+  node [fontsize=10 margin="0.12,0.06"];
+  edge [fontsize=8.5];
+
+  start [label="decide(appId, userId, amr,\nmfaRequestedByClient)" shape=oval style=filled fillcolor="#F2F2F2" color="#4F5255"];
+  q1 [label="Application ready?\n(enabled and protocol\nconfigured)" shape=diamond style=filled fillcolor="#FFFDE7" color="#C9A800"];
+  q2 [label="Session amr satisfies\nAllowedLoginMethods?" shape=diamond style=filled fillcolor="#FFFDE7" color="#C9A800"];
+  q3 [label="User status\nActive?" shape=diamond style=filled fillcolor="#FFFDE7" color="#C9A800"];
+  q4 [label="MFA required by policy\n(Required / group / client acr)\nand amr lacks mfa?" shape=diamond style=filled fillcolor="#FFFDE7" color="#C9A800"];
+  q5 [label="RequireAssignment\nand no role?" shape=diamond style=filled fillcolor="#FFFDE7" color="#C9A800"];
+  allow [label=<<b>Allow</b><br/><font point-size="9">user, claims, roles, group names</font>> shape=box style="rounded,filled" fillcolor="#EEF7EE" color="#3E8635"];
+
+  node [shape=box style="rounded,filled"];
+  d1 [label=<<b>Denied</b> · app_disabled> fillcolor="#FDEDEC" color="#C9190B"];
+  d2 [label=<<b>LoginRequired</b> · login_method_not_allowed<br/><font point-size="9">user signs in again with an allowed method</font>> fillcolor="#FFF4E5" color="#E07A00"];
+  d3 [label=<<b>Denied</b> · account_inactive> fillcolor="#FDEDEC" color="#C9190B"];
+  d4 [label=<<b>MfaRequired</b> · mfa_required<br/><font point-size="9">step-up: TOTP or passkey, then re-decide</font>> fillcolor="#FFF4E5" color="#E07A00"];
+  d5 [label=<<b>Denied</b> · not_assigned> fillcolor="#FDEDEC" color="#C9190B"];
+
+  start -> q1;
+  q1 -> q2 [label=" yes"]; q1 -> d1 [label=" no"];
+  q2 -> q3 [label=" yes"]; q2 -> d2 [label=" no"];
+  q3 -> q4 [label=" yes"]; q3 -> d3 [label=" no"];
+  q4 -> q5 [label=" no"]; q4 -> d4 [label=" yes"];
+  q5 -> allow [label=" no"]; q5 -> d5 [label=" yes"];
+  { rank=same; q1; d1; } { rank=same; q2; d2; } { rank=same; q3; d3; } { rank=same; q4; d4; } { rank=same; q5; d5; }
+  map [shape=note style=filled fillcolor="#FFFFFF" color="#8A8D90" fontsize=9 label="Protocol mapping\nOIDC: access_denied · login_required · interaction_required\nSAML: Responder / RequestDenied\nLDAP: invalidCredentials · RADIUS: Access-Reject or Access-Challenge"];
+  allow -> map [style=dotted arrowhead=none];
+}

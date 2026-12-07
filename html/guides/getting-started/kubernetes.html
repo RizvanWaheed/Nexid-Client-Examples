@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes - Nexid 1.5.0</title>
+<meta name="description" content="Deploy Nexid on Kubernetes with the Helm chart or with Kustomize. You choose the modules, and the deployment adds an ingress, network policies, autoscaling and disruption budgets, and an optional in-cluster Redis.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="docker-compose.html">Docker Compose</a></li><li><a href="aspire.html">Aspire</a></li><li><a href="docker-swarm.html">Docker Swarm</a></li><li><a href="kubernetes.html" class="current" aria-current="page">Kubernetes</a></li><li><a href="client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="../server/configuration.html">Configuring Nexid</a></li><li><a href="../server/production.html">Configuring Nexid for production</a></li><li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="../server/containers.html">Running Nexid in containers</a></li><li><a href="../server/hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="../server/reverse-proxy.html">Using a reverse proxy</a></li><li><a href="../server/tls.html">Configuring TLS</a></li><li><a href="../server/database.html">Configuring the database</a></li><li><a href="../server/caching.html">Configuring caching</a></li><li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="../server/authorization.html">Configuring authorization</a></li><li><a href="../server/ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="../server/radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="../server/kerberos.html">Configuring Kerberos</a></li><li><a href="../server/localization.html">Configuring languages</a></li><li><a href="../server/health.html">Enabling health checks</a></li><li><a href="../server/observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Getting started</span></nav>
+    <header class="guide-head"><h1>Kubernetes</h1><p class="lead">Deploy Nexid on Kubernetes with the Helm chart or with Kustomize. You choose the modules, and the deployment adds an ingress, network policies, autoscaling and disruption budgets, and an optional in-cluster Redis.</p></header>
+    <article class="content"><p>Nexid comes with two ways to deploy on Kubernetes. Both are built from the same module catalogue and produce the same objects:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Helm chart</th>
+<th>Kustomize</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Where</td>
+<td><code>deploy/helm/nexid</code></td>
+<td><code>deploy/k8s</code> (<code>base</code>, <code>components/&lt;module&gt;</code>, <code>overlays</code>)</td>
+</tr>
+<tr class="even">
+<td>Choosing modules</td>
+<td><code>modules: [oidc, totp, authz-rbac]</code> in your values</td>
+<td>an overlay listing the module components, written by <code>scripts/select-modules.py --kustomize</code></td>
+</tr>
+<tr class="odd">
+<td>Settings</td>
+<td><code>values.yaml</code></td>
+<td>the overlay's <code>configMapGenerator</code> and <code>images</code></td>
+</tr>
+<tr class="even">
+<td>Upgrades and rollbacks</td>
+<td><code>helm upgrade</code> / <code>helm rollback</code></td>
+<td><code>kubectl apply -k</code>, with your Git history</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose one. Either way, you deploy only the modules you need: the core always runs, and every other module is your choice. See <a href="../server/deployment-profiles.html">Deploying only the modules you need</a>.</p>
+<h2 id="what-gets-deployed"><a class="anchor" href="#what-gets-deployed" aria-hidden="true">#</a>What gets deployed</h2>
+<p>For each deployed service:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deployment</td>
+<td>Non-root containers with a read-only root filesystem, no service-account token and the <code>RuntimeDefault</code> seccomp profile. Pods are spread across nodes. Startup, liveness and readiness probes use <code>/health/live</code> and <code>/health/ready</code>.</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>ClusterIP</code> on port 8080, named after the service (<code>session</code>, <code>authz-decision</code>). The services call each other at <code>http://&lt;name&gt;:8080</code>, so the names are not prefixed: install <strong>one Nexid per namespace</strong>.</td>
+</tr>
+<tr class="odd">
+<td>HorizontalPodAutoscaler</td>
+<td>Scales on CPU (default 2 to 6 replicas at 70 %). It needs the metrics server.</td>
+</tr>
+<tr class="even">
+<td>PodDisruptionBudget</td>
+<td>Keeps at least one replica during node drains.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shared objects:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Object</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ConfigMaps</td>
+<td><code>nexid-config</code> (identity services and gateway), <code>nexid-authz-config</code> (authorization services) and <code>nexid-modules</code>, which holds <code>Nexid__Modules</code> for every service</td>
+</tr>
+<tr class="even">
+<td>Ingress</td>
+<td><code>nexid</code>, which routes to the gateway for the host of the public origin, plus <code>*.&lt;base domain&gt;</code> for subdomain tenants</td>
+</tr>
+<tr class="odd">
+<td><code>ldapserver-public</code>, <code>radius-public</code></td>
+<td><code>LoadBalancer</code> services for LDAP 389/636 and RADIUS 1812/udp, when those modules are deployed. They use <code>externalTrafficPolicy: Local</code> because clients are identified by their address.</td>
+</tr>
+<tr class="even">
+<td>NetworkPolicies</td>
+<td>Deny all inbound traffic, then allow traffic between Nexid pods, from the ingress controller to the gateway, and from clients to the LDAP and RADIUS listeners</td>
+</tr>
+<tr class="odd">
+<td>Redis</td>
+<td>One replica without persistence, for evaluation. Use a managed cache in production.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The database is <strong>not</strong> deployed in the cluster. Nexid connects to the PostgreSQL, SQL Server (including Always On), Oracle or MySQL server you provide, as it does on Swarm.</p>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2>
+<ul>
+<li>Kubernetes 1.27 or later.</li>
+<li>An ingress controller. The defaults assume ingress-nginx in the <code>ingress-nginx</code> namespace.</li>
+<li>A network plugin that enforces NetworkPolicies, such as Calico or Cilium.</li>
+<li>The metrics server, for the autoscalers.</li>
+<li>A load balancer implementation for the LDAP and RADIUS services, if you deploy them: a cloud provider, or MetalLB on bare metal.</li>
+<li>A database server, and an empty database named <code>nexid</code>. See <a href="../server/database.html">Configuring the database</a>.</li>
+<li>The Nexid images in your registry, named <code>&lt;registry&gt;/nexid-&lt;service&gt;:&lt;tag&gt;</code>. The <code>Dockerfile</code> header explains how to build them. The Kerberos image is built with <code>--target kerberos</code>.</li>
+<li><code>kubectl</code>, and Helm 3.14 or later if you use the chart.</li>
+</ul>
+<h2 id="create-the-namespace-and-secrets"><a class="anchor" href="#create-the-namespace-and-secrets" aria-hidden="true">#</a>Create the namespace and secrets</h2>
+<p>The secrets are created outside Helm and Kustomize, so they never appear in a release history or in Git:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>kubectl<span class="w"> </span>create<span class="w"> </span>namespace<span class="w"> </span>nexid
+
+<span class="c1"># Internal service tokens (identity and authorization) and the database connection string (password included).</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>nexid<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>nexid-secrets<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span>internal-key<span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">48</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span>authz-internal-key<span class="o">=</span><span class="s2">"</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">48</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span>db-connection<span class="o">=</span><span class="s1">'Host=db.example.internal;Database=nexid;Username=nexid;Password=…'</span>
+<span class="c1">#  optional: --from-literal=db-read-connection='…;ApplicationIntent=ReadOnly'   (Always On secondary or read replica)</span>
+
+<span class="c1"># TLS certificate for the ingress (the public host and, for subdomain tenants, *.id.example.com).</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>nexid<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>tls<span class="w"> </span>nexid-tls<span class="w"> </span>--cert<span class="o">=</span>tls.crt<span class="w"> </span>--key<span class="o">=</span>tls.key
+</code></pre></div>
+<p>Some modules need secrets of their own:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>Secret</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>oauth</code>, <code>oidc</code></td>
+<td><code>nexid-oidc-signing</code></td>
+<td><code>signing.pfx</code>, <code>password</code> (optional). Create the certificate with <code>scripts/generate-signing-cert.sh</code>.</td>
+</tr>
+<tr class="even">
+<td><code>ldapserver</code></td>
+<td><code>nexid-ldaps-cert</code></td>
+<td><code>tls.pfx</code>, <code>password</code> (optional)</td>
+</tr>
+<tr class="odd">
+<td><code>kerberos</code></td>
+<td><code>nexid-kerberos</code></td>
+<td><code>http.keytab</code>, <code>krb5.conf</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>kubectl<span class="w"> </span>-n<span class="w"> </span>nexid<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>nexid-oidc-signing<span class="w"> </span>--from-file<span class="o">=</span>signing.pfx<span class="o">=</span>scripts/out/signing.pfx<span class="w"> </span>--from-literal<span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s1">'…'</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>nexid<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>nexid-ldaps-cert<span class="w"> </span>--from-file<span class="o">=</span>tls.pfx<span class="o">=</span>ldaps.pfx<span class="w"> </span>--from-literal<span class="o">=</span><span class="nv">password</span><span class="o">=</span><span class="s1">'…'</span>
+kubectl<span class="w"> </span>-n<span class="w"> </span>nexid<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>nexid-kerberos<span class="w"> </span>--from-file<span class="o">=</span>http.keytab<span class="w"> </span>--from-file<span class="o">=</span>krb5.conf
+</code></pre></div>
+<p>The connection string goes into the secret whole, password included, because Kubernetes passes secrets to the services as environment variables. Swarm's <code>__FROM_FILE__</code> placeholder is not used here.</p>
+<h2 id="deploy-with-helm"><a class="anchor" href="#deploy-with-helm" aria-hidden="true">#</a>Deploy with Helm</h2>
+<ol type="1">
+<li><p>Write a values file. This example deploys OpenID Connect, MFA with an authenticator app, SAML and RBAC:</p>
+<pre class="yaml"><code># nexid-values.yaml
+modules: [oidc, totp, saml, authz-rbac]
+image:
+  registry: registry.example.com
+  tag: &quot;1.5.0&quot;
+publicOrigin: https://id.example.com
+baseDomain: id.example.com
+smtp:
+  host: smtp.example.com
+database:
+  provider: PostgreSql          # SqlServer, Oracle or MySql
+cache:
+  redis:
+    enabled: false              # production: a managed cache
+  settings:
+    Kind: Redis
+    Endpoints__0: &quot;nexid-cache.example.internal:6380&quot;
+    UseTls: &quot;true&quot;
+services:
+  gateway:
+    hpa: { maxReplicas: 10 }</code></pre></li>
+<li><p>Install:</p>
+<pre class="bash"><code>helm upgrade --install nexid deploy/helm/nexid -n nexid -f nexid-values.yaml</code></pre>
+<p>The chart adds what a module requires: <code>oidc</code> brings <code>oauth</code>, and <code>authz-rbac</code> brings <code>authz-decision</code>. A name that is not a module fails the install, and the error lists the valid names. The notes printed after the install show the resolved list and the secrets that the deployed modules need.</p></li>
+<li><p>To add or remove a module later, change <code>modules</code> and run the same command again. Helm creates or deletes the module's objects and rolls the other services so they get the new <code>Nexid__Modules</code>.</p></li>
+</ol>
+<p>Main values:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>modules</code></td>
+<td><code>["*"]</code></td>
+<td>Optional modules, as a list or a comma-separated string. <code>*</code> means every module; <code>core</code> means none.</td>
+</tr>
+<tr class="even">
+<td><code>image.registry</code>, <code>image.tag</code></td>
+<td><code>registry.example.com</code>, chart <code>appVersion</code></td>
+<td>Images are <code>&lt;registry&gt;/nexid-&lt;service&gt;:&lt;tag&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>publicOrigin</code>, <code>baseDomain</code></td>
+<td><code>https://id.example.com</code>, <code>id.example.com</code></td>
+<td>Issuer, links, passkey relying party and ingress hosts.</td>
+</tr>
+<tr class="even">
+<td><code>secrets.existingSecret</code></td>
+<td><code>nexid-secrets</code></td>
+<td>The secret described above. <code>secrets.create=true</code> builds it from values, for evaluation only.</td>
+</tr>
+<tr class="odd">
+<td><code>cache.redis.enabled</code>, <code>cache.settings</code></td>
+<td><code>true</code>, <code>{}</code></td>
+<td>In-cluster Redis, or the <code>Cache__*</code> settings of a managed cache. See <a href="../server/caching.html">Configuring caching</a>.</td>
+</tr>
+<tr class="even">
+<td><code>ingress.*</code></td>
+<td>nginx, TLS from <code>nexid-tls</code>, wildcard host</td>
+<td>Ingress class, annotations and certificate.</td>
+</tr>
+<tr class="odd">
+<td><code>networkPolicy.*</code></td>
+<td>enabled</td>
+<td>Ingress-controller namespace, and the networks allowed to reach LDAP and RADIUS.</td>
+</tr>
+<tr class="even">
+<td><code>ldapServer.*</code>, <code>radius.*</code></td>
+<td><code>LoadBalancer</code>, <code>Local</code></td>
+<td>Public host names and the type, IP and annotations of their services.</td>
+</tr>
+<tr class="odd">
+<td><code>defaults.*</code></td>
+<td>2 replicas, autoscaler 2–6, disruption budget 1</td>
+<td>Resources, autoscaling, disruption budget, node selector, tolerations, affinity and extra environment for every service.</td>
+</tr>
+<tr class="even">
+<td><code>services.&lt;name&gt;.*</code></td>
+<td>—</td>
+<td>The same keys for a single service.</td>
+</tr>
+<tr class="odd">
+<td><code>extraConfig</code>, <code>authzExtraConfig</code></td>
+<td><code>{}</code></td>
+<td>Extra settings for every identity or every authorization service, as <code>Section__Key: value</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="deploy-with-kustomize"><a class="anchor" href="#deploy-with-kustomize" aria-hidden="true">#</a>Deploy with Kustomize</h2>
+<ol type="1">
+<li><p>Write an overlay for your modules. The script resolves requirements and sets <code>Nexid__Modules</code>, the images and the settings to edit:</p>
+<pre class="bash"><code>python3 scripts/select-modules.py oidc,totp,saml,authz-rbac \
+  --kustomize deploy/k8s/overlays/production --registry registry.example.com --tag 1.5.0</code></pre></li>
+<li><p>Edit <code>deploy/k8s/overlays/production/kustomization.yaml</code>. In the <code>nexid-config</code> and <code>nexid-authz-config</code> generators, set the public origin, base domain, database provider, SMTP host and the LDAP and RADIUS host names. If your ingress controller runs in another namespace, patch the <code>nexid-allow-ingress-controller</code> network policy. For a managed cache, set the <code>Cache__*</code> keys and delete the <code>redis</code> Deployment and Service with a <code>$patch: delete</code> patch.</p></li>
+<li><p>Apply:</p>
+<pre class="bash"><code>kubectl apply -k deploy/k8s/overlays/production</code></pre></li>
+</ol>
+<p><code>overlays/all</code> deploys every module, and <code>overlays/example</code> deploys a smaller set. To add or remove a module, run the script again (or edit the <code>components</code> list and the <code>Nexid__Modules</code> value together), then apply. Because the ConfigMap names carry a content hash, every service restarts with the new list.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p><code>deploy/k8s/base</code>, <code>deploy/k8s/components</code> and <code>deploy/helm/nexid/files</code> are generated by <code>scripts/gen-k8s.py</code> from the module catalogue. Do not edit them. Change your overlay or your values instead. If a service needs different wiring, change the <code>SERVICES</code> table in the script and run it again. <code>scripts/verify-orchestration.py</code> and the CI job <code>kubernetes</code> fail when the generated files are out of date.</p>
+</div></div>
+<h2 id="verify-the-installation"><a class="anchor" href="#verify-the-installation" aria-hidden="true">#</a>Verify the installation</h2>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>kubectl<span class="w"> </span>-n<span class="w"> </span>nexid<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-l<span class="w"> </span>app.kubernetes.io/part-of<span class="o">=</span>nexid<span class="w">      </span><span class="c1"># every pod Running and Ready</span>
+curl<span class="w"> </span>-fsS<span class="w"> </span>https://id.example.com/health/ready<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>ready
+curl<span class="w"> </span>-fsS<span class="w"> </span>https://id.example.com/api/platform/modules<span class="w">              </span><span class="c1"># what this installation runs</span>
+curl<span class="w"> </span>-fsS<span class="w"> </span>https://id.example.com/.well-known/openid-configuration<span class="w">  </span><span class="c1"># with the oidc module</span>
+</code></pre></div>
+<p>On an empty database, the <code>tenant</code> service creates the first tenant and its administrator. Set the password with <code>extraConfig: { Nexid__Bootstrap__AdminPassword: … }</code> (Helm) or in <code>nexid-config</code> (Kustomize) for the first start only, then remove it. See <a href="../server/production.html">Configuring Nexid for production</a>.</p>
+<h2 id="how-the-platforms-compare"><a class="anchor" href="#how-the-platforms-compare" aria-hidden="true">#</a>How the platforms compare</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>Docker Swarm</th>
+<th>Kubernetes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Choosing modules</td>
+<td><code>scripts/select-modules.py</code> writes a stack</td>
+<td><code>modules</code> in the Helm values, or a Kustomize overlay</td>
+</tr>
+<tr class="even">
+<td>Secrets</td>
+<td>Docker secrets and <code>swarm-entrypoint.sh</code></td>
+<td>Kubernetes secrets as environment variables and files; the image's default entrypoint</td>
+</tr>
+<tr class="odd">
+<td>Public entry</td>
+<td>NGINX + Keepalived, gateway on every node (<code>mode: global</code>)</td>
+<td>Ingress controller and the <code>gateway</code> Service; autoscaled</td>
+</tr>
+<tr class="even">
+<td>LDAP and RADIUS</td>
+<td><code>mode: host</code> ports on every node</td>
+<td><code>LoadBalancer</code> services with <code>externalTrafficPolicy: Local</code></td>
+</tr>
+<tr class="odd">
+<td>Network isolation</td>
+<td>encrypted overlay network</td>
+<td>NetworkPolicies; encrypt traffic between nodes with your network plugin or a service mesh if required</td>
+</tr>
+<tr class="even">
+<td>Database migrations</td>
+<td>each service, under a database lease</td>
+<td>the same; replicas that start together wait for the lease</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pods stay in <code>CreateContainerConfigError</code></td>
+<td>A secret or key is missing, such as <code>nexid-secrets/db-connection</code>, or <code>nexid-oidc-signing</code> with <code>oidc</code> deployed.</td>
+</tr>
+<tr class="even">
+<td>The gateway answers 502 through the ingress</td>
+<td>The network policy does not match the ingress controller's namespace. Set <code>networkPolicy.ingressControllerNamespaceSelector</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>404 module_not_deployed</code></td>
+<td>The module is not in <code>modules</code>. That is expected; add it if you need it.</td>
+</tr>
+<tr class="even">
+<td>Services log "unknown module(s)" and exit</td>
+<td><code>Nexid__Modules</code> contains a typing mistake. Helm and the script reject unknown names, so look for a manual edit of <code>nexid-modules</code>.</td>
+</tr>
+<tr class="odd">
+<td>RADIUS rejects every client</td>
+<td>The NAS address arrives translated. Keep <code>externalTrafficPolicy: Local</code> and route UDP 1812 straight to the load balancer.</td>
+</tr>
+<tr class="even">
+<td>Autoscalers show <code>&lt;unknown&gt;</code></td>
+<td>The metrics server is not installed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="next-steps"><a class="anchor" href="#next-steps" aria-hidden="true">#</a>Next steps</h2>
+<ul>
+<li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li>
+<li><a href="../server/production.html">Configuring Nexid for production</a></li>
+<li><a href="../server/caching.html">Configuring caching</a> and <a href="../server/database.html">Configuring the database</a></li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="docker-swarm.html"><small>Previous</small>Docker Swarm</a><a class="next" href="client-examples.html"><small>Next</small>Client examples</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/getting-started/kubernetes.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#what-gets-deployed">What gets deployed</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#create-the-namespace-and-secrets">Create the namespace and secrets</a></li><li><a href="#deploy-with-helm">Deploy with Helm</a></li><li><a href="#deploy-with-kustomize">Deploy with Kustomize</a></li><li><a href="#verify-the-installation">Verify the installation</a></li><li><a href="#how-the-platforms-compare">How the platforms compare</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#next-steps">Next steps</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

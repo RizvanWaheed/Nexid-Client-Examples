@@ -1,0 +1,212 @@
+<svg width="1083" height="821" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 811.94 616.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 598)">
+<title>use_cases</title>
+<text text-anchor="start" x="191.5" y="-568.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Use&#45;case diagram</text>
+<text text-anchor="start" x="8" y="-558.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">UML notation · actors outside the system boundary · «include» shared behaviour · «extend» optional behaviour</text>
+<g id="clust1" class="cluster">
+<title>cluster_sys</title>
+<path fill="transparent" stroke="#1168bd" stroke-width="1.6" d="M175,-52C175,-52 755.94,-52 755.94,-52 761.94,-52 767.94,-58 767.94,-64 767.94,-64 767.94,-488 767.94,-488 767.94,-494 761.94,-500 755.94,-500 755.94,-500 175,-500 175,-500 169,-500 163,-494 163,-488 163,-488 163,-64 163,-64 163,-58 169,-52 175,-52"/>
+<text text-anchor="start" x="171" y="-488.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid</text>
+</g>
+<g id="edge1" class="edge">
+<title>eu&#45;&gt;uc1</title>
+<path fill="none" stroke="#4f5255" d="M274.38,-526.98C288.31,-522.03 304.81,-514.09 315.77,-502 347.49,-467.01 331.43,-444.64 351.77,-402 391.82,-318 453.83,-225.38 479.67,-188.01"/>
+</g>
+<g id="edge2" class="edge">
+<title>eu&#45;&gt;uc3</title>
+<path fill="none" stroke="#4f5255" d="M274.41,-524.58C316.94,-509.2 401.58,-478.57 451.72,-460.43"/>
+</g>
+<g id="edge3" class="edge">
+<title>eu&#45;&gt;uc4</title>
+<path fill="none" stroke="#4f5255" d="M274.54,-522.89C287.25,-517.16 302.6,-509.75 315.77,-502 367.1,-471.77 371.82,-451.31 424.77,-424 434.69,-418.88 446,-414.49 456.47,-410.97"/>
+</g>
+<g id="edge4" class="edge">
+<title>eu&#45;&gt;uc5</title>
+<path fill="none" stroke="#4f5255" d="M274.4,-525.62C287.83,-520.37 303.85,-512.57 315.77,-502 338.18,-482.12 332.47,-467.93 351.77,-445 379.93,-411.53 387.1,-401.23 424.77,-379 431.85,-374.82 439.8,-371.25 447.68,-368.26"/>
+</g>
+<g id="edge5" class="edge">
+<title>ad&#45;&gt;uc6</title>
+<path fill="none" stroke="#4f5255" d="M78.37,-374.19C99.72,-389.38 132.08,-410.64 163,-424 172.76,-428.22 183.52,-431.79 193.97,-434.74"/>
+</g>
+<g id="edge6" class="edge">
+<title>ad&#45;&gt;uc7</title>
+<path fill="none" stroke="#4f5255" d="M106.06,-368.18C136.55,-375.31 174.6,-384.21 203.37,-390.94"/>
+</g>
+<g id="edge7" class="edge">
+<title>ad&#45;&gt;uc8</title>
+<path fill="none" stroke="#4f5255" d="M106.06,-356C129.99,-356 158.56,-356 183.66,-356"/>
+</g>
+<g id="edge8" class="edge">
+<title>ad&#45;&gt;uc9</title>
+<path fill="none" stroke="#4f5255" d="M78.87,-337.89C100.27,-323 132.44,-302.29 163,-289 175.95,-283.37 190.63,-278.78 204.02,-275.21"/>
+</g>
+<g id="edge9" class="edge">
+<title>ad&#45;&gt;uc11</title>
+<path fill="none" stroke="#4f5255" d="M106.06,-343.82C137.89,-336.38 177.94,-327.01 207.1,-320.19"/>
+</g>
+<g id="edge11" class="edge">
+<title>ap&#45;&gt;uc9</title>
+<path fill="none" stroke="#4f5255" d="M105.56,-249.9C134.83,-253.24 171.19,-257.4 199.63,-260.65"/>
+</g>
+<g id="edge10" class="edge">
+<title>ap&#45;&gt;uc10</title>
+<path fill="none" stroke="#4f5255" d="M105.56,-237.84C131.04,-234.79 161.9,-231.1 188.23,-227.95"/>
+</g>
+<g id="edge12" class="edge">
+<title>rp&#45;&gt;uc12</title>
+<path fill="none" stroke="#4f5255" d="M102.55,-131C128.15,-131 159.77,-131 186.85,-131"/>
+</g>
+<g id="edge13" class="edge">
+<title>nas&#45;&gt;uc13</title>
+<path fill="none" stroke="#4f5255" d="M289.92,-30.47C333.61,-43.58 402.12,-64.14 446.95,-77.6"/>
+</g>
+<g id="edge14" class="edge">
+<title>src&#45;&gt;uc14</title>
+<path fill="none" stroke="#4f5255" d="M95.74,-86C125.47,-86 165.54,-86 196.88,-86"/>
+</g>
+<g id="edge15" class="edge">
+<title>uc1&#45;&gt;uc15</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M527.85,-164.66C565,-157.78 624.48,-146.77 665.22,-139.23"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="672.35,-137.91 666.04,-142.28 668.91,-138.55 665.47,-139.19 665.47,-139.19 665.47,-139.19 668.91,-138.55 664.89,-136.09 672.35,-137.91 672.35,-137.91"/>
+<text text-anchor="middle" x="614.95" y="-153.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="edge18" class="edge">
+<title>uc2&#45;&gt;uc1</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M303.88,-174.86C347.53,-173.96 407.5,-172.73 447.81,-171.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="454.85,-171.76 447.91,-175.05 451.35,-171.83 447.85,-171.9 447.85,-171.9 447.85,-171.9 451.35,-171.83 447.78,-168.75 454.85,-171.76 454.85,-171.76"/>
+<text text-anchor="middle" x="370.27" y="-175.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«extend»</text>
+</g>
+<g id="edge19" class="edge">
+<title>uc12&#45;&gt;uc1</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M300.56,-139.58C345.16,-146.92 408.5,-157.33 449.81,-164.13"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="456.76,-165.27 449.34,-167.24 453.3,-164.7 449.85,-164.13 449.85,-164.13 449.85,-164.13 453.3,-164.7 450.36,-161.02 456.76,-165.27 456.76,-165.27"/>
+<text text-anchor="middle" x="370.27" y="-155.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="edge16" class="edge">
+<title>uc12&#45;&gt;uc15</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M307.75,-131C400.32,-131 577.22,-131 662.03,-131"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="669.21,-131 662.21,-134.15 665.71,-131 662.21,-131 662.21,-131 662.21,-131 665.71,-131 662.21,-127.85 669.21,-131 669.21,-131"/>
+<text text-anchor="middle" x="492.61" y="-133.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="edge17" class="edge">
+<title>uc13&#45;&gt;uc15</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M548.69,-101.2C584.88,-107.9 631.6,-116.54 665.38,-122.8"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="672.39,-124.09 664.93,-125.92 668.94,-123.46 665.5,-122.82 665.5,-122.82 665.5,-122.82 668.94,-123.46 666.08,-119.72 672.39,-124.09 672.39,-124.09"/>
+<text text-anchor="middle" x="614.95" y="-117.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="node1" class="node">
+<title>eu</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M262.38,-552C262.38,-552 232.38,-552 232.38,-552 226.38,-552 220.38,-546 220.38,-540 220.38,-540 220.38,-528 220.38,-528 220.38,-522 226.38,-516 232.38,-516 232.38,-516 262.38,-516 262.38,-516 268.38,-516 274.38,-522 274.38,-528 274.38,-528 274.38,-540 274.38,-540 274.38,-546 268.38,-552 262.38,-552"/>
+<text text-anchor="middle" x="247.38" y="-536.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="247.38" y="-526.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">End user</text>
+</g>
+<g id="node2" class="node">
+<title>ad</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M94,-374C94,-374 12,-374 12,-374 6,-374 0,-368 0,-362 0,-362 0,-350 0,-350 0,-344 6,-338 12,-338 12,-338 94,-338 94,-338 100,-338 106,-344 106,-350 106,-350 106,-362 106,-362 106,-368 100,-374 94,-374"/>
+<text text-anchor="middle" x="53" y="-358.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-348.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Tenant administrator</text>
+</g>
+<g id="node3" class="node">
+<title>ap</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M93.5,-262C93.5,-262 12.5,-262 12.5,-262 6.5,-262 0.5,-256 0.5,-250 0.5,-250 0.5,-238 0.5,-238 0.5,-232 6.5,-226 12.5,-226 12.5,-226 93.5,-226 93.5,-226 99.5,-226 105.5,-232 105.5,-238 105.5,-238 105.5,-250 105.5,-250 105.5,-256 99.5,-262 93.5,-262"/>
+<text text-anchor="middle" x="53" y="-246.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-236.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Approver / reviewer</text>
+</g>
+<g id="node4" class="node">
+<title>rp</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M90.5,-149C90.5,-149 15.5,-149 15.5,-149 9.5,-149 3.5,-143 3.5,-137 3.5,-137 3.5,-125 3.5,-125 3.5,-119 9.5,-113 15.5,-113 15.5,-113 90.5,-113 90.5,-113 96.5,-113 102.5,-119 102.5,-125 102.5,-125 102.5,-137 102.5,-137 102.5,-143 96.5,-149 90.5,-149"/>
+<text text-anchor="middle" x="53" y="-133.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-123.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Relying application</text>
+</g>
+<g id="node5" class="node">
+<title>nas</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M277.88,-36C277.88,-36 216.88,-36 216.88,-36 210.88,-36 204.88,-30 204.88,-24 204.88,-24 204.88,-12 204.88,-12 204.88,-6 210.88,0 216.88,0 216.88,0 277.88,0 277.88,0 283.88,0 289.88,-6 289.88,-12 289.88,-12 289.88,-24 289.88,-24 289.88,-30 283.88,-36 277.88,-36"/>
+<text text-anchor="middle" x="247.38" y="-20.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="247.38" y="-10.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Network device</text>
+</g>
+<g id="node6" class="node">
+<title>src</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M83.5,-104C83.5,-104 22.5,-104 22.5,-104 16.5,-104 10.5,-98 10.5,-92 10.5,-92 10.5,-80 10.5,-80 10.5,-74 16.5,-68 22.5,-68 22.5,-68 83.5,-68 83.5,-68 89.5,-68 95.5,-74 95.5,-80 95.5,-80 95.5,-92 95.5,-92 95.5,-98 89.5,-104 83.5,-104"/>
+<text text-anchor="middle" x="53" y="-88.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-78.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">HR / IdP (SCIM)</text>
+</g>
+<g id="node7" class="node">
+<title>uc1</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-171" rx="37.4" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-168.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Sign in (SSO)</text>
+</g>
+<g id="node8" class="node">
+<title>uc2</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-176" rx="56.2" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-178.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authenticate with</text>
+<text text-anchor="middle" x="247.38" y="-168.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">second factor</text>
+</g>
+<g id="node9" class="node">
+<title>uc3</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-446" rx="66.32" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-448.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Enrol authenticator /</text>
+<text text-anchor="middle" x="492.61" y="-438.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">passkey</text>
+</g>
+<g id="node10" class="node">
+<title>uc4</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-401" rx="42.75" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-398.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Request access</text>
+</g>
+<g id="node11" class="node">
+<title>uc5</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-356" rx="60.57" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-353.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Submit privacy request</text>
+</g>
+<g id="node12" class="node">
+<title>uc6</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-446" rx="68.27" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-443.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Manage users and groups</text>
+</g>
+<g id="node13" class="node">
+<title>uc7</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-401" rx="52.79" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-398.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Register application</text>
+</g>
+<g id="node14" class="node">
+<title>uc8</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-356" rx="63.5" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-353.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Configure sign&#45;in policy</text>
+</g>
+<g id="node15" class="node">
+<title>uc9</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-266" rx="49.86" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-263.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Run access review</text>
+</g>
+<g id="node16" class="node">
+<title>uc10</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-221" rx="64.08" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-218.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approve access request</text>
+</g>
+<g id="node17" class="node">
+<title>uc11</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-311" rx="46.85" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-308.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Verify audit chain</text>
+</g>
+<g id="node18" class="node">
+<title>uc12</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-131" rx="60.48" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-128.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Issue token / assertion</text>
+</g>
+<g id="node19" class="node">
+<title>uc13</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-91" rx="67.68" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-88.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authenticate network user</text>
+</g>
+<g id="node20" class="node">
+<title>uc14</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-86" rx="50.45" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-83.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Provision identities</text>
+</g>
+<g id="node21" class="node">
+<title>uc15</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="710.69" cy="-131" rx="41.49" ry="18"/>
+<text text-anchor="middle" x="710.69" y="-128.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Evaluate policy</text>
+</g>
+</g>
+</svg>

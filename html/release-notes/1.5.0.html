@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.5.0 - Nexid 1.5.0</title>
+<meta name="description" content="Deploy what you need — choose the authentication, protocol and authorization modules with Nexid:Modules (Aspire, Compose profiles, Swarm script, Kubernetes Helm chart and Kustomize); the core always runs. Kubernetes deployment with ingress, network policies, autoscaling and disruption budgets. Type naming convention — every type is named after the folder that contains it (&lt;Name&gt;&lt;Folder&gt;), across identity, authorization, gateway, AppHost and tests. Wire names (events, OpenAPI schemas) and database tables do not change. Authorization building blocks move to src/BuildingBlocks; the identity building blocks become Nexid.Auth.*; code shared by both platforms moves to Nexid.Common.*; building blocks are grouped in Authentication/, Authorization/ and Common/. Authorization services moved to src/Services/Authz.*. PHP client examples. Single-page application guide with Angular and React token-expiry examples. Shared libraries folder renamed from src/BuildingBlocks to src/SideCar. Configuration tab in the documentation. Shared cache on Redis OSS, Valkey or Memcached — self-hosted, AWS, Azure, Google Cloud or Oracle Cloud. Angular components split into folder + .ts/.html/.scss. New examples/ directory with runnable clients of every protocol in .NET, Node.js, Java and Python; documentation corrections.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.5.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Nexid 1.5.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#type-naming-convention">Type naming convention</a></li><li><a href="#what-does-not-change">What does not change</a></li><li><a href="#breaking-for-code-that-uses-nexid-assemblies">Breaking for code that uses Nexid assemblies</a></li><li><a href="#upgrading">Upgrading</a></li><li><a href="#authorization-building-blocks-moved-to-srcbuildingblocks">Authorization building blocks moved to src/BuildingBlocks</a></li><li><a href="#identity-building-blocks-renamed-to-nexidauth">Identity building blocks renamed to Nexid.Auth.*</a></li><li><a href="#shared-building-blocks-srcbuildingblockscommon">Shared building blocks: src/BuildingBlocks/Common</a></li><li><a href="#building-blocks-grouped-by-platform">Building blocks grouped by platform</a></li><li><a href="#client-examples">Client examples</a></li><li><a href="#documentation">Documentation</a></li><li><a href="#web-console-one-file-per-declaration-components-as-tshtmlscss">Web console: one file per declaration, components as .ts/.html/.scss</a></li><li><a href="#shared-cache-redis-oss-valkey-and-memcached-on-every-cloud">Shared cache: Redis OSS, Valkey and Memcached on every cloud</a></li><li><a href="#documentation-configuration-tab">Documentation: Configuration tab</a></li><li><a href="#shared-libraries-folder-renamed-to-srcsidecar">Shared libraries folder renamed to src/SideCar</a></li><li><a href="#single-page-applications-guide-and-angular--react-examples">Single-page applications: guide and Angular / React examples</a></li><li><a href="#php-client-examples">PHP client examples</a></li><li><a href="#authorization-services-moved-beside-the-identity-services">Authorization services moved beside the identity services</a></li><li><a href="#deploy-what-you-need-selectable-modules">Deploy what you need: selectable modules</a></li><li><a href="#kubernetes-helm-chart-and-kustomize">Kubernetes: Helm chart and Kustomize</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Nexid 1.5.0</h1><p class="lead">Deploy what you need — choose the authentication, protocol and authorization modules with Nexid:Modules (Aspire, Compose profiles, Swarm script, Kubernetes Helm chart and Kustomize); the core always runs. Kubernetes deployment with ingress, network policies, autoscaling and disruption budgets. Type naming convention — every type is named after the folder that contains it (&lt;Name&gt;&lt;Folder&gt;), across identity, authorization, gateway, AppHost and tests. Wire names (events, OpenAPI schemas) and database tables do not change. Authorization building blocks move to src/BuildingBlocks; the identity building blocks become Nexid.Auth.*; code shared by both platforms moves to Nexid.Common.*; building blocks are grouped in Authentication/, Authorization/ and Common/. Authorization services moved to src/Services/Authz.*. PHP client examples. Single-page application guide with Angular and React token-expiry examples. Shared libraries folder renamed from src/BuildingBlocks to src/SideCar. Configuration tab in the documentation. Shared cache on Redis OSS, Valkey or Memcached — self-hosted, AWS, Azure, Google Cloud or Oracle Cloud. Angular components split into folder + .ts/.html/.scss. New examples/ directory with runnable clients of every protocol in .NET, Node.js, Java and Python; documentation corrections.</p></header>
+    <article class="content book"><h2 id="type-naming-convention"><a class="anchor" href="#type-naming-convention" aria-hidden="true">#</a>Type naming convention</h2>
+<p>Every top-level type now ends with the name of the folder that contains it, and its file carries the same name:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid.SharedKernel/Domain/UnauthorizedException.cs</code></td>
+<td><code>Nexid.SharedKernel/Domain/UnauthorizedExceptionDomain.cs</code></td>
+</tr>
+<tr class="even">
+<td><code>Endpoints/Admin/Groups/Update.cs</code> (class <code>Update</code>)</td>
+<td><code>Endpoints/Admin/Groups/UpdateGroups.cs</code> (class <code>UpdateGroups</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>Features/Admin/Users/CreateCommand.cs</code> + <code>CreateCommandHandler.cs</code></td>
+<td><code>CreateCommandUsers.cs</code> + <code>CreateCommandHandlerUsers.cs</code></td>
+</tr>
+<tr class="even">
+<td><code>BuildingBlocks/…/Cqrs/IDispatcher.cs</code></td>
+<td><code>IDispatcherCqrs.cs</code></td>
+</tr>
+<tr class="odd">
+<td><code>Messaging/Events/UserRegistered.cs</code></td>
+<td><code>UserRegisteredEvents.cs</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules:</p>
+<ul>
+<li>The suffix is the <strong>immediate parent folder</strong>, written as an identifier (<code>ClientContracts</code>, <code>AspNetCore</code>).</li>
+<li>A name that already ends with the folder name or its singular is not repeated (<code>TokenService</code> in <code>Services</code>, <code>ScimGroups</code> in <code>ScimGroups</code>).</li>
+<li>Applies to classes, records, interfaces, enums and structs, in <code>src/</code> and <code>tests/</code>. Exempt: files in a project's root directory, <code>Program</code>, and nested types.</li>
+<li>A file declaring one type is named after it; a non-generic and a generic type of the same name use <code>ICommandCqrs.cs</code> and <code>ICommandCqrs{TResult}.cs</code>.</li>
+</ul>
+<p>Scope: 2,076 types renamed, 1,805 files renamed, 12,638 references updated in 1,989 files. 239 project-root types, 88 types already ending with their folder name, 22 nested types and <code>Program</code> keep their names.</p>
+<p>The rule is enforced by <code>tests/Nexid.Tests/Architecture/TypeNamingTestsArchitecture.cs</code> and by the <code>naming</code> check of <code>scripts/verify-orchestration.py</code> (CI job <code>orchestration</code>). <code>EndpointLayoutTestsArchitecture</code> and <code>CqrsLayoutTestsArchitecture</code> follow the new endpoint (<code>&lt;Action&gt;&lt;Resource&gt;</code>) and handler (<code>&lt;Action&gt;CommandHandler&lt;Resource&gt;</code>) names.</p>
+<h2 id="what-does-not-change"><a class="anchor" href="#what-does-not-change" aria-hidden="true">#</a>What does not change</h2>
+<ul>
+<li><strong>Integration events.</strong> Type names on the bus are now <code>WireNames.Of(type)</code>: the C# name without the folder suffix (<code>UserRegisteredEvents</code> → <code>UserRegistered</code>). Events already in the outbox, consumer offsets and dead letters stay readable; no drain is needed.</li>
+<li><strong>OpenAPI.</strong> Schema ids use the same rule (<code>UserListItemContracts</code> → <code>UserListItem</code>), so generated API clients are unaffected. Types whose namespace is not their folder name carry <code>[WireName("…")]</code> (the 39 types of <code>Nexid.SharedKernel/Domain</code> and the 12 internal client contracts).</li>
+<li><strong>JSON</strong> property names, routes, configuration sections, data-protection purposes and cache keys.</li>
+<li><strong>Database.</strong> Table names come from the <code>DbSet</code> properties and explicit <code>ToTable</code> calls, not from entity type names, and there is no discriminator column: no schema change, no migration.</li>
+<li>The API reference shows wire names; each schema also states its C# type.</li>
+</ul>
+<h2 id="breaking-for-code-that-uses-nexid-assemblies"><a class="anchor" href="#breaking-for-code-that-uses-nexid-assemblies" aria-hidden="true">#</a>Breaking for code that uses Nexid assemblies</h2>
+<ul>
+<li><code>Nexid.Authz.Client</code> (the authorization SDK) renames its public types, e.g. <code>Subject</code> → <code>SubjectModel</code>, <code>Resource</code> → <code>ResourceModel</code>, <code>AccessRequirement</code> → <code>AccessRequirementAspNetCore</code>. Applications using the SDK must update their code; publish the SDK package with a new major version. The HTTP API it calls is unchanged.</li>
+<li>Log categories (<code>ILogger&lt;T&gt;</code>) and exception type names in logs carry the new names; update log filters that match on type names.</li>
+</ul>
+<h2 id="upgrading"><a class="anchor" href="#upgrading" aria-hidden="true">#</a>Upgrading</h2>
+<p>Rebuild and redeploy every service. Services on 1.4.x and 1.5.0 exchange events normally during a rolling upgrade.</p>
+<h2 id="authorization-building-blocks-moved-to-srcbuildingblocks"><a class="anchor" href="#authorization-building-blocks-moved-to-srcbuildingblocks" aria-hidden="true">#</a>Authorization building blocks moved to <code>src/BuildingBlocks</code></h2>
+<p>The five building-block projects of the authorization services moved from <code>src/Authorization/BuildingBlocks</code> to <code>src/BuildingBlocks</code>, next to the identity building blocks. In the solution they are in the <code>/BuildingBlocks/</code> folder.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid.Authz.SharedKernel</code></td>
+<td><code>src/Authorization/BuildingBlocks/</code></td>
+<td><code>src/BuildingBlocks/</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid.Authz.Expressions</code></td>
+<td><code>src/Authorization/BuildingBlocks/</code></td>
+<td><code>src/BuildingBlocks/</code></td>
+</tr>
+<tr class="odd">
+<td><code>Nexid.Authz.BuildingBlocks.Application</code></td>
+<td><code>src/Authorization/BuildingBlocks/</code></td>
+<td><code>src/BuildingBlocks/</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid.Authz.BuildingBlocks.Infrastructure</code></td>
+<td><code>src/Authorization/BuildingBlocks/</code></td>
+<td><code>src/BuildingBlocks/</code></td>
+</tr>
+<tr class="odd">
+<td><code>Nexid.Authz.BuildingBlocks.Web</code></td>
+<td><code>src/Authorization/BuildingBlocks/</code></td>
+<td><code>src/BuildingBlocks/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Only paths change: project, assembly and namespace names stay <code>Nexid.Authz.*</code>, and the assemblies keep the product name <code>Nexid Authorization</code>. Container images, Compose and Swarm files are unaffected (images still build from <code>src/Authorization/Services/&lt;Model&gt;/…Api.csproj</code>). The two platforms stay isolated: <code>Nexid.Authz.Tests</code> checks that no authorization project references an identity project and that the authorization building blocks are layered (SharedKernel → Application → Infrastructure → Web; Expressions has no dependencies); <code>LayerRulesTests</code> checks that no identity project references them. In a fork, a service project's reference changes from <code>..\..\..\BuildingBlocks\Nexid.Authz.*</code> to <code>..\..\..\..\BuildingBlocks\Nexid.Authz.*</code>.</p>
+<h2 id="identity-building-blocks-renamed-to-nexidauth"><a class="anchor" href="#identity-building-blocks-renamed-to-nexidauth" aria-hidden="true">#</a>Identity building blocks renamed to <code>Nexid.Auth.*</code></h2>
+<p>With both platforms' building blocks in <code>src/BuildingBlocks</code>, the identity ones now carry a platform prefix, matching <code>Nexid.Authz.*</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid.SharedKernel</code></td>
+<td><code>Nexid.Auth.SharedKernel</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid.BuildingBlocks.Application</code></td>
+<td><code>Nexid.Auth.BuildingBlocks.Application</code></td>
+</tr>
+<tr class="odd">
+<td><code>Nexid.BuildingBlocks.Infrastructure</code></td>
+<td><code>Nexid.Auth.BuildingBlocks.Infrastructure</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid.BuildingBlocks.Web</code></td>
+<td><code>Nexid.Auth.BuildingBlocks.Web</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Folders, project files, assembly names and namespaces all change (<code>Nexid.BuildingBlocks.Cqrs</code> → <code>Nexid.Auth.BuildingBlocks.Cqrs</code>, <code>Nexid.SharedKernel</code> → <code>Nexid.Auth.SharedKernel</code>, and so on). Type names, wire names of events and OpenAPI schemas, database tables, routes and configuration keys do not change, and no type name is stored in the database, so existing data needs no migration. In a fork, replace <code>Nexid.BuildingBlocks</code> with <code>Nexid.Auth.BuildingBlocks</code> and <code>Nexid.SharedKernel</code> with <code>Nexid.Auth.SharedKernel</code> in <code>using</code> directives and project references.</p>
+<h2 id="shared-building-blocks-srcbuildingblockscommon"><a class="anchor" href="#shared-building-blocks-srcbuildingblockscommon" aria-hidden="true">#</a>Shared building blocks: <code>src/BuildingBlocks/Common</code></h2>
+<p>Code that the identity and authorization building blocks both carried (about 50 files, most of them line for line the same) now lives once in four platform-neutral projects. Both platforms reference them; Common references neither, and the two platforms still do not reference each other.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid.Common.SharedKernel</code></td>
+<td><code>WireNames</code>, <code>WireNameAttribute</code>; <code>NexidExceptionDomain</code>, <code>DomainValidationExceptionDomain</code>, <code>NotFoundExceptionDomain</code>, <code>ConflictExceptionDomain</code>, <code>ForbiddenExceptionDomain</code>; <code>ITenantOwnedDomain</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid.Common.Application</code></td>
+<td>CQRS (<code>IDispatcherCqrs</code>, command/query handlers, pipeline, logging and validation behaviours, <code>OutcomeCqrs</code>, <code>AddCqrs</code>), <code>ITenantScopeTenancy</code>, <code>CsvWriterContracts</code></td>
+</tr>
+<tr class="odd">
+<td><code>Nexid.Common.Infrastructure</code></td>
+<td><code>TenantScopedDbContextPersistence</code>, <code>DatabasePlatformPersistence</code>, <code>AddTenantDatabase</code>, <code>DatabaseInitializerPersistence</code>, the four SQL dialects and <code>DatabaseOptionsProviders</code>, <code>PortableModelPersistence</code>, JSON columns, <code>DatabaseLeases</code></td>
+</tr>
+<tr class="even">
+<td><code>Nexid.Common.Web</code></td>
+<td><code>IEndpointHosting</code>, <code>MapEndpoints</code>, <code>ToHttpResult</code>, <code>ProblemResultsHosting</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>What stays per platform:</p>
+<ul>
+<li><strong>Persistence.</strong> Each platform's <code>ServiceDbContextPersistence</code> derives from <code>TenantScopedDbContextPersistence</code> (own schema or table prefix, tenant filter, cross-tenant write guard, leases) and maps its shared tables: identity the bus tables and Data Protection keys, authorization the <code>authz_meta</code> and revision tables. <code>AuthDatabasePlatformPersistence</code> and <code>AuthzDatabasePlatformPersistence</code> supply the default connection strings (<code>Nexid</code>/<code>NexidRead</code>, <code>Authz</code>/<code>AuthzRead</code>), the schema-lease prefix (<code>nexid.schema.</code>, <code>authz.schema.</code>) and the creation of the shared tables. <code>AddServiceDatabase</code> keeps its signature on both platforms.</li>
+<li><strong>Tenancy.</strong> Both <code>ITenantContextTenancy</code> interfaces now extend <code>ITenantScopeTenancy</code> and are registered as it too.</li>
+</ul>
+<p>Changes visible to code:</p>
+<ul>
+<li>The authorization services use the common exceptions: <code>AuthzException</code> → <code>NexidExceptionDomain</code>, <code>DomainValidationException</code> → <code>DomainValidationExceptionDomain</code>, <code>NotFoundException</code> → <code>NotFoundExceptionDomain</code>, <code>ConflictException</code> → <code>ConflictExceptionDomain</code>, <code>ForbiddenException</code> → <code>ForbiddenExceptionDomain</code>, and <code>ITenantOwned</code> → <code>ITenantOwnedDomain</code>. <code>PreconditionFailedException</code> and <code>ServiceUnavailableException</code> stay in <code>Nexid.Authz.SharedKernel</code> and derive from <code>NexidExceptionDomain</code>. HTTP status codes and problem <code>code</code> values do not change.</li>
+<li><code>ConflictExceptionDomain</code> takes an optional <code>code</code> (default <code>conflict</code>), as the authorization one did.</li>
+<li>Authorization's <code>EndpointRegistrationExtensionsHosting</code> is now <code>EndpointGroupExtensionsHosting</code> (route groups only); <code>MapEndpoints</code> and <code>ToHttpResult</code> come from <code>Nexid.Common.Hosting</code>.</li>
+<li><strong>Telemetry.</strong> The CQRS activity source of the authorization services is now <code>Nexid.Cqrs</code> (was <code>Nexid.Authz.Cqrs</code>). Spans are still distinguished by <code>service.name</code>; update trace filters that use the old source name.</li>
+<li>Namespaces: <code>Nexid.Auth.BuildingBlocks.Cqrs</code> and <code>Nexid.Authz.BuildingBlocks.Cqrs</code> → <code>Nexid.Common.Cqrs</code>; <code>…Persistence.Providers</code> → <code>Nexid.Common.Persistence.Providers</code>; <code>…Persistence.Leases</code> → <code>Nexid.Common.Persistence.Leases</code>; the moved exceptions and <code>WireNames</code> → <code>Nexid.Common.SharedKernel</code>.</li>
+</ul>
+<p>Database schemas, tables, routes, wire names and configuration keys do not change. The <code>Database</code> configuration section is now documented once for both platforms.</p>
+<h2 id="building-blocks-grouped-by-platform"><a class="anchor" href="#building-blocks-grouped-by-platform" aria-hidden="true">#</a>Building blocks grouped by platform</h2>
+<p><code>src/BuildingBlocks</code> now has one folder per platform plus <code>Common</code>, and the platform projects lose the <code>BuildingBlocks</code> segment in their names and namespaces:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/BuildingBlocks/Nexid.Auth.SharedKernel</code></td>
+<td><code>src/BuildingBlocks/Authentication/Nexid.Auth.SharedKernel</code></td>
+</tr>
+<tr class="even">
+<td><code>src/BuildingBlocks/Nexid.Auth.BuildingBlocks.Application</code></td>
+<td><code>src/BuildingBlocks/Authentication/Nexid.Auth.Application</code></td>
+</tr>
+<tr class="odd">
+<td><code>src/BuildingBlocks/Nexid.Auth.BuildingBlocks.Infrastructure</code></td>
+<td><code>src/BuildingBlocks/Authentication/Nexid.Auth.Infrastructure</code></td>
+</tr>
+<tr class="even">
+<td><code>src/BuildingBlocks/Nexid.Auth.BuildingBlocks.Web</code></td>
+<td><code>src/BuildingBlocks/Authentication/Nexid.Auth.Web</code></td>
+</tr>
+<tr class="odd">
+<td><code>src/BuildingBlocks/Nexid.Authz.SharedKernel</code></td>
+<td><code>src/BuildingBlocks/Authorization/Nexid.Authz.SharedKernel</code></td>
+</tr>
+<tr class="even">
+<td><code>src/BuildingBlocks/Nexid.Authz.Expressions</code></td>
+<td><code>src/BuildingBlocks/Authorization/Nexid.Authz.Expressions</code></td>
+</tr>
+<tr class="odd">
+<td><code>src/BuildingBlocks/Nexid.Authz.BuildingBlocks.Application</code></td>
+<td><code>src/BuildingBlocks/Authorization/Nexid.Authz.Application</code></td>
+</tr>
+<tr class="even">
+<td><code>src/BuildingBlocks/Nexid.Authz.BuildingBlocks.Infrastructure</code></td>
+<td><code>src/BuildingBlocks/Authorization/Nexid.Authz.Infrastructure</code></td>
+</tr>
+<tr class="odd">
+<td><code>src/BuildingBlocks/Nexid.Authz.BuildingBlocks.Web</code></td>
+<td><code>src/BuildingBlocks/Authorization/Nexid.Authz.Web</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Namespaces follow: <code>Nexid.Auth.BuildingBlocks.Messaging</code> → <code>Nexid.Auth.Messaging</code>, <code>Nexid.Authz.BuildingBlocks.Hosting</code> → <code>Nexid.Authz.Hosting</code>, and so on; <code>ServiceNames</code> and <code>NexidOptions</code> are now in <code>Nexid.Auth</code>, the authorization <code>ServiceNames</code> in <code>Nexid.Authz</code>. Folder names inside the projects are unchanged, so type names are too. The solution has the folders <code>/BuildingBlocks/Authentication/</code>, <code>/BuildingBlocks/Authorization/</code> and <code>/BuildingBlocks/Common/</code>. Wire names, tables, routes and configuration keys do not change. In a fork, replace <code>Nexid.Auth.BuildingBlocks</code> with <code>Nexid.Auth</code> and <code>Nexid.Authz.BuildingBlocks</code> with <code>Nexid.Authz</code>.</p>
+<h2 id="client-examples"><a class="anchor" href="#client-examples" aria-hidden="true">#</a>Client examples</h2>
+<p>The new <a href="../../../examples/README.md"><code>examples/</code></a> directory has runnable clients of every protocol Nexid speaks, in four stacks, all working against the local stack:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Stack</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>.NET 10 (in <code>Nexid.slnx</code>, built by CI)</td>
+<td>OIDC MVC and Blazor web apps, Orders API (JwtBearer + <code>Nexid.Authz.Client</code>), worker (client credentials), device-flow CLI, SAML SP (Sustainsys), WS-Federation RP, Kerberos sign-in through OIDC, LDAP, RADIUS, SCIM and authorization console</td>
+</tr>
+<tr class="even">
+<td>Node.js / TypeScript</td>
+<td>Express OIDC web app (openid-client), NestJS Orders API (jose), browser SPA (oidc-client-ts, Vite), SAML SP (node-saml), client credentials, device flow, LDAP (ldapts), RADIUS, SCIM, authorization</td>
+</tr>
+<tr class="odd">
+<td>Java 21 / Spring Boot 4.1</td>
+<td><code>oauth2Login</code> web app, resource server with AuthZEN, SAML SP (<code>saml2Login</code>, OpenSAML 5), CLI with client credentials, device flow, LDAP (JNDI), RADIUS, SCIM, authorization</td>
+</tr>
+<tr class="even">
+<td>Python 3.12</td>
+<td>Flask + Authlib web app, FastAPI + PyJWT Orders API, python3-saml SP, client credentials, device flow, LDAP (ldap3), RADIUS, SCIM, authorization</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>examples/seed/seed.py</code> (standard library only, idempotent) registers the users, groups, applications of every protocol and the authorization data (access profile, RBAC roles and assignments, group grants, ABAC policies with an obligation, a ReBAC schema and tuples, bindings), and writes the client ids and secrets to <code>examples/.env</code> (mode 600, git-ignored). The four Orders APIs share one contract and one set of rules, so any client can call any of them. CI job <code>examples</code> builds the Node.js and Java examples and compiles the Python ones; the .NET examples build with the solution.</p>
+<h2 id="documentation"><a class="anchor" href="#documentation" aria-hidden="true">#</a>Documentation</h2>
+<ul>
+<li><strong>Securing Applications Guide</strong>
+<ul>
+<li>Client credentials: the scopes a Machine client can request are <code>authz.check</code>, <code>authz.read</code>, <code>authz.admin</code> and <code>authz.entitlements</code>. The <code>api.orders</code> scope in the previous example does not exist; Nexid has no custom API scopes.</li>
+<li>Access-token validation: user and client tokens carry an audience (<code>nexid-authz</code>) only when an <code>authz.*</code> decision scope is granted. APIs check <code>typ: at+jwt</code> and the calling <code>client_id</code> instead of <code>aud</code>; the example was corrected and a claims table added.</li>
+<li>Single-page apps: Nexid sends no CORS headers; a SPA on another origin reaches the token and userinfo endpoints through a same-origin proxy, or uses a backend-for-frontend.</li>
+<li>Local LDAP ports (3389 under Aspire, 389 under Compose), device-flow polling rules, and the two clients involved in authorization (the API's own <code>authz.check</code> client and <code>authz.entitlements</code> on the user-facing client).</li>
+</ul></li>
+<li><strong>New guide</strong> <a href="../guides/getting-started/client-examples.html">Client examples</a>.</li>
+<li><strong>Authorization Guide</strong>: SDK snippets use the 1.5.0 names (<code>EvaluationOptionsModel</code>, <code>ConsistencyModel</code>); where <code>RequirePermission</code>/<code>RequireAccess</code> live; links to the examples for other languages.</li>
+<li><strong>Server Developer Guide</strong>: the identity-to-authorization bridge is <code>AuthorizationPlatformClientAuthorization</code>.</li>
+<li><strong>Documentation index</strong>: Aspire and the examples guide in Getting started, every release note, and the five authorization services in the service catalogue.</li>
+<li><strong>Generated references</strong>: the protocol-endpoints page titles its sections by protocol (it showed "SAML signing keys" and "SCIM clients"), notes the discovery and JWKS endpoints and the absence of CORS; record properties documented with <code>&lt;param&gt;</code> now show their descriptions (for example <code>password</code> and <code>sendInvitation</code> of <code>POST /api/admin/users</code>).</li>
+</ul>
+<h2 id="web-console-one-file-per-declaration-components-as-tshtmlscss"><a class="anchor" href="#web-console-one-file-per-declaration-components-as-tshtmlscss" aria-hidden="true">#</a>Web console: one file per declaration, components as .ts/.html/.scss</h2>
+<ul>
+<li><strong>Components.</strong> Each of the 52 Angular components now lives in its own folder with a TypeScript class, an HTML template and an SCSS stylesheet (<code>templateUrl</code>/<code>styleUrl</code>; no inline <code>template</code> or <code>styles</code>): <code>features/auth/login.page.ts</code> → <code>features/auth/login-page/login-page.{ts,html,scss}</code>. Templates and styles are unchanged apart from indentation. Lazy routes in <code>app.routes.ts</code> point to the new paths. 32 components have no styles of their own and get an empty <code>.scss</code>.</li>
+<li><strong>One declaration per file.</strong> 17 modules that declared several items were split so that every class, interface, type alias and exported constant or function has its own file, e.g. <code>core/webauthn.ts</code> → <code>webauthn-supported.ts</code>, <code>platform-authenticator-available.ts</code>, <code>create-credential.ts</code>, <code>get-assertion.ts</code>, plus the helpers both use (<code>from-b64url.ts</code>, <code>to-b64url.ts</code>, <code>compact.ts</code>); <code>core/i18n/i18n.ts</code> → <code>t.ts</code>, <code>use-locale.ts</code>, <code>init-locale.ts</code> … with its shared state (<code>current.ts</code>, <code>catalog.ts</code>, <code>allowed.ts</code>, <code>storage-key.ts</code>). Private helpers used by a single declaration stay with it (<code>BLANK</code>, <code>ERRORS</code>, <code>toParams</code>).</li>
+<li><strong>No convenience re-exports.</strong> <code>core/api.ts</code>, <code>core/auth.store.ts</code>, <code>features/auth/auth-layout</code>, <code>features/admin/user-picker</code> and <code>shared/totp-enroll</code> no longer re-export other modules; imports point at the declaring file. The barrels <code>core/models.ts</code>, <code>core/i18n/index.ts</code> and <code>shared/ui.ts</code> remain. This also removes two re-exports of interfaces that <code>isolatedModules</code> rejects (<code>PickedUser</code>, <code>TotpEnrolled</code>).</li>
+<li><strong>Fixes.</strong> Two confirmation prompts had an unbalanced parenthesis that broke the build (<code>Delete this application?</code> in the application page and <code>Permanently erase this person's personal data?</code> in the privacy page); their message keys are corrected.</li>
+<li><strong>Formatted, structured files.</strong> Templates, TypeScript and SCSS are formatted with Prettier (new <code>web/.prettierrc.json</code>, <code>web/.editorconfig</code>, <code>npm run format</code> / <code>format:check</code>, checked in CI): one element per line with nested indentation, wrapped attributes, one CSS declaration per line. Formatting uses CSS whitespace sensitivity, so rendered spacing does not change. The 75 inline <code>style="…"</code> attributes are gone: spacing uses new utilities in <code>styles.scss</code> (<code>.mt-sm</code>, <code>.mt</code>, <code>.mt-lg</code>, <code>.mb-sm</code>, <code>.mb</code>, <code>.my</code>, <code>.align-start</code>) and widths or one-off rules are named classes in the component's <code>.scss</code> (<code>.search-input</code>, <code>.user-code</code>, <code>.certificate-pem</code> …). The text of the 64 checkbox and radio labels (<code>.check</code>) is wrapped in a <code>&lt;span&gt;</code>, which lays out the same in the flex label and lets the markup break cleanly.</li>
+<li><strong>Links in environment files.</strong> New <code>web/src/environments/environment.ts</code> and <code>environment.development.ts</code> (<code>fileReplacements</code> in the development build) hold the base URLs (<code>apiBaseUrl</code>, <code>issuerUrl</code>, <code>i18nBaseUrl</code>) and the example URLs shown as input placeholders. The 184 hard-coded server paths in components, services and templates are replaced by named entries of <code>API</code> in <code>core/api-endpoints.ts</code> (<code>API.admin.users</code>, <code>API.admin.user(id)</code>, <code>API.protocol.token</code> …), built from those bases; the interceptor and the return-URL check use the same catalogue. The endpoint URLs shown to administrators (dashboard, OIDC settings, reference app) come from <code>core/public-endpoints.ts</code> instead of translated text, so 15 URL-only strings left the translation catalogue (1,046 messages). The dev-server proxy also forwards <code>/saml</code> and <code>/wsfed</code>.</li>
+<li><code>angular.json</code> schematics generate separate template and style files; <code>scripts/i18n.mjs</code> scans <code>.html</code> files too (the extracted catalogue is unchanged: 1,061 messages).</li>
+</ul>
+<h2 id="shared-cache-redis-oss-valkey-and-memcached-on-every-cloud"><a class="anchor" href="#shared-cache-redis-oss-valkey-and-memcached-on-every-cloud" aria-hidden="true">#</a>Shared cache: Redis OSS, Valkey and Memcached on every cloud</h2>
+<p>The identity services, the authorization services and the .NET SDK now configure their shared (distributed) cache through one <code>Cache</code> section, implemented once in the new building block <code>src/BuildingBlocks/Common/Nexid.Common.Caching</code> (also a NuGet package, because <code>Nexid.Authz.Client</code> uses it). See <a href="../guides/server/caching.html">Configuring caching</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Cloud</th>
+<th><code>Cache:Kind</code></th>
+<th>Sign-in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Self-hosted</td>
+<td><code>Redis</code> (Redis OSS / Valkey), <code>Memcached</code></td>
+<td>password / ACL user</td>
+</tr>
+<tr class="even">
+<td>AWS</td>
+<td><code>AwsElastiCacheValkey</code>, <code>AwsElastiCacheRedisOss</code>, <code>AwsElastiCacheMemcached</code></td>
+<td>password / ACL user, <strong>IAM</strong> (SigV4 token renewed every 10 min; serverless supported)</td>
+</tr>
+<tr class="odd">
+<td>Azure</td>
+<td><code>AzureManagedRedis</code>, <code>AzureCacheForRedis</code>, <code>AzureCacheForRedisEnterprise</code></td>
+<td>access key, <strong>Microsoft Entra ID</strong> (managed identity, <code>Microsoft.Azure.StackExchangeRedis</code>)</td>
+</tr>
+<tr class="even">
+<td>Google Cloud</td>
+<td><code>GoogleMemorystoreValkey</code>, <code>GoogleMemorystoreRedis</code>, <code>GoogleMemorystoreRedisCluster</code>, <code>GoogleMemorystoreMemcached</code></td>
+<td>AUTH string, <strong>Google IAM</strong> (Application Default Credentials)</td>
+</tr>
+<tr class="odd">
+<td>Oracle Cloud</td>
+<td><code>OracleCacheValkey</code>, <code>OracleCacheRedis</code></td>
+<td>ACL user and password</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Per-kind defaults and validation.</strong> Each kind sets its default port, whether TLS is on by default, and which sign-in methods it allows. Invalid combinations stop the service at start-up with a message naming the setting: IAM on another cloud, TLS on Memorystore for Memcached, a password on Memorystore for Valkey, IAM without in-transit encryption. Private CAs are supported (<code>Cache:CaCertificatePath</code>, e.g. the Memorystore server CA).</li>
+<li><strong>Redis protocol</strong> through StackExchange.Redis: TLS 1.2/1.3, ACL users, cluster mode detected from the endpoint, and connections that do not abort start-up when the cache is briefly unreachable.</li>
+<li><strong>Memcached</strong> through a new text-protocol client in Nexid (no third-party package):
+<ul>
+<li>Ketama consistent hashing across the nodes, pooled connections and TLS.</li>
+<li>Node discovery for ElastiCache and Memorystore configuration endpoints, refreshed every 60 s.</li>
+<li>Sliding expiration with <code>touch</code>.</li>
+<li>Keys that Memcached refuses are hashed the same way by every client.</li>
+</ul></li>
+<li><strong>Health:</strong> a <code>cache</code> check on <code>/health/ready</code> reports Degraded, not Unhealthy, when the cache is unreachable.</li>
+<li><strong>SDK:</strong> <code>NexidAuthz:Cache</code> takes the same settings, so cache delivery of entitlements (<code>authz_mode=cache</code>) works on every supported cache, Memcached included. <code>NexidAuthz:Redis</code> remains as a shorthand. The internal <code>EntitlementsRedis</code> type is now <code>EntitlementsCache</code>.</li>
+<li><strong>Compatibility:</strong> without a <code>Cache</code> section, <code>ConnectionStrings:Redis</code> still selects a self-hosted Redis (the Aspire AppHost keeps using it). Docker Compose and Swarm now set <code>Cache__Kind=Redis</code> and <code>Cache__Endpoints__0=redis:6379</code>.</li>
+<li><strong>Packages:</strong> Microsoft.Azure.StackExchangeRedis 3.3.1, Azure.Identity 1.21.0, AWSSDK.Core 4.0.100.9, Google.Apis.Auth 1.76.0.</li>
+<li><strong>Tests:</strong> the SigV4 token is checked against an expected value. That value comes from an independent implementation, which itself reproduces AWS's published presigned-URL example. Other tests cover options validation and endpoint parsing, plus the Memcached client against an in-process text-protocol server, including discovery.</li>
+<li><strong>Generated reference:</strong> enum values documented with XML comments now list correctly in <code>all-configuration.md</code>.</li>
+</ul>
+<h2 id="documentation-configuration-tab"><a class="anchor" href="#documentation-configuration-tab" aria-hidden="true">#</a>Documentation: Configuration tab</h2>
+<p>The documentation site has a new <strong>Configuration</strong> tab, generated from the source by <code>docs/tools/gen_configuration.py</code>:</p>
+<ul>
+<li><strong><a href="../configuration/index.html">Overview</a>:</strong> the layers a value can come from (code, <code>appsettings.json</code>, <code>appsettings.{Environment}.json</code>, user secrets, environment variables, command line) and how the web console is configured.</li>
+<li><strong><a href="../configuration/server.html">Server settings</a>:</strong> all 125 keys of the .NET services. For each key: its default in code, the values in <code>appsettings.json</code> and <code>appsettings.Development.json</code>, whether <code>docker-compose.yml</code> and <code>deploy/docker-stack.yml</code> set it, and the effective production default with its source. The page also lists the keys the code reads directly, the values the deployment files set, the <code>launchSettings.json</code> profiles and the Aspire AppHost settings.</li>
+<li><strong><a href="../configuration/fixed-in-code.html">Fixed in code</a>:</strong> the lifetimes, intervals and limits compiled into the services, such as token lifetimes, retry counts, batch sizes, cache times and protocol limits, each with its meaning and file.</li>
+<li><strong><a href="../configuration/web-console.html">Web console</a>:</strong> the Angular environment files (production and development), example values, build configurations from <code>angular.json</code>, the dev server and proxy, npm scripts, every server link in <code>api-endpoints.ts</code>, values fixed in the console's code, and the formatting settings.</li>
+</ul>
+<p>Doc comments were added to the console constants and environment settings that had none. .NET constants without an XML comment take their description from a table in the generator, so every row is described. Enum defaults are shown by name in <a href="../reference/all-configuration.html">All configuration</a> (<code>Memory</code> rather than <code>CacheKindConfiguration.Memory</code>), and string defaults are shown without quotes.</p>
+<h2 id="shared-libraries-folder-renamed-to-srcsidecar"><a class="anchor" href="#shared-libraries-folder-renamed-to-srcsidecar" aria-hidden="true">#</a>Shared libraries folder renamed to <code>src/SideCar</code></h2>
+<p><code>src/BuildingBlocks</code> is now <code>src/SideCar</code>. The layout inside does not change: <code>Authentication/</code> (<code>Nexid.Auth.*</code>), <code>Authorization/</code> (<code>Nexid.Authz.*</code>) and <code>Common/</code> (<code>Nexid.Common.*</code>). Only paths change. Project names, assembly names, namespaces, NuGet package IDs (<code>Nexid.Common.Caching</code>, <code>Nexid.Authz.Client</code>), wire names, tables and configuration keys stay the same, so applications using the SDK need no change.</p>
+<ul>
+<li><strong>Updated paths:</strong> every <code>ProjectReference</code> to these projects, the solution folders in <code>Nexid.slnx</code>, the architecture tests (the old <code>src/BuildingBlocks</code> folder must not exist), <code>scripts/verify-orchestration.py</code> and the documentation generators.</li>
+<li><strong>In a fork:</strong> move the folder, then replace <code>BuildingBlocks\</code> and <code>BuildingBlocks/</code> with <code>SideCar\</code> and <code>SideCar/</code> in <code>.csproj</code>, <code>.slnx</code> and script files.</li>
+<li><strong>What it is:</strong> these projects are still class libraries compiled into each service's process. The name does not mean Nexid runs a separate sidecar container next to each service.</li>
+</ul>
+<p>The sections above give the folder names in use when each of those changes was made.</p>
+<h2 id="single-page-applications-guide-and-angular--react-examples"><a class="anchor" href="#single-page-applications-guide-and-angular--react-examples" aria-hidden="true">#</a>Single-page applications: guide and Angular / React examples</h2>
+<ul>
+<li><strong>New guide category <em>Applications</em>.</strong> It starts with <a href="../guides/applications/single-page-apps.html">Configuring single-page applications</a>, which covers:
+<ul>
+<li>registering the application as a <em>Single-page (public)</em> client;</li>
+<li>token lifetimes, and the reasons Nexid gives when it refuses a refresh token;</li>
+<li>the same-origin proxy that replaces CORS on Nexid, for development (<code>ng serve</code>, Vite) and production (NGINX);</li>
+<li>build-time and run-time configuration in Angular and React;</li>
+<li>eight rules for handling token expiry, a security checklist and troubleshooting.</li>
+</ul></li>
+<li><strong>New examples.</strong> <a href="../../../examples/angular/README.md"><code>examples/angular</code></a> (Angular 22, run-time <code>config.json</code>, port 7403) and <a href="../../../examples/react/README.md"><code>examples/react</code></a> (React 19 + Vite, build-time <code>VITE_*</code>, port 7503). Both handle every expiry path, and show a countdown and a log of each step:
+<ul>
+<li>renewal ahead of expiry, including after sleep or in a background tab;</li>
+<li>renewal before an API call;</li>
+<li>one retry after a 401;</li>
+<li>one renewal at a time, because refresh tokens rotate;</li>
+<li>a retry after a network failure;</li>
+<li>the end of the session, without losing the page;</li>
+<li>sign-in again after a reload;</li>
+<li>revocation and RP-initiated logout.</li>
+</ul></li>
+<li><strong>Seed and Orders APIs.</strong> The seed registers <code>http://localhost:7403/callback</code> and <code>http://localhost:7503/callback</code> (and their post-logout URIs) on the <em>Examples · Orders SPA</em> client. The four Orders APIs now allow CORS from all three SPA origins by default. The NestJS Orders API now sends <code>WWW-Authenticate: Bearer</code> with its 401 responses (<code>error="invalid_token"</code> when a token was refused), like the other three.</li>
+<li><strong>Documentation.</strong>
+<ul>
+<li>The OpenID Connect section of <em>Securing Applications and Services</em> states that refresh tokens rotate and end with the Nexid session, and shows an oidc-client-ts set-up.</li>
+<li><em>Fixed in code</em> lists the OpenIddict token lifetimes: code 2 min, access and ID token 15 min, refresh token 14 days, device and user code 10 min.</li>
+</ul></li>
+</ul>
+<p>Note: refreshing tokens does not count as activity for the session's idle timeout. An SPA without <em>Keep me signed in</em> therefore has to sign in again one idle timeout (60 minutes by default) after the user's last visit to Nexid, however often it refreshes.</p>
+<h2 id="php-client-examples"><a class="anchor" href="#php-client-examples" aria-hidden="true">#</a>PHP client examples</h2>
+<p><code>examples/php</code> adds a fifth stack: PHP 8.3, no framework, the same nine client types and the same Orders API contract as the .NET, Node.js, Java and Python examples. See its <a href="../../../examples/php/README.md">README</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Port</th>
+<th>Library</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OIDC web app (code + PKCE, confidential): ID token validation, refresh before expiry, one retry after a 401, end of session, revocation, RP-initiated logout</td>
+<td>7601</td>
+<td>ext-curl, firebase/php-jwt</td>
+</tr>
+<tr class="even">
+<td>Orders API: <code>at+jwt</code> validated offline, <code>client_id</code> check, AuthZEN decisions, entitlements, obligations, CORS for the SPAs</td>
+<td>7602</td>
+<td>firebase/php-jwt</td>
+</tr>
+<tr class="odd">
+<td>SAML 2.0 SP: signed Response and Assertion, <code>InResponseTo</code>, SP metadata</td>
+<td>7604</td>
+<td>onelogin/php-saml</td>
+</tr>
+<tr class="even">
+<td>Client credentials, device flow, SCIM, Authorization</td>
+<td>—</td>
+<td>ext-curl only</td>
+</tr>
+<tr class="odd">
+<td>LDAP (paged search, user bind, StartTLS)</td>
+<td>—</td>
+<td>ext-ldap</td>
+</tr>
+<tr class="even">
+<td>RADIUS (PAP, Message-Authenticator, Access-Challenge, Status-Server)</td>
+<td>—</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p><strong>Seed.</strong> <code>examples/seed/seed.py</code> registers <code>http://localhost:7601/callback</code> (and its post-logout URI) on the <em>Examples · Orders web</em> client, and a fifth SAML SP, <em>Examples · SAML SP (php)</em> (<code>urn:nexid:examples:saml:php</code>, ACS <code>http://localhost:7604/saml/acs</code>). Re-run the seed to add them to an existing tenant.</p></li>
+<li><p><strong>No package for the CLI clients.</strong> Client credentials, device flow, RADIUS, SCIM and Authorization run on a bare PHP 8.3 before <code>composer install</code>.</p></li>
+<li><p><strong>Tested here against a mock Nexid</strong>, without the real php-jwt and php-saml packages:</p>
+<ul>
+<li>the web sign-in, renewal, end of session and logout;</li>
+<li>the API's token checks, decisions, watermark and CORS;</li>
+<li>client credentials, the device flow, RADIUS (PAP, challenge, reject, status) and SCIM;</li>
+<li>Authorization.</li>
+</ul>
+<p>The SAML SP and the LDAP client were checked for syntax only.</p></li>
+<li><p><strong>Documentation.</strong></p>
+<ul>
+<li><a href="../guides/getting-started/client-examples.html">Client examples</a> and the examples README list PHP beside the other stacks (ports 76xx).</li>
+<li>The OpenID Connect section of <em>Securing Applications and Services</em> shows the PHP sign-in request and access-token validation with php-jwt.</li>
+<li>The SAML section links every stack's service provider.</li>
+</ul></li>
+</ul>
+<h2 id="authorization-services-moved-beside-the-identity-services"><a class="anchor" href="#authorization-services-moved-beside-the-identity-services" aria-hidden="true">#</a>Authorization services moved beside the identity services</h2>
+<p>The authorization services now use the same layout as the identity services:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Before</th>
+<th>Now</th>
+<th>Solution folder (<code>Nexid.slnx</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/Authorization/Services/Decision</code></td>
+<td><code>src/Services/Authz.Decision</code></td>
+<td><code>/Authorization/Authz.Decision/</code></td>
+</tr>
+<tr class="even">
+<td><code>src/Authorization/Services/Rbac</code></td>
+<td><code>src/Services/Authz.Rbac</code></td>
+<td><code>/Authorization/Authz.Rbac/</code></td>
+</tr>
+<tr class="odd">
+<td><code>src/Authorization/Services/Groups</code></td>
+<td><code>src/Services/Authz.Groups</code></td>
+<td><code>/Authorization/Authz.Groups/</code></td>
+</tr>
+<tr class="even">
+<td><code>src/Authorization/Services/Abac</code></td>
+<td><code>src/Services/Authz.Abac</code></td>
+<td><code>/Authorization/Authz.Abac/</code></td>
+</tr>
+<tr class="odd">
+<td><code>src/Authorization/Services/Rebac</code></td>
+<td><code>src/Services/Authz.Rebac</code></td>
+<td><code>/Authorization/Authz.Rebac/</code></td>
+</tr>
+<tr class="even">
+<td><code>src/Authorization/Sdk/Nexid.Authz.Client</code></td>
+<td><code>src/Sdk/Nexid.Authz.Client</code></td>
+<td><code>/Authorization/Sdk/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>src/Authorization</code> no longer exists. The authentication services keep their layout (<code>src/Services/Auth.*</code>, solution folders <code>/Authentication/Auth.*/</code>).</p>
+<ul>
+<li><strong>Unchanged:</strong>
+<ul>
+<li>project, assembly and namespace names (<code>Nexid.Authz.Rbac.Api</code> …);</li>
+<li>the NuGet package <code>Nexid.Authz.Client</code>;</li>
+<li>service names, ports, routes, schemas and configuration keys.</li>
+</ul></li>
+<li><strong>Updated:</strong>
+<ul>
+<li>every <code>ProjectReference</code>, so all project references resolve again;</li>
+<li><code>Nexid.slnx</code>, the Aspire AppHost, the <code>PROJECT</code> build arguments in <code>docker-compose.yml</code>, and the Dockerfile example;</li>
+<li><code>scripts/verify-orchestration.py</code> and the documentation generators.</li>
+</ul></li>
+<li><strong>Product name.</strong> The product name <em>Nexid Authorization</em> is now set in the root <code>Directory.Build.props</code> for every <code>Nexid.Authz.*</code> project. It used to come from <code>src/Authorization/Directory.Build.props</code> and from each building block.</li>
+<li><strong>Architecture tests.</strong>
+<ul>
+<li><code>Nexid.Authz.Tests</code> checks the new layout: the five <code>Authz.*</code> folders exist and <code>src/Authorization</code> does not.</li>
+<li>The identity rules in <code>Nexid.Tests</code> (dependency rule, CQRS and endpoint layout) skip <code>src/Services/Authz.*</code>. The authorization services keep their own rules.</li>
+</ul></li>
+<li><strong>Two test fixes.</strong> These were needed since the shared-cache change and are unrelated to the move:
+<ul>
+<li>the common-building-blocks test now expects <code>Nexid.Common.Caching</code>;</li>
+<li>the SDK test allows its one reference to <code>Nexid.Common.Caching</code>.</li>
+</ul></li>
+<li><strong>In a fork:</strong> move the folders as in the table, then fix the relative <code>ProjectReference</code> paths to and from the moved projects and any <code>PROJECT=src/Authorization/...</code> build arguments.</li>
+</ul>
+<h2 id="deploy-what-you-need-selectable-modules"><a class="anchor" href="#deploy-what-you-need-selectable-modules" aria-hidden="true">#</a>Deploy what you need: selectable modules</h2>
+<p>An installation now runs only the modules it uses. The <strong>core</strong> always runs: gateway, session, directory, tenant, appregistry, password and audit. Everything else is optional:</p>
+<ul>
+<li><strong>Sign-in methods:</strong> <code>totp</code>, <code>passkey</code>, <code>federation</code>, <code>ldap</code>, <code>kerberos</code>.</li>
+<li><strong>Protocols:</strong> <code>oauth</code>, <code>oidc</code>, <code>saml</code>, <code>wsfed</code>, <code>ldapserver</code>, <code>radius</code>, <code>scim</code>.</li>
+<li><strong>Platform:</strong> <code>governance</code>, <code>privacy</code>.</li>
+<li><strong>Authorization:</strong> <code>authz-decision</code> and one service per model: <code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code>, <code>authz-rebac</code>.</li>
+</ul>
+<p>One setting, <code>Nexid:Modules</code>, selects them, for example <code>oidc,totp,saml,authz-rbac</code>; <code>*</code> (the default) runs everything and <code>core</code> runs none of the optional modules. A module brings what it requires: <code>oidc</code> brings <code>oauth</code>, and every <code>authz-*</code> brings <code>authz-decision</code>. <code>authz</code> selects every authorization module. An unknown name stops the service at start-up.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aspire</td>
+<td><code>--Nexid:Modules=oidc,totp</code>. The AppHost starts only those services and passes the list to each.</td>
+</tr>
+<tr class="even">
+<td>Docker Compose</td>
+<td>One profile per module: <code>COMPOSE_PROFILES=postgres,oidc,totp docker compose up</code>. <code>.env</code> defaults to <code>postgres,all</code>, so <code>docker compose up</code> still starts everything.</td>
+</tr>
+<tr class="odd">
+<td>Docker Swarm</td>
+<td><code>python3 scripts/select-modules.py oidc,totp -o deploy/docker-stack.selected.yml</code> writes a stack with only those services.</td>
+</tr>
+</tbody>
+</table></div>
+<p>What changes for modules that are not deployed:</p>
+<ul>
+<li>The gateway has no route or cluster for them; their paths answer <code>404</code> with problem <code>code: module_not_deployed</code>.</li>
+<li>Calls between services fail at once (<code>503</code>, <code>ModuleNotDeployedExceptionDeployment</code>). There is no request, no token and no retry.</li>
+<li><code>GET /api/platform/modules</code> (public) lists the modules and whether each is deployed.</li>
+<li>The console hides the pages and settings of missing modules: identity providers, SAML, LDAP, Kerberos, SCIM, governance, DSAR, Access control, and the authorization models.</li>
+<li>The account pages hide the passkey, authenticator-app, linked-account, access-request and privacy sections of missing modules.</li>
+<li>The sign-in page offers only the methods that run.</li>
+<li>The app registry refuses an application whose protocol module is missing.</li>
+<li>A privacy export lists the services it could not ask under <code>notDeployed</code>.</li>
+<li><strong>Authorization:</strong> a tenant's effective models are its enabled models that are also deployed. Enabling a model that is not deployed is refused.</li>
+<li><strong>Groups are optional:</strong> without <code>authz-groups</code>, the other models evaluate direct assignments only. This causes no error and no delay, and each service logs a line at start-up.</li>
+<li>Without <code>authz-decision</code>, the identity services switch their authorization bridge off by themselves.</li>
+</ul>
+<p><code>scripts/verify-orchestration.py</code> gains a <code>modules</code> check: the catalogue, the service names, the Compose profiles, the stack and the AppHost must agree. New tests: <code>tests/Nexid.Tests/Deployment</code>, <code>tests/Nexid.Authz.Tests/Deployment</code> and the gateway route filtering.</p>
+<p>See <a href="../guides/server/deployment-profiles.html">Deploying only the modules you need</a>.</p>
+<h2 id="kubernetes-helm-chart-and-kustomize"><a class="anchor" href="#kubernetes-helm-chart-and-kustomize" aria-hidden="true">#</a>Kubernetes: Helm chart and Kustomize</h2>
+<p>Nexid can now be deployed on Kubernetes in two ways, both built from the module catalogue:</p>
+<ul>
+<li><strong>Helm chart</strong> (<code>deploy/helm/nexid</code>). <code>modules: [oidc, totp, authz-rbac]</code> selects the modules, with the same rules as <code>Nexid:Modules</code>: requirements are added, <code>authz</code> selects every authorization module, <code>core</code> selects none, and an unknown name fails the render.</li>
+<li><strong>Kustomize</strong> (<code>deploy/k8s</code>). <code>base/</code> holds the core, <code>components/&lt;module&gt;/</code> holds one module each, and <code>overlays/all</code> and <code>overlays/example</code> are ready to use. <code>python3 scripts/select-modules.py &lt;modules&gt; --kustomize &lt;dir&gt;</code> writes an overlay for any selection.</li>
+</ul>
+<p>Each service gets a Deployment, a Service, a HorizontalPodAutoscaler and a PodDisruptionBudget. The pods run non-root with a read-only root filesystem, no service-account token and the <code>RuntimeDefault</code> seccomp profile, and they are spread across nodes.</p>
+<p>The deployment also includes:</p>
+<ul>
+<li>an Ingress for the gateway, with a wildcard host for subdomain tenants;</li>
+<li><code>LoadBalancer</code> services with <code>externalTrafficPolicy: Local</code> for the LDAP server and RADIUS;</li>
+<li>NetworkPolicies: deny all inbound traffic, then allow traffic between Nexid pods, from the ingress controller to the gateway, and from clients to the LDAP and RADIUS listeners;</li>
+<li>an optional in-cluster Redis for evaluation (production uses a managed cache through <code>cache.settings</code>).</li>
+</ul>
+<p>The database stays outside the cluster. Secrets (<code>nexid-secrets</code>, and per module <code>nexid-oidc-signing</code>, <code>nexid-ldaps-cert</code> and <code>nexid-kerberos</code>) are created with <code>kubectl</code> and never stored in values or in Git.</p>
+<p><code>deploy/k8s</code> and <code>deploy/helm/nexid/files</code> are generated by <code>scripts/gen-k8s.py</code>. <code>verify-orchestration.py</code> fails when they are out of date. A new CI job, <code>kubernetes</code>, lints and renders the chart for several selections, builds the overlays and validates every manifest with kubeconform.</p>
+<p>See <a href="../guides/getting-started/kubernetes.html">Get started on Kubernetes</a>.</p>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.5.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securing Applications and Services Guide - Nexid 1.5.0</title>
+<meta name="description" content="Connect web apps, APIs, SaaS, network devices and legacy systems to Nexid.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-book" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html" class="active">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Securing Applications and Services Guide</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#planning-for-securing-applications"><span class="n">1.</span> Planning for securing applications</a></li><li><a href="#choosing-a-protocol"><span class="n">2.</span> Choosing a protocol</a></li><li><a href="#common-concepts"><span class="n">3.</span> Common concepts</a></li><li><a href="#openid-connect"><span class="n">4.</span> OpenID Connect</a></li><li><a href="#oauth-20"><span class="n">5.</span> OAuth 2.0</a><ul><li><a href="#client-credentials-service-to-service"><span class="n">5.1.</span> Client credentials (service to service)</a></li><li><a href="#device-authorization-rfc-8628"><span class="n">5.2.</span> Device authorization (RFC 8628)</a></li></ul></li><li><a href="#saml-20--nexid-as-identity-provider"><span class="n">6.</span> SAML 2.0 — Nexid as identity provider</a></li><li><a href="#ws-federation"><span class="n">7.</span> WS-Federation</a></li><li><a href="#ldap-server"><span class="n">8.</span> LDAP server</a></li><li><a href="#radius"><span class="n">9.</span> RADIUS</a></li><li><a href="#scim-20-provisioning"><span class="n">10.</span> SCIM 2.0 provisioning</a></li><li><a href="#audit-streaming-to-siem"><span class="n">11.</span> Audit streaming to SIEM</a></li><li><a href="#authorizing-requests-in-your-application"><span class="n">12.</span> Authorizing requests in your application</a></li><li><a href="#limits-errors-and-troubleshooting"><span class="n">13.</span> Limits, errors and troubleshooting</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Securing Applications and Services Guide</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Securing Applications and Services Guide</h1><p class="lead">Connect web apps, APIs, SaaS, network devices and legacy systems to Nexid.</p></header>
+    <article class="content book"><p>This guide is for engineers who connect applications, APIs, SaaS products, network devices and legacy systems to Nexid. In the examples, <code>https://id.example.com</code> is the public origin and <code>acme</code> is the tenant slug.</p>
+<h2 id="planning-for-securing-applications"><a class="anchor" href="#planning-for-securing-applications" aria-hidden="true">#</a><span class="sectnum">1.</span> Planning for securing applications</h2>
+<p>Nexid speaks the standard protocols, so you normally use the support built into your framework, SaaS product or device. No Nexid-specific library is needed.</p>
+<div class="block-title">Basic steps</div>
+<ol type="1">
+<li>Choose the protocol that the application supports (see <a href="#choosing-a-protocol">Choosing a protocol</a>).</li>
+<li>Register the application in the admin console under <strong>Applications</strong>, and complete its <strong>Protocol</strong> tab. See <a href="server-admin.html#managing-applications">Managing applications</a>.</li>
+<li>Configure the application with the values the console shows: client ID and secret, metadata URL, LDAP base DN, or RADIUS server and secret.</li>
+<li>Set the sign-in policy and assign roles to the users or groups who should get access.</li>
+</ol>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>The <a href="../reference/protocol-endpoints.html">Protocol endpoints</a> reference lists every standards endpoint Nexid exposes.</p>
+</div></div>
+<div class="admonition tip"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Tip</span></div><div class="adm-body"><p><strong>Runnable client examples</strong> for every protocol below — OIDC web apps, a SPA, APIs, client credentials, device flow, SAML, WS-Federation, Kerberos, LDAP, RADIUS, SCIM and Nexid Authorization — in .NET, Node.js/TypeScript, Java/Spring Boot, Python and PHP are in <a href="../../../examples/README.md"><code>examples/</code></a>. <code>examples/seed/seed.py</code> registers everything they need on a local stack.</p>
+</div></div>
+<p>The sign-in experience is the same whatever protocol the application uses:</p>
+<figure class="figure" id="fig-signin-flowchart"><div class="diagram static" data-title="Browser sign-in flowchart" data-name="signin-flowchart"><svg width="1208" height="1253" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 905.77 939.85" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="signin-flowchart-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 921.85)">
+<title>signin_flowchart</title>
+<text text-anchor="start" x="196" y="-892.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Browser sign&#45;in flowchart</text>
+<text text-anchor="start" x="8" y="-882.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">login page → first factor → pending sign&#45;in → optional second factor → session → policy decision → back to the application</text>
+<g id="signin-flowchart-edge1" class="edge">
+<title>s&#45;&gt;has</title>
+<path fill="none" stroke="#6a6e73" d="M664,-833.22C664,-827.19 664,-820.41 664,-813.71"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="666.45,-813.5 664,-806.5 661.55,-813.5 666.45,-813.5"/>
+</g>
+<g id="signin-flowchart-edge3" class="edge">
+<title>has&#45;&gt;lp</title>
+<path fill="none" stroke="#6a6e73" d="M638.07,-753.08C624.75,-741.61 608.59,-727.68 595.36,-716.28"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="596.79,-714.28 589.89,-711.56 593.59,-717.99 596.79,-714.28"/>
+<text text-anchor="middle" x="620.5" y="-726.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="signin-flowchart-edge2" class="edge">
+<title>has&#45;&gt;pdp</title>
+<path fill="none" stroke="#6a6e73" d="M692.24,-753.42C707.81,-738.66 724,-717.7 724,-694.43 724,-694.43 724,-694.43 724,-181.43 724,-147.66 632.46,-127.41 565.14,-117.08"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="565.16,-114.61 557.88,-115.99 564.44,-119.45 565.16,-114.61"/>
+<text text-anchor="middle" x="732.5" y="-458.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="signin-flowchart-edge4" class="edge">
+<title>lp&#45;&gt;m</title>
+<path fill="none" stroke="#6a6e73" d="M530.07,-675.27C506.23,-665.03 476.58,-652.3 455.39,-643.19"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="456.22,-640.88 448.82,-640.37 454.29,-645.39 456.22,-640.88"/>
+</g>
+<g id="signin-flowchart-edge5" class="edge">
+<title>m&#45;&gt;pw</title>
+<path fill="none" stroke="#6a6e73" d="M395.58,-624.99C338.83,-617 217.91,-599.01 117,-577.43 115.02,-577 113.01,-576.56 110.99,-576.1"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="111.43,-573.69 104.05,-574.48 110.31,-578.46 111.43,-573.69"/>
+</g>
+<g id="signin-flowchart-edge6" class="edge">
+<title>m&#45;&gt;pk</title>
+<path fill="none" stroke="#6a6e73" d="M402.5,-622.3C364.28,-611.63 291.11,-591.19 239.34,-576.73"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="239.91,-574.34 232.51,-574.81 238.59,-579.06 239.91,-574.34"/>
+</g>
+<g id="signin-flowchart-edge7" class="edge">
+<title>m&#45;&gt;fe</title>
+<path fill="none" stroke="#6a6e73" d="M410.84,-618.95C394.5,-608.97 369.45,-593.67 349.06,-581.22"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="350.14,-579.01 342.89,-577.46 347.59,-583.2 350.14,-579.01"/>
+</g>
+<g id="signin-flowchart-edge8" class="edge">
+<title>m&#45;&gt;lc</title>
+<path fill="none" stroke="#6a6e73" d="M435.25,-615.13C439.79,-606.19 445.74,-594.46 450.96,-584.16"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="453.29,-584.99 454.27,-577.64 448.92,-582.77 453.29,-584.99"/>
+</g>
+<g id="signin-flowchart-edge9" class="edge">
+<title>m&#45;&gt;kb</title>
+<path fill="none" stroke="#6a6e73" d="M449.02,-620.69C473.3,-610.6 514,-593.68 546.1,-580.33"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="547.29,-582.49 552.82,-577.54 545.41,-577.97 547.29,-582.49"/>
+<text text-anchor="middle" x="544" y="-592.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> domain PC</text>
+</g>
+<g id="signin-flowchart-edge10" class="edge">
+<title>pw&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M104.11,-544.62C108.46,-543.52 112.81,-542.44 117,-541.43 155.18,-532.19 197.69,-522.65 233.5,-514.82"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="234.25,-517.17 240.57,-513.28 233.21,-512.38 234.25,-517.17"/>
+</g>
+<g id="signin-flowchart-edge11" class="edge">
+<title>pk&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M218.68,-541.27C234.95,-533.87 254.08,-525.16 270.99,-517.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="272.24,-519.58 277.6,-514.45 270.21,-515.12 272.24,-519.58"/>
+</g>
+<g id="signin-flowchart-edge12" class="edge">
+<title>fe&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M315,-541.11C315,-535.13 315,-528.32 315,-521.89"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="317.45,-521.58 315,-514.58 312.55,-521.58 317.45,-521.58"/>
+</g>
+<g id="signin-flowchart-edge13" class="edge">
+<title>lc&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M421.38,-541.27C403.26,-533.8 381.91,-525 363.11,-517.25"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="363.71,-514.85 356.31,-514.45 361.85,-519.38 363.71,-514.85"/>
+</g>
+<g id="signin-flowchart-edge14" class="edge">
+<title>kb&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M552.76,-544.68C548.81,-543.52 544.84,-542.41 541,-541.43 493.41,-529.21 439.43,-518.58 396.15,-510.83"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="396.35,-508.38 389.03,-509.56 395.49,-513.2 396.35,-508.38"/>
+</g>
+<g id="signin-flowchart-edge15" class="edge">
+<title>fa&#45;&gt;pend</title>
+<path fill="none" stroke="#6a6e73" d="M315,-478.37C315,-470.06 315,-459.91 315,-450.8"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="317.45,-450.77 315,-443.77 312.55,-450.77 317.45,-450.77"/>
+</g>
+<g id="signin-flowchart-edge16" class="edge">
+<title>pend&#45;&gt;mfa</title>
+<path fill="none" stroke="#6a6e73" d="M315,-407.02C315,-401.38 315,-394.81 315,-388.05"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="317.45,-387.67 315,-380.67 312.55,-387.67 317.45,-387.67"/>
+</g>
+<g id="signin-flowchart-edge17" class="edge">
+<title>mfa&#45;&gt;sf</title>
+<path fill="none" stroke="#6a6e73" d="M303.46,-301.8C300.13,-291.26 296.59,-280.03 293.58,-270.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="295.82,-269.44 291.38,-263.51 291.15,-270.92 295.82,-269.44"/>
+<text text-anchor="middle" x="306.5" y="-278.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="signin-flowchart-edge18" class="edge">
+<title>mfa&#45;&gt;ses</title>
+<path fill="none" stroke="#6a6e73" d="M339.79,-305.97C348.83,-293.17 358.63,-278.05 366,-263.43 375.08,-245.42 382.46,-223.77 387.36,-207.54"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="389.81,-207.9 389.43,-200.49 385.11,-206.52 389.81,-207.9"/>
+<text text-anchor="middle" x="387.5" y="-243.13" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="signin-flowchart-edge19" class="edge">
+<title>sf&#45;&gt;ses</title>
+<path fill="none" stroke="#6a6e73" d="M315.67,-227.3C323.56,-222.76 332.09,-217.89 340,-213.43 345.49,-210.33 351.3,-207.07 357,-203.89"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="358.19,-206.03 363.12,-200.49 355.81,-201.75 358.19,-206.03"/>
+</g>
+<g id="signin-flowchart-edge20" class="edge">
+<title>ses&#45;&gt;pdp</title>
+<path fill="none" stroke="#6a6e73" d="M417.68,-164.31C430.74,-154.87 447.17,-142.99 461.53,-132.62"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="463.3,-134.36 467.53,-128.28 460.43,-130.39 463.3,-134.36"/>
+</g>
+<g id="signin-flowchart-edge23" class="edge">
+<title>pdp&#45;&gt;lp</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="5,2" d="M546.47,-119.94C570.94,-128.15 598.23,-141.88 614,-164.43 626.05,-181.66 647.05,-520.42 648,-541.43 648.72,-557.41 652.7,-562.13 648,-577.43 636.96,-613.36 610.47,-648.15 591.42,-669.88"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="589.58,-668.26 586.76,-675.11 593.24,-671.52 589.58,-668.26"/>
+<text text-anchor="middle" x="672" y="-423.13" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> LoginRequired</text>
+</g>
+<g id="signin-flowchart-edge24" class="edge">
+<title>pdp&#45;&gt;sf</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="5,2" d="M505.76,-133.98C512.42,-154.27 517.12,-182.16 502,-200.43 482.72,-223.72 401.75,-221.24 361.2,-227.41"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="360.58,-225.03 354.12,-228.67 361.44,-229.86 360.58,-225.03"/>
+<text text-anchor="middle" x="560.5" y="-180.13" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> MfaRequired (step&#45;up)</text>
+</g>
+<g id="signin-flowchart-edge21" class="edge">
+<title>pdp&#45;&gt;ok</title>
+<path fill="none" stroke="#6a6e73" d="M466.94,-86.89C449.62,-74.85 427.28,-59.3 408.84,-46.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="409.9,-44.21 402.75,-42.22 407.1,-48.23 409.9,-44.21"/>
+<text text-anchor="middle" x="447.5" y="-57.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Allow</text>
+</g>
+<g id="signin-flowchart-edge22" class="edge">
+<title>pdp&#45;&gt;den</title>
+<path fill="none" stroke="#6a6e73" d="M523.3,-86.89C542.56,-73.6 568,-56.03 587.52,-42.56"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="589,-44.52 593.37,-38.53 586.22,-40.49 589,-44.52"/>
+<text text-anchor="middle" x="582" y="-57.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Denied</text>
+</g>
+<g id="signin-flowchart-node1" class="node">
+<title>s</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="664" cy="-854.64" rx="205.54" ry="21.43"/>
+<text text-anchor="middle" x="664" y="-857.64" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Application redirects to Nexid</text>
+<text text-anchor="middle" x="664" y="-846.64" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(OIDC authorize · SAML AuthnRequest · WS&#45;Fed wsignin)</text>
+</g>
+<g id="signin-flowchart-node2" class="node">
+<title>has</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="664,-806.43 549,-776.43 664,-746.43 779,-776.43 664,-806.43"/>
+<text text-anchor="middle" x="664" y="-779.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Valid session cookie</text>
+<text text-anchor="middle" x="664" y="-768.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">for this tenant?</text>
+</g>
+<g id="signin-flowchart-node3" class="node">
+<title>lp</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M639,-711.43C639,-711.43 501,-711.43 501,-711.43 495,-711.43 489,-705.43 489,-699.43 489,-699.43 489,-687.43 489,-687.43 489,-681.43 495,-675.43 501,-675.43 501,-675.43 639,-675.43 639,-675.43 645,-675.43 651,-681.43 651,-687.43 651,-687.43 651,-699.43 651,-699.43 651,-705.43 645,-711.43 639,-711.43"/>
+<text text-anchor="start" x="542.5" y="-695.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Login page</text>
+<text text-anchor="start" x="498" y="-686.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">tenant branding, allowed methods</text>
+</g>
+<g id="signin-flowchart-node4" class="node">
+<title>m</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="428,-648.43 382.42,-630.43 428,-612.43 473.58,-630.43 428,-648.43"/>
+<text text-anchor="middle" x="428" y="-627.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Method</text>
+</g>
+<g id="signin-flowchart-node5" class="node">
+<title>pw</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M92,-577.43C92,-577.43 12,-577.43 12,-577.43 6,-577.43 0,-571.43 0,-565.43 0,-565.43 0,-553.43 0,-553.43 0,-547.43 6,-541.43 12,-541.43 12,-541.43 92,-541.43 92,-541.43 98,-541.43 104,-547.43 104,-553.43 104,-553.43 104,-565.43 104,-565.43 104,-571.43 98,-577.43 92,-577.43"/>
+<text text-anchor="start" x="28" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">password</text>
+<text text-anchor="start" x="9" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">policy, lockout, HIBP</text>
+</g>
+<g id="signin-flowchart-node6" class="node">
+<title>pk</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M220.5,-577.43C220.5,-577.43 141.5,-577.43 141.5,-577.43 135.5,-577.43 129.5,-571.43 129.5,-565.43 129.5,-565.43 129.5,-553.43 129.5,-553.43 129.5,-547.43 135.5,-541.43 141.5,-541.43 141.5,-541.43 220.5,-541.43 220.5,-541.43 226.5,-541.43 232.5,-547.43 232.5,-553.43 232.5,-553.43 232.5,-565.43 232.5,-565.43 232.5,-571.43 226.5,-577.43 220.5,-577.43"/>
+<text text-anchor="start" x="160.5" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">passkey</text>
+<text text-anchor="start" x="138.5" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">WebAuthn assertion</text>
+</g>
+<g id="signin-flowchart-node7" class="node">
+<title>fe</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M360.5,-577.43C360.5,-577.43 269.5,-577.43 269.5,-577.43 263.5,-577.43 257.5,-571.43 257.5,-565.43 257.5,-565.43 257.5,-553.43 257.5,-553.43 257.5,-547.43 263.5,-541.43 269.5,-541.43 269.5,-541.43 360.5,-541.43 360.5,-541.43 366.5,-541.43 372.5,-547.43 372.5,-553.43 372.5,-553.43 372.5,-565.43 372.5,-565.43 372.5,-571.43 366.5,-577.43 360.5,-577.43"/>
+<text text-anchor="start" x="266.5" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">federation · saml SP</text>
+<text text-anchor="start" x="268" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">external IdP round trip</text>
+</g>
+<g id="signin-flowchart-node8" class="node">
+<title>lc</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M516,-577.43C516,-577.43 410,-577.43 410,-577.43 404,-577.43 398,-571.43 398,-565.43 398,-565.43 398,-553.43 398,-553.43 398,-547.43 404,-541.43 410,-541.43 410,-541.43 516,-541.43 516,-541.43 522,-541.43 528,-547.43 528,-553.43 528,-553.43 528,-565.43 528,-565.43 528,-571.43 522,-577.43 516,-577.43"/>
+<text text-anchor="start" x="452" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ldap</text>
+<text text-anchor="start" x="407" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">bind against AD connector</text>
+</g>
+<g id="signin-flowchart-node9" class="node">
+<title>kb</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M623,-577.43C623,-577.43 565,-577.43 565,-577.43 559,-577.43 553,-571.43 553,-565.43 553,-565.43 553,-553.43 553,-553.43 553,-547.43 559,-541.43 565,-541.43 565,-541.43 623,-541.43 623,-541.43 629,-541.43 635,-547.43 635,-553.43 635,-553.43 635,-565.43 635,-565.43 635,-571.43 629,-577.43 623,-577.43"/>
+<text text-anchor="start" x="572.5" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">kerberos</text>
+<text text-anchor="start" x="562" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">SPNEGO ticket</text>
+</g>
+<g id="signin-flowchart-node10" class="node">
+<title>fa</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="383,-514.43 241,-514.43 241,-478.43 389,-478.43 389,-508.43 383,-514.43"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="383,-514.43 383,-508.43 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="389,-508.43 383,-508.43 "/>
+<text text-anchor="start" x="275" y="-498.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Factor assertion</text>
+<text text-anchor="start" x="250" y="-489.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">signed, short&#45;lived, user + amr</text>
+</g>
+<g id="signin-flowchart-node11" class="node">
+<title>pend</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M371,-443.43C371,-443.43 259,-443.43 259,-443.43 253,-443.43 247,-437.43 247,-431.43 247,-431.43 247,-419.43 247,-419.43 247,-413.43 253,-407.43 259,-407.43 259,-407.43 371,-407.43 371,-407.43 377,-407.43 383,-413.43 383,-419.43 383,-419.43 383,-431.43 383,-431.43 383,-437.43 377,-443.43 371,-443.43"/>
+<text text-anchor="start" x="256" y="-427.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">session: pending sign&#45;in</text>
+<text text-anchor="start" x="256" y="-418.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">POST /api/session/establish</text>
+</g>
+<g id="signin-flowchart-node12" class="node">
+<title>mfa</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="315,-380.43 185,-339.43 315,-298.43 445,-339.43 315,-380.43"/>
+<text text-anchor="middle" x="315" y="-347.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Second factor needed?</text>
+<text text-anchor="middle" x="315" y="-336.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(app policy or enrolled</text>
+<text text-anchor="middle" x="315" y="-325.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">and required)</text>
+</g>
+<g id="signin-flowchart-node13" class="node">
+<title>sf</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M342,-263.43C342,-263.43 230,-263.43 230,-263.43 224,-263.43 218,-257.43 218,-251.43 218,-251.43 218,-239.43 218,-239.43 218,-233.43 224,-227.43 230,-227.43 230,-227.43 342,-227.43 342,-227.43 348,-227.43 354,-233.43 354,-239.43 354,-239.43 354,-251.43 354,-251.43 354,-257.43 348,-263.43 342,-263.43"/>
+<text text-anchor="start" x="248.5" y="-247.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">totp or passkey</text>
+<text text-anchor="start" x="227" y="-238.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">verify, amr += otp|hwk, mfa</text>
+</g>
+<g id="signin-flowchart-node14" class="node">
+<title>ses</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M478,-200.43C478,-200.43 310,-200.43 310,-200.43 304,-200.43 298,-194.43 298,-188.43 298,-188.43 298,-176.43 298,-176.43 298,-170.43 304,-164.43 310,-164.43 310,-164.43 478,-164.43 478,-164.43 484,-164.43 490,-170.43 490,-176.43 490,-176.43 490,-188.43 490,-188.43 490,-194.43 484,-200.43 478,-200.43"/>
+<text text-anchor="start" x="340" y="-184.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Session cookie issued</text>
+<text text-anchor="start" x="307" y="-175.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">nexid_session · idle 60 min · absolute 12 h</text>
+</g>
+<g id="signin-flowchart-node15" class="node">
+<title>pdp</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="495,-137.43 407,-107.43 495,-77.43 583,-107.43 495,-137.43"/>
+<text text-anchor="middle" x="495" y="-110.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Policy decision</text>
+<text text-anchor="middle" x="495" y="-99.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(appregistry)</text>
+</g>
+<g id="signin-flowchart-node16" class="node">
+<title>ok</title>
+<ellipse fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" cx="374" cy="-21.21" rx="133.79" ry="21.43"/>
+<text text-anchor="middle" x="374" y="-24.21" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Protocol response to the application</text>
+<text text-anchor="middle" x="374" y="-13.21" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(code · SAML Response · RSTR)</text>
+</g>
+<g id="signin-flowchart-node17" class="node">
+<title>den</title>
+<ellipse fill="#fdedec" stroke="#c9190b" stroke-width="1.1" cx="617" cy="-21.21" rx="84.36" ry="18"/>
+<text text-anchor="middle" x="617" y="-18.71" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Error page / protocol error</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 1.</span> Browser sign-in flowchart<span class="fig-meta"></span></figcaption></figure>
+<h2 id="choosing-a-protocol"><a class="anchor" href="#choosing-a-protocol" aria-hidden="true">#</a><span class="sectnum">2.</span> Choosing a protocol</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">flowchart TD
+    Q1{What connects?} --&gt;|browser app you build| Q2{Server-side?}
+    Q2 --&gt;|yes| OIDCW[OIDC, Web client&lt;br/&gt;code + PKCE + secret]
+    Q2 --&gt;|SPA| OIDCS[OIDC, Single-page&lt;br/&gt;code + PKCE]
+    Q2 --&gt;|mobile/desktop/TV/CLI| OIDCN[OIDC, Native&lt;br/&gt;PKCE, device flow]
+    Q1 --&gt;|service calling an API| M[OAuth 2.0 Machine&lt;br/&gt;client credentials]
+    Q1 --&gt;|SaaS product| Q3{Supports?}
+    Q3 --&gt;|SAML| SAML[SAML 2.0 SP]
+    Q3 --&gt;|OIDC| OIDCW
+    Q1 --&gt;|SharePoint / WIF / ADFS-era| WSF[WS-Federation]
+    Q1 --&gt;|legacy app with LDAP auth| LDAP[LDAP server]
+    Q1 --&gt;|VPN, Wi-Fi 802.1X, firewall| RAD[RADIUS]
+    Q1 --&gt;|HR / Entra / Okta pushing users| SCIM[SCIM 2.0 client]
+    Q1 --&gt;|users from AD| Q4{Direction}
+    Q4 --&gt;|Nexid reads AD| CON[LDAP connector + sync]
+    Q4 --&gt;|domain PCs sign in silently| KRB[Kerberos realm]
+    Q1 --&gt;|users from another IdP| FED[Social / OIDC / SAML federation]
+</pre></div></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Protocol</th>
+<th>Register at</th>
+<th>Identifier</th>
+<th>Secrets</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OIDC / OAuth</td>
+<td>Admin → Applications → Web / SPA / Native / Machine</td>
+<td><code>client_id</code> (<code>acme-xxxxxxxx</code>)</td>
+<td>client secret (confidential clients), shown once</td>
+</tr>
+<tr class="even">
+<td>SAML SP</td>
+<td>Applications → SAML 2.0 service provider</td>
+<td>SP entity id</td>
+<td>SP signing/encryption certificates; Nexid signs with the tenant key</td>
+</tr>
+<tr class="odd">
+<td>WS-Federation</td>
+<td>Applications → WS-Federation relying party</td>
+<td>realm (<code>wtrealm</code>)</td>
+<td>Nexid signs with the tenant key</td>
+</tr>
+<tr class="even">
+<td>LDAP</td>
+<td>Applications → LDAP application</td>
+<td>organisation <code>o=</code></td>
+<td>service-account password, shown once</td>
+</tr>
+<tr class="odd">
+<td>RADIUS</td>
+<td>Applications → RADIUS</td>
+<td>NAS source IP/CIDR</td>
+<td>shared secret (yours or generated)</td>
+</tr>
+<tr class="even">
+<td>SCIM</td>
+<td>Admin → SCIM provisioning</td>
+<td>client name</td>
+<td>bearer token <code>nxscim_…</code>, shown once</td>
+</tr>
+<tr class="odd">
+<td>Kerberos</td>
+<td>Admin → Windows sign-in</td>
+<td>realm</td>
+<td>keytab on the server</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="common-concepts"><a class="anchor" href="#common-concepts" aria-hidden="true">#</a><span class="sectnum">3.</span> Common concepts</h2>
+<figure class="figure" id="dgm-2"><div class="diagram"><pre class="mermaid">flowchart LR
+    REQ[Protocol request] --&gt; APP[App Registry application&lt;br/&gt;protocol, key, enabled]
+    APP --&gt; POL{Sign-in policy}
+    POL --&gt; LM[Allowed login methods&lt;br/&gt;password, passkey, social, LDAP,&lt;br/&gt;federation, Kerberos]
+    POL --&gt; MFA[MFA policy&lt;br/&gt;optional / required / groups]
+    POL --&gt; AS[Assignment&lt;br/&gt;everyone / assigned roles only]
+    POL --&gt; CL[Claims&lt;br/&gt;standard + mappings]
+    CL --&gt; OUT[ID token claims / SAML attributes /&lt;br/&gt;WS-Fed claims / LDAP attributes / RADIUS Filter-Id]
+</pre></div></figure>
+<p><strong>Standard claims</strong> come from the directory:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Value</th>
+<th>OIDC scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sub</code></td>
+<td>user id (GUID)</td>
+<td>openid</td>
+</tr>
+<tr class="even">
+<td><code>name</code>, <code>given_name</code>, <code>family_name</code>, <code>preferred_username</code>, <code>locale</code></td>
+<td>profile</td>
+<td>profile</td>
+</tr>
+<tr class="odd">
+<td><code>email</code>, <code>email_verified</code></td>
+<td>profile</td>
+<td>email</td>
+</tr>
+<tr class="even">
+<td><code>role</code></td>
+<td>application roles, direct or through groups</td>
+<td>roles</td>
+</tr>
+<tr class="odd">
+<td><code>groups</code></td>
+<td>group names</td>
+<td>groups</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code>, <code>tenant_id</code></td>
+<td>tenant slug / id</td>
+<td>tenant</td>
+</tr>
+<tr class="odd">
+<td><code>sid</code>, <code>amr</code>, <code>auth_time</code></td>
+<td>session</td>
+<td>always</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Custom claims</strong> are configured per application (Applications → Claims). The source can be a user attribute, a static value or the group list. Each claim also has a destination: ID token or access token.</p>
+<p><code>amr</code> values: <code>pwd</code>, <code>hwk</code>/<code>swk</code> (passkey), <code>otp</code>, <code>mfa</code>, <code>fed</code>, <code>enterprise</code>, <code>saml</code>, <code>ldap</code>, <code>kerberos</code>.</p>
+<p><strong>Assignment.</strong> When "Only assigned users" is on, a user needs at least one role on the application, held directly or through a group. Users without one are denied, and the LDAP server does not list them.</p>
+<h2 id="openid-connect"><a class="anchor" href="#openid-connect" aria-hidden="true">#</a><span class="sectnum">4.</span> OpenID Connect</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discovery</td>
+<td><code>https://id.example.com/.well-known/openid-configuration</code></td>
+</tr>
+<tr class="even">
+<td>Authorization</td>
+<td><code>/connect/authorize</code> (code flow only, PKCE S256 required for every client)</td>
+</tr>
+<tr class="odd">
+<td>Token</td>
+<td><code>/connect/token</code></td>
+</tr>
+<tr class="even">
+<td>UserInfo</td>
+<td><code>/connect/userinfo</code></td>
+</tr>
+<tr class="odd">
+<td>End session</td>
+<td><code>/connect/endsession</code></td>
+</tr>
+<tr class="even">
+<td>JWKS</td>
+<td><code>/.well-known/jwks</code></td>
+</tr>
+<tr class="odd">
+<td>Token lifetimes</td>
+<td>code 2 min, access/ID token 15 min, refresh token 14 days (sliding, rotated at each use, and only while the Nexid session is active), device code 10 min</td>
+</tr>
+<tr class="even">
+<td>Signing</td>
+<td>RS256, keys published in JWKS (shared by all replicas, rotated by certificate replacement)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure" id="dgm-3"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant App as Your app
+    participant B as Browser
+    participant N as Nexid
+    App-&gt;&gt;B: redirect /connect/authorize?response_type=code&amp;client_id&amp;redirect_uri&amp;scope&amp;state&amp;nonce&amp;code_challenge&amp;code_challenge_method=S256
+    B-&gt;&gt;N: sign-in, MFA if the app requires it
+    N--&gt;&gt;B: redirect_uri?code&amp;state
+    B-&gt;&gt;App: code
+    App-&gt;&gt;N: POST /connect/token grant_type=authorization_code, code, code_verifier, redirect_uri (+ client_secret)
+    N--&gt;&gt;App: id_token, access_token, refresh_token (if offline_access)
+    App-&gt;&gt;N: GET /connect/userinfo (Bearer access_token)
+</pre></div></figure>
+<p><strong>Request parameters supported:</strong></p>
+<ul>
+<li><code>prompt=login</code> forces re-authentication.</li>
+<li><code>prompt=none</code> returns <code>login_required</code> or <code>interaction_required</code> instead of showing UI.</li>
+<li><code>max_age</code> forces re-authentication when the last sign-in is older.</li>
+<li><code>acr_values=urn:nexid:mfa</code> (or the PAPE multi-factor URI) requests MFA.</li>
+</ul>
+<p><strong>ASP.NET Core (<code>Microsoft.AspNetCore.Authentication.OpenIdConnect</code>):</strong></p>
+<div class="listing"><div class="listing-bar"><span class="lang">csharp</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddAuthentication</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">DefaultScheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cookies"</span><span class="p">;</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">DefaultChallengeScheme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"nexid"</span><span class="p">;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddCookie</span><span class="p">(</span><span class="s">"cookies"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddOpenIdConnect</span><span class="p">(</span><span class="s">"nexid"</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">Authority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://id.example.com"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">ClientId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"acme-3f9k2p1q"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">ClientSecret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="n">Configuration</span><span class="p">[</span><span class="s">"Nexid:ClientSecret"</span><span class="p">];</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">ResponseType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"code"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">UsePkce</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">Scope</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"profile"</span><span class="p">);</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Scope</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"email"</span><span class="p">);</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Scope</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"roles"</span><span class="p">);</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">Scope</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"offline_access"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">GetClaimsFromUserInfoEndpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">MapInboundClaims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">TokenValidationParameters</span><span class="p">.</span><span class="n">NameClaimType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"name"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">TokenValidationParameters</span><span class="p">.</span><span class="n">RoleClaimType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"role"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">SaveTokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
+</code></pre></div>
+<p><strong>Single-page apps.</strong> A browser app is a <em>public</em> client: no secret, authorization code + PKCE, tokens kept in memory. <a href="../guides/applications/single-page-apps.html">Configuring single-page applications</a> covers the whole setup for Angular and React: registration, build-time and run-time configuration, and token expiry. The essentials:</p>
+<ul>
+<li><strong>No CORS on Nexid.</strong> Nexid's endpoints send no CORS headers, so a SPA on another origin cannot call <code>/connect/token</code>, <code>/connect/userinfo</code> or the discovery document directly. Serve the SPA behind a reverse proxy that forwards a path on its own origin to Nexid (for example <code>/nexid/</code> → <code>https://id.example.com/</code>), and point the library's back-channel endpoints there. The authorize and end-session endpoints are redirects and need no CORS. A backend-for-frontend (a confidential <em>Web</em> client that keeps the tokens server-side) avoids the question entirely.</li>
+<li><strong>Refresh tokens rotate.</strong> Every refresh returns a new refresh token and the old one stops working, so the SPA must run one renewal at a time (<code>automaticSilentRenew: false</code> with oidc-client-ts, renewals through one shared promise).</li>
+<li><strong>Refreshes end with the session.</strong> A refresh is refused (<code>invalid_grant</code>) once the user's Nexid session has ended: sign-out, revocation, the idle timeout (60 minutes by default; refreshing is not activity) or the absolute lifetime. The SPA should keep the page and ask the user to sign in again.</li>
+</ul>
+<p>Runnable examples: <a href="../../../examples/angular/README.md">Angular</a> and <a href="../../../examples/react/README.md">React</a>, which renew ahead of expiry, renew before API calls, retry once after a 401 and handle the end of the session. There is also a framework-free one, <a href="../../../examples/node/spa"><code>examples/node/spa</code></a>.</p>
+<p><strong>Angular with oidc-client-ts</strong> (from the Angular example), the client set up behind the proxy described above:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">typescript</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="ow">new</span><span class="w"> </span><span class="nx">UserManager</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">authority</span><span class="o">:</span><span class="w"> </span><span class="s1">'https://id.example.com'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">metadata</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">issuer</span><span class="o">:</span><span class="w"> </span><span class="s1">'https://id.example.com'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">authorization_endpoint</span><span class="o">:</span><span class="w"> </span><span class="s1">'https://id.example.com/connect/authorize'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">end_session_endpoint</span><span class="o">:</span><span class="w"> </span><span class="s1">'https://id.example.com/connect/endsession'</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">token_endpoint</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/nexid/connect/token`</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">userinfo_endpoint</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/nexid/connect/userinfo`</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">revocation_endpoint</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/nexid/connect/revoke`</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">client_id</span><span class="o">:</span><span class="w"> </span><span class="s1">'acme-7hq2m0zt'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">redirect_uri</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/callback`</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">post_logout_redirect_uri</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="si">}</span><span class="sb">/`</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">response_type</span><span class="o">:</span><span class="w"> </span><span class="s1">'code'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">scope</span><span class="o">:</span><span class="w"> </span><span class="s1">'openid profile email roles offline_access'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">userStore</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">WebStorageStateStore</span><span class="p">({</span><span class="w"> </span><span class="nx">store</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nx">InMemoryWebStorage</span><span class="p">()</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">  </span><span class="nx">automaticSilentRenew</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span><span class="w">       </span><span class="c1">// the app renews: one renewal at a time</span>
+<span class="w">  </span><span class="nx">accessTokenExpiringNotificationTimeInSeconds</span><span class="o">:</span><span class="w"> </span><span class="kt">60</span><span class="p">,</span>
+<span class="p">});</span>
+</code></pre></div>
+<p><strong>Node / Spring / Python:</strong> use any certified OIDC client with the issuer URL above and PKCE enabled — see the <a href="../../../examples/node/src/web-express/main.ts"><code>openid-client</code></a>, <a href="../../../examples/java/web-login">Spring Security <code>oauth2Login</code></a> and <a href="../../../examples/python/web_login.py">Authlib</a> examples. Spring Security needs <code>OAuth2AuthorizationRequestCustomizers.withPkce()</code> for confidential clients; <code>openid-client</code> and Authlib need PKCE switched on explicitly as well.</p>
+<p><strong>PHP:</strong> the <a href="../../../examples/php/web/index.php">PHP web example</a> implements the flow in about 250 lines of plain PHP: PKCE S256, <code>state</code> and <code>nonce</code> in the server-side session, the code exchanged with HTTP Basic client authentication, and the ID token validated with <a href="https://github.com/firebase/php-jwt">firebase/php-jwt</a>. php-jwt checks the signature and the time claims, so <code>iss</code>, <code>aud</code>, <code>azp</code> and <code>nonce</code> are checked in <a href="../../../examples/php/src/TokenValidator.php"><code>TokenValidator</code></a>. Framework users can do the same with a certified library such as <code>jumbojett/openid-connect-php</code>, <code>league/oauth2-client</code> with an OpenID Connect provider, or Symfony's and Laravel's OIDC packages, as long as PKCE is on.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">php</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="x">$verifier = base64url(random_bytes(32));</span>
+<span class="x">$_SESSION['pending'] = ['state' =&gt; base64url(random_bytes(24)), 'nonce' =&gt; base64url(random_bytes(24)), 'verifier' =&gt; $verifier];</span>
+<span class="x">header('Location: ' . $discovery['authorization_endpoint'] . '?' . http_build_query([</span>
+<span class="x">    'response_type' =&gt; 'code', 'client_id' =&gt; $clientId, 'redirect_uri' =&gt; 'https://app.example.com/callback',</span>
+<span class="x">    'scope' =&gt; 'openid profile email offline_access',</span>
+<span class="x">    'state' =&gt; $_SESSION['pending']['state'], 'nonce' =&gt; $_SESSION['pending']['nonce'],</span>
+<span class="x">    'code_challenge' =&gt; base64url(hash('sha256', $verifier, true)), 'code_challenge_method' =&gt; 'S256',</span>
+<span class="x">], '', '&amp;', PHP_QUERY_RFC3986));</span>
+</code></pre></div>
+<p>A server-side web app renews its tokens the same way an SPA does: renew when the access token has less than a minute left, renew once and retry after a 401, and treat <code>invalid_grant</code> as the end of the session. PHP's file session handler locks the session for each request, so one user's parallel requests never refresh with the same (rotating) refresh token at once. Keep that guarantee if you move sessions to Redis or a database.</p>
+<p><strong>Logout:</strong> redirect to <code>/connect/endsession?id_token_hint=…&amp;post_logout_redirect_uri=…</code>. The URI must be registered. This ends the Nexid session.</p>
+<p><strong>Reference app:</strong> every tenant has a reference SPA at <code>/reference</code> for checking settings and inspecting tokens.</p>
+<h2 id="oauth-20"><a class="anchor" href="#oauth-20" aria-hidden="true">#</a><span class="sectnum">5.</span> OAuth 2.0</h2>
+<h3 id="client-credentials-service-to-service"><a class="anchor" href="#client-credentials-service-to-service" aria-hidden="true">#</a><span class="sectnum">5.1.</span> Client credentials (service to service)</h3>
+<p>Register a <strong>Machine</strong> application. The scopes a machine client can request are the authorization scopes an administrator allows on it: <code>authz.check</code> (decisions), <code>authz.read</code>, <code>authz.admin</code> and <code>authz.entitlements</code>. Request no scope to get a token that only identifies the client — that is what a service calling <em>your</em> API needs. Nexid has no custom API scopes or resources yet; your API authorizes the caller by its <code>client_id</code> and, for anything finer, through <a href="#authorizing-requests-in-your-application">Nexid Authorization</a> with the subject <code>client:{client_id}</code>.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>curl<span class="w"> </span>-s<span class="w"> </span>https://id.example.com/connect/token<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-u<span class="w"> </span><span class="s2">"acme-svc4x8z1:</span><span class="nv">$CLIENT_SECRET</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="nv">grant_type</span><span class="o">=</span>client_credentials<span class="w">            </span><span class="c1"># add -d scope=authz.check to call the decision point</span>
+</code></pre></div>
+<p>The id and secret in <code>-u</code> must be form-encoded first (RFC 6749 §2.3.1); generated values need no encoding.</p>
+<p>Access tokens are signed JWTs (<code>typ: at+jwt</code>, RFC 9068), not encrypted, so APIs validate them offline. Claims:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Client credentials</th>
+<th>User tokens (code, refresh, device)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sub</code></td>
+<td>the client id</td>
+<td>the user id</td>
+</tr>
+<tr class="even">
+<td><code>client_id</code></td>
+<td>the client id</td>
+<td>the client the user signed in to</td>
+</tr>
+<tr class="odd">
+<td><code>tenant</code>, <code>tenant_id</code></td>
+<td>the client's tenant</td>
+<td>the user's tenant (with the <code>tenant</code> scope)</td>
+</tr>
+<tr class="even">
+<td><code>scope</code></td>
+<td>granted scopes</td>
+<td>granted scopes</td>
+</tr>
+<tr class="odd">
+<td><code>aud</code></td>
+<td><code>nexid-authz</code> only when an <code>authz.check</code>/<code>read</code>/<code>admin</code> scope was granted, otherwise <strong>none</strong></td>
+<td>same</td>
+</tr>
+<tr class="even">
+<td><code>role</code>, <code>groups</code>, <code>name</code>, <code>email</code> …</td>
+<td>—</td>
+<td>as released by the application's scopes and claim mappings</td>
+</tr>
+<tr class="odd">
+<td><code>authz_mode</code>, <code>authz_*</code></td>
+<td>entitlements, depending on the tenant's access profile and <code>authz.entitlements</code></td>
+<td>same</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Validating access tokens in an API (offline, JWKS).</strong> Because a token meant for your API carries no audience of its own, check the <strong>token type</strong> and the <strong>calling client</strong> instead of <code>aud</code>:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">csharp</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddAuthentication</span><span class="p">().</span><span class="n">AddJwtBearer</span><span class="p">(</span><span class="n">o</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">Authority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"https://id.example.com"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">MapInboundClaims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span><span class="w">                               </span><span class="c1">// keep sub, client_id, role, authz_* as issued</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">TokenValidationParameters</span><span class="p">.</span><span class="n">ValidTypes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"at+jwt"</span><span class="p">];</span><span class="w">      </span><span class="c1">// access tokens only — never accept an ID token</span>
+<span class="w">    </span><span class="n">o</span><span class="p">.</span><span class="n">TokenValidationParameters</span><span class="p">.</span><span class="n">ValidateAudience</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span><span class="w">     </span><span class="c1">// no API audience in Nexid tokens</span>
+<span class="p">});</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddAuthorizationBuilder</span><span class="p">().</span><span class="n">SetDefaultPolicy</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">AuthorizationPolicyBuilder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">RequireAuthenticatedUser</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">RequireAssertion</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">allowedClients</span><span class="p">.</span><span class="n">Contains</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">User</span><span class="p">.</span><span class="n">FindFirst</span><span class="p">(</span><span class="s">"client_id"</span><span class="p">)</span><span class="o">?.</span><span class="n">Value</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s">""</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Build</span><span class="p">());</span>
+</code></pre></div>
+<p>The same rule in other stacks: <a href="../../../examples/node/src/api-nestjs/token-verifier.service.ts">NestJS + jose</a>, <a href="../../../examples/java/resource-server/src/main/java/com/nexid/examples/api/SecurityConfig.java">Spring resource server</a> (Spring Security 7's default validators accept only <code>typ: JWT</code>), <a href="../../../examples/python/orders_api.py">FastAPI + PyJWT</a> (PyJWT does not check <code>typ</code>) and <a href="../../../examples/php/src/TokenValidator.php">plain PHP + firebase/php-jwt</a> (php-jwt checks neither <code>typ</code> nor <code>iss</code>):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">php</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="x">use Firebase\JWT\{JWK, JWT};</span>
+
+<span class="x">$header = json_decode(base64_decode(strtr(explode('.', $token)[0], '-_', '+/')), true);</span>
+<span class="x">if (!in_array(strtolower($header['typ'] ?? ''), ['at+jwt', 'application/at+jwt'], true)) {</span>
+<span class="x">    throw new UnexpectedValueException('typ must be at+jwt');               // refuses ID tokens</span>
+<span class="x">}</span>
+<span class="x">JWT::$leeway = 30;</span>
+<span class="x">$claims = (array) JWT::decode($token, JWK::parseKeySet($jwks, 'RS256'));  // signature, exp, nbf, iat</span>
+<span class="x">if ($claims['iss'] !== $issuer) {</span>
+<span class="x">    throw new UnexpectedValueException('wrong issuer');</span>
+<span class="x">}</span>
+<span class="x">if (!in_array($claims['client_id'] ?? $claims['azp'] ?? null, $allowedClients, true)) {</span>
+<span class="x">    throw new UnexpectedValueException('client not allowed');</span>
+<span class="x">}</span>
+</code></pre></div>
+<p>Use <strong>introspection</strong> (<code>POST /connect/introspect</code>, authenticated with a confidential client) when you need immediate revocation status.</p>
+<p><strong>Revocation:</strong> <code>POST /connect/revoke token=…</code>. Nexid also revokes all grants automatically when a user is suspended, deprovisioned or erased. A refresh is rejected when the user's session has ended or the application's policy is no longer met, for example when the user was unassigned or MFA became required.</p>
+<h3 id="device-authorization-rfc-8628"><a class="anchor" href="#device-authorization-rfc-8628" aria-hidden="true">#</a><span class="sectnum">5.2.</span> Device authorization (RFC 8628)</h3>
+<p>Enable <strong>Allow device flow</strong> on a Native client. Poll the token endpoint at the returned <code>interval</code>; on <code>slow_down</code> add 5 seconds (RFC 8628 §3.5); stop on <code>access_denied</code> or <code>expired_token</code>.</p>
+<figure class="figure" id="dgm-4"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant D as Device / CLI
+    participant N as Nexid
+    participant U as User&#x27;s phone
+    D-&gt;&gt;N: POST /connect/device client_id, scope
+    N--&gt;&gt;D: device_code, user_code, verification_uri, interval
+    D-&gt;&gt;D: show &quot;Go to https://id.example.com/device and enter WDJB-MJHT&quot;
+    U-&gt;&gt;N: /device → enter code → sign in → Allow
+    loop every interval
+        D-&gt;&gt;N: POST /connect/token grant_type=urn:ietf:params:oauth:grant-type:device_code
+        N--&gt;&gt;D: authorization_pending … then tokens
+    end
+</pre></div></figure>
+<h2 id="saml-20--nexid-as-identity-provider"><a class="anchor" href="#saml-20--nexid-as-identity-provider" aria-hidden="true">#</a><span class="sectnum">6.</span> SAML 2.0 — Nexid as identity provider</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IdP metadata / entity id</td>
+<td><code>https://id.example.com/saml/acme/metadata</code></td>
+</tr>
+<tr class="even">
+<td>SSO (HTTP-Redirect, HTTP-POST)</td>
+<td><code>https://id.example.com/saml/acme/sso</code></td>
+</tr>
+<tr class="odd">
+<td>IdP-initiated launch</td>
+<td><code>https://id.example.com/saml/acme/sso/init/{applicationId}</code></td>
+</tr>
+<tr class="even">
+<td>SLO (Redirect, POST)</td>
+<td><code>https://id.example.com/saml/acme/slo</code></td>
+</tr>
+<tr class="odd">
+<td>Signing</td>
+<td>RSA-SHA256, exclusive C14N; certificate per tenant (Admin → SAML federation)</td>
+</tr>
+<tr class="even">
+<td>Encryption</td>
+<td>AES-256-CBC + RSA-OAEP with the SP encryption certificate</td>
+</tr>
+<tr class="odd">
+<td>Response binding</td>
+<td>HTTP-POST only</td>
+</tr>
+</tbody>
+</table></div>
+<div class="block-title">Set-up</div>
+<ol type="1">
+<li>In Nexid, open Applications → Register → <strong>SAML 2.0 service provider</strong>.</li>
+<li>On the Protocol tab, <strong>import the SP metadata</strong> (URL or XML), or enter the values by hand:
+<ul>
+<li>entity id</li>
+<li>ACS URLs</li>
+<li>SLO URL</li>
+<li>SP certificates</li>
+</ul></li>
+<li>Choose the NameID format:
+<ul>
+<li><strong>E-mail address</strong> (default)</li>
+<li><strong>Persistent</strong> (opaque user id)</li>
+<li><strong>Transient</strong></li>
+<li><strong>Unspecified</strong>, with a chosen claim</li>
+</ul></li>
+<li>Choose the attribute names:
+<ul>
+<li><strong>Claim names</strong>: <code>email</code>, <code>given_name</code>, …</li>
+<li><strong>OID URIs</strong>: <code>urn:oid:0.9.2342.19200300.100.1.3</code>, … (SAML2int, eduPerson)</li>
+<li><strong>WS-* URIs</strong>: <code>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress</code>, … (ADFS-style)</li>
+</ul></li>
+<li>At the SP, enter Nexid's metadata URL, or the SSO URL and signing certificate shown on the same page.</li>
+</ol>
+<p>Working service providers that do exactly this: <a href="../../../examples/dotnet/Nexid.Examples.SamlSp">Sustainsys.Saml2</a> (.NET), <a href="../../../examples/node/src/saml-sp">node-saml</a>, <a href="../../../examples/java/saml-sp">Spring Security SAML</a>, <a href="../../../examples/python/saml_sp.py">python3-saml</a> and <a href="../../../examples/php/saml/index.php">php-saml</a>. Each reads the IdP's entity id, certificates and SSO URL from the metadata URL, requires a signed Response and Assertion, and checks <code>InResponseTo</code> against the request it sent.</p>
+<p><strong>Attribute mapping:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Basic</th>
+<th>OID</th>
+<th>WS-*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sub</td>
+<td><code>sub</code></td>
+<td><code>urn:oid:0.9.2342.19200300.100.1.1</code> (uid)</td>
+<td><code>…/claims/nameidentifier</code></td>
+</tr>
+<tr class="even">
+<td>email</td>
+<td><code>email</code></td>
+<td><code>urn:oid:0.9.2342.19200300.100.1.3</code> (mail)</td>
+<td><code>…/claims/emailaddress</code></td>
+</tr>
+<tr class="odd">
+<td>name</td>
+<td><code>name</code></td>
+<td><code>urn:oid:2.16.840.1.113730.3.1.241</code> (displayName)</td>
+<td><code>…/claims/name</code></td>
+</tr>
+<tr class="even">
+<td>given_name</td>
+<td><code>given_name</code></td>
+<td><code>urn:oid:2.5.4.42</code></td>
+<td><code>…/claims/givenname</code></td>
+</tr>
+<tr class="odd">
+<td>family_name</td>
+<td><code>family_name</code></td>
+<td><code>urn:oid:2.5.4.4</code></td>
+<td><code>…/claims/surname</code></td>
+</tr>
+<tr class="even">
+<td>preferred_username</td>
+<td><code>preferred_username</code></td>
+<td>eduPersonPrincipalName</td>
+<td><code>…/claims/upn</code></td>
+</tr>
+<tr class="odd">
+<td>role</td>
+<td><code>role</code></td>
+<td>eduPersonEntitlement</td>
+<td><code>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</code></td>
+</tr>
+<tr class="even">
+<td>groups</td>
+<td><code>groups</code></td>
+<td>isMemberOf</td>
+<td><code>http://schemas.xmlsoap.org/claims/Group</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AuthnContextClassRef</strong> shows how the user signed in:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Sign-in</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MFA</td>
+<td><code>MobileTwoFactorContract</code> (or an MFA class the SP requested)</td>
+</tr>
+<tr class="even">
+<td>Kerberos</td>
+<td><code>Kerberos</code></td>
+</tr>
+<tr class="odd">
+<td>Passkey</td>
+<td><code>X509</code></td>
+</tr>
+<tr class="even">
+<td>Password</td>
+<td><code>PasswordProtectedTransport</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>To require MFA, an SP can request one of these classes in <code>RequestedAuthnContext</code>:</p>
+<ul>
+<li><code>MobileTwoFactorContract</code></li>
+<li><code>http://schemas.microsoft.com/claims/multipleauthn</code></li>
+<li><code>https://refeds.org/profile/mfa</code></li>
+<li><code>urn:nexid:mfa</code></li>
+</ul>
+<p><strong>Behaviour:</strong></p>
+<ul>
+<li><strong>ACS selection:</strong> the <code>AssertionConsumerServiceURL</code> in a request is only used to select a registered URL. An unregistered URL is rejected.</li>
+<li><strong>ForceAuthn and IsPassive:</strong> <code>ForceAuthn</code> forces a fresh login. <code>IsPassive</code> returns <code>NoPassive</code> when user interaction would be needed.</li>
+<li><strong>Signed requests:</strong> when "Require signed AuthnRequests" is on, unsigned requests are refused. Logout messages must always be signed if the SP has a certificate.</li>
+<li><strong>Single Logout:</strong> a LogoutRequest from one SP ends the Nexid session. Nexid then sends LogoutRequests through the browser to every other SP that has an SLO URL, and finally answers the originator with <code>Success</code> or <code>PartialLogout</code>. Signing out of the Nexid portal uses the same chain.</li>
+</ul>
+<p><strong>Typical SaaS values:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>SaaS</th>
+<th>Entity ID (SP)</th>
+<th>NameID</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Salesforce</td>
+<td><code>https://&lt;domain&gt;.my.salesforce.com</code></td>
+<td>E-mail</td>
+<td>Upload Nexid metadata in Single Sign-On Settings</td>
+</tr>
+<tr class="even">
+<td>AWS IAM Identity Center</td>
+<td>from its metadata</td>
+<td>E-mail</td>
+<td>Import metadata both ways</td>
+</tr>
+<tr class="odd">
+<td>Atlassian Cloud</td>
+<td>from its metadata</td>
+<td>E-mail</td>
+<td>Attribute profile Basic</td>
+</tr>
+<tr class="even">
+<td>ServiceNow</td>
+<td><code>https://&lt;instance&gt;.service-now.com</code></td>
+<td>E-mail</td>
+<td>Import metadata</td>
+</tr>
+<tr class="odd">
+<td>Google Workspace</td>
+<td><code>google.com</code></td>
+<td>E-mail</td>
+<td>Upload the signing certificate, ACS <code>https://www.google.com/a/&lt;domain&gt;/acs</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ws-federation"><a class="anchor" href="#ws-federation" aria-hidden="true">#</a><span class="sectnum">7.</span> WS-Federation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Passive endpoint / issuer</td>
+<td><code>https://id.example.com/wsfed/acme</code></td>
+</tr>
+<tr class="even">
+<td>Federation metadata</td>
+<td><code>https://id.example.com/wsfed/acme/FederationMetadata/2007-06/FederationMetadata.xml</code></td>
+</tr>
+<tr class="odd">
+<td>Token types</td>
+<td>SAML 1.1 (default) or SAML 2.0, RSA-SHA256</td>
+</tr>
+<tr class="even">
+<td>Actions</td>
+<td><code>wsignin1.0</code> (<code>wtrealm</code>, <code>wreply</code>, <code>wctx</code>, <code>wfresh</code>, <code>wauth</code>), <code>wsignout1.0</code>, <code>wsignoutcleanup1.0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Register a <strong>WS-Federation relying party</strong> and enter:</p>
+<ul>
+<li>the realm, for example <code>urn:sharepoint:portal</code></li>
+<li>the reply URLs, for example <code>https://portal.example.com/_trust/</code></li>
+<li>the NameIdentifier claim</li>
+</ul>
+<p>Claims are emitted with WS-* URIs. <code>wauth=http://schemas.microsoft.com/claims/multipleauthn</code> requests MFA. Sign-out notifies every relying party used in the session with <code>wsignoutcleanup1.0</code>.</p>
+<p><strong>SharePoint trusted identity token issuer:</strong></p>
+<div class="listing"><div class="listing-bar"><span class="lang">powershell</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">$cert</span> <span class="p">=</span> <span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Security</span><span class="p">.</span><span class="n">Cryptography</span><span class="p">.</span><span class="n">X509Certificates</span><span class="p">.</span><span class="n">X509Certificate2</span><span class="p">(</span><span class="s2">"nexid-acme.cer"</span><span class="p">)</span>
+<span class="nb">New-SPTrustedRootAuthority</span> <span class="n">-Name</span> <span class="s2">"Nexid"</span> <span class="n">-Certificate</span> <span class="nv">$cert</span>
+<span class="nv">$email</span> <span class="p">=</span> <span class="nb">New-SPClaimTypeMapping</span> <span class="s2">"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"</span> <span class="n">-IncomingClaimTypeDisplayName</span> <span class="s2">"Email"</span> <span class="n">-SameAsIncoming</span>
+<span class="nv">$role</span>  <span class="p">=</span> <span class="nb">New-SPClaimTypeMapping</span> <span class="s2">"http://schemas.microsoft.com/ws/2008/06/identity/claims/role"</span> <span class="n">-IncomingClaimTypeDisplayName</span> <span class="s2">"Role"</span> <span class="n">-SameAsIncoming</span>
+<span class="nb">New-SPTrustedIdentityTokenIssuer</span> <span class="n">-Name</span> <span class="s2">"Nexid"</span> <span class="n">-Description</span> <span class="s2">"Nexid"</span> <span class="n">-Realm</span> <span class="s2">"urn:sharepoint:portal"</span> <span class="p">`</span>
+  <span class="n">-ImportTrustCertificate</span> <span class="nv">$cert</span> <span class="n">-ClaimsMappings</span> <span class="nv">$email</span><span class="p">,</span><span class="nv">$role</span> <span class="n">-SignInUrl</span> <span class="s2">"https://id.example.com/wsfed/acme"</span> <span class="p">`</span>
+  <span class="n">-IdentifierClaim</span> <span class="nv">$email</span><span class="p">.</span><span class="n">InputClaimType</span>
+</code></pre></div>
+<p><strong>OWIN / ASP.NET Core:</strong> <code>services.AddAuthentication().AddWsFederation(o =&gt; { o.MetadataAddress = ".../FederationMetadata.xml"; o.Wtrealm = "urn:myapp"; })</code>.</p>
+<h2 id="ldap-server"><a class="anchor" href="#ldap-server" aria-hidden="true">#</a><span class="sectnum">8.</span> LDAP server</h2>
+<p>A read-only LDAPv3 directory. Each LDAP application sees <strong>only its own subtree</strong>, containing its assigned users and its released attributes.</p>
+<figure class="figure" id="dgm-5"><div class="diagram"><pre class="mermaid">flowchart TB
+    R[&quot;dc=nexid&quot;] --&gt; T[&quot;dc=acme&quot;]
+    T --&gt; A1[&quot;o=vpn&quot;]
+    T --&gt; A2[&quot;o=wiki&quot;]
+    A1 --&gt; SA[&quot;cn=svc-vpn&lt;br/&gt;(service account)&quot;]
+    A1 --&gt; U[&quot;ou=users&quot;]
+    A1 --&gt; G[&quot;ou=groups&quot;]
+    U --&gt; U1[&quot;uid=alice&lt;br/&gt;inetOrgPerson&quot;]
+    U --&gt; U2[&quot;uid=bob&quot;]
+    G --&gt; G1[&quot;cn=vpn-admins&lt;br/&gt;groupOfNames&lt;br/&gt;member: uid=alice,…&quot;]
+</pre></div></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host / ports</td>
+<td><code>ldap.example.com</code>, LDAPS <strong>636</strong>, LDAP <strong>389</strong> with StartTLS (TLS required before bind). Local stacks: <code>localhost:3389</code> under Aspire, <code>localhost:389</code> under Docker Compose, plain binds allowed (<code>RequireSecureBind=false</code>)</td>
+</tr>
+<tr class="even">
+<td>Base DN</td>
+<td><code>o=vpn,dc=acme,dc=nexid</code></td>
+</tr>
+<tr class="odd">
+<td>Bind DN (service)</td>
+<td><code>cn=svc-vpn,o=vpn,dc=acme,dc=nexid</code> + generated password</td>
+</tr>
+<tr class="even">
+<td>User DN</td>
+<td><code>uid={username},ou=users,o=vpn,dc=acme,dc=nexid</code></td>
+</tr>
+<tr class="odd">
+<td>User filter</td>
+<td><code>(&amp;(objectClass=inetOrgPerson)(uid={username}))</code></td>
+</tr>
+<tr class="even">
+<td>Group filter</td>
+<td><code>(&amp;(objectClass=groupOfNames)(member={dn}))</code> or read <code>memberOf</code> from the user</td>
+</tr>
+<tr class="odd">
+<td>Attributes</td>
+<td><code>uid cn sn givenName mail displayName title departmentNumber telephoneNumber preferredLanguage employeeNumber memberOf nexidRole entryUUID</code> (release per app)</td>
+</tr>
+<tr class="even">
+<td>Operations</td>
+<td>bind (simple), search (all filter types, paged results control 1.2.840.113556.1.4.319), compare, Who-am-I, StartTLS. Add/modify/delete → <code>unwillingToPerform</code></td>
+</tr>
+<tr class="odd">
+<td>MFA</td>
+<td>if the application requires MFA, users type password <strong>followed by</strong> their 6-digit code</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>ldapsearch<span class="w"> </span>-H<span class="w"> </span>ldaps://ldap.example.com<span class="w"> </span>-D<span class="w"> </span><span class="s2">"cn=svc-vpn,o=vpn,dc=acme,dc=nexid"</span><span class="w"> </span>-W<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-b<span class="w"> </span><span class="s2">"ou=users,o=vpn,dc=acme,dc=nexid"</span><span class="w"> </span><span class="s2">"(uid=alice)"</span><span class="w"> </span>mail<span class="w"> </span>memberOf
+</code></pre></div>
+<p>Typical settings for apps such as Jenkins, GitLab, Grafana, Nextcloud and pfSense:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>User search base</td>
+<td><code>ou=users,o=&lt;app&gt;,dc=&lt;tenant&gt;,dc=nexid</code></td>
+</tr>
+<tr class="even">
+<td>Login attribute</td>
+<td><code>uid</code></td>
+</tr>
+<tr class="odd">
+<td>Group search base</td>
+<td><code>ou=groups,…</code></td>
+</tr>
+<tr class="even">
+<td>Group membership attribute</td>
+<td><code>member</code></td>
+</tr>
+<tr class="odd">
+<td>User display name</td>
+<td><code>cn</code></td>
+</tr>
+<tr class="even">
+<td>E-mail</td>
+<td><code>mail</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="radius"><a class="anchor" href="#radius" aria-hidden="true">#</a><span class="sectnum">9.</span> RADIUS</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Server</td>
+<td><code>radius.example.com:1812/udp</code> (authentication only; no accounting on 1813)</td>
+</tr>
+<tr class="even">
+<td>Methods</td>
+<td>PAP. CHAP, MS-CHAPv2 and EAP are refused because Nexid never stores clear-text passwords</td>
+</tr>
+<tr class="odd">
+<td>NAS identification</td>
+<td>source IP or CIDR (most specific wins), one NAS entry per address across all tenants</td>
+</tr>
+<tr class="even">
+<td>Message-Authenticator</td>
+<td>required by default (BlastRADIUS, CVE-2024-3596); responses carry it as the first attribute</td>
+</tr>
+<tr class="odd">
+<td>MFA</td>
+<td><strong>Access-Challenge</strong>: password first, then a prompt for the 6-digit code. <strong>Appended code</strong>: <code>password123456</code> in one request</td>
+</tr>
+<tr class="even">
+<td>Reply attributes</td>
+<td><code>Filter-Id</code> = each application role (map to VPN group policy or VLAN), <code>Class</code> = <code>nexid:&lt;user id&gt;</code>, <code>Reply-Message</code> on challenge or failure</td>
+</tr>
+<tr class="odd">
+<td>Health</td>
+<td>Status-Server (RFC 5997) answered with Access-Accept</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure" id="dgm-6"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant User
+    participant VPN as VPN concentrator
+    participant R as Nexid RADIUS
+    User-&gt;&gt;VPN: username + password
+    VPN-&gt;&gt;R: Access-Request (PAP, Message-Authenticator)
+    R--&gt;&gt;VPN: Access-Challenge &quot;Enter the 6-digit code&quot;
+    VPN-&gt;&gt;User: prompt
+    User-&gt;&gt;VPN: 123456
+    VPN-&gt;&gt;R: Access-Request (State, code)
+    R--&gt;&gt;VPN: Access-Accept (Filter-Id: vpn-admins)
+</pre></div></figure>
+<p><strong>FortiGate:</strong></p>
+<div class="listing"><div class="listing-bar"><span class="lang">text</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>config user radius
+    edit "nexid"
+        set server "radius.example.com"
+        set secret &lt;shared secret&gt;
+        set auth-type pap
+        set require-message-authenticator enable
+    next
+end
+</code></pre></div>
+<p><strong>Cisco ASA / FTD:</strong> create an AAA server group with protocol RADIUS, the host and the shared secret. Enable <em>Message-Authenticator</em>. Map <code>Filter-Id</code>/<code>Class</code> to group policies with dynamic access policies.</p>
+<p><strong>Test:</strong> <code>echo "User-Name=alice,User-Password=secret,Message-Authenticator=0x00" | radclient -x radius.example.com:1812 auth &lt;secret&gt;</code>, or the RADIUS client examples (.NET, Node, Java, Python, PHP), which implement PAP, Message-Authenticator and Access-Challenge in about 150 lines each.</p>
+<h2 id="scim-20-provisioning"><a class="anchor" href="#scim-20-provisioning" aria-hidden="true">#</a><span class="sectnum">10.</span> SCIM 2.0 provisioning</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base URL</td>
+<td><code>https://id.example.com/scim/v2/acme</code></td>
+</tr>
+<tr class="even">
+<td>Authentication</td>
+<td><code>Authorization: Bearer nxscim_…</code> (Admin → SCIM provisioning; the token works only on its tenant's URL)</td>
+</tr>
+<tr class="odd">
+<td>Resources</td>
+<td><code>Users</code>, <code>Groups</code>, <code>ServiceProviderConfig</code>, <code>ResourceTypes</code>, <code>Schemas</code></td>
+</tr>
+<tr class="even">
+<td>Operations</td>
+<td>GET (filter, <code>startIndex</code>, <code>count</code> ≤ 500), POST, PUT, PATCH, DELETE</td>
+</tr>
+<tr class="odd">
+<td>Filters</td>
+<td><code>eq ne co sw ew pr</code> joined with <code>and</code>, on <code>userName</code>, <code>externalId</code>, <code>emails[.value]</code>, <code>displayName</code>, <code>name.givenName</code>, <code>name.familyName</code>, <code>active</code>, <code>id</code>; groups: <code>displayName</code>, <code>externalId</code>, <code>id</code></td>
+</tr>
+<tr class="even">
+<td>Content type</td>
+<td><code>application/scim+json</code>, errors in SCIM error format</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Entra ID set-up:</strong></p>
+<ol type="1">
+<li><p>In the enterprise application, set Provisioning to Automatic.</p></li>
+<li><p>Set the Tenant URL to the base URL and the Secret Token to the bearer token.</p></li>
+<li><p>Run <strong>Test connection</strong>.</p></li>
+<li><p>Keep the default attribute mappings:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Entra attribute</th>
+<th>SCIM attribute</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userPrincipalName</code></td>
+<td><code>userName</code></td>
+</tr>
+<tr class="even">
+<td><code>mail</code></td>
+<td><code>emails[type eq "work"].value</code></td>
+</tr>
+<tr class="odd">
+<td><code>objectId</code></td>
+<td><code>externalId</code></td>
+</tr>
+<tr class="even">
+<td><code>accountEnabled</code></td>
+<td><code>active</code></td>
+</tr>
+<tr class="odd">
+<td><code>department</code></td>
+<td>the enterprise extension's <code>department</code></td>
+</tr>
+</tbody>
+</table></div></li>
+</ol>
+<p><strong>Okta:</strong></p>
+<ol type="1">
+<li>Set the SCIM connector base URL and choose HTTP Header authentication.</li>
+<li>Set the unique identifier field to <code>userName</code>.</li>
+<li>Enable Push New Users, Push Profile Updates, Push Groups and Deactivate Users.</li>
+</ol>
+<p><strong>Lifecycle semantics:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>SCIM call</th>
+<th>Nexid effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST /Users</code></td>
+<td>Creates the user (source <code>Scim</code>, e-mail trusted). A deprovisioned user with the same userName is <strong>rehired</strong>.</td>
+</tr>
+<tr class="even">
+<td><code>PATCH active=false</code></td>
+<td>Suspends the user. Sessions and OAuth grants are revoked.</td>
+</tr>
+<tr class="odd">
+<td><code>PATCH active=true</code></td>
+<td>Reactivates the user.</td>
+</tr>
+<tr class="even">
+<td><code>PUT</code> / <code>PATCH</code> attributes</td>
+<td>Profile update. A department or title change is recorded as a mover.</td>
+</tr>
+<tr class="odd">
+<td><code>DELETE /Users/{id}</code></td>
+<td>Deprovisions the user: sign-in disabled, entitlements removed, and the user is no longer visible to SCIM or LDAP. Tenant administrators cannot be deleted.</td>
+</tr>
+<tr class="even">
+<td><code>POST/PUT/PATCH /Groups</code></td>
+<td>Manages groups and membership. Groups synchronised from LDAP stay read-only.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>curl<span class="w"> </span>-s<span class="w"> </span>https://id.example.com/scim/v2/acme/Users<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/scim+json"</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">  "schemas":["urn:ietf:params:scim:schemas:core:2.0:User","urn:ietf:params:scim:schemas:extension:enterprise:2.0:User"],</span>
+<span class="s1">  "userName":"alice@example.com","externalId":"E1001","active":true,</span>
+<span class="s1">  "name":{"givenName":"Alice","familyName":"Smith"},</span>
+<span class="s1">  "emails":[{"value":"alice@example.com","type":"work","primary":true}],</span>
+<span class="s1">  "urn:ietf:params:scim:schemas:extension:enterprise:2.0:User":{"department":"IT"}}'</span>
+</code></pre></div>
+<h2 id="audit-streaming-to-siem"><a class="anchor" href="#audit-streaming-to-siem" aria-hidden="true">#</a><span class="sectnum">11.</span> Audit streaming to SIEM</h2>
+<p>Admin → SIEM webhooks:</p>
+<ol type="1">
+<li>Add an HTTPS endpoint.</li>
+<li>Choose the format: JSON or CEF.</li>
+<li>Optionally, choose event prefixes, for example <code>user.login</code>, <code>saml.</code>, <code>admin.</code>.</li>
+</ol>
+<figure class="figure" id="dgm-7"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant S as any service
+    participant A as audit
+    participant H as Your SIEM endpoint
+    S-&gt;&gt;A: AuditRecorded (outbox)
+    A-&gt;&gt;A: append to hash chain, create deliveries
+    A-&gt;&gt;H: POST (X-Nexid-Signature: t=unix,v1=HMAC-SHA256, X-Nexid-Event, X-Nexid-Delivery)
+    H--&gt;&gt;A: 2xx (else exponential retry)
+</pre></div></figure>
+<p>Verify the signature before you trust the body:</p>
+<p>The signature is <code>HMAC-SHA256(secret, "{t}.{body}")</code>. Reject messages whose timestamp <code>t</code> is more than 5 minutes old.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">python</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="kn">import</span><span class="w"> </span><span class="nn">hmac</span><span class="o">,</span><span class="w"> </span><span class="nn">hashlib</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<span class="n">parts</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"="</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="p">[</span><span class="s2">"X-Nexid-Signature"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span>
+<span class="n">signed</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">parts</span><span class="p">[</span><span class="s2">"t"</span><span class="p">]</span><span class="si">}</span><span class="s1">.'</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">body</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="n">hmac</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="n">secret</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">signed</span><span class="p">,</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="s2">"t"</span><span class="p">]))</span> <span class="o">&lt;</span> <span class="mi">300</span> <span class="ow">and</span> <span class="n">hmac</span><span class="o">.</span><span class="n">compare_digest</span><span class="p">(</span><span class="n">expected</span><span class="p">,</span> <span class="n">parts</span><span class="p">[</span><span class="s2">"v1"</span><span class="p">])</span>
+</code></pre></div>
+<p>Some useful event types:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Event types</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sign-in</td>
+<td><code>user.login.succeeded</code>, <code>user.login.failed</code>, <code>user.login.federated</code>, <code>user.login.kerberos</code>, <code>ldap.bind.failed</code></td>
+</tr>
+<tr class="even">
+<td>Protocols</td>
+<td><code>oidc.authorize.denied</code>, <code>saml.sso.succeeded</code>, <code>saml.sso.denied</code>, <code>wsfed.signin.succeeded</code>, <code>oauth.token.client_credentials</code></td>
+</tr>
+<tr class="odd">
+<td>Provisioning</td>
+<td><code>scim.user.created</code>, <code>scim.user.deleted</code></td>
+</tr>
+<tr class="even">
+<td>Administration</td>
+<td><code>admin.app.*</code>, <code>admin.saml.signing_key_rotated</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authorizing-requests-in-your-application"><a class="anchor" href="#authorizing-requests-in-your-application" aria-hidden="true">#</a><span class="sectnum">12.</span> Authorizing requests in your application</h2>
+<p>Authentication tells your application <em>who</em> the caller is. For <em>what they may do</em>, use the authorization services through the gateway. Two clients are involved:</p>
+<ul>
+<li><strong>Your API's own Machine client</strong>, allowed <code>authz.check</code>, gets a client-credentials token for the decision point (and the entitlements API).</li>
+<li><strong>The user-facing client</strong> requests <code>authz.entitlements</code> (the administrator must allow it on that client) when the organisation delivers entitlements in tokens; the <code>authz_*</code> claims then arrive in the user's access token.</li>
+</ul>
+<p>The <a href="authorization.html">Authorization Guide</a> has the full API; the AuthZEN examples in every stack are listed in <a href="../../../examples/README.md"><code>examples/</code></a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Use</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Show a menu, gate a feature, check a role or a permission</td>
+<td><strong>entitlements</strong>: <code>authz_*</code> claims, the Redis entry, or <code>GET /v1/decision/entitlements/{subject}</code> — whatever the organisation's access profile delivers</td>
+<td>none (claims) to one call</td>
+</tr>
+<tr class="even">
+<td>May this user read <em>this</em> document, approve <em>this</em> invoice?</td>
+<td><strong>decision</strong>: <code>POST /access/v1/evaluation</code> (OpenID AuthZEN 1.0)</td>
+<td>one call (optionally cached)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">json</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST</span><span class="w"> </span><span class="err">/access/v</span><span class="mi">1</span><span class="err">/evalua</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span>
+<span class="err">Au</span><span class="kc">t</span><span class="err">horiza</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="p">:</span><span class="w"> </span><span class="err">Bearer</span><span class="w"> </span><span class="p">{</span><span class="err">clie</span><span class="kc">nt</span><span class="mi">-</span><span class="err">crede</span><span class="kc">nt</span><span class="err">ials</span><span class="w"> </span><span class="kc">t</span><span class="err">oke</span><span class="kc">n</span><span class="w"> </span><span class="err">wi</span><span class="kc">t</span><span class="err">h</span><span class="w"> </span><span class="err">au</span><span class="kc">t</span><span class="err">hz.check</span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"subject"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user"</span><span class="p">,</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"{sub}"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"action"</span><span class="p">:</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"read"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"resource"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"document"</span><span class="p">,</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"q3"</span><span class="p">,</span><span class="w"> </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/org/acme/sales"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"context"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.1.2.3"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="err">→</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"decision"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"context"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"obligations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"watermark"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>With .NET, <code>Nexid.Authz.Client</code> does both:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">csharp</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddNexidAuthz</span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="n">Configuration</span><span class="p">);</span>
+<span class="n">app</span><span class="p">.</span><span class="n">MapGet</span><span class="p">(</span><span class="s">"/reports"</span><span class="p">,</span><span class="w"> </span><span class="err">…</span><span class="p">).</span><span class="n">RequirePermission</span><span class="p">(</span><span class="s">"report:read"</span><span class="p">);</span><span class="w">            </span><span class="c1">// entitlements, wherever delivered</span>
+<span class="n">app</span><span class="p">.</span><span class="n">MapGet</span><span class="p">(</span><span class="s">"/documents/{id}"</span><span class="p">,</span><span class="w"> </span><span class="err">…</span><span class="p">).</span><span class="n">RequireAccess</span><span class="p">(</span><span class="s">"read"</span><span class="p">,</span><span class="w"> </span><span class="s">"document"</span><span class="p">);</span><span class="w">     </span><span class="c1">// decision point, resource id from the route</span>
+</code></pre></div>
+<p>Rules that keep you safe:</p>
+<ul>
+<li><strong>Fail closed.</strong> Treat errors, timeouts and missing claims as <em>deny</em> (the SDK does).</li>
+<li><strong>Entitlements are point-in-time.</strong> Claims last as long as the token; decisions about a specific resource, and anything that must see a revocation immediately, go to <code>/access/v1/evaluation</code>.</li>
+<li><strong>Honour obligations</strong> returned with a permit (watermark, notify, mask …) or refuse the request.</li>
+<li><strong>Subjects</strong> are <code>user:{sub}</code> for user tokens and <code>client:{client_id}</code> for client-credentials tokens.</li>
+</ul>
+<h2 id="limits-errors-and-troubleshooting"><a class="anchor" href="#limits-errors-and-troubleshooting" aria-hidden="true">#</a><span class="sectnum">13.</span> Limits, errors and troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API rate limit</td>
+<td>600 requests/min per client</td>
+</tr>
+<tr class="even">
+<td>Sign-in endpoints (<code>/api/auth/*</code>, <code>/saml/*</code>, <code>/wsfed/*</code>)</td>
+<td>30/min per client IP</td>
+</tr>
+<tr class="odd">
+<td>Token endpoints</td>
+<td>300/min per client</td>
+</tr>
+<tr class="even">
+<td>SCIM page size</td>
+<td>500</td>
+</tr>
+<tr class="odd">
+<td>LDAP size limit</td>
+<td>5,000 entries (use paging)</td>
+</tr>
+<tr class="even">
+<td>LDAP failed binds</td>
+<td>connection closed after 5</td>
+</tr>
+<tr class="odd">
+<td>RADIUS duplicate window</td>
+<td>30 s (retransmissions answered from cache)</td>
+</tr>
+<tr class="even">
+<td>SAML assertion lifetime</td>
+<td>1–60 min (default 5)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OIDC <code>invalid_request: redirect_uri</code></td>
+<td>URI not registered exactly</td>
+<td>Add the exact URI on the Protocol tab</td>
+</tr>
+<tr class="even">
+<td>OIDC <code>access_denied: You are not assigned</code></td>
+<td>assignment required</td>
+<td>Give the user or one of their groups a role on the app</td>
+</tr>
+<tr class="odd">
+<td>Refresh <code>invalid_grant</code></td>
+<td>session ended, user suspended or newly required MFA</td>
+<td>Sign in again</td>
+</tr>
+<tr class="even">
+<td>SAML "AuthnRequest signature is missing or invalid"</td>
+<td>SP signs with a different certificate, or "Require signed" is on but the SP doesn't sign</td>
+<td>Re-import SP metadata or turn the option off</td>
+</tr>
+<tr class="odd">
+<td>SAML "ACS URL is not registered"</td>
+<td>ACS differs (http/https, trailing slash)</td>
+<td>Register the exact ACS</td>
+</tr>
+<tr class="even">
+<td>SP says signature invalid</td>
+<td>SP pinned an old certificate after rotation</td>
+<td>Refresh the SP from Nexid metadata</td>
+</tr>
+<tr class="odd">
+<td>LDAP <code>confidentialityRequired (13)</code></td>
+<td>plain bind without TLS</td>
+<td>Use LDAPS 636 or StartTLS</td>
+</tr>
+<tr class="even">
+<td>LDAP <code>invalidCredentials</code> for MFA users</td>
+<td>code not appended</td>
+<td>Type password followed by the code</td>
+</tr>
+<tr class="odd">
+<td>RADIUS no response</td>
+<td>NAS IP not registered, wrong secret, or missing Message-Authenticator</td>
+<td>Check the source address (Swarm must publish 1812 in host mode), secret and option</td>
+</tr>
+<tr class="even">
+<td>Kerberos button returns to login with <code>kerberos_unavailable</code></td>
+<td>browser did not send a ticket, SPN mismatch, or clock skew</td>
+<td>Check <code>klist</code>, the browser allow-list, the SPN on the public host name and NTP</td>
+</tr>
+<tr class="odd">
+<td>SCIM 401</td>
+<td>token disabled, expired or used on another tenant URL</td>
+<td>Check the tenant in the URL and the token</td>
+</tr>
+<tr class="even">
+<td>SCIM 400 <code>invalidFilter</code></td>
+<td><code>or</code> / <code>not</code> used</td>
+<td>Use <code>and</code> combinations</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../books/securing-apps.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

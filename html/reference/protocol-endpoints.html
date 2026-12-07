@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol endpoints - Nexid 1.5.0</title>
+<meta name="description" content="OpenID Connect, OAuth 2.0, SAML 2.0, WS-Federation and SCIM 2.0 endpoints.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-reference" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="admin-rest-api.html" class="active">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Protocol endpoints</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#overview">Overview</a></li><li><a href="#openid-connect-and-oauth-20">OpenID Connect and OAuth 2.0</a></li><li><a href="#saml-20">SAML 2.0</a></li><li><a href="#scim-20">SCIM 2.0</a></li><li><a href="#ws-federation">WS-Federation</a></li><li><a href="#schemas-1">Schemas</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">API documentation</a><span class="sep">›</span><span>Protocol endpoints</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Protocol endpoints</h1><p class="lead">OpenID Connect, OAuth 2.0, SAML 2.0, WS-Federation and SCIM 2.0 endpoints.</p></header>
+    <article class="content book"><p>These endpoints implement the standards. Their behaviour is defined by the specifications; this page lists the routes Nexid exposes. <code>{tenant}</code> is the tenant slug. For OIDC and OAuth the tenant is resolved from the <code>client_id</code>. See the <a href="../books/securing-apps.html">Securing Applications and Services Guide</a> for how to use them.</p>
+<p>The discovery document (<code>GET /.well-known/openid-configuration</code>) and the signing keys (<code>GET /.well-known/jwks</code>) are served by the OpenID Connect service itself and are not listed below. None of these endpoints sends CORS headers: browser applications on another origin reach the back-channel endpoints through a same-origin proxy (see <a href="../books/securing-apps.html#openid-connect">Single-page apps</a>).</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>This reference is generated from the source by <code>docs/tools/gen_reference.py</code>. It lists 39 endpoints.</p>
+</div></div>
+<h2 id="overview"><a class="anchor" href="#overview" aria-hidden="true">#</a>Overview</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Methods</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#resource-connect">OpenID Connect and OAuth 2.0</a></td>
+<td>GET, POST</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-saml">SAML 2.0</a></td>
+<td>GET, POST</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-scim">SCIM 2.0</a></td>
+<td>DELETE, GET, PATCH, POST, PUT</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-wsfed">WS-Federation</a></td>
+<td>GET, POST</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="openid-connect-and-oauth-20"><a class="anchor" href="#openid-connect-and-oauth-20" aria-hidden="true">#</a>OpenID Connect and OAuth 2.0</h2>
+<p><a id="resource-connect"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--connect-authorize"><code>/connect/authorize</code></a></td>
+<td>Authorization endpoint</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-authorize"><code>/connect/authorize</code></a></td>
+<td>Authorization endpoint (form post)</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-device"><code>/connect/device</code></a></td>
+<td>Device authorization endpoint</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--connect-endsession"><code>/connect/endsession</code></a></td>
+<td>End-session (logout) endpoint</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-endsession"><code>/connect/endsession</code></a></td>
+<td>End-session (logout) endpoint (form post)</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-introspect"><code>/connect/introspect</code></a></td>
+<td>Token introspection</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-revoke"><code>/connect/revoke</code></a></td>
+<td>Token revocation</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-token"><code>/connect/token</code></a></td>
+<td>Token endpoint</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--connect-userinfo"><code>/connect/userinfo</code></a></td>
+<td>UserInfo endpoint</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-userinfo"><code>/connect/userinfo</code></a></td>
+<td>UserInfo endpoint (form post)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--connect-verify"><code>/connect/verify</code></a></td>
+<td>Device verification page</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--connect-verify"><code>/connect/verify</code></a></td>
+<td>Approve or deny a device code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="authorization-endpoint"><a class="anchor" href="#authorization-endpoint" aria-hidden="true">#</a>Authorization endpoint</h3>
+<p><a id="GET--connect-authorize"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /connect/authorize</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="authorization-endpoint-form-post"><a class="anchor" href="#authorization-endpoint-form-post" aria-hidden="true">#</a>Authorization endpoint (form post)</h3>
+<p><a id="POST--connect-authorize"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/authorize</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="device-authorization-endpoint"><a class="anchor" href="#device-authorization-endpoint" aria-hidden="true">#</a>Device authorization endpoint</h3>
+<p><a id="POST--connect-device"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/device</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc, oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="end-session-logout-endpoint"><a class="anchor" href="#end-session-logout-endpoint" aria-hidden="true">#</a>End-session (logout) endpoint</h3>
+<p><a id="GET--connect-endsession"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /connect/endsession</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="end-session-logout-endpoint-form-post"><a class="anchor" href="#end-session-logout-endpoint-form-post" aria-hidden="true">#</a>End-session (logout) endpoint (form post)</h3>
+<p><a id="POST--connect-endsession"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/endsession</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="token-introspection"><a class="anchor" href="#token-introspection" aria-hidden="true">#</a>Token introspection</h3>
+<p><a id="POST--connect-introspect"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/introspect</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc, oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="token-revocation"><a class="anchor" href="#token-revocation" aria-hidden="true">#</a>Token revocation</h3>
+<p><a id="POST--connect-revoke"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/revoke</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc, oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="token-endpoint"><a class="anchor" href="#token-endpoint" aria-hidden="true">#</a>Token endpoint</h3>
+<p><a id="POST--connect-token"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/token</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="userinfo-endpoint"><a class="anchor" href="#userinfo-endpoint" aria-hidden="true">#</a>UserInfo endpoint</h3>
+<p><a id="GET--connect-userinfo"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /connect/userinfo</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="userinfo-endpoint-form-post"><a class="anchor" href="#userinfo-endpoint-form-post" aria-hidden="true">#</a>UserInfo endpoint (form post)</h3>
+<p><a id="POST--connect-userinfo"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/userinfo</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oidc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="device-verification-page"><a class="anchor" href="#device-verification-page" aria-hidden="true">#</a>Device verification page</h3>
+<p><a id="GET--connect-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /connect/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="approve-or-deny-a-device-code"><a class="anchor" href="#approve-or-deny-a-device-code" aria-hidden="true">#</a>Approve or deny a device code</h3>
+<p><a id="POST--connect-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /connect/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h2 id="saml-20"><a class="anchor" href="#saml-20" aria-hidden="true">#</a>SAML 2.0</h2>
+<p><a id="resource-saml"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--saml-tenant-metadata"><code>/saml/{tenant}/metadata</code></a></td>
+<td>IdP metadata</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--saml-tenant-slo"><code>/saml/{tenant}/slo</code></a></td>
+<td>Single logout (HTTP-Redirect)</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--saml-tenant-slo"><code>/saml/{tenant}/slo</code></a></td>
+<td>Single logout (HTTP-POST)</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--saml-tenant-slo-start"><code>/saml/{tenant}/slo/start</code></a></td>
+<td>Start IdP-initiated logout</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--saml-tenant-sp-acs"><code>/saml/{tenant}/sp/acs</code></a></td>
+<td>Assertion consumer service</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--saml-tenant-sp-metadata"><code>/saml/{tenant}/sp/metadata</code></a></td>
+<td>SP metadata (Nexid as service provider)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--saml-tenant-sso"><code>/saml/{tenant}/sso</code></a></td>
+<td>Single sign-on (HTTP-Redirect)</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--saml-tenant-sso"><code>/saml/{tenant}/sso</code></a></td>
+<td>Single sign-on (HTTP-POST)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--saml-tenant-sso-init-appid"><code>/saml/{tenant}/sso/init/{appId}</code></a></td>
+<td>IdP-initiated single sign-on</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="idp-metadata"><a class="anchor" href="#idp-metadata" aria-hidden="true">#</a>IdP metadata</h3>
+<p><a id="GET--saml-tenant-metadata"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /saml/{tenant}/metadata</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="single-logout-http-redirect"><a class="anchor" href="#single-logout-http-redirect" aria-hidden="true">#</a>Single logout (HTTP-Redirect)</h3>
+<p><a id="GET--saml-tenant-slo"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /saml/{tenant}/slo</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-logoutoutcomecontracts">LogoutOutcome</a></p>
+<h3 id="single-logout-http-post"><a class="anchor" href="#single-logout-http-post" aria-hidden="true">#</a>Single logout (HTTP-POST)</h3>
+<p><a id="POST--saml-tenant-slo"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /saml/{tenant}/slo</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-logoutoutcomecontracts">LogoutOutcome</a></p>
+<h3 id="start-idp-initiated-logout"><a class="anchor" href="#start-idp-initiated-logout" aria-hidden="true">#</a>Start IdP-initiated logout</h3>
+<p><a id="GET--saml-tenant-slo-start"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /saml/{tenant}/slo/start</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>returnUrl</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-logoutoutcomecontracts">LogoutOutcome</a></p>
+<h3 id="assertion-consumer-service"><a class="anchor" href="#assertion-consumer-service" aria-hidden="true">#</a>Assertion consumer service</h3>
+<p><a id="POST--saml-tenant-sp-acs"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /saml/{tenant}/sp/acs</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-federationoutcomecontracts">FederationOutcome</a></p>
+<h3 id="sp-metadata-nexid-as-service-provider"><a class="anchor" href="#sp-metadata-nexid-as-service-provider" aria-hidden="true">#</a>SP metadata (Nexid as service provider)</h3>
+<p><a id="GET--saml-tenant-sp-metadata"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /saml/{tenant}/sp/metadata</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="single-sign-on-http-redirect"><a class="anchor" href="#single-sign-on-http-redirect" aria-hidden="true">#</a>Single sign-on (HTTP-Redirect)</h3>
+<p><a id="GET--saml-tenant-sso"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /saml/{tenant}/sso</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>resume</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-ssooutcomecontracts">SsoOutcome</a></p>
+<h3 id="single-sign-on-http-post"><a class="anchor" href="#single-sign-on-http-post" aria-hidden="true">#</a>Single sign-on (HTTP-POST)</h3>
+<p><a id="POST--saml-tenant-sso"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /saml/{tenant}/sso</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>resume</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-ssooutcomecontracts">SsoOutcome</a></p>
+<h3 id="idp-initiated-single-sign-on"><a class="anchor" href="#idp-initiated-single-sign-on" aria-hidden="true">#</a>IdP-initiated single sign-on</h3>
+<p><a id="GET--saml-tenant-sso-init-appid"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /saml/{tenant}/sso/init/{appId}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>appId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td><code>relayState</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-ssooutcomecontracts">SsoOutcome</a></p>
+<h2 id="scim-20"><a class="anchor" href="#scim-20" aria-hidden="true">#</a>SCIM 2.0</h2>
+<p><a id="resource-scim"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-groups"><code>/scim/v2/{tenant}/Groups</code></a></td>
+<td>List or filter groups</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--scim-v2-tenant-groups"><code>/scim/v2/{tenant}/Groups</code></a></td>
+<td>Create group</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-groups-id"><code>/scim/v2/{tenant}/Groups/{id}</code></a></td>
+<td>Get group</td>
+</tr>
+<tr class="even">
+<td><code>PUT</code></td>
+<td><a href="#PUT--scim-v2-tenant-groups-id"><code>/scim/v2/{tenant}/Groups/{id}</code></a></td>
+<td>Replace group</td>
+</tr>
+<tr class="odd">
+<td><code>PATCH</code></td>
+<td><a href="#PATCH--scim-v2-tenant-groups-id"><code>/scim/v2/{tenant}/Groups/{id}</code></a></td>
+<td>Patch group</td>
+</tr>
+<tr class="even">
+<td><code>DELETE</code></td>
+<td><a href="#DELETE--scim-v2-tenant-groups-id"><code>/scim/v2/{tenant}/Groups/{id}</code></a></td>
+<td>Delete group</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-resourcetypes"><code>/scim/v2/{tenant}/ResourceTypes</code></a></td>
+<td>Resource types</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-schemas"><code>/scim/v2/{tenant}/Schemas</code></a></td>
+<td>Schemas</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-serviceproviderconfig"><code>/scim/v2/{tenant}/ServiceProviderConfig</code></a></td>
+<td>Service provider configuration</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-users"><code>/scim/v2/{tenant}/Users</code></a></td>
+<td>List or filter users</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--scim-v2-tenant-users"><code>/scim/v2/{tenant}/Users</code></a></td>
+<td>Create user</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--scim-v2-tenant-users-id"><code>/scim/v2/{tenant}/Users/{id}</code></a></td>
+<td>Get user</td>
+</tr>
+<tr class="odd">
+<td><code>PUT</code></td>
+<td><a href="#PUT--scim-v2-tenant-users-id"><code>/scim/v2/{tenant}/Users/{id}</code></a></td>
+<td>Replace user</td>
+</tr>
+<tr class="even">
+<td><code>PATCH</code></td>
+<td><a href="#PATCH--scim-v2-tenant-users-id"><code>/scim/v2/{tenant}/Users/{id}</code></a></td>
+<td>Patch user</td>
+</tr>
+<tr class="odd">
+<td><code>DELETE</code></td>
+<td><a href="#DELETE--scim-v2-tenant-users-id"><code>/scim/v2/{tenant}/Users/{id}</code></a></td>
+<td>Delete user</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="list-or-filter-groups"><a class="anchor" href="#list-or-filter-groups" aria-hidden="true">#</a>List or filter groups</h3>
+<p><a id="GET--scim-v2-tenant-groups"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/Groups</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>filter</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td><code>startIndex</code></td>
+<td>query</td>
+<td>integer, nullable</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td><code>count</code></td>
+<td>query</td>
+<td>integer, nullable</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td><code>excludedAttributes</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: object</p>
+<h3 id="create-group"><a class="anchor" href="#create-group" aria-hidden="true">#</a>Create group</h3>
+<p><a id="POST--scim-v2-tenant-groups"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /scim/v2/{tenant}/Groups</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="get-group"><a class="anchor" href="#get-group" aria-hidden="true">#</a>Get group</h3>
+<p><a id="GET--scim-v2-tenant-groups-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/Groups/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td><code>excludedAttributes</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="replace-group"><a class="anchor" href="#replace-group" aria-hidden="true">#</a>Replace group</h3>
+<p><a id="PUT--scim-v2-tenant-groups-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">PUT /scim/v2/{tenant}/Groups/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="patch-group"><a class="anchor" href="#patch-group" aria-hidden="true">#</a>Patch group</h3>
+<p><a id="PATCH--scim-v2-tenant-groups-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">PATCH /scim/v2/{tenant}/Groups/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="delete-group"><a class="anchor" href="#delete-group" aria-hidden="true">#</a>Delete group</h3>
+<p><a id="DELETE--scim-v2-tenant-groups-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">DELETE /scim/v2/{tenant}/Groups/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="resource-types"><a class="anchor" href="#resource-types" aria-hidden="true">#</a>Resource types</h3>
+<p><a id="GET--scim-v2-tenant-resourcetypes"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/ResourceTypes</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: object</p>
+<h3 id="schemas"><a class="anchor" href="#schemas" aria-hidden="true">#</a>Schemas</h3>
+<p><a id="GET--scim-v2-tenant-schemas"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/Schemas</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: object</p>
+<h3 id="service-provider-configuration"><a class="anchor" href="#service-provider-configuration" aria-hidden="true">#</a>Service provider configuration</h3>
+<p><a id="GET--scim-v2-tenant-serviceproviderconfig"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/ServiceProviderConfig</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: object</p>
+<h3 id="list-or-filter-users"><a class="anchor" href="#list-or-filter-users" aria-hidden="true">#</a>List or filter users</h3>
+<p><a id="GET--scim-v2-tenant-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/Users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>filter</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td><code>startIndex</code></td>
+<td>query</td>
+<td>integer, nullable</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td><code>count</code></td>
+<td>query</td>
+<td>integer, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: object</p>
+<h3 id="create-user"><a class="anchor" href="#create-user" aria-hidden="true">#</a>Create user</h3>
+<p><a id="POST--scim-v2-tenant-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /scim/v2/{tenant}/Users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedusercontracts">ProvisionedUser</a></p>
+<h3 id="get-user"><a class="anchor" href="#get-user" aria-hidden="true">#</a>Get user</h3>
+<p><a id="GET--scim-v2-tenant-users-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /scim/v2/{tenant}/Users/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedusercontracts">ProvisionedUser</a></p>
+<h3 id="replace-user"><a class="anchor" href="#replace-user" aria-hidden="true">#</a>Replace user</h3>
+<p><a id="PUT--scim-v2-tenant-users-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">PUT /scim/v2/{tenant}/Users/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedusercontracts">ProvisionedUser</a></p>
+<h3 id="patch-user"><a class="anchor" href="#patch-user" aria-hidden="true">#</a>Patch user</h3>
+<p><a id="PATCH--scim-v2-tenant-users-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">PATCH /scim/v2/{tenant}/Users/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedusercontracts">ProvisionedUser</a></p>
+<h3 id="delete-user"><a class="anchor" href="#delete-user" aria-hidden="true">#</a>Delete user</h3>
+<p><a id="DELETE--scim-v2-tenant-users-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">DELETE /scim/v2/{tenant}/Users/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>scim</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h2 id="ws-federation"><a class="anchor" href="#ws-federation" aria-hidden="true">#</a>WS-Federation</h2>
+<p><a id="resource-wsfed"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--wsfed-tenant"><code>/wsfed/{tenant}</code></a></td>
+<td>Passive sign-in / sign-out</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--wsfed-tenant"><code>/wsfed/{tenant}</code></a></td>
+<td>Passive sign-in / sign-out (form post)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--wsfed-tenant-federationmetadata-2007-06-federationmetadata-xml"><code>/wsfed/{tenant}/FederationMetadata/2007-06/FederationMetadata.xml</code></a></td>
+<td>Federation metadata</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="passive-sign-in--sign-out"><a class="anchor" href="#passive-sign-in--sign-out" aria-hidden="true">#</a>Passive sign-in / sign-out</h3>
+<p><a id="GET--wsfed-tenant"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /wsfed/{tenant}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>wsfed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-wsfedoutcomecontracts">WsFedOutcome</a></p>
+<h3 id="passive-sign-in--sign-out-form-post"><a class="anchor" href="#passive-sign-in--sign-out-form-post" aria-hidden="true">#</a>Passive sign-in / sign-out (form post)</h3>
+<p><a id="POST--wsfed-tenant"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /wsfed/{tenant}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>wsfed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-wsfedoutcomecontracts">WsFedOutcome</a></p>
+<h3 id="federation-metadata"><a class="anchor" href="#federation-metadata" aria-hidden="true">#</a>Federation metadata</h3>
+<p><a id="GET--wsfed-tenant-federationmetadata-2007-06-federationmetadata-xml"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /wsfed/{tenant}/FederationMetadata/2007-06/FederationMetadata.xml</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>protocol-specific</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>wsfed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h2 id="schemas-1"><a class="anchor" href="#schemas-1" aria-hidden="true">#</a>Schemas</h2>
+<h3 id="federationoutcome"><a class="anchor" href="#federationoutcome" aria-hidden="true">#</a>FederationOutcome</h3>
+<p><a id="schema-federationoutcomecontracts"></a></p>
+<p>C# type <code>FederationOutcomeContracts</code>.</p>
+<p>Successful upstream sign-in (first-factor assertion for the Session service) or an error code for the login page.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>assertion</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>error</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="logoutoutcome"><a class="anchor" href="#logoutoutcome" aria-hidden="true">#</a>LogoutOutcome</h3>
+<p><a id="schema-logoutoutcomecontracts"></a></p>
+<p>C# type <code>LogoutOutcomeContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>outbound</code></td>
+<td><a href="#schema-samloutboundcontracts">SamlOutbound</a>, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>error</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisionedgroup"><a class="anchor" href="#provisionedgroup" aria-hidden="true">#</a>ProvisionedGroup</h3>
+<p><a id="schema-provisionedgroupcontracts"></a></p>
+<p>C# type <code>ProvisionedGroupContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>members</code></td>
+<td>array of <a href="#schema-provisionedrefcontracts">ProvisionedRef</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>createdAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisionedref"><a class="anchor" href="#provisionedref" aria-hidden="true">#</a>ProvisionedRef</h3>
+<p><a id="schema-provisionedrefcontracts"></a></p>
+<p>C# type <code>ProvisionedRefContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>display</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisioneduser"><a class="anchor" href="#provisioneduser" aria-hidden="true">#</a>ProvisionedUser</h3>
+<p><a id="schema-provisionedusercontracts"></a></p>
+<p>C# type <code>ProvisionedUserContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>phoneNumber</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>active</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>createdAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>lastModified</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groups</code></td>
+<td>array of <a href="#schema-provisionedrefcontracts">ProvisionedRef</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="samloutbound"><a class="anchor" href="#samloutbound" aria-hidden="true">#</a>SamlOutbound</h3>
+<p><a id="schema-samloutboundcontracts"></a></p>
+<p>C# type <code>SamlOutboundContracts</code>.</p>
+<p>An outbound message: a redirect URL, or an auto-posted form to <code>Url</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>isPost</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>url</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>fields</code></td>
+<td>map of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ssooutcome"><a class="anchor" href="#ssooutcome" aria-hidden="true">#</a>SsoOutcome</h3>
+<p><a id="schema-ssooutcomecontracts"></a></p>
+<p>C# type <code>SsoOutcomeContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kind</code></td>
+<td><a href="#schema-ssooutcomekindcontracts">SsoOutcomeKind</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>outbound</code></td>
+<td><a href="#schema-samloutboundcontracts">SamlOutbound</a>, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>applicationId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>error</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ssooutcomekind"><a class="anchor" href="#ssooutcomekind" aria-hidden="true">#</a>SsoOutcomeKind</h3>
+<p><a id="schema-ssooutcomekindcontracts"></a></p>
+<p>C# type <code>SsoOutcomeKindContracts</code>.</p>
+<p>Enumeration, serialised as a string: <code>Respond</code>, <code>Login</code>, <code>ForcedLogin</code>, <code>Mfa</code>, <code>Error</code>.</p>
+<h3 id="wsfedoutcome"><a class="anchor" href="#wsfedoutcome" aria-hidden="true">#</a>WsFedOutcome</h3>
+<p><a id="schema-wsfedoutcomecontracts"></a></p>
+<p>C# type <code>WsFedOutcomeContracts</code>.</p>
+<p><code>Fields</code> are posted to <code>ReplyUrl</code> (wa, wresult, wctx).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kind</code></td>
+<td><a href="#schema-wsfedoutcomekindcontracts">WsFedOutcomeKind</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>replyUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>fields</code></td>
+<td>map of string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>applicationId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>error</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wsfedoutcomekind"><a class="anchor" href="#wsfedoutcomekind" aria-hidden="true">#</a>WsFedOutcomeKind</h3>
+<p><a id="schema-wsfedoutcomekindcontracts"></a></p>
+<p>C# type <code>WsFedOutcomeKindContracts</code>.</p>
+<p>Enumeration, serialised as a string: <code>Respond</code>, <code>Login</code>, <code>ForcedLogin</code>, <code>Mfa</code>, <code>Error</code>.</p>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../reference/protocol-endpoints.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

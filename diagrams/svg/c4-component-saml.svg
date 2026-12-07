@@ -1,0 +1,312 @@
+<svg width="2689" height="636" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 2017.00 477.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 459)">
+<title>c4_component_saml</title>
+<text text-anchor="start" x="129" y="-429.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">C4 Level 3 · Components of the saml service</text>
+<text text-anchor="start" x="8" y="-419.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">one assembly per Clean Architecture layer · dependencies point inwards · ports (interfaces) owned by Application</text>
+<g id="clust1" class="cluster">
+<title>cluster_api</title>
+<path fill="#f7f7f8" stroke="#8a8d90" d="M278,-137C278,-137 544,-137 544,-137 550,-137 556,-143 556,-149 556,-149 556,-357 556,-357 556,-363 550,-369 544,-369 544,-369 278,-369 278,-369 272,-369 266,-363 266,-357 266,-357 266,-149 266,-149 266,-143 272,-137 278,-137"/>
+<text text-anchor="start" x="274" y="-357.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid.Protocol.Saml.Api</text>
+<text text-anchor="start" x="407" y="-357.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="414" y="-357.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">[presentation, composition root]</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_app</title>
+<path fill="#eef5fc" stroke="#5d82a8" d="M603,-88C603,-88 1322.5,-88 1322.5,-88 1328.5,-88 1334.5,-94 1334.5,-100 1334.5,-100 1334.5,-393 1334.5,-393 1334.5,-399 1328.5,-405 1322.5,-405 1322.5,-405 603,-405 603,-405 597,-405 591,-399 591,-393 591,-393 591,-100 591,-100 591,-94 597,-88 603,-88"/>
+<text text-anchor="start" x="599" y="-393.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid.Protocol.Saml.Application</text>
+<text text-anchor="start" x="776" y="-393.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="783" y="-393.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">[use cases, ports]</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_dom</title>
+<path fill="#ffffff" stroke="#5d82a8" d="M978,-8C978,-8 1394,-8 1394,-8 1400,-8 1406,-14 1406,-20 1406,-20 1406,-68 1406,-68 1406,-74 1400,-80 1394,-80 1394,-80 978,-80 978,-80 972,-80 966,-74 966,-68 966,-68 966,-20 966,-20 966,-14 972,-8 978,-8"/>
+<text text-anchor="start" x="974" y="-68.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid.Protocol.Saml.Domain</text>
+<text text-anchor="start" x="1131" y="-68.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="1138" y="-68.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">[entities, no dependencies]</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_inf</title>
+<path fill="#f7f7f8" stroke="#8a8d90" d="M1521,-112C1521,-112 1754,-112 1754,-112 1760,-112 1766,-118 1766,-124 1766,-124 1766,-368 1766,-368 1766,-374 1760,-380 1754,-380 1754,-380 1521,-380 1521,-380 1515,-380 1509,-374 1509,-368 1509,-368 1509,-124 1509,-124 1509,-118 1515,-112 1521,-112"/>
+<text text-anchor="start" x="1517" y="-368.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid.Protocol.Saml.Infrastructure</text>
+<text text-anchor="start" x="1707" y="-368.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="1714" y="-368.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">[adapters]</text>
+</g>
+<g id="edge1" class="edge">
+<title>gw&#45;&gt;idpEp</title>
+<path fill="none" stroke="#707070" d="M117.5,-221.07C162.7,-219.66 250.11,-216.95 317.57,-214.85"/>
+<polygon fill="#707070" stroke="#707070" points="317.94,-217.29 324.86,-214.63 317.79,-212.4 317.94,-217.29"/>
+<text text-anchor="middle" x="223.5" y="-220.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> HTTP</text>
+</g>
+<g id="edge2" class="edge">
+<title>gw&#45;&gt;adminEp</title>
+<path fill="none" stroke="#707070" d="M117.62,-237.67C152.45,-255.16 211.93,-283.07 266,-299 286.79,-305.12 309.76,-309.84 331.12,-313.4"/>
+<polygon fill="#707070" stroke="#707070" points="330.99,-315.86 338.3,-314.57 331.78,-311.03 330.99,-315.86"/>
+</g>
+<g id="edge3" class="edge">
+<title>sp&#45;&gt;spEp</title>
+<path fill="none" stroke="#707070" d="M173.37,-163C217.75,-163 271.96,-163 317.24,-163"/>
+<polygon fill="#707070" stroke="#707070" points="317.43,-165.45 324.43,-163 317.43,-160.55 317.43,-165.45"/>
+<text text-anchor="middle" x="223.5" y="-165.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> HTTP&#45;POST</text>
+</g>
+<g id="edge9" class="edge">
+<title>idpEp&#45;&gt;httpAd</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M410.5,-230.41C410.5,-236.53 410.5,-242.65 410.5,-248.77"/>
+<polygon fill="#707070" stroke="#707070" points="410.5,-255.95 407.35,-248.95 410.5,-252.45 410.5,-248.95 410.5,-248.95 410.5,-248.95 410.5,-252.45 413.65,-248.95 410.5,-255.95 410.5,-255.95"/>
+</g>
+<g id="edge4" class="edge">
+<title>idpEp&#45;&gt;sso</title>
+<path fill="none" stroke="#707070" d="M496.31,-223.92C551.07,-231.62 622,-241.6 676.5,-249.26"/>
+<polygon fill="#707070" stroke="#707070" points="676.47,-251.73 683.74,-250.28 677.15,-246.88 676.47,-251.73"/>
+</g>
+<g id="edge5" class="edge">
+<title>idpEp&#45;&gt;slo</title>
+<path fill="none" stroke="#707070" d="M496.31,-212C553.67,-212 628.78,-212 684.16,-212"/>
+<polygon fill="#707070" stroke="#707070" points="684.49,-214.45 691.49,-212 684.49,-209.55 684.49,-214.45"/>
+</g>
+<g id="edge6" class="edge">
+<title>spEp&#45;&gt;fed</title>
+<path fill="none" stroke="#707070" d="M496.75,-163C553.35,-163 627.08,-163 682.11,-163"/>
+<polygon fill="#707070" stroke="#707070" points="682.4,-165.45 689.4,-163 682.4,-160.55 682.4,-165.45"/>
+</g>
+<g id="edge8" class="edge">
+<title>adminEp&#45;&gt;meta</title>
+<path fill="none" stroke="#707070" d="M482.87,-330.37C527.84,-335.02 587.07,-341.14 639.22,-346.52"/>
+<polygon fill="#707070" stroke="#707070" points="638.98,-348.96 646.2,-347.24 639.49,-344.09 638.98,-348.96"/>
+</g>
+<g id="edge7" class="edge">
+<title>adminEp&#45;&gt;adm</title>
+<path fill="none" stroke="#707070" d="M482.87,-320.34C514.55,-319.16 553.3,-317.71 591.67,-316.28"/>
+<polygon fill="#707070" stroke="#707070" points="591.92,-318.72 598.83,-316.01 591.74,-313.82 591.92,-318.72"/>
+</g>
+<g id="edge25" class="edge">
+<title>sso&#45;&gt;ar</title>
+<path fill="none" stroke="#707070" d="M838,-251.66C876.36,-247.04 923.63,-241.51 966,-237 1161.34,-216.19 1220.02,-258.27 1406,-195 1448.73,-180.46 1461.26,-174.05 1492,-141 1502.97,-129.21 1495.2,-117.3 1509,-109 1557.95,-79.58 1721.66,-73 1766,-109 1794.56,-132.19 1758.9,-162.21 1783,-190 1798.33,-207.68 1821.03,-218.57 1842.98,-225.27"/>
+<polygon fill="#707070" stroke="#707070" points="1842.35,-227.64 1849.76,-227.22 1843.71,-222.93 1842.35,-227.64"/>
+<text text-anchor="middle" x="1457.5" y="-190.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> decide</text>
+</g>
+<g id="edge26" class="edge">
+<title>sso&#45;&gt;dir</title>
+<path fill="none" stroke="#707070" d="M838.17,-259.19C865.98,-256.11 896.98,-249.72 923,-237 946.72,-225.4 941.98,-206.97 966,-196 1144.69,-114.4 1236,-252.43 1406,-154 1417.31,-147.45 1413.28,-138.73 1423,-130 1455.57,-100.75 1466.64,-93.02 1509,-82 1619.54,-53.24 1656.31,-50.15 1766,-82 1789.84,-88.92 1844.33,-126.06 1878.89,-150.7"/>
+<polygon fill="#707070" stroke="#707070" points="1877.56,-152.76 1884.67,-154.84 1880.41,-148.78 1877.56,-152.76"/>
+<text text-anchor="middle" x="1457.5" y="-132.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> claims data</text>
+</g>
+<g id="edge27" class="edge">
+<title>sso&#45;&gt;ses</title>
+<path fill="none" stroke="#707070" d="M838.31,-263.78C867.08,-261.38 898.7,-254.27 923,-237 956.54,-213.16 932.63,-179.08 966,-155 1126.7,-39.06 1216.75,-141.75 1406,-83 1413.97,-80.52 1415.08,-77.65 1423,-75 1460.03,-62.6 1470.16,-61.02 1509,-57 1622.61,-45.24 1652.73,-42.26 1766,-57 1793.33,-60.56 1822.87,-67.77 1848,-74.97"/>
+<polygon fill="#707070" stroke="#707070" points="1847.56,-77.4 1854.97,-77 1848.93,-72.69 1847.56,-77.4"/>
+<text text-anchor="middle" x="1457.5" y="-77.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> pending, amr</text>
+</g>
+<g id="edge10" class="edge">
+<title>sso&#45;&gt;ports</title>
+<path fill="none" stroke="#707070" d="M838.11,-261C893.65,-261 970.68,-261 1038.04,-261"/>
+<polygon fill="#707070" stroke="#707070" points="1038.37,-263.45 1045.37,-261 1038.37,-258.55 1038.37,-263.45"/>
+</g>
+<g id="edge15" class="edge">
+<title>sso&#45;&gt;dom</title>
+<path fill="none" stroke="#707070" d="M838.24,-266.43C867.85,-264.58 900.09,-257.16 923,-237 949.36,-213.81 940.6,-109.23 966,-85 979.4,-72.21 995.36,-62.41 1012.47,-54.93"/>
+<polygon fill="#707070" stroke="#707070" points="1013.81,-57.03 1019.34,-52.08 1011.93,-52.5 1013.81,-57.03"/>
+</g>
+<g id="edge11" class="edge">
+<title>slo&#45;&gt;ports</title>
+<path fill="none" stroke="#707070" d="M830.76,-223.38C865.79,-228.91 909.09,-235.35 948,-240 977.14,-243.48 1008.37,-246.65 1038.27,-249.41"/>
+<polygon fill="#707070" stroke="#707070" points="1038.24,-251.86 1045.43,-250.06 1038.69,-246.98 1038.24,-251.86"/>
+</g>
+<g id="edge17" class="edge">
+<title>slo&#45;&gt;dom</title>
+<path fill="none" stroke="#707070" d="M830.58,-216.39C861.65,-214.96 897.14,-208.14 923,-188 942.57,-172.76 947.06,-101.02 966,-85 981.53,-71.86 999.81,-61.96 1019.08,-54.52"/>
+<polygon fill="#707070" stroke="#707070" points="1019.94,-56.82 1025.66,-52.09 1018.24,-52.22 1019.94,-56.82"/>
+</g>
+<g id="edge12" class="edge">
+<title>fed&#45;&gt;ports</title>
+<path fill="none" stroke="#707070" d="M832.86,-172.17C861.05,-176.29 893.69,-181.66 923,-188 991.24,-202.75 1068.06,-224.82 1120.78,-240.82"/>
+<polygon fill="#707070" stroke="#707070" points="1120.32,-243.25 1127.73,-242.94 1121.75,-238.56 1120.32,-243.25"/>
+</g>
+<g id="edge16" class="edge">
+<title>fed&#45;&gt;dom</title>
+<path fill="none" stroke="#707070" d="M832.69,-163.67C862.25,-161.21 895.95,-154.6 923,-139 949.58,-123.67 940.06,-101.39 966,-85 987.66,-71.31 1012.61,-61.29 1037.74,-53.96"/>
+<polygon fill="#707070" stroke="#707070" points="1038.41,-56.31 1044.48,-52.05 1037.07,-51.6 1038.41,-56.31"/>
+</g>
+<g id="edge13" class="edge">
+<title>meta&#45;&gt;ports</title>
+<path fill="none" stroke="#707070" d="M875.79,-343.89C891.71,-341.23 907.8,-338.26 923,-335 991.88,-320.2 1069.37,-297.55 1122.1,-281.2"/>
+<polygon fill="#707070" stroke="#707070" points="1123.09,-283.46 1129.05,-279.04 1121.63,-278.78 1123.09,-283.46"/>
+</g>
+<g id="edge14" class="edge">
+<title>adm&#45;&gt;ports</title>
+<path fill="none" stroke="#707070" d="M917.41,-292C956.79,-287.44 998.97,-282.55 1037.92,-278.04"/>
+<polygon fill="#707070" stroke="#707070" points="1038.49,-280.44 1045.16,-277.2 1037.92,-275.57 1038.49,-280.44"/>
+</g>
+<g id="edge19" class="edge">
+<title>ports&#45;&gt;codec</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M1333.83,-252.82C1417,-248.19 1516.38,-242.66 1577.85,-239.24"/>
+<polygon fill="none" stroke="#707070" points="1333.46,-250.39 1326.61,-253.23 1333.73,-255.28 1333.46,-250.39"/>
+<text text-anchor="middle" x="1457.5" y="-249.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> implemented by</text>
+</g>
+<g id="edge20" class="edge">
+<title>ports&#45;&gt;fetch</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M1322.65,-241.95C1350.26,-237.85 1379.09,-233.42 1406,-229 1466.28,-219.1 1535.18,-206.32 1581.72,-197.47"/>
+<polygon fill="none" stroke="#707070" points="1322.23,-239.53 1315.66,-242.98 1322.94,-244.38 1322.23,-239.53"/>
+</g>
+<g id="edge21" class="edge">
+<title>ports&#45;&gt;cert</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M1304.94,-280.17C1394.61,-294.75 1513.81,-314.13 1581.99,-325.22"/>
+<polygon fill="none" stroke="#707070" points="1305.29,-277.75 1297.99,-279.04 1304.5,-282.59 1305.29,-277.75"/>
+</g>
+<g id="edge22" class="edge">
+<title>ports&#45;&gt;db</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M1333.83,-268.85C1417,-273.29 1516.38,-278.61 1577.85,-281.89"/>
+<polygon fill="none" stroke="#707070" points="1333.73,-266.39 1326.61,-268.46 1333.46,-271.28 1333.73,-266.39"/>
+</g>
+<g id="edge18" class="edge">
+<title>handlers&#45;&gt;dom</title>
+<path fill="none" stroke="#707070" d="M832.32,-100.7C900.62,-87.78 1005.07,-68.03 1082.59,-53.37"/>
+<polygon fill="#707070" stroke="#707070" points="1083.11,-55.76 1089.54,-52.05 1082.2,-50.95 1083.11,-55.76"/>
+</g>
+<g id="edge24" class="edge">
+<title>db&#45;&gt;pg</title>
+<path fill="none" stroke="#707070" d="M1696.24,-285C1736.68,-285 1790.93,-285 1834.59,-285"/>
+<polygon fill="#707070" stroke="#707070" points="1834.77,-287.45 1841.77,-285 1834.77,-282.55 1834.77,-287.45"/>
+<text text-anchor="middle" x="1799" y="-287.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Npgsql</text>
+</g>
+<g id="node1" class="node">
+<title>gw</title>
+<path fill="#438dd5" stroke="#2e6295" d="M105.5,-240C105.5,-240 67.5,-240 67.5,-240 61.5,-240 55.5,-234 55.5,-228 55.5,-228 55.5,-216 55.5,-216 55.5,-210 61.5,-204 67.5,-204 67.5,-204 105.5,-204 105.5,-204 111.5,-204 117.5,-210 117.5,-216 117.5,-216 117.5,-228 117.5,-228 117.5,-234 111.5,-240 105.5,-240"/>
+<text text-anchor="start" x="64.5" y="-224" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#ffffff">Gateway</text>
+<text text-anchor="start" x="65" y="-215.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container]</text>
+</g>
+<g id="node2" class="node">
+<title>ar</title>
+<path fill="#438dd5" stroke="#2e6295" d="M1959,-254C1959,-254 1862,-254 1862,-254 1856,-254 1850,-248 1850,-242 1850,-242 1850,-230 1850,-230 1850,-224 1856,-218 1862,-218 1862,-218 1959,-218 1959,-218 1965,-218 1971,-224 1971,-230 1971,-230 1971,-242 1971,-242 1971,-248 1965,-254 1959,-254"/>
+<text text-anchor="start" x="1882" y="-238" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#ffffff">appregistry</text>
+<text text-anchor="start" x="1859" y="-229.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container] policy decision</text>
+</g>
+<g id="node3" class="node">
+<title>dir</title>
+<path fill="#438dd5" stroke="#2e6295" d="M1965,-191C1965,-191 1856,-191 1856,-191 1850,-191 1844,-185 1844,-179 1844,-179 1844,-167 1844,-167 1844,-161 1850,-155 1856,-155 1856,-155 1965,-155 1965,-155 1971,-155 1977,-161 1977,-167 1977,-167 1977,-179 1977,-179 1977,-185 1971,-191 1965,-191"/>
+<text text-anchor="start" x="1887.5" y="-175" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#ffffff">directory</text>
+<text text-anchor="start" x="1853" y="-166.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container] users, claims data</text>
+</g>
+<g id="node4" class="node">
+<title>ses</title>
+<path fill="#438dd5" stroke="#2e6295" d="M1969,-113C1969,-113 1852,-113 1852,-113 1846,-113 1840,-107 1840,-101 1840,-101 1840,-89 1840,-89 1840,-83 1846,-77 1852,-77 1852,-77 1969,-77 1969,-77 1975,-77 1981,-83 1981,-89 1981,-89 1981,-101 1981,-101 1981,-107 1975,-113 1969,-113"/>
+<text text-anchor="start" x="1892" y="-97" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#ffffff">session</text>
+<text text-anchor="start" x="1849" y="-88.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container] pending tokens, amr</text>
+</g>
+<g id="node5" class="node">
+<title>pg</title>
+<path fill="#2e6295" stroke="#1d3f60" d="M1979,-299.73C1979,-301.53 1948.3,-303 1910.5,-303 1872.7,-303 1842,-301.53 1842,-299.73 1842,-299.73 1842,-270.27 1842,-270.27 1842,-268.47 1872.7,-267 1910.5,-267 1948.3,-267 1979,-268.47 1979,-270.27 1979,-270.27 1979,-299.73 1979,-299.73"/>
+<path fill="none" stroke="#1d3f60" d="M1979,-299.73C1979,-297.92 1948.3,-296.45 1910.5,-296.45 1872.7,-296.45 1842,-297.92 1842,-299.73"/>
+<text text-anchor="start" x="1851" y="-287" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#ffffff">Database · saml schema</text>
+<text text-anchor="start" x="1868.5" y="-278.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container: database]</text>
+</g>
+<g id="node6" class="node">
+<title>sp</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" d="M161,-181C161,-181 12,-181 12,-181 6,-181 0,-175 0,-169 0,-169 0,-157 0,-157 0,-151 6,-145 12,-145 12,-145 161,-145 161,-145 167,-145 173,-151 173,-157 173,-157 173,-169 173,-169 173,-175 167,-181 161,-181"/>
+<text text-anchor="start" x="9" y="-165" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#ffffff">Service providers / partner IdPs</text>
+<text text-anchor="start" x="68" y="-156.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External]</text>
+</g>
+<g id="node7" class="node">
+<title>idpEp</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M484,-230C484,-230 337,-230 337,-230 331,-230 325,-224 325,-218 325,-218 325,-206 325,-206 325,-200 331,-194 337,-194 337,-194 484,-194 484,-194 490,-194 496,-200 496,-206 496,-206 496,-218 496,-218 496,-224 490,-230 484,-230"/>
+<text text-anchor="start" x="334" y="-214" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlIdentityProviderEndpoints</text>
+<text text-anchor="start" x="347" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">/saml/{tenant}/sso, slo, metadata</text>
+</g>
+<g id="node8" class="node">
+<title>spEp</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M484.5,-181C484.5,-181 336.5,-181 336.5,-181 330.5,-181 324.5,-175 324.5,-169 324.5,-169 324.5,-157 324.5,-157 324.5,-151 330.5,-145 336.5,-145 336.5,-145 484.5,-145 484.5,-145 490.5,-145 496.5,-151 496.5,-157 496.5,-157 496.5,-169 496.5,-169 496.5,-175 490.5,-181 484.5,-181"/>
+<text text-anchor="start" x="333.5" y="-165" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlServiceProviderEndpoints</text>
+<text text-anchor="start" x="342" y="-156.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">/saml/{tenant}/sp/acs, sp/metadata</text>
+</g>
+<g id="node9" class="node">
+<title>adminEp</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M470.5,-341C470.5,-341 350.5,-341 350.5,-341 344.5,-341 338.5,-335 338.5,-329 338.5,-329 338.5,-317 338.5,-317 338.5,-311 344.5,-305 350.5,-305 350.5,-305 470.5,-305 470.5,-305 476.5,-305 482.5,-311 482.5,-317 482.5,-317 482.5,-329 482.5,-329 482.5,-335 476.5,-341 470.5,-341"/>
+<text text-anchor="start" x="358" y="-325" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">AdminSamlEndpoints</text>
+<text text-anchor="start" x="347.5" y="-316.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">/api/admin/saml, apps/{id}/saml</text>
+</g>
+<g id="node10" class="node">
+<title>httpAd</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M491,-292C491,-292 330,-292 330,-292 324,-292 318,-286 318,-280 318,-280 318,-268 318,-268 318,-262 324,-256 330,-256 330,-256 491,-256 491,-256 497,-256 503,-262 503,-268 503,-268 503,-280 503,-280 503,-286 497,-292 491,-292"/>
+<text text-anchor="start" x="327" y="-276" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlHttp · SamlMessageProtector</text>
+<text text-anchor="start" x="351.5" y="-267.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">bindings, relay state protection</text>
+</g>
+<g id="node11" class="node">
+<title>sso</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M826,-279C826,-279 696,-279 696,-279 690,-279 684,-273 684,-267 684,-267 684,-255 684,-255 684,-249 690,-243 696,-243 696,-243 826,-243 826,-243 832,-243 838,-249 838,-255 838,-255 838,-267 838,-267 838,-273 832,-279 826,-279"/>
+<text text-anchor="start" x="715.5" y="-263" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlSsoInteractor</text>
+<text text-anchor="start" x="693" y="-254.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">AuthnRequest → Response, step&#45;up</text>
+</g>
+<g id="node12" class="node">
+<title>slo</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M818.5,-230C818.5,-230 703.5,-230 703.5,-230 697.5,-230 691.5,-224 691.5,-218 691.5,-218 691.5,-206 691.5,-206 691.5,-200 697.5,-194 703.5,-194 703.5,-194 818.5,-194 818.5,-194 824.5,-194 830.5,-200 830.5,-206 830.5,-206 830.5,-218 830.5,-218 830.5,-224 824.5,-230 818.5,-230"/>
+<text text-anchor="start" x="707.5" y="-214" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlLogoutInteractor</text>
+<text text-anchor="start" x="700.5" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">SLO chain across participations</text>
+</g>
+<g id="node13" class="node">
+<title>fed</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M820.5,-181C820.5,-181 701.5,-181 701.5,-181 695.5,-181 689.5,-175 689.5,-169 689.5,-169 689.5,-157 689.5,-157 689.5,-151 695.5,-145 701.5,-145 701.5,-145 820.5,-145 820.5,-145 826.5,-145 832.5,-151 832.5,-157 832.5,-157 832.5,-169 832.5,-169 832.5,-175 826.5,-181 820.5,-181"/>
+<text text-anchor="start" x="698.5" y="-165" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlFederationInteractor</text>
+<text text-anchor="start" x="701.5" y="-156.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">Nexid as SP, account resolution</text>
+</g>
+<g id="node14" class="node">
+<title>meta</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M863.5,-377C863.5,-377 658.5,-377 658.5,-377 652.5,-377 646.5,-371 646.5,-365 646.5,-365 646.5,-353 646.5,-353 646.5,-347 652.5,-341 658.5,-341 658.5,-341 863.5,-341 863.5,-341 869.5,-341 875.5,-347 875.5,-353 875.5,-353 875.5,-365 875.5,-365 875.5,-371 869.5,-377 863.5,-377"/>
+<text text-anchor="start" x="655.5" y="-361" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlMetadataService · SigningKeyService</text>
+<text text-anchor="start" x="718.5" y="-352.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">metadata, key rotation</text>
+</g>
+<g id="node15" class="node">
+<title>adm</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M911,-328C911,-328 611,-328 611,-328 605,-328 599,-322 599,-316 599,-316 599,-304 599,-304 599,-298 605,-292 611,-292 611,-292 911,-292 911,-292 917,-292 923,-298 923,-304 923,-304 923,-316 923,-316 923,-322 917,-328 911,-328"/>
+<text text-anchor="start" x="608" y="-308.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">ServiceProviderAdminService · IdentityProviderAdminService</text>
+</g>
+<g id="node16" class="node">
+<title>ports</title>
+<polygon fill="#ffffff" stroke="#5d82a8" points="1326.5,-279 1045.5,-279 1045.5,-275 1041.5,-275 1041.5,-271 1045.5,-271 1045.5,-251 1041.5,-251 1041.5,-247 1045.5,-247 1045.5,-243 1326.5,-243 1326.5,-279"/>
+<polyline fill="none" stroke="#5d82a8" points="1045.5,-275 1049.5,-275 1049.5,-271 1045.5,-271 "/>
+<polyline fill="none" stroke="#5d82a8" points="1045.5,-251 1049.5,-251 1049.5,-247 1045.5,-247 "/>
+<text text-anchor="start" x="1172.5" y="-263" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">Ports</text>
+<text text-anchor="start" x="1054.5" y="-254.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">ISamlCodec · IMetadataFetcher · ICertificateFactory · ISamlDbContext</text>
+</g>
+<g id="node17" class="node">
+<title>handlers</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M820,-132C820,-132 702,-132 702,-132 696,-132 690,-126 690,-120 690,-120 690,-108 690,-108 690,-102 696,-96 702,-96 702,-96 820,-96 820,-96 826,-96 832,-102 832,-108 832,-108 832,-120 832,-120 832,-126 826,-132 820,-132"/>
+<text text-anchor="start" x="724.5" y="-116" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">Event handlers</text>
+<text text-anchor="start" x="699" y="-107.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">ApplicationDeleted · UserErased</text>
+</g>
+<g id="node18" class="node">
+<title>dom</title>
+<path fill="#dcebfa" stroke="#5d82a8" d="M1386,-52C1386,-52 986,-52 986,-52 980,-52 974,-46 974,-40 974,-40 974,-28 974,-28 974,-22 980,-16 986,-16 986,-16 1386,-16 1386,-16 1392,-16 1398,-22 1398,-28 1398,-28 1398,-40 1398,-40 1398,-46 1392,-52 1386,-52"/>
+<text text-anchor="start" x="983" y="-37" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlServiceProvider · SamlIdentityProvider · SamlParticipation · SamlLogoutChain</text>
+<text text-anchor="start" x="1006.5" y="-27" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">TenantSigningKey · ConsumedAssertion · AttributeProfile · NameIdFormat</text>
+</g>
+<g id="node19" class="node">
+<title>codec</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M1684,-254C1684,-254 1590,-254 1590,-254 1584,-254 1578,-248 1578,-242 1578,-242 1578,-230 1578,-230 1578,-224 1584,-218 1590,-218 1590,-218 1684,-218 1684,-218 1690,-218 1696,-224 1696,-230 1696,-230 1696,-242 1696,-242 1696,-248 1690,-254 1684,-254"/>
+<text text-anchor="start" x="1608.5" y="-238" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlCodec</text>
+<text text-anchor="start" x="1587" y="-229.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">XML, XML&#45;DSig, XML&#45;Enc</text>
+</g>
+<g id="node20" class="node">
+<title>fetch</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M1680,-205C1680,-205 1594,-205 1594,-205 1588,-205 1582,-199 1582,-193 1582,-193 1582,-181 1582,-181 1582,-175 1588,-169 1594,-169 1594,-169 1680,-169 1680,-169 1686,-169 1692,-175 1692,-181 1692,-181 1692,-193 1692,-193 1692,-199 1686,-205 1680,-205"/>
+<text text-anchor="start" x="1595" y="-189" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">MetadataFetcher</text>
+<text text-anchor="start" x="1591" y="-180.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">HTTPS fetch, 2 MiB cap</text>
+</g>
+<g id="node21" class="node">
+<title>cert</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M1680,-352C1680,-352 1594,-352 1594,-352 1588,-352 1582,-346 1582,-340 1582,-340 1582,-328 1582,-328 1582,-322 1588,-316 1594,-316 1594,-316 1680,-316 1680,-316 1686,-316 1692,-322 1692,-328 1692,-328 1692,-340 1692,-340 1692,-346 1686,-352 1680,-352"/>
+<text text-anchor="start" x="1591" y="-332.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">CertificateFactory</text>
+</g>
+<g id="node22" class="node">
+<title>db</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M1684,-303C1684,-303 1590,-303 1590,-303 1584,-303 1578,-297 1578,-291 1578,-291 1578,-279 1578,-279 1578,-273 1584,-267 1590,-267 1590,-267 1684,-267 1684,-267 1690,-267 1696,-273 1696,-279 1696,-279 1696,-291 1696,-291 1696,-297 1690,-303 1684,-303"/>
+<text text-anchor="start" x="1598" y="-287" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlDbContext</text>
+<text text-anchor="start" x="1587" y="-278.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">EF Core, tenant query filter</text>
+</g>
+<g id="node23" class="node">
+<title>hk</title>
+<path fill="#85bbf0" stroke="#5d82a8" d="M1732,-156C1732,-156 1542,-156 1542,-156 1536,-156 1530,-150 1530,-144 1530,-144 1530,-132 1530,-132 1530,-126 1536,-120 1542,-120 1542,-120 1732,-120 1732,-120 1738,-120 1744,-126 1744,-132 1744,-132 1744,-144 1744,-144 1744,-150 1738,-156 1732,-156"/>
+<text text-anchor="start" x="1572" y="-140" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#0b2540">SamlHousekeepingWorker</text>
+<text text-anchor="start" x="1539" y="-131.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0b2540">purges replay cache, SLO chains, old participations</text>
+</g>
+</g>
+</svg>

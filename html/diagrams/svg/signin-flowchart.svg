@@ -1,0 +1,240 @@
+<svg width="1208" height="1253" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 905.77 939.85" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 921.85)">
+<title>signin_flowchart</title>
+<text text-anchor="start" x="196" y="-892.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Browser sign&#45;in flowchart</text>
+<text text-anchor="start" x="8" y="-882.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">login page → first factor → pending sign&#45;in → optional second factor → session → policy decision → back to the application</text>
+<g id="edge1" class="edge">
+<title>s&#45;&gt;has</title>
+<path fill="none" stroke="#6a6e73" d="M664,-833.22C664,-827.19 664,-820.41 664,-813.71"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="666.45,-813.5 664,-806.5 661.55,-813.5 666.45,-813.5"/>
+</g>
+<g id="edge3" class="edge">
+<title>has&#45;&gt;lp</title>
+<path fill="none" stroke="#6a6e73" d="M638.07,-753.08C624.75,-741.61 608.59,-727.68 595.36,-716.28"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="596.79,-714.28 589.89,-711.56 593.59,-717.99 596.79,-714.28"/>
+<text text-anchor="middle" x="620.5" y="-726.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="edge2" class="edge">
+<title>has&#45;&gt;pdp</title>
+<path fill="none" stroke="#6a6e73" d="M692.24,-753.42C707.81,-738.66 724,-717.7 724,-694.43 724,-694.43 724,-694.43 724,-181.43 724,-147.66 632.46,-127.41 565.14,-117.08"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="565.16,-114.61 557.88,-115.99 564.44,-119.45 565.16,-114.61"/>
+<text text-anchor="middle" x="732.5" y="-458.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="edge4" class="edge">
+<title>lp&#45;&gt;m</title>
+<path fill="none" stroke="#6a6e73" d="M530.07,-675.27C506.23,-665.03 476.58,-652.3 455.39,-643.19"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="456.22,-640.88 448.82,-640.37 454.29,-645.39 456.22,-640.88"/>
+</g>
+<g id="edge5" class="edge">
+<title>m&#45;&gt;pw</title>
+<path fill="none" stroke="#6a6e73" d="M395.58,-624.99C338.83,-617 217.91,-599.01 117,-577.43 115.02,-577 113.01,-576.56 110.99,-576.1"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="111.43,-573.69 104.05,-574.48 110.31,-578.46 111.43,-573.69"/>
+</g>
+<g id="edge6" class="edge">
+<title>m&#45;&gt;pk</title>
+<path fill="none" stroke="#6a6e73" d="M402.5,-622.3C364.28,-611.63 291.11,-591.19 239.34,-576.73"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="239.91,-574.34 232.51,-574.81 238.59,-579.06 239.91,-574.34"/>
+</g>
+<g id="edge7" class="edge">
+<title>m&#45;&gt;fe</title>
+<path fill="none" stroke="#6a6e73" d="M410.84,-618.95C394.5,-608.97 369.45,-593.67 349.06,-581.22"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="350.14,-579.01 342.89,-577.46 347.59,-583.2 350.14,-579.01"/>
+</g>
+<g id="edge8" class="edge">
+<title>m&#45;&gt;lc</title>
+<path fill="none" stroke="#6a6e73" d="M435.25,-615.13C439.79,-606.19 445.74,-594.46 450.96,-584.16"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="453.29,-584.99 454.27,-577.64 448.92,-582.77 453.29,-584.99"/>
+</g>
+<g id="edge9" class="edge">
+<title>m&#45;&gt;kb</title>
+<path fill="none" stroke="#6a6e73" d="M449.02,-620.69C473.3,-610.6 514,-593.68 546.1,-580.33"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="547.29,-582.49 552.82,-577.54 545.41,-577.97 547.29,-582.49"/>
+<text text-anchor="middle" x="544" y="-592.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> domain PC</text>
+</g>
+<g id="edge10" class="edge">
+<title>pw&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M104.11,-544.62C108.46,-543.52 112.81,-542.44 117,-541.43 155.18,-532.19 197.69,-522.65 233.5,-514.82"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="234.25,-517.17 240.57,-513.28 233.21,-512.38 234.25,-517.17"/>
+</g>
+<g id="edge11" class="edge">
+<title>pk&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M218.68,-541.27C234.95,-533.87 254.08,-525.16 270.99,-517.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="272.24,-519.58 277.6,-514.45 270.21,-515.12 272.24,-519.58"/>
+</g>
+<g id="edge12" class="edge">
+<title>fe&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M315,-541.11C315,-535.13 315,-528.32 315,-521.89"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="317.45,-521.58 315,-514.58 312.55,-521.58 317.45,-521.58"/>
+</g>
+<g id="edge13" class="edge">
+<title>lc&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M421.38,-541.27C403.26,-533.8 381.91,-525 363.11,-517.25"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="363.71,-514.85 356.31,-514.45 361.85,-519.38 363.71,-514.85"/>
+</g>
+<g id="edge14" class="edge">
+<title>kb&#45;&gt;fa</title>
+<path fill="none" stroke="#6a6e73" d="M552.76,-544.68C548.81,-543.52 544.84,-542.41 541,-541.43 493.41,-529.21 439.43,-518.58 396.15,-510.83"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="396.35,-508.38 389.03,-509.56 395.49,-513.2 396.35,-508.38"/>
+</g>
+<g id="edge15" class="edge">
+<title>fa&#45;&gt;pend</title>
+<path fill="none" stroke="#6a6e73" d="M315,-478.37C315,-470.06 315,-459.91 315,-450.8"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="317.45,-450.77 315,-443.77 312.55,-450.77 317.45,-450.77"/>
+</g>
+<g id="edge16" class="edge">
+<title>pend&#45;&gt;mfa</title>
+<path fill="none" stroke="#6a6e73" d="M315,-407.02C315,-401.38 315,-394.81 315,-388.05"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="317.45,-387.67 315,-380.67 312.55,-387.67 317.45,-387.67"/>
+</g>
+<g id="edge17" class="edge">
+<title>mfa&#45;&gt;sf</title>
+<path fill="none" stroke="#6a6e73" d="M303.46,-301.8C300.13,-291.26 296.59,-280.03 293.58,-270.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="295.82,-269.44 291.38,-263.51 291.15,-270.92 295.82,-269.44"/>
+<text text-anchor="middle" x="306.5" y="-278.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="edge18" class="edge">
+<title>mfa&#45;&gt;ses</title>
+<path fill="none" stroke="#6a6e73" d="M339.79,-305.97C348.83,-293.17 358.63,-278.05 366,-263.43 375.08,-245.42 382.46,-223.77 387.36,-207.54"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="389.81,-207.9 389.43,-200.49 385.11,-206.52 389.81,-207.9"/>
+<text text-anchor="middle" x="387.5" y="-243.13" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="edge19" class="edge">
+<title>sf&#45;&gt;ses</title>
+<path fill="none" stroke="#6a6e73" d="M315.67,-227.3C323.56,-222.76 332.09,-217.89 340,-213.43 345.49,-210.33 351.3,-207.07 357,-203.89"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="358.19,-206.03 363.12,-200.49 355.81,-201.75 358.19,-206.03"/>
+</g>
+<g id="edge20" class="edge">
+<title>ses&#45;&gt;pdp</title>
+<path fill="none" stroke="#6a6e73" d="M417.68,-164.31C430.74,-154.87 447.17,-142.99 461.53,-132.62"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="463.3,-134.36 467.53,-128.28 460.43,-130.39 463.3,-134.36"/>
+</g>
+<g id="edge23" class="edge">
+<title>pdp&#45;&gt;lp</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="5,2" d="M546.47,-119.94C570.94,-128.15 598.23,-141.88 614,-164.43 626.05,-181.66 647.05,-520.42 648,-541.43 648.72,-557.41 652.7,-562.13 648,-577.43 636.96,-613.36 610.47,-648.15 591.42,-669.88"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="589.58,-668.26 586.76,-675.11 593.24,-671.52 589.58,-668.26"/>
+<text text-anchor="middle" x="672" y="-423.13" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> LoginRequired</text>
+</g>
+<g id="edge24" class="edge">
+<title>pdp&#45;&gt;sf</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="5,2" d="M505.76,-133.98C512.42,-154.27 517.12,-182.16 502,-200.43 482.72,-223.72 401.75,-221.24 361.2,-227.41"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="360.58,-225.03 354.12,-228.67 361.44,-229.86 360.58,-225.03"/>
+<text text-anchor="middle" x="560.5" y="-180.13" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> MfaRequired (step&#45;up)</text>
+</g>
+<g id="edge21" class="edge">
+<title>pdp&#45;&gt;ok</title>
+<path fill="none" stroke="#6a6e73" d="M466.94,-86.89C449.62,-74.85 427.28,-59.3 408.84,-46.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="409.9,-44.21 402.75,-42.22 407.1,-48.23 409.9,-44.21"/>
+<text text-anchor="middle" x="447.5" y="-57.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Allow</text>
+</g>
+<g id="edge22" class="edge">
+<title>pdp&#45;&gt;den</title>
+<path fill="none" stroke="#6a6e73" d="M523.3,-86.89C542.56,-73.6 568,-56.03 587.52,-42.56"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="589,-44.52 593.37,-38.53 586.22,-40.49 589,-44.52"/>
+<text text-anchor="middle" x="582" y="-57.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Denied</text>
+</g>
+<g id="node1" class="node">
+<title>s</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="664" cy="-854.64" rx="205.54" ry="21.43"/>
+<text text-anchor="middle" x="664" y="-857.64" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Application redirects to Nexid</text>
+<text text-anchor="middle" x="664" y="-846.64" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(OIDC authorize · SAML AuthnRequest · WS&#45;Fed wsignin)</text>
+</g>
+<g id="node2" class="node">
+<title>has</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="664,-806.43 549,-776.43 664,-746.43 779,-776.43 664,-806.43"/>
+<text text-anchor="middle" x="664" y="-779.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Valid session cookie</text>
+<text text-anchor="middle" x="664" y="-768.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">for this tenant?</text>
+</g>
+<g id="node3" class="node">
+<title>lp</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M639,-711.43C639,-711.43 501,-711.43 501,-711.43 495,-711.43 489,-705.43 489,-699.43 489,-699.43 489,-687.43 489,-687.43 489,-681.43 495,-675.43 501,-675.43 501,-675.43 639,-675.43 639,-675.43 645,-675.43 651,-681.43 651,-687.43 651,-687.43 651,-699.43 651,-699.43 651,-705.43 645,-711.43 639,-711.43"/>
+<text text-anchor="start" x="542.5" y="-695.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Login page</text>
+<text text-anchor="start" x="498" y="-686.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">tenant branding, allowed methods</text>
+</g>
+<g id="node4" class="node">
+<title>m</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="428,-648.43 382.42,-630.43 428,-612.43 473.58,-630.43 428,-648.43"/>
+<text text-anchor="middle" x="428" y="-627.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Method</text>
+</g>
+<g id="node5" class="node">
+<title>pw</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M92,-577.43C92,-577.43 12,-577.43 12,-577.43 6,-577.43 0,-571.43 0,-565.43 0,-565.43 0,-553.43 0,-553.43 0,-547.43 6,-541.43 12,-541.43 12,-541.43 92,-541.43 92,-541.43 98,-541.43 104,-547.43 104,-553.43 104,-553.43 104,-565.43 104,-565.43 104,-571.43 98,-577.43 92,-577.43"/>
+<text text-anchor="start" x="28" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">password</text>
+<text text-anchor="start" x="9" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">policy, lockout, HIBP</text>
+</g>
+<g id="node6" class="node">
+<title>pk</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M220.5,-577.43C220.5,-577.43 141.5,-577.43 141.5,-577.43 135.5,-577.43 129.5,-571.43 129.5,-565.43 129.5,-565.43 129.5,-553.43 129.5,-553.43 129.5,-547.43 135.5,-541.43 141.5,-541.43 141.5,-541.43 220.5,-541.43 220.5,-541.43 226.5,-541.43 232.5,-547.43 232.5,-553.43 232.5,-553.43 232.5,-565.43 232.5,-565.43 232.5,-571.43 226.5,-577.43 220.5,-577.43"/>
+<text text-anchor="start" x="160.5" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">passkey</text>
+<text text-anchor="start" x="138.5" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">WebAuthn assertion</text>
+</g>
+<g id="node7" class="node">
+<title>fe</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M360.5,-577.43C360.5,-577.43 269.5,-577.43 269.5,-577.43 263.5,-577.43 257.5,-571.43 257.5,-565.43 257.5,-565.43 257.5,-553.43 257.5,-553.43 257.5,-547.43 263.5,-541.43 269.5,-541.43 269.5,-541.43 360.5,-541.43 360.5,-541.43 366.5,-541.43 372.5,-547.43 372.5,-553.43 372.5,-553.43 372.5,-565.43 372.5,-565.43 372.5,-571.43 366.5,-577.43 360.5,-577.43"/>
+<text text-anchor="start" x="266.5" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">federation · saml SP</text>
+<text text-anchor="start" x="268" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">external IdP round trip</text>
+</g>
+<g id="node8" class="node">
+<title>lc</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M516,-577.43C516,-577.43 410,-577.43 410,-577.43 404,-577.43 398,-571.43 398,-565.43 398,-565.43 398,-553.43 398,-553.43 398,-547.43 404,-541.43 410,-541.43 410,-541.43 516,-541.43 516,-541.43 522,-541.43 528,-547.43 528,-553.43 528,-553.43 528,-565.43 528,-565.43 528,-571.43 522,-577.43 516,-577.43"/>
+<text text-anchor="start" x="452" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ldap</text>
+<text text-anchor="start" x="407" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">bind against AD connector</text>
+</g>
+<g id="node9" class="node">
+<title>kb</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M623,-577.43C623,-577.43 565,-577.43 565,-577.43 559,-577.43 553,-571.43 553,-565.43 553,-565.43 553,-553.43 553,-553.43 553,-547.43 559,-541.43 565,-541.43 565,-541.43 623,-541.43 623,-541.43 629,-541.43 635,-547.43 635,-553.43 635,-553.43 635,-565.43 635,-565.43 635,-571.43 629,-577.43 623,-577.43"/>
+<text text-anchor="start" x="572.5" y="-561.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">kerberos</text>
+<text text-anchor="start" x="562" y="-552.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">SPNEGO ticket</text>
+</g>
+<g id="node10" class="node">
+<title>fa</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="383,-514.43 241,-514.43 241,-478.43 389,-478.43 389,-508.43 383,-514.43"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="383,-514.43 383,-508.43 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="389,-508.43 383,-508.43 "/>
+<text text-anchor="start" x="275" y="-498.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Factor assertion</text>
+<text text-anchor="start" x="250" y="-489.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">signed, short&#45;lived, user + amr</text>
+</g>
+<g id="node11" class="node">
+<title>pend</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M371,-443.43C371,-443.43 259,-443.43 259,-443.43 253,-443.43 247,-437.43 247,-431.43 247,-431.43 247,-419.43 247,-419.43 247,-413.43 253,-407.43 259,-407.43 259,-407.43 371,-407.43 371,-407.43 377,-407.43 383,-413.43 383,-419.43 383,-419.43 383,-431.43 383,-431.43 383,-437.43 377,-443.43 371,-443.43"/>
+<text text-anchor="start" x="256" y="-427.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">session: pending sign&#45;in</text>
+<text text-anchor="start" x="256" y="-418.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">POST /api/session/establish</text>
+</g>
+<g id="node12" class="node">
+<title>mfa</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="315,-380.43 185,-339.43 315,-298.43 445,-339.43 315,-380.43"/>
+<text text-anchor="middle" x="315" y="-347.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Second factor needed?</text>
+<text text-anchor="middle" x="315" y="-336.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(app policy or enrolled</text>
+<text text-anchor="middle" x="315" y="-325.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">and required)</text>
+</g>
+<g id="node13" class="node">
+<title>sf</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M342,-263.43C342,-263.43 230,-263.43 230,-263.43 224,-263.43 218,-257.43 218,-251.43 218,-251.43 218,-239.43 218,-239.43 218,-233.43 224,-227.43 230,-227.43 230,-227.43 342,-227.43 342,-227.43 348,-227.43 354,-233.43 354,-239.43 354,-239.43 354,-251.43 354,-251.43 354,-257.43 348,-263.43 342,-263.43"/>
+<text text-anchor="start" x="248.5" y="-247.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">totp or passkey</text>
+<text text-anchor="start" x="227" y="-238.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">verify, amr += otp|hwk, mfa</text>
+</g>
+<g id="node14" class="node">
+<title>ses</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M478,-200.43C478,-200.43 310,-200.43 310,-200.43 304,-200.43 298,-194.43 298,-188.43 298,-188.43 298,-176.43 298,-176.43 298,-170.43 304,-164.43 310,-164.43 310,-164.43 478,-164.43 478,-164.43 484,-164.43 490,-170.43 490,-176.43 490,-176.43 490,-188.43 490,-188.43 490,-194.43 484,-200.43 478,-200.43"/>
+<text text-anchor="start" x="340" y="-184.93" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Session cookie issued</text>
+<text text-anchor="start" x="307" y="-175.73" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">nexid_session · idle 60 min · absolute 12 h</text>
+</g>
+<g id="node15" class="node">
+<title>pdp</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="495,-137.43 407,-107.43 495,-77.43 583,-107.43 495,-137.43"/>
+<text text-anchor="middle" x="495" y="-110.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Policy decision</text>
+<text text-anchor="middle" x="495" y="-99.43" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(appregistry)</text>
+</g>
+<g id="node16" class="node">
+<title>ok</title>
+<ellipse fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" cx="374" cy="-21.21" rx="133.79" ry="21.43"/>
+<text text-anchor="middle" x="374" y="-24.21" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Protocol response to the application</text>
+<text text-anchor="middle" x="374" y="-13.21" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(code · SAML Response · RSTR)</text>
+</g>
+<g id="node17" class="node">
+<title>den</title>
+<ellipse fill="#fdedec" stroke="#c9190b" stroke-width="1.1" cx="617" cy="-21.21" rx="84.36" ry="18"/>
+<text text-anchor="middle" x="617" y="-18.71" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Error page / protocol error</text>
+</g>
+</g>
+</svg>

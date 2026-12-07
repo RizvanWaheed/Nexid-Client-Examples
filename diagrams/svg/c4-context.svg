@@ -1,0 +1,194 @@
+<svg width="1723" height="557" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1291.50 418.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 400)">
+<title>c4_context</title>
+<text text-anchor="start" x="27.5" y="-370.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">C4 Level 1 · System context</text>
+<text text-anchor="start" x="8" y="-360.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">Nexid and the people and systems around it</text>
+<g id="edge1" class="edge">
+<title>user&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M157.57,-303.62C194.14,-287.53 244.33,-266.77 290,-252.5 353.08,-232.78 423.94,-215.95 485.6,-202.96"/>
+<polygon fill="#707070" stroke="#707070" points="486.33,-205.31 492.68,-201.48 485.33,-200.51 486.33,-205.31"/>
+<text text-anchor="middle" x="346" y="-263.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;signs in, MFA, self&#45;service</text>
+<text text-anchor="middle" x="346" y="-254.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[HTTPS]</text>
+</g>
+<g id="edge13" class="edge">
+<title>user&#45;&gt;apps</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M105,-303.74C105,-247.53 105,-107.72 105,-48.71"/>
+<polygon fill="#707070" stroke="#707070" points="107.45,-48.59 105,-41.59 102.55,-48.59 107.45,-48.59"/>
+<text text-anchor="middle" x="117.5" y="-170.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;uses</text>
+</g>
+<g id="edge2" class="edge">
+<title>admin&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M355.43,-303.72C378.88,-287.96 411.01,-267.57 441,-252.5 462.3,-241.8 485.41,-231.58 508.16,-222.25"/>
+<polygon fill="#707070" stroke="#707070" points="509.33,-224.42 514.89,-219.51 507.48,-219.88 509.33,-224.42"/>
+<text text-anchor="middle" x="491.5" y="-263.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;administers</text>
+<text text-anchor="middle" x="491.5" y="-254.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[HTTPS, admin console]</text>
+</g>
+<g id="edge3" class="edge">
+<title>dev&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M540.63,-303.69C543.76,-288.21 549.35,-268.13 559,-252.5 564.96,-242.85 572.41,-233.62 580.41,-225.09"/>
+<polygon fill="#707070" stroke="#707070" points="582.35,-226.62 585.45,-219.88 578.82,-223.21 582.35,-226.62"/>
+<text text-anchor="middle" x="624" y="-263.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;registers apps, reads metadata</text>
+<text text-anchor="middle" x="624" y="-254.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[HTTPS, Admin REST API]</text>
+</g>
+<g id="edge7" class="edge">
+<title>nexid&#45;&gt;apps</title>
+<path fill="none" stroke="#707070" d="M492.87,-140.06C433.88,-126.8 365.9,-110.31 305,-92.5 256.21,-78.23 201.9,-58.79 162.2,-43.89"/>
+<polygon fill="#707070" stroke="#707070" points="162.87,-41.53 155.46,-41.35 161.15,-46.11 162.87,-41.53"/>
+<text text-anchor="middle" x="353.5" y="-85.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;tokens and assertions</text>
+<text text-anchor="middle" x="353.5" y="-76.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[OIDC, SAML, WS&#45;Fed]</text>
+</g>
+<g id="edge10" class="edge">
+<title>nexid&#45;&gt;siem</title>
+<path fill="none" stroke="#707070" d="M514.58,-125.4C490.08,-115.41 464.95,-104.28 442,-92.5 415.22,-78.75 386.74,-60.11 365.61,-45.41"/>
+<polygon fill="#707070" stroke="#707070" points="366.99,-43.39 359.85,-41.38 364.18,-47.4 366.99,-43.39"/>
+<text text-anchor="middle" x="507" y="-85.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;audit events</text>
+<text text-anchor="middle" x="507" y="-76.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[HTTPS webhooks, JSON/CEF]</text>
+</g>
+<g id="edge11" class="edge">
+<title>nexid&#45;&gt;smtp</title>
+<path fill="none" stroke="#707070" d="M612.56,-125.35C594.45,-98.75 572.46,-66.46 557.89,-45.08"/>
+<polygon fill="#707070" stroke="#707070" points="559.77,-43.48 553.8,-39.08 555.72,-46.24 559.77,-43.48"/>
+<text text-anchor="middle" x="628.5" y="-85.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;invitations, resets</text>
+<text text-anchor="middle" x="628.5" y="-76.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[SMTP 587]</text>
+</g>
+<g id="edge12" class="edge">
+<title>nexid&#45;&gt;hibp</title>
+<path fill="none" stroke="#707070" d="M676.98,-125.35C695.39,-99.58 717.62,-68.47 732.88,-47.11"/>
+<polygon fill="#707070" stroke="#707070" points="734.92,-48.47 736.99,-41.35 730.93,-45.62 734.92,-48.47"/>
+<text text-anchor="middle" x="752.5" y="-85.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;k&#45;anonymity lookup</text>
+<text text-anchor="middle" x="752.5" y="-76.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[HTTPS]</text>
+</g>
+<g id="edge8" class="edge">
+<title>legacy&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M918.64,-41.35C875.52,-61.78 806.25,-94.61 748.06,-122.18"/>
+<polygon fill="#707070" stroke="#707070" points="746.67,-120.14 741.39,-125.35 748.76,-124.56 746.67,-120.14"/>
+<text text-anchor="middle" x="867" y="-85.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;bind, search</text>
+<text text-anchor="middle" x="867" y="-76.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[LDAPS 636]</text>
+</g>
+<g id="edge9" class="edge">
+<title>nas&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M1100.51,-41.29C1025.17,-62.78 901.57,-98.03 801.97,-126.44"/>
+<polygon fill="#707070" stroke="#707070" points="801.21,-124.11 795.15,-128.39 802.55,-128.82 801.21,-124.11"/>
+<text text-anchor="middle" x="1008.5" y="-85.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;Access&#45;Request</text>
+<text text-anchor="middle" x="1008.5" y="-76.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[RADIUS 1812/udp]</text>
+</g>
+<g id="edge6" class="edge">
+<title>hr&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M733.95,-308.21C720.16,-287.55 697.81,-254.08 678.84,-225.67"/>
+<polygon fill="#707070" stroke="#707070" points="680.77,-224.15 674.84,-219.69 676.69,-226.87 680.77,-224.15"/>
+<text text-anchor="middle" x="757.5" y="-263.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;joiners, movers, leavers</text>
+<text text-anchor="middle" x="757.5" y="-254.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[SCIM 2.0 / HTTPS]</text>
+</g>
+<g id="edge4" class="edge">
+<title>idps&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M906.98,-300.16C880.55,-285.55 847.24,-267.57 817,-252.5 794.84,-241.46 770.81,-230.1 747.91,-219.57"/>
+<polygon fill="#707070" stroke="#707070" points="905.88,-302.35 913.19,-303.6 908.26,-298.07 905.88,-302.35"/>
+<text text-anchor="middle" x="889" y="-263.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;federated sign&#45;in</text>
+<text text-anchor="middle" x="889" y="-254.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[OIDC, SAML]</text>
+</g>
+<g id="edge5" class="edge">
+<title>ad&#45;&gt;nexid</title>
+<path fill="none" stroke="#707070" d="M1088.42,-301.46C1044.08,-286.51 987.1,-267.8 936,-252.5 890.47,-238.87 840.64,-225 795.24,-212.77"/>
+<polygon fill="#707070" stroke="#707070" points="1087.73,-303.81 1095.15,-303.73 1089.3,-299.17 1087.73,-303.81"/>
+<text text-anchor="middle" x="1035" y="-263.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;sync, bind, SPNEGO</text>
+<text text-anchor="middle" x="1035" y="-254.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;[LDAPS, Kerberos]</text>
+</g>
+<g id="node1" class="node">
+<title>user</title>
+<path fill="#08427b" stroke="#0b3c6b" stroke-width="1.2" d="M179.5,-353.75C179.5,-353.75 30.5,-353.75 30.5,-353.75 24.5,-353.75 18.5,-347.75 18.5,-341.75 18.5,-341.75 18.5,-315.75 18.5,-315.75 18.5,-309.75 24.5,-303.75 30.5,-303.75 30.5,-303.75 179.5,-303.75 179.5,-303.75 185.5,-303.75 191.5,-309.75 191.5,-315.75 191.5,-315.75 191.5,-341.75 191.5,-341.75 191.5,-347.75 185.5,-353.75 179.5,-353.75"/>
+<text text-anchor="start" x="50.5" y="-339.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Employee / customer</text>
+<text text-anchor="start" x="88.5" y="-331.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Person]</text>
+<text text-anchor="start" x="34.5" y="-322.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Signs in to applications, manages</text>
+<text text-anchor="start" x="41" y="-313.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">own account, requests access</text>
+</g>
+<g id="node2" class="node">
+<title>admin</title>
+<path fill="#08427b" stroke="#0b3c6b" stroke-width="1.2" d="M402,-353.75C402,-353.75 240,-353.75 240,-353.75 234,-353.75 228,-347.75 228,-341.75 228,-341.75 228,-315.75 228,-315.75 228,-309.75 234,-303.75 240,-303.75 240,-303.75 402,-303.75 402,-303.75 408,-303.75 414,-309.75 414,-315.75 414,-315.75 414,-341.75 414,-341.75 414,-347.75 408,-353.75 402,-353.75"/>
+<text text-anchor="start" x="266.5" y="-339.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Tenant administrator</text>
+<text text-anchor="start" x="304.5" y="-331.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Person]</text>
+<text text-anchor="start" x="241" y="-322.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Manages users, applications, policies,</text>
+<text text-anchor="start" x="247" y="-313.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">identity sources, governance, audit</text>
+</g>
+<g id="node3" class="node">
+<title>dev</title>
+<path fill="#08427b" stroke="#0b3c6b" stroke-width="1.2" d="M612,-353.75C612,-353.75 462,-353.75 462,-353.75 456,-353.75 450,-347.75 450,-341.75 450,-341.75 450,-315.75 450,-315.75 450,-309.75 456,-303.75 462,-303.75 462,-303.75 612,-303.75 612,-303.75 618,-303.75 624,-309.75 624,-315.75 624,-315.75 624,-341.75 624,-341.75 624,-347.75 618,-353.75 612,-353.75"/>
+<text text-anchor="start" x="481" y="-339.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Integrator / developer</text>
+<text text-anchor="start" x="520.5" y="-331.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Person]</text>
+<text text-anchor="start" x="463" y="-322.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Connects applications and devices</text>
+<text text-anchor="start" x="480.5" y="-313.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">through standard protocols</text>
+</g>
+<g id="node4" class="node">
+<title>nexid</title>
+<path fill="#1168bd" stroke="#0b4884" stroke-width="1.2" d="M783,-219.5C783,-219.5 505,-219.5 505,-219.5 499,-219.5 493,-213.5 493,-207.5 493,-207.5 493,-137.5 493,-137.5 493,-131.5 499,-125.5 505,-125.5 505,-125.5 783,-125.5 783,-125.5 789,-125.5 795,-131.5 795,-137.5 795,-137.5 795,-207.5 795,-207.5 795,-213.5 789,-219.5 783,-219.5"/>
+<text text-anchor="start" x="624" y="-182.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="14.00" fill="#ffffff">Nexid</text>
+<text text-anchor="start" x="609" y="-173.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Software system]</text>
+<text text-anchor="start" x="545" y="-164.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Multi&#45;tenant identity and access management:</text>
+<text text-anchor="start" x="525.5" y="-155.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">SSO, MFA, directory, provisioning, governance and audit</text>
+</g>
+<g id="node5" class="node">
+<title>apps</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M198,-41.25C198,-41.25 12,-41.25 12,-41.25 6,-41.25 0,-35.25 0,-29.25 0,-29.25 0,-12.25 0,-12.25 0,-6.25 6,-0.25 12,-0.25 12,-0.25 198,-0.25 198,-0.25 204,-0.25 210,-6.25 210,-12.25 210,-12.25 210,-29.25 210,-29.25 210,-35.25 204,-41.25 198,-41.25"/>
+<text text-anchor="start" x="35.5" y="-27.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Web and SaaS applications</text>
+<text text-anchor="start" x="72" y="-18.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="13" y="-9.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">OIDC, OAuth 2.0, SAML 2.0, WS&#45;Federation</text>
+</g>
+<g id="node6" class="node">
+<title>legacy</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M1034.5,-41.25C1034.5,-41.25 885.5,-41.25 885.5,-41.25 879.5,-41.25 873.5,-35.25 873.5,-29.25 873.5,-29.25 873.5,-12.25 873.5,-12.25 873.5,-6.25 879.5,-0.25 885.5,-0.25 885.5,-0.25 1034.5,-0.25 1034.5,-0.25 1040.5,-0.25 1046.5,-6.25 1046.5,-12.25 1046.5,-12.25 1046.5,-29.25 1046.5,-29.25 1046.5,-35.25 1040.5,-41.25 1034.5,-41.25"/>
+<text text-anchor="start" x="908.5" y="-27.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Legacy applications</text>
+<text text-anchor="start" x="927" y="-18.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="913.5" y="-9.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">LDAP bind and search</text>
+</g>
+<g id="node7" class="node">
+<title>nas</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M1243.5,-41.25C1243.5,-41.25 1094.5,-41.25 1094.5,-41.25 1088.5,-41.25 1082.5,-35.25 1082.5,-29.25 1082.5,-29.25 1082.5,-12.25 1082.5,-12.25 1082.5,-6.25 1088.5,-0.25 1094.5,-0.25 1094.5,-0.25 1243.5,-0.25 1243.5,-0.25 1249.5,-0.25 1255.5,-6.25 1255.5,-12.25 1255.5,-12.25 1255.5,-29.25 1255.5,-29.25 1255.5,-35.25 1249.5,-41.25 1243.5,-41.25"/>
+<text text-anchor="start" x="1116" y="-27.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">VPN, Wi&#45;Fi, firewalls</text>
+<text text-anchor="start" x="1124.5" y="-18.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system · NAS]</text>
+<text text-anchor="start" x="1120.5" y="-9.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">RADIUS authentication</text>
+</g>
+<g id="node8" class="node">
+<title>hr</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M821.5,-349.25C821.5,-349.25 672.5,-349.25 672.5,-349.25 666.5,-349.25 660.5,-343.25 660.5,-337.25 660.5,-337.25 660.5,-320.25 660.5,-320.25 660.5,-314.25 666.5,-308.25 672.5,-308.25 672.5,-308.25 821.5,-308.25 821.5,-308.25 827.5,-308.25 833.5,-314.25 833.5,-320.25 833.5,-320.25 833.5,-337.25 833.5,-337.25 833.5,-343.25 827.5,-349.25 821.5,-349.25"/>
+<text text-anchor="start" x="682" y="-335.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">HR system / upstream IdP</text>
+<text text-anchor="start" x="714" y="-326.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="700.5" y="-317.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">SCIM 2.0 provisioning</text>
+</g>
+<g id="node9" class="node">
+<title>idps</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M1030.5,-353.75C1030.5,-353.75 881.5,-353.75 881.5,-353.75 875.5,-353.75 869.5,-347.75 869.5,-341.75 869.5,-341.75 869.5,-315.75 869.5,-315.75 869.5,-309.75 875.5,-303.75 881.5,-303.75 881.5,-303.75 1030.5,-303.75 1030.5,-303.75 1036.5,-303.75 1042.5,-309.75 1042.5,-315.75 1042.5,-315.75 1042.5,-341.75 1042.5,-341.75 1042.5,-347.75 1036.5,-353.75 1030.5,-353.75"/>
+<text text-anchor="start" x="910.5" y="-339.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Identity providers</text>
+<text text-anchor="start" x="923" y="-331.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="886.5" y="-322.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Google, Microsoft, Apple, GitHub,</text>
+<text text-anchor="start" x="888.5" y="-313.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">enterprise OIDC and SAML IdPs</text>
+</g>
+<g id="node10" class="node">
+<title>ad</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M1239.5,-353.75C1239.5,-353.75 1090.5,-353.75 1090.5,-353.75 1084.5,-353.75 1078.5,-347.75 1078.5,-341.75 1078.5,-341.75 1078.5,-315.75 1078.5,-315.75 1078.5,-309.75 1084.5,-303.75 1090.5,-303.75 1090.5,-303.75 1239.5,-303.75 1239.5,-303.75 1245.5,-303.75 1251.5,-309.75 1251.5,-315.75 1251.5,-315.75 1251.5,-341.75 1251.5,-341.75 1251.5,-347.75 1245.5,-353.75 1239.5,-353.75"/>
+<text text-anchor="start" x="1092" y="-339.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Active Directory / LDAP, KDC</text>
+<text text-anchor="start" x="1132" y="-331.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="1095.5" y="-322.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Directory sync, password check,</text>
+<text text-anchor="start" x="1130.5" y="-313.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Kerberos tickets</text>
+</g>
+<g id="node11" class="node">
+<title>siem</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M407.5,-41.25C407.5,-41.25 258.5,-41.25 258.5,-41.25 252.5,-41.25 246.5,-35.25 246.5,-29.25 246.5,-29.25 246.5,-12.25 246.5,-12.25 246.5,-6.25 252.5,-0.25 258.5,-0.25 258.5,-0.25 407.5,-0.25 407.5,-0.25 413.5,-0.25 419.5,-6.25 419.5,-12.25 419.5,-12.25 419.5,-29.25 419.5,-29.25 419.5,-35.25 413.5,-41.25 407.5,-41.25"/>
+<text text-anchor="start" x="319.5" y="-27.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">SIEM</text>
+<text text-anchor="start" x="300" y="-18.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="282.5" y="-9.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Splunk, Sentinel, Elastic</text>
+</g>
+<g id="node12" class="node">
+<title>smtp</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M616.5,-38.75C616.5,-38.75 467.5,-38.75 467.5,-38.75 461.5,-38.75 455.5,-32.75 455.5,-26.75 455.5,-26.75 455.5,-14.75 455.5,-14.75 455.5,-8.75 461.5,-2.75 467.5,-2.75 467.5,-2.75 616.5,-2.75 616.5,-2.75 622.5,-2.75 628.5,-8.75 628.5,-14.75 628.5,-14.75 628.5,-26.75 628.5,-26.75 628.5,-32.75 622.5,-38.75 616.5,-38.75"/>
+<text text-anchor="start" x="513" y="-22.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">SMTP relay</text>
+<text text-anchor="start" x="509" y="-14.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+</g>
+<g id="node13" class="node">
+<title>hibp</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.2" d="M825.5,-41.25C825.5,-41.25 676.5,-41.25 676.5,-41.25 670.5,-41.25 664.5,-35.25 664.5,-29.25 664.5,-29.25 664.5,-12.25 664.5,-12.25 664.5,-6.25 670.5,-0.25 676.5,-0.25 676.5,-0.25 825.5,-0.25 825.5,-0.25 831.5,-0.25 837.5,-6.25 837.5,-12.25 837.5,-12.25 837.5,-29.25 837.5,-29.25 837.5,-35.25 831.5,-41.25 825.5,-41.25"/>
+<text text-anchor="start" x="702.5" y="-27.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Have I Been Pwned</text>
+<text text-anchor="start" x="718" y="-18.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External system]</text>
+<text text-anchor="start" x="686.5" y="-9.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">breached&#45;password range API</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup and disaster recovery - Nexid 1.5.0</title>
+<meta name="description" content="Learn how to back up and restore a Nexid installation.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="../server/configuration.html">Configuring Nexid</a></li><li><a href="../server/production.html">Configuring Nexid for production</a></li><li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="../server/containers.html">Running Nexid in containers</a></li><li><a href="../server/hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="../server/reverse-proxy.html">Using a reverse proxy</a></li><li><a href="../server/tls.html">Configuring TLS</a></li><li><a href="../server/database.html">Configuring the database</a></li><li><a href="../server/caching.html">Configuring caching</a></li><li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="../server/authorization.html">Configuring authorization</a></li><li><a href="../server/ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="../server/radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="../server/kerberos.html">Configuring Kerberos</a></li><li><a href="../server/localization.html">Configuring languages</a></li><li><a href="../server/health.html">Enabling health checks</a></li><li><a href="../server/observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="concepts.html">Concepts for multi-node deployments</a></li><li><a href="deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="scaling.html">Scaling and capacity</a></li><li><a href="backup-restore.html" class="current" aria-current="page">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>High availability</span></nav>
+    <header class="guide-head"><h1>Backup and disaster recovery</h1><p class="lead">Learn how to back up and restore a Nexid installation.</p></header>
+    <article class="content"><p>Everything that must survive a disaster lives in two places: the database (PostgreSQL, SQL Server, Oracle or MySQL) and the Docker secrets. The services and Redis are disposable.</p>
+<h2 id="what-to-back-up"><a class="anchor" href="#what-to-back-up" aria-hidden="true">#</a>What to back up</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Contains</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nexid</code> database</td>
+<td>All data, per-tenant SAML keys, Data Protection key rings, the audit chain, the event log</td>
+<td>PostgreSQL: <code>pg_basebackup</code> + WAL archiving (pgBackRest, WAL-G). SQL Server: full + log backups (or the availability group). Oracle: RMAN. MySQL: full backup + binlog</td>
+</tr>
+<tr class="even">
+<td>Docker secrets</td>
+<td>Internal key, DB password, token signing certificate, LDAPS certificate, Kerberos keytab</td>
+<td>Keep the originals in your vault. Swarm cannot export them</td>
+</tr>
+<tr class="odd">
+<td>Stack definition</td>
+<td><code>deploy/docker-stack.yml</code>, environment variables, <code>nginx.conf</code>, Keepalived configuration</td>
+<td>Version control</td>
+</tr>
+<tr class="even">
+<td>Redis</td>
+<td>Nothing durable</td>
+<td>Not backed up</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Warning</span></div><div class="adm-body"><p>Data Protection key rings are stored in each service's schema. A restore that loses them makes encrypted values unreadable: IdP client secrets, RADIUS shared secrets and the LDAP connector password. Always restore the whole database to one point in time.</p>
+</div></div>
+<h2 id="targets-and-procedure"><a class="anchor" href="#targets-and-procedure" aria-hidden="true">#</a>Targets and procedure</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RPO</td>
+<td>≤ 5 min (WAL archiving)</td>
+</tr>
+<tr class="even">
+<td>RTO</td>
+<td>≤ 1 h (restore + stack deploy)</td>
+</tr>
+<tr class="odd">
+<td>Backup</td>
+<td><code>pg_basebackup</code> daily + continuous WAL to object storage; Docker secrets exported to the vault</td>
+</tr>
+<tr class="even">
+<td>Restore test</td>
+<td>monthly into an isolated stack</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure" id="fig-dr-backup"><div class="diagram static" data-title="Backup and disaster recovery" data-name="dr-backup"><svg width="1727" height="572" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1295.00 429.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="dr-backup-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 411)">
+<title>dr_backup</title>
+<text text-anchor="start" x="112" y="-381.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Backup and disaster recovery</text>
+<text text-anchor="start" x="8" y="-371.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">RPO ≤ 5 min (continuous WAL) · RTO ≤ 1 h (PITR + stack deploy) · restore tested monthly</text>
+<g id="dr-backup-clust1" class="cluster">
+<title>cluster_prod</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M20,-153C20,-153 721,-153 721,-153 727,-153 733,-159 733,-165 733,-165 733,-345 733,-345 733,-351 727,-357 721,-357 721,-357 20,-357 20,-357 14,-357 8,-351 8,-345 8,-345 8,-165 8,-165 8,-159 14,-153 20,-153"/>
+<text text-anchor="start" x="16" y="-345.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Production site</text>
+</g>
+<g id="dr-backup-clust2" class="cluster">
+<title>cluster_store</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M244,-8C244,-8 485,-8 485,-8 491,-8 497,-14 497,-20 497,-20 497,-133 497,-133 497,-139 491,-145 485,-145 485,-145 244,-145 244,-145 238,-145 232,-139 232,-133 232,-133 232,-20 232,-20 232,-14 238,-8 244,-8"/>
+<text text-anchor="start" x="240" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Backup storage</text>
+<text text-anchor="start" x="325" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="332" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">encrypted, separate account / region</text>
+</g>
+<g id="dr-backup-clust3" class="cluster">
+<title>cluster_dr</title>
+<path fill="#eef7ee" fill-opacity="0.333333" stroke="#3e8635" d="M590.5,-63C590.5,-63 1239,-63 1239,-63 1245,-63 1251,-69 1251,-75 1251,-75 1251,-133 1251,-133 1251,-139 1245,-145 1239,-145 1239,-145 590.5,-145 590.5,-145 584.5,-145 578.5,-139 578.5,-133 578.5,-133 578.5,-75 578.5,-75 578.5,-69 584.5,-63 590.5,-63"/>
+<text text-anchor="start" x="586.5" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Recovery site</text>
+</g>
+<g id="dr-backup-edge1" class="edge">
+<title>pg&#45;&gt;base</title>
+<path fill="none" stroke="#6a6e73" d="M131.27,-164.7C177.83,-151.1 244.38,-131.66 294.23,-117.09"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="295.12,-119.39 301.15,-115.07 293.75,-114.68 295.12,-119.39"/>
+<text text-anchor="middle" x="186.5" y="-158.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> nightly</text>
+</g>
+<g id="dr-backup-edge2" class="edge">
+<title>pg&#45;&gt;walarc</title>
+<path fill="none" stroke="#6a6e73" d="M94.58,-162.99C122.5,-137.64 177.17,-91.78 232,-67 249.92,-58.9 270.22,-52.77 289.4,-48.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="290.13,-50.55 296.4,-46.59 289.03,-45.77 290.13,-50.55"/>
+<text text-anchor="middle" x="186.5" y="-115.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> every segment</text>
+</g>
+<g id="dr-backup-edge5" class="edge">
+<title>vault&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M705.52,-290.87C714.95,-287.11 724.42,-282.81 733,-278 810.6,-234.49 885.16,-158.75 920.19,-120.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="922.17,-121.98 925.07,-115.16 918.54,-118.69 922.17,-121.98"/>
+<text text-anchor="middle" x="784.5" y="-272.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 3 recreate secrets</text>
+</g>
+<g id="dr-backup-edge6" class="edge">
+<title>git&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M702.82,-224.45C712.93,-220.48 723.33,-216.23 733,-212 774.33,-193.9 784.39,-188.6 824,-167 852.04,-151.71 883.03,-133.09 906.07,-118.9"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="907.38,-120.97 912.04,-115.2 904.8,-116.8 907.38,-120.97"/>
+</g>
+<g id="dr-backup-edge7" class="edge">
+<title>reg&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M697.54,-166.56C745.4,-152.88 817.69,-132.23 871.07,-116.98"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="871.76,-119.33 877.82,-115.05 870.41,-114.62 871.76,-119.33"/>
+<text text-anchor="middle" x="784.5" y="-153.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> pull</text>
+</g>
+<g id="dr-backup-edge3" class="edge">
+<title>base&#45;&gt;npg</title>
+<path fill="none" stroke="#6a6e73" d="M443.37,-96.16C486.87,-95.69 540.28,-95.12 581.2,-94.68"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="581.46,-97.13 588.43,-94.61 581.41,-92.23 581.46,-97.13"/>
+<text text-anchor="middle" x="528" y="-97.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 1 restore</text>
+</g>
+<g id="dr-backup-edge4" class="edge">
+<title>walarc&#45;&gt;npg</title>
+<path fill="none" stroke="#6a6e73" d="M431.71,-49.82C477.01,-59.2 536.55,-71.54 581.22,-80.79"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="580.9,-83.22 588.25,-82.24 581.89,-78.43 580.9,-83.22"/>
+<text text-anchor="middle" x="528" y="-75.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 2 replay</text>
+</g>
+<g id="dr-backup-edge8" class="edge">
+<title>npg&#45;&gt;stack</title>
+<path fill="none" stroke="#6a6e73" d="M703.69,-94.58C741.86,-94.97 793.29,-95.49 838.52,-95.95"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="838.7,-98.41 845.72,-96.03 838.75,-93.51 838.7,-98.41"/>
+<text text-anchor="middle" x="784.5" y="-97.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 4</text>
+</g>
+<g id="dr-backup-edge9" class="edge">
+<title>stack&#45;&gt;verify</title>
+<path fill="none" stroke="#6a6e73" d="M1038.22,-97C1053.03,-97 1068.22,-97 1082.7,-97"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1082.75,-99.45 1089.75,-97 1082.75,-94.55 1082.75,-99.45"/>
+<text text-anchor="middle" x="1064" y="-99.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 5</text>
+</g>
+<g id="dr-backup-node1" class="node">
+<title>pg</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M131,-195.73C131,-197.53 105.68,-199 74.5,-199 43.32,-199 18,-197.53 18,-195.73 18,-195.73 18,-166.27 18,-166.27 18,-164.47 43.32,-163 74.5,-163 105.68,-163 131,-164.47 131,-166.27 131,-166.27 131,-195.73 131,-195.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M131,-195.73C131,-193.92 105.68,-192.45 74.5,-192.45 43.32,-192.45 18,-193.92 18,-195.73"/>
+<text text-anchor="middle" x="74.5" y="-178.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">PostgreSQL primary</text>
+</g>
+<g id="dr-backup-node2" class="node">
+<title>vault</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="717,-327 569,-327 569,-291 723,-291 723,-321 717,-327"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="717,-327 717,-321 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="723,-321 717,-321 "/>
+<text text-anchor="middle" x="646" y="-312" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Secrets vault</text>
+<text text-anchor="middle" x="646" y="-301" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(originals of Docker secrets)</text>
+</g>
+<g id="dr-backup-node3" class="node">
+<title>git</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="705.5,-265.5 702.5,-269.5 681.5,-269.5 678.5,-265.5 586.5,-265.5 586.5,-224.5 705.5,-224.5 705.5,-265.5"/>
+<text text-anchor="middle" x="646" y="-253.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Git repository</text>
+<text text-anchor="middle" x="646" y="-242.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">stack file, nginx.conf,</text>
+<text text-anchor="middle" x="646" y="-231.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Keepalived, env</text>
+</g>
+<g id="dr-backup-node4" class="node">
+<title>reg</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="697.5,-199 598.5,-199 594.5,-195 594.5,-163 693.5,-163 697.5,-167 697.5,-199"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="693.5,-195 594.5,-195 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="693.5,-195 693.5,-163 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="693.5,-195 697.5,-199 "/>
+<text text-anchor="middle" x="646" y="-184" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Container registry</text>
+<text text-anchor="middle" x="646" y="-173" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">immutable tags</text>
+</g>
+<g id="dr-backup-node5" class="node">
+<title>base</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="443,-115 440,-119 419,-119 416,-115 285,-115 285,-79 443,-79 443,-115"/>
+<text text-anchor="middle" x="364" y="-100" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Nightly base backup</text>
+<text text-anchor="middle" x="364" y="-89" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">pg_basebackup / pgBackRest</text>
+</g>
+<g id="dr-backup-node6" class="node">
+<title>walarc</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="431.5,-54 428.5,-58 407.5,-58 404.5,-54 296.5,-54 296.5,-18 431.5,-18 431.5,-54"/>
+<text text-anchor="middle" x="364" y="-33.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Continuous WAL archive</text>
+</g>
+<g id="dr-backup-node7" class="node">
+<title>npg</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M703.5,-110.98C703.5,-113.06 677.73,-114.75 646,-114.75 614.27,-114.75 588.5,-113.06 588.5,-110.98 588.5,-110.98 588.5,-77.02 588.5,-77.02 588.5,-74.94 614.27,-73.25 646,-73.25 677.73,-73.25 703.5,-74.94 703.5,-77.02 703.5,-77.02 703.5,-110.98 703.5,-110.98"/>
+<path fill="none" stroke="#3e8635" stroke-width="1.1" d="M703.5,-110.98C703.5,-108.9 677.73,-107.21 646,-107.21 614.27,-107.21 588.5,-108.9 588.5,-110.98"/>
+<text text-anchor="middle" x="646" y="-97" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">New primary</text>
+<text text-anchor="middle" x="646" y="-86" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(PITR to target time)</text>
+</g>
+<g id="dr-backup-node8" class="node">
+<title>stack</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1026,-115C1026,-115 858,-115 858,-115 852,-115 846,-109 846,-103 846,-103 846,-91 846,-91 846,-85 852,-79 858,-79 858,-79 1026,-79 1026,-79 1032,-79 1038,-85 1038,-91 1038,-91 1038,-103 1038,-103 1038,-109 1032,-115 1026,-115"/>
+<text text-anchor="middle" x="942" y="-100" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">docker stack deploy</text>
+<text text-anchor="middle" x="942" y="-89" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">same image tag, same secret names</text>
+</g>
+<g id="dr-backup-node9" class="node">
+<title>verify</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M1229,-115C1229,-115 1102,-115 1102,-115 1096,-115 1090,-109 1090,-103 1090,-103 1090,-91 1090,-91 1090,-85 1096,-79 1102,-79 1102,-79 1229,-79 1229,-79 1235,-79 1241,-85 1241,-91 1241,-91 1241,-103 1241,-103 1241,-109 1235,-115 1229,-115"/>
+<text text-anchor="start" x="1150" y="-103" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Verify</text>
+<text text-anchor="start" x="1099" y="-94.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">OIDC discovery · audit chain verify</text>
+<text text-anchor="start" x="1116" y="-86.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">event lag · sample sign&#45;in</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 1.</span> Backup and disaster recovery<span class="fig-meta"></span></figcaption></figure>
+<p>Everything that must survive a disaster is in the database or in the Docker secrets: data, keys, Data Protection rings and the event log. Redis does not need backups.</p>
+<h2 id="restore-procedure"><a class="anchor" href="#restore-procedure" aria-hidden="true">#</a>Restore procedure</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li><p>Provision the database server and restore the latest full backup, then replay the log (WAL, transaction log, archived redo or binlog) to the target time.</p></li>
+<li><p>Recreate the Docker secrets from your vault, under the same names.</p></li>
+<li><p>Deploy the stack with the same image tag that ran before the incident.</p></li>
+<li><p>Verify:</p>
+<pre class="bash"><code>curl -fsS https://id.example.com/.well-known/openid-configuration | jq .issuer
+curl -fsS -b &quot;nexid_session=…&quot; https://id.example.com/api/admin/audit/verify   # as an administrator</code></pre></li>
+<li><p>Check event lag (see <a href="../server/observability.html">Logging, monitoring and alerts</a>). Consumers resume from <code>bus.consumer_offsets</code>.</p></li>
+</ol>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="../server/database.html">Configuring the database</a></li>
+<li><a href="../operations/runbooks.html">Operational runbooks</a></li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="scaling.html"><small>Previous</small>Scaling and capacity</a><span></span></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/high-availability/backup-restore.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#what-to-back-up">What to back up</a></li><li><a href="#targets-and-procedure">Targets and procedure</a></li><li><a href="#restore-procedure">Restore procedure</a></li><li><a href="#additional-resources">Additional resources</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

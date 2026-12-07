@@ -1,0 +1,56 @@
+<svg width="952" height="303" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 714.00 227.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 209)">
+<title>erd_tenant</title>
+<text text-anchor="start" x="8" y="-179.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Schema tenant</text>
+<text text-anchor="start" x="90" y="-179.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="97" y="-179.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">owned by the tenant service · 1 tables · PK primary key · FK foreign key · UK unique index · generated from TenantDbContextPersistence</text>
+<g id="edge1" class="edge">
+<title>Tenant:ParentTenantId&#45;&gt;Tenant:Id</title>
+<path fill="none" stroke="#0066cc" stroke-width="1.1" d="M253.05,-72.13C227.07,-40 233.04,0 270.95,0 310.83,0 315.37,-86.62 284.58,-129.09"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="1.1" points="256.9,-76.25 259.37,-83.52 259.29,-78.81 261.68,-81.37 261.68,-81.37 261.68,-81.37 259.29,-78.81 263.98,-79.22 256.9,-76.25 256.9,-76.25"/>
+<ellipse fill="none" stroke="#0066cc" stroke-width="1.1" cx="254.99" cy="-74.21" rx="2.8" ry="2.8"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="1.1" points="283.17,-136.42 277.72,-132.03 278.6,-130.94 284.05,-135.33 283.17,-136.42"/>
+<polyline fill="none" stroke="#0066cc" stroke-width="1.1" points="280,-134.77 282.2,-132.05 "/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="1.1" points="285.36,-133.7 279.91,-129.31 280.79,-128.22 286.24,-132.61 285.36,-133.7"/>
+<polyline fill="none" stroke="#0066cc" stroke-width="1.1" points="282.2,-132.05 284.39,-129.32 "/>
+</g>
+<g id="node1" class="node">
+<title>Tenant</title>
+<polygon fill="#ffffff" stroke="transparent" points="260.45,-25 260.45,-171 441.45,-171 441.45,-25 260.45,-25"/>
+<polygon fill="#e7f1fa" stroke="transparent" points="261.95,-152 261.95,-170 440.95,-170 440.95,-152 261.95,-152"/>
+<text text-anchor="start" x="264.95" y="-159.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">Tenants</text>
+<text text-anchor="start" x="306.95" y="-159.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="310.95" y="-159.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">Tenant</text>
+<text text-anchor="start" x="264.95" y="-141.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">PK</text>
+<text text-anchor="start" x="282.95" y="-141.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Id</text>
+<text text-anchor="start" x="364.95" y="-141.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="420.95" y="-140.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="264.95" y="-123.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a3bb8">UK</text>
+<text text-anchor="start" x="282.95" y="-122.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">Slug</text>
+<text text-anchor="start" x="364.95" y="-123.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">varchar(63)</text>
+<text text-anchor="start" x="420.95" y="-122.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="264.95" y="-104.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282.95" y="-104.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">Name</text>
+<text text-anchor="start" x="364.95" y="-105.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">varchar(256)</text>
+<text text-anchor="start" x="420.95" y="-104.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="264.95" y="-87.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#0066cc">FK</text>
+<text text-anchor="start" x="282.95" y="-86.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">ParentTenantId</text>
+<text text-anchor="start" x="364.95" y="-87.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="420.95" y="-86.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="264.95" y="-68.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282.95" y="-68.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">Plan</text>
+<text text-anchor="start" x="364.95" y="-69.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text (enum)</text>
+<text text-anchor="start" x="420.95" y="-68.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="264.95" y="-50.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282.95" y="-50.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">Status</text>
+<text text-anchor="start" x="364.95" y="-51.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text (enum)</text>
+<text text-anchor="start" x="420.95" y="-50.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="264.95" y="-32.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282.95" y="-32.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">CreatedAt</text>
+<text text-anchor="start" x="364.95" y="-33.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="420.95" y="-32.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<polygon fill="none" stroke="#0066cc" points="260.45,-25 260.45,-171 441.45,-171 441.45,-25 260.45,-25"/>
+</g>
+</g>
+</svg>

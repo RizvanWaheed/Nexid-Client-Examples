@@ -1,0 +1,177 @@
+<svg width="973" height="1073" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 730.00 805.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 787)">
+<title>erd_session</title>
+<text text-anchor="start" x="8" y="-757.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Schema session</text>
+<text text-anchor="start" x="96" y="-757.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="103" y="-757.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">owned by the session service · 4 tables · PK primary key · FK foreign key · UK unique index · generated from SessionDbContextPersistence</text>
+<g id="node1" class="node">
+<title>UserSession</title>
+<polygon fill="#ffffff" stroke="transparent" points="256.5,0 256.5,-362 437.5,-362 437.5,0 256.5,0"/>
+<polygon fill="#e7f1fa" stroke="transparent" points="258,-343 258,-361 437,-361 437,-343 258,-343"/>
+<text text-anchor="start" x="261" y="-350.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">Sessions</text>
+<text text-anchor="start" x="309" y="-350.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="313" y="-350.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">UserSession</text>
+<text text-anchor="start" x="261" y="-332.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">PK</text>
+<text text-anchor="start" x="279" y="-332.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Id</text>
+<text text-anchor="start" x="364" y="-332.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="417" y="-331.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-313.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-313.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">TenantId</text>
+<text text-anchor="start" x="364" y="-314.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="417" y="-313.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-295.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-295.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">UserId</text>
+<text text-anchor="start" x="364" y="-296.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="417" y="-295.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-278.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a3bb8">UK</text>
+<text text-anchor="start" x="279" y="-277.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">TokenHash</text>
+<text text-anchor="start" x="364" y="-278.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">varchar(64)</text>
+<text text-anchor="start" x="417" y="-277.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-259.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-259.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">UserName</text>
+<text text-anchor="start" x="364" y="-260.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="417" y="-259.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-241.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-241.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">DisplayName</text>
+<text text-anchor="start" x="364" y="-242.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="417" y="-241.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-223.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-223.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">AdminRole</text>
+<text text-anchor="start" x="364" y="-224.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text (enum)</text>
+<text text-anchor="start" x="417" y="-223.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">CreatedAt</text>
+<text text-anchor="start" x="364" y="-206.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="417" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-187.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-187.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">LastSeenAt</text>
+<text text-anchor="start" x="364" y="-188.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="417" y="-187.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-169.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-169.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">AuthTime</text>
+<text text-anchor="start" x="364" y="-170.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="417" y="-169.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-151.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-151.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">ExpiresAt</text>
+<text text-anchor="start" x="364" y="-152.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="417" y="-151.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-133.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-133.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">Persistent</text>
+<text text-anchor="start" x="364" y="-134.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">boolean</text>
+<text text-anchor="start" x="417" y="-133.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-115.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-115.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">IpAddress</text>
+<text text-anchor="start" x="364" y="-116.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="417" y="-115.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="261" y="-97.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-97.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">UserAgent</text>
+<text text-anchor="start" x="364" y="-98.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="417" y="-97.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="261" y="-79.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-79.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">DeviceLabel</text>
+<text text-anchor="start" x="364" y="-80.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="417" y="-79.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="261" y="-61.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-61.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">AuthMethods</text>
+<text text-anchor="start" x="364" y="-62.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text[]</text>
+<text text-anchor="start" x="417" y="-61.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="261" y="-43.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-43.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">RevokedAt</text>
+<text text-anchor="start" x="364" y="-44.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="417" y="-43.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="261" y="-25.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-25.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">RevokedBy</text>
+<text text-anchor="start" x="364" y="-26.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="417" y="-25.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="261" y="-7.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="279" y="-7.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">RevokedReason</text>
+<text text-anchor="start" x="364" y="-8.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="417" y="-7.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<polygon fill="none" stroke="#0066cc" points="256.5,0 256.5,-362 437.5,-362 437.5,0 256.5,0"/>
+</g>
+<g id="node2" class="node">
+<title>PendingLogin</title>
+<polygon fill="#ffffff" stroke="transparent" points="254,-387 254,-551 440,-551 440,-387 254,-387"/>
+<polygon fill="#e7f1fa" stroke="transparent" points="255,-532 255,-550 439,-550 439,-532 255,-532"/>
+<text text-anchor="start" x="258" y="-539.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">PendingLogins</text>
+<text text-anchor="start" x="337" y="-539.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="341" y="-539.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">PendingLogin</text>
+<text text-anchor="start" x="258" y="-521.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">PK</text>
+<text text-anchor="start" x="275" y="-521.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Id</text>
+<text text-anchor="start" x="366" y="-521.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="419" y="-520.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="258" y="-502.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-502.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">TenantId</text>
+<text text-anchor="start" x="366" y="-503.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="419" y="-502.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="258" y="-484.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-484.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">UserId</text>
+<text text-anchor="start" x="366" y="-485.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="419" y="-484.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="258" y="-466.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-466.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">AuthMethods</text>
+<text text-anchor="start" x="366" y="-467.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text[]</text>
+<text text-anchor="start" x="419" y="-466.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="258" y="-448.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-448.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">Remember</text>
+<text text-anchor="start" x="366" y="-449.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">boolean</text>
+<text text-anchor="start" x="419" y="-448.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="258" y="-430.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-430.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">StepUpSessionId</text>
+<text text-anchor="start" x="366" y="-431.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="419" y="-430.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#8a8d90">null</text>
+<text text-anchor="start" x="258" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">CreatedAt</text>
+<text text-anchor="start" x="366" y="-413.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="419" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="258" y="-394.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="275" y="-394.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">ExpiresAt</text>
+<text text-anchor="start" x="366" y="-395.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="419" y="-394.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<polygon fill="none" stroke="#0066cc" points="254,-387 254,-551 440,-551 440,-387 254,-387"/>
+</g>
+<g id="node3" class="node">
+<title>UserFactor</title>
+<polygon fill="#ffffff" stroke="transparent" points="278,-576 278,-668 416,-668 416,-576 278,-576"/>
+<polygon fill="#e7f1fa" stroke="transparent" points="279,-649 279,-667 415,-667 415,-649 279,-649"/>
+<text text-anchor="start" x="282" y="-656.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">UserFactors</text>
+<text text-anchor="start" x="346" y="-656.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="350" y="-656.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">UserFactor</text>
+<text text-anchor="start" x="282" y="-638.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">PK</text>
+<text text-anchor="start" x="299" y="-638.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">UserId</text>
+<text text-anchor="start" x="355" y="-638.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="408" y="-637.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282" y="-620.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">PK</text>
+<text text-anchor="start" x="299" y="-620.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Method</text>
+<text text-anchor="start" x="355" y="-620.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">text</text>
+<text text-anchor="start" x="408" y="-619.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282" y="-601.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="299" y="-601.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">TenantId</text>
+<text text-anchor="start" x="355" y="-602.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">uuid</text>
+<text text-anchor="start" x="408" y="-601.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="282" y="-583.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="299" y="-583.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">EnrolledAt</text>
+<text text-anchor="start" x="355" y="-584.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="408" y="-583.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<polygon fill="none" stroke="#0066cc" points="278,-576 278,-668 416,-668 416,-576 278,-576"/>
+</g>
+<g id="node4" class="node">
+<title>ConsumedAssertion</title>
+<polygon fill="#ffffff" stroke="transparent" points="246.5,-693 246.5,-749 447.5,-749 447.5,-693 246.5,-693"/>
+<polygon fill="#e7f1fa" stroke="transparent" points="248,-730 248,-748 447,-748 447,-730 248,-730"/>
+<text text-anchor="start" x="251" y="-737.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">ConsumedAssertions</text>
+<text text-anchor="start" x="364" y="-737.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="368" y="-737.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">ConsumedAssertion</text>
+<text text-anchor="start" x="251" y="-719.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">PK</text>
+<text text-anchor="start" x="301" y="-719.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">TokenId</text>
+<text text-anchor="start" x="370" y="-719.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">varchar(64)</text>
+<text text-anchor="start" x="431" y="-718.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="251" y="-700.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="301" y="-700.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">ExpiresAt</text>
+<text text-anchor="start" x="370" y="-701.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">timestamptz</text>
+<text text-anchor="start" x="431" y="-700.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<polygon fill="none" stroke="#0066cc" points="246.5,-693 246.5,-749 447.5,-749 447.5,-693 246.5,-693"/>
+</g>
+</g>
+</svg>

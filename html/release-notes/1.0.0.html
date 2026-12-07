@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.0.0 - Nexid 1.5.0</title>
+<meta name="description" content="First release of Nexid as microservices on .NET 10 and Angular.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.5.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Nexid 1.0.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#highlights">Highlights</a><ul><li><a href="#one-service-per-protocol">One service per protocol</a></li><li><a href="#authentication">Authentication</a></li><li><a href="#applications">Applications</a></li><li><a href="#governance-and-compliance">Governance and compliance</a></li><li><a href="#multi-tenancy">Multi-tenancy</a></li><li><a href="#operations">Operations</a></li></ul></li><li><a href="#known-limitations">Known limitations</a></li><li><a href="#upgrading">Upgrading</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Nexid 1.0.0</h1><p class="lead">First release of Nexid as microservices on .NET 10 and Angular.</p></header>
+    <article class="content book"><p>Nexid 1.0.0 is the first release of the identity platform as independently deployable microservices. Each protocol and each authentication method runs as its own service, built with Clean Architecture on .NET 10, behind a single gateway that also serves the Angular 22 console.</p>
+<h2 id="highlights"><a class="anchor" href="#highlights" aria-hidden="true">#</a>Highlights</h2>
+<h3 id="one-service-per-protocol"><a class="anchor" href="#one-service-per-protocol" aria-hidden="true">#</a>One service per protocol</h3>
+<p>OpenID Connect, OAuth 2.0, SAML 2.0, WS-Federation, LDAP, RADIUS, Kerberos and SCIM 2.0 each have their own service. You can scale, update and secure them independently. All of them enforce the same per-application sign-in policy through a central policy decision point.</p>
+<h3 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true">#</a>Authentication</h3>
+<ul>
+<li>Passwords with a configurable policy, breached-password checks (Have I Been Pwned, k-anonymity) and lockout.</li>
+<li>Authenticator app (TOTP) with 10 single-use recovery codes.</li>
+<li>Passkeys (WebAuthn), as a first or a second factor.</li>
+<li>Social login (Google, Microsoft, Apple, GitHub), enterprise OIDC and SAML identity providers.</li>
+<li>LDAP and Active Directory connectors with scheduled synchronisation.</li>
+<li>Silent Windows sign-in with Kerberos (SPNEGO).</li>
+</ul>
+<h3 id="applications"><a class="anchor" href="#applications" aria-hidden="true">#</a>Applications</h3>
+<ul>
+<li>OIDC with authorization code + PKCE, refresh tokens, device authorization (RFC 8628), introspection, revocation and client credentials.</li>
+<li>SAML 2.0 IdP with SP- and IdP-initiated SSO, Single Logout chains, encrypted assertions and per-tenant key rotation.</li>
+<li>WS-Federation passive profile with SAML 1.1 and 2.0 tokens.</li>
+<li>A read-only LDAPv3 server, with one isolated subtree per application, service accounts and paged search.</li>
+<li>A RADIUS server with PAP, Access-Challenge MFA or appended codes, Message-Authenticator enforcement (BlastRADIUS) and <code>Filter-Id</code> roles.</li>
+</ul>
+<h3 id="governance-and-compliance"><a class="anchor" href="#governance-and-compliance" aria-hidden="true">#</a>Governance and compliance</h3>
+<ul>
+<li>Access requests with time-limited approvals.</li>
+<li>Access review campaigns that can revoke undecided items.</li>
+<li>Compliance reports: summary, users without MFA, inactive users, privileged access and entitlements, with CSV export.</li>
+<li>A tamper-evident, hash-chained audit log, streamed to SIEMs as JSON or CEF over HMAC-signed webhooks.</li>
+<li>LGPD data-subject requests with a 15-day deadline, cross-service export and erasure.</li>
+</ul>
+<h3 id="multi-tenancy"><a class="anchor" href="#multi-tenancy" aria-hidden="true">#</a>Multi-tenancy</h3>
+<ul>
+<li>Schema-per-service isolation in one PostgreSQL database, with a global query filter on every tenant-owned entity.</li>
+<li>Subdomain or parameter tenant routing.</li>
+<li>Child tenants with delegated administration.</li>
+<li>Plans (Free, Pro, Enterprise) that gate connectors and SIEM streaming.</li>
+</ul>
+<h3 id="operations"><a class="anchor" href="#operations" aria-hidden="true">#</a>Operations</h3>
+<ul>
+<li>Docker Swarm stack with NGINX and Keepalived, host-mode LDAP and RADIUS listeners, and an encrypted overlay network.</li>
+<li>Transactional outbox event bus in PostgreSQL, ordered by commit (<code>xid8</code>), with dead letters.</li>
+<li>Generated reference documentation for 272 REST endpoints and every configuration key.</li>
+</ul>
+<h2 id="known-limitations"><a class="anchor" href="#known-limitations" aria-hidden="true">#</a>Known limitations</h2>
+<ul>
+<li>No EF Core migrations ship with 1.0. Create baseline migrations before upgrading (see the <a href="../books/upgrading.html">Upgrading Guide</a>).</li>
+<li>One token signing certificate is active at a time, so rotating it invalidates issued tokens.</li>
+<li>No OpenTelemetry instrumentation yet. Logs go to the console.</li>
+<li>The access-request status <code>Expired</code> exists, but nothing sets it automatically yet.</li>
+<li>RADIUS supports PAP only. CHAP, MS-CHAPv2 and EAP are refused by design.</li>
+</ul>
+<h2 id="upgrading"><a class="anchor" href="#upgrading" aria-hidden="true">#</a>Upgrading</h2>
+<p>This is the first release. See the <a href="../books/upgrading.html">Upgrading Guide</a> for the procedure to use for later versions.</p>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.0.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

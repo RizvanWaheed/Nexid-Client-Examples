@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.3.0 - Nexid 1.5.0</title>
+<meta name="description" content="Aspire 17 AppHost for local development, OpenTelemetry in every service, Aspire-aware service addresses.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.5.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Nexid 1.3.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#highlights">Highlights</a><ul><li><a href="#aspire-apphost">Aspire AppHost</a></li><li><a href="#observability">Observability</a></li><li><a href="#configuration">Configuration</a></li></ul></li><li><a href="#upgrading-from-12">Upgrading from 1.2</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Nexid 1.3.0</h1><p class="lead">Aspire 17 AppHost for local development, OpenTelemetry in every service, Aspire-aware service addresses.</p></header>
+    <article class="content book"><h2 id="highlights"><a class="anchor" href="#highlights" aria-hidden="true">#</a>Highlights</h2>
+<h3 id="aspire-apphost"><a class="anchor" href="#aspire-apphost" aria-hidden="true">#</a>Aspire AppHost</h3>
+<ul>
+<li>New <code>src/Aspire/Nexid.AppHost</code> (Aspire 17.0): runs the database, Redis, the gateway, the 20 services and the Angular dev server with one command, <code>aspire run --project src/Aspire/Nexid.AppHost</code>. See <a href="../guides/getting-started/aspire.html">Get started with Aspire</a>.</li>
+<li>Any of the four engines: <code>--Nexid:Database=PostgreSql | SqlServer | Oracle | MySql</code>. Persistent containers and named volumes.</li>
+<li>Built the Aspire 17 way: plain <code>Microsoft.NET.Sdk</code> project and path-based <code>AddDotnetProject</code> (the deprecated <code>Aspire.AppHost.Sdk</code> and <code>AddProject&lt;T&gt;</code> are not used), so the AppHost has no project references and the Clean Architecture reference rules are unchanged.</li>
+<li>Every API project has a <code>Properties/launchSettings.json</code> with a fixed port (gateway 8080, services 5101–5120), which also makes <code>dotnet run</code> per service predictable.</li>
+</ul>
+<h3 id="observability"><a class="anchor" href="#observability" aria-hidden="true">#</a>Observability</h3>
+<ul>
+<li><code>AddNexidCore</code> adds OpenTelemetry to the gateway and every service: traces (ASP.NET Core, HttpClient, Npgsql), metrics (ASP.NET Core, HttpClient, Kestrel, runtime, EF Core) and logs. OTLP export is on only when <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> is set, so Compose and Swarm deployments are unaffected until you point it at a collector.</li>
+</ul>
+<h3 id="configuration"><a class="anchor" href="#configuration" aria-hidden="true">#</a>Configuration</h3>
+<ul>
+<li>Service addresses: <code>Services:&lt;name&gt;</code> → <code>services:&lt;name&gt;:http:0</code> (Aspire) → <code>http://&lt;name&gt;:8080</code>.</li>
+<li><code>Database:StartupConnectAttempts</code> (default 30, 2 s apart) controls how long a service waits for the database at start-up.</li>
+</ul>
+<h2 id="upgrading-from-12"><a class="anchor" href="#upgrading-from-12" aria-hidden="true">#</a>Upgrading from 1.2</h2>
+<p>No action is needed. The new OpenTelemetry packages (1.15) stay on Microsoft.Extensions 10.x.</p>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.3.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

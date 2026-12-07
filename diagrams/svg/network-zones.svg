@@ -1,0 +1,217 @@
+<svg width="1860" height="680" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1395.00 510.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 492)">
+<title>network_zones</title>
+<text text-anchor="start" x="173.5" y="-462.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Network zones and allowed flows</text>
+<text text-anchor="start" x="8" y="-452.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">default deny between zones · only the listed ports cross a boundary · /internal is never reachable from outside the overlay</text>
+<g id="clust1" class="cluster">
+<title>cluster_untrusted</title>
+<path fill="#fdedec" fill-opacity="0.533333" stroke="#c9190b" d="M24,-179C24,-179 120,-179 120,-179 126,-179 132,-185 132,-191 132,-191 132,-363 132,-363 132,-369 126,-375 120,-375 120,-375 24,-375 24,-375 18,-375 12,-369 12,-363 12,-363 12,-191 12,-191 12,-185 18,-179 24,-179"/>
+<text text-anchor="start" x="20" y="-363.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b0d06">Untrusted · Internet</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_corp</title>
+<path fill="#fff4e5" fill-opacity="0.533333" stroke="#e07a00" d="M20,-8C20,-8 1121,-8 1121,-8 1127,-8 1133,-14 1133,-20 1133,-20 1133,-134 1133,-134 1133,-140 1127,-146 1121,-146 1121,-146 20,-146 20,-146 14,-146 8,-140 8,-134 8,-134 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="start" x="16" y="-134.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b3a00">Corporate network</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_dmz</title>
+<path fill="#fffde7" stroke="#c9a800" d="M252,-237C252,-237 394,-237 394,-237 400,-237 406,-243 406,-249 406,-249 406,-305 406,-305 406,-311 400,-317 394,-317 394,-317 252,-317 252,-317 246,-317 240,-311 240,-305 240,-305 240,-249 240,-249 240,-243 246,-237 252,-237"/>
+<text text-anchor="start" x="248" y="-305.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#5c4d00">DMZ</text>
+<text text-anchor="start" x="275" y="-305.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#5c4d00"> &#160;</text>
+<text text-anchor="start" x="282" y="-305.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#5c4d00">load balancers</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_app</title>
+<path fill="#e7f1fa" fill-opacity="0.533333" stroke="#0066cc" d="M527,-300C527,-300 1134.5,-300 1134.5,-300 1140.5,-300 1146.5,-306 1146.5,-312 1146.5,-312 1146.5,-426 1146.5,-426 1146.5,-432 1140.5,-438 1134.5,-438 1134.5,-438 527,-438 527,-438 521,-438 515,-432 515,-426 515,-426 515,-312 515,-312 515,-306 521,-300 527,-300"/>
+<text text-anchor="start" x="523" y="-426.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">Application zone · Swarm nodes</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_overlay</title>
+<path fill="#ffffff" stroke="#0066cc" d="M715,-312C715,-312 1122.5,-312 1122.5,-312 1128.5,-312 1134.5,-318 1134.5,-324 1134.5,-324 1134.5,-376 1134.5,-376 1134.5,-382 1128.5,-388 1122.5,-388 1122.5,-388 715,-388 715,-388 709,-388 703,-382 703,-376 703,-376 703,-324 703,-324 703,-318 709,-312 715,-312"/>
+<text text-anchor="start" x="711" y="-376.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">overlay &quot;backend&quot;</text>
+<text text-anchor="start" x="813" y="-376.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="820" y="-376.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">encrypted, not published</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_data</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M1051,-206C1051,-206 1339,-206 1339,-206 1345,-206 1351,-212 1351,-218 1351,-218 1351,-280 1351,-280 1351,-286 1345,-292 1339,-292 1339,-292 1051,-292 1051,-292 1045,-292 1039,-286 1039,-280 1039,-280 1039,-218 1039,-218 1039,-212 1045,-206 1051,-206"/>
+<text text-anchor="start" x="1047" y="-280.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Data zone</text>
+</g>
+<g id="edge1" class="edge">
+<title>br&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M103.59,-317.77C138.77,-309.59 197.35,-295.98 244.99,-284.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="245.67,-287.26 251.94,-283.29 244.56,-282.49 245.67,-287.26"/>
+<text text-anchor="middle" x="191.5" y="-304.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp</text>
+</g>
+<g id="edge2" class="edge">
+<title>saas&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M109.58,-267C145.08,-267 199.73,-267 244.71,-267"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.84,-269.45 251.84,-267 244.84,-264.55 244.84,-269.45"/>
+<text text-anchor="middle" x="191.5" y="-269.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp</text>
+</g>
+<g id="edge3" class="edge">
+<title>scimc&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M111.21,-218C146.68,-226.24 200.24,-238.7 244.5,-248.98"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.14,-251.42 251.51,-250.61 245.25,-246.64 244.14,-251.42"/>
+<text text-anchor="middle" x="191.5" y="-243.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp</text>
+</g>
+<g id="edge4" class="edge">
+<title>nas&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M87.61,-114.1C114.81,-145.51 175.25,-210.08 240,-245 241.65,-245.89 243.33,-246.74 245.04,-247.56"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.4,-249.96 251.79,-250.57 246.4,-245.48 244.4,-249.96"/>
+<text text-anchor="middle" x="191.5" y="-231.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">1812/udp</text>
+</g>
+<g id="edge5" class="edge">
+<title>lapp&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M116.92,-56.04C122.31,-59.25 127.5,-62.9 132,-67 149.09,-82.59 221.5,-231.11 240,-245 241.71,-246.29 243.5,-247.5 245.34,-248.64"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="244.48,-250.97 251.79,-252.25 246.87,-246.69 244.48,-250.97"/>
+<text text-anchor="middle" x="191.5" y="-217.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">636 · 389/tcp</text>
+</g>
+<g id="edge6" class="edge">
+<title>lb&#45;&gt;gw</title>
+<path fill="none" stroke="#4f5255" d="M341.67,-285.1C360.95,-303.82 393.56,-332.57 427,-349 466.13,-368.23 515.48,-378.43 548.63,-383.51"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="548.58,-385.98 555.86,-384.58 549.29,-381.14 548.58,-385.98"/>
+<text text-anchor="middle" x="460.5" y="-382.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">8080/tcp</text>
+<text text-anchor="middle" x="460.5" y="-373.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">(LB subnet only)</text>
+</g>
+<g id="edge7" class="edge">
+<title>lb&#45;&gt;lsr</title>
+<path fill="none" stroke="#4f5255" d="M394.08,-283.88C433.1,-293.28 481.39,-304.92 519.7,-314.15"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="519.36,-316.59 526.74,-315.84 520.51,-311.82 519.36,-316.59"/>
+<text text-anchor="middle" x="460.5" y="-318.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">389 · 636/tcp</text>
+<text text-anchor="middle" x="460.5" y="-309.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">1812/udp</text>
+</g>
+<g id="edge8" class="edge">
+<title>gw&#45;&gt;svc</title>
+<path fill="none" stroke="#4f5255" d="M617.19,-380.71C640.73,-374.93 674.71,-366.59 705.8,-358.96"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="706.58,-361.29 712.79,-357.24 705.41,-356.53 706.58,-361.29"/>
+</g>
+<g id="edge9" class="edge">
+<title>lsr&#45;&gt;svc</title>
+<path fill="none" stroke="#4f5255" d="M646.16,-333C664.79,-333.95 685.69,-335.02 705.44,-336.03"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="705.54,-338.49 712.66,-336.4 705.79,-333.6 705.54,-338.49"/>
+</g>
+<g id="edge13" class="edge">
+<title>svc&#45;&gt;ad</title>
+<path fill="none" stroke="#4f5255" d="M861.43,-312C877.01,-295.2 871.75,-279.85 888,-258 929.27,-202.52 942.07,-188.99 997,-147 1013.39,-134.47 1033.2,-123 1050.15,-114.12"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1051.64,-116.11 1056.74,-110.73 1049.39,-111.76 1051.64,-116.11"/>
+<text text-anchor="middle" x="926" y="-269.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">636/tcp LDAPS</text>
+<text text-anchor="middle" x="926" y="-260.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">(LDAP connectors)</text>
+</g>
+<g id="edge14" class="edge">
+<title>svc&#45;&gt;siem</title>
+<path fill="none" stroke="#4f5255" d="M860.44,-312C887.86,-278.82 866.18,-251.5 888,-209 924.34,-138.22 931.89,-112.73 997,-67 1014.13,-54.97 1036.49,-47.75 1054.77,-43.53"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1055.48,-45.88 1061.8,-42 1054.44,-41.09 1055.48,-45.88"/>
+<text text-anchor="middle" x="926" y="-211.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">443/tcp webhooks</text>
+</g>
+<g id="edge10" class="edge">
+<title>svc&#45;&gt;redis</title>
+<path fill="none" stroke="#4f5255" d="M855.28,-340C914.43,-340 997.04,-340 1046.26,-340"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1046.28,-342.45 1053.28,-340 1046.28,-337.55 1046.28,-342.45"/>
+</g>
+<g id="edge11" class="edge">
+<title>svc&#45;&gt;pg</title>
+<path fill="none" stroke="#4f5255" d="M873.28,-312C934.82,-291.72 1001.78,-268.81 1044.28,-254.15"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1045.14,-256.44 1050.96,-251.84 1043.54,-251.81 1045.14,-256.44"/>
+<text text-anchor="middle" x="926" y="-307.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42">5432/tcp</text>
+</g>
+<g id="edge15" class="edge">
+<title>svc&#45;&gt;out</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M865.48,-312C926.83,-274.9 928.13,-236.73 997,-201 999.78,-199.56 1002.65,-198.19 1005.59,-196.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1007.02,-198.95 1012.54,-194.01 1005.14,-194.43 1007.02,-198.95"/>
+</g>
+<g id="edge12" class="edge">
+<title>pg&#45;&gt;bk</title>
+<path fill="none" stroke="#4f5255" d="M1127.14,-239C1158.91,-239 1204.98,-239 1240.42,-239"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1240.82,-241.45 1247.82,-239 1240.82,-236.55 1240.82,-241.45"/>
+</g>
+<g id="node1" class="node">
+<title>br</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M91.5,-343C91.5,-343 51.5,-343 51.5,-343 45.5,-343 39.5,-337 39.5,-331 39.5,-331 39.5,-319 39.5,-319 39.5,-313 45.5,-307 51.5,-307 51.5,-307 91.5,-307 91.5,-307 97.5,-307 103.5,-313 103.5,-319 103.5,-319 103.5,-331 103.5,-331 103.5,-337 97.5,-343 91.5,-343"/>
+<text text-anchor="middle" x="71.5" y="-322.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Browsers</text>
+</g>
+<g id="node2" class="node">
+<title>saas</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M97.5,-285C97.5,-285 45.5,-285 45.5,-285 39.5,-285 33.5,-279 33.5,-273 33.5,-273 33.5,-261 33.5,-261 33.5,-255 39.5,-249 45.5,-249 45.5,-249 97.5,-249 97.5,-249 103.5,-249 109.5,-255 109.5,-261 109.5,-261 109.5,-273 109.5,-273 109.5,-279 103.5,-285 97.5,-285"/>
+<text text-anchor="middle" x="71.5" y="-270" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">SaaS SPs</text>
+<text text-anchor="middle" x="71.5" y="-259" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">partner IdPs</text>
+</g>
+<g id="node3" class="node">
+<title>scimc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M99,-227C99,-227 44,-227 44,-227 38,-227 32,-221 32,-215 32,-215 32,-203 32,-203 32,-197 38,-191 44,-191 44,-191 99,-191 99,-191 105,-191 111,-197 111,-203 111,-203 111,-215 111,-215 111,-221 105,-227 99,-227"/>
+<text text-anchor="middle" x="71.5" y="-206.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">SCIM clients</text>
+</g>
+<g id="node4" class="node">
+<title>nas</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M104,-114C104,-114 39,-114 39,-114 33,-114 27,-108 27,-102 27,-102 27,-90 27,-90 27,-84 33,-78 39,-78 39,-78 104,-78 104,-78 110,-78 116,-84 116,-90 116,-90 116,-102 116,-102 116,-108 110,-114 104,-114"/>
+<text text-anchor="middle" x="71.5" y="-99" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">VPN / Wi&#45;Fi /</text>
+<text text-anchor="middle" x="71.5" y="-88" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">firewalls (NAS)</text>
+</g>
+<g id="node5" class="node">
+<title>lapp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M111,-56C111,-56 32,-56 32,-56 26,-56 20,-50 20,-44 20,-44 20,-32 20,-32 20,-26 26,-20 32,-20 32,-20 111,-20 111,-20 117,-20 123,-26 123,-32 123,-32 123,-44 123,-44 123,-50 117,-56 111,-56"/>
+<text text-anchor="middle" x="71.5" y="-35.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">LDAP applications</text>
+</g>
+<g id="node6" class="node">
+<title>ad</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1109,-114C1109,-114 1069,-114 1069,-114 1063,-114 1057,-108 1057,-102 1057,-102 1057,-90 1057,-90 1057,-84 1063,-78 1069,-78 1069,-78 1109,-78 1109,-78 1115,-78 1121,-84 1121,-90 1121,-90 1121,-102 1121,-102 1121,-108 1115,-114 1109,-114"/>
+<text text-anchor="middle" x="1089" y="-93.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">AD / KDC</text>
+</g>
+<g id="node7" class="node">
+<title>siem</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1104,-56C1104,-56 1074,-56 1074,-56 1068,-56 1062,-50 1062,-44 1062,-44 1062,-32 1062,-32 1062,-26 1068,-20 1074,-20 1074,-20 1104,-20 1104,-20 1110,-20 1116,-26 1116,-32 1116,-32 1116,-44 1116,-44 1116,-50 1110,-56 1104,-56"/>
+<text text-anchor="middle" x="1089" y="-35.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">SIEM</text>
+</g>
+<g id="node8" class="node">
+<title>lb</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M382,-285C382,-285 264,-285 264,-285 258,-285 252,-279 252,-273 252,-273 252,-261 252,-261 252,-255 258,-249 264,-249 264,-249 382,-249 382,-249 388,-249 394,-255 394,-261 394,-261 394,-273 394,-273 394,-279 388,-285 382,-285"/>
+<text text-anchor="start" x="296.5" y="-273" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">NGINX VIP</text>
+<text text-anchor="start" x="261" y="-264.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">TLS termination · /internal → 404</text>
+<text text-anchor="start" x="275.5" y="-256.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">X&#45;Nexid&#45;Context cleared</text>
+</g>
+<g id="node9" class="node">
+<title>gw</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M605,-406C605,-406 568,-406 568,-406 562,-406 556,-400 556,-394 556,-394 556,-382 556,-382 556,-376 562,-370 568,-370 568,-370 605,-370 605,-370 611,-370 617,-376 617,-382 617,-382 617,-394 617,-394 617,-400 611,-406 605,-406"/>
+<text text-anchor="start" x="565" y="-390" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">gateway</text>
+<text text-anchor="start" x="565.5" y="-381.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">host :8080</text>
+</g>
+<g id="node10" class="node">
+<title>lsr</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M634,-348C634,-348 539,-348 539,-348 533,-348 527,-342 527,-336 527,-336 527,-324 527,-324 527,-318 533,-312 539,-312 539,-312 634,-312 634,-312 640,-312 646,-318 646,-324 646,-324 646,-336 646,-336 646,-342 640,-348 634,-348"/>
+<text text-anchor="start" x="541" y="-332" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ldapserver · radius</text>
+<text text-anchor="start" x="536" y="-323.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">host :389/:636 · :1812/udp</text>
+</g>
+<g id="node11" class="node">
+<title>svc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M843,-358C843,-358 725,-358 725,-358 719,-358 713,-352 713,-346 713,-346 713,-334 713,-334 713,-328 719,-322 725,-322 725,-322 843,-322 843,-322 849,-322 855,-328 855,-334 855,-334 855,-346 855,-346 855,-352 849,-358 843,-358"/>
+<text text-anchor="start" x="762.5" y="-342" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">services</text>
+<text text-anchor="start" x="722" y="-333.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">:8080 /internal/* + service token</text>
+</g>
+<g id="node12" class="node">
+<title>redis</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1124.5,-354.73C1124.5,-356.53 1108.59,-358 1089,-358 1069.41,-358 1053.5,-356.53 1053.5,-354.73 1053.5,-354.73 1053.5,-325.27 1053.5,-325.27 1053.5,-323.47 1069.41,-322 1089,-322 1108.59,-322 1124.5,-323.47 1124.5,-325.27 1124.5,-325.27 1124.5,-354.73 1124.5,-354.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1124.5,-354.73C1124.5,-352.92 1108.59,-351.45 1089,-351.45 1069.41,-351.45 1053.5,-352.92 1053.5,-354.73"/>
+<text text-anchor="middle" x="1089" y="-337.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">redis :6379</text>
+</g>
+<g id="node13" class="node">
+<title>pg</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1127,-255.98C1127,-258.06 1109.97,-259.75 1089,-259.75 1068.03,-259.75 1051,-258.06 1051,-255.98 1051,-255.98 1051,-222.02 1051,-222.02 1051,-219.94 1068.03,-218.25 1089,-218.25 1109.97,-218.25 1127,-219.94 1127,-222.02 1127,-222.02 1127,-255.98 1127,-255.98"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1127,-255.98C1127,-253.9 1109.97,-252.21 1089,-252.21 1068.03,-252.21 1051,-253.9 1051,-255.98"/>
+<text text-anchor="middle" x="1089" y="-242" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">PostgreSQL</text>
+<text text-anchor="middle" x="1089" y="-231" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">:5432 (TLS)</text>
+</g>
+<g id="node14" class="node">
+<title>bk</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1339,-257 1336,-261 1315,-261 1312,-257 1248,-257 1248,-221 1339,-221 1339,-257"/>
+<text text-anchor="middle" x="1293.5" y="-236.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Backups / WAL</text>
+</g>
+<g id="node15" class="node">
+<title>out</title>
+<path fill="#f7f7f8" stroke="#4f5255" stroke-width="1.1" stroke-dasharray="5,2" d="M1169,-194C1169,-194 1009,-194 1009,-194 1003,-194 997,-188 997,-182 997,-182 997,-170 997,-170 997,-164 1003,-158 1009,-158 1009,-158 1169,-158 1169,-158 1175,-158 1181,-164 1181,-170 1181,-170 1181,-182 1181,-182 1181,-188 1175,-194 1169,-194"/>
+<text text-anchor="start" x="1045" y="-182" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Egress (allow&#45;list)</text>
+<text text-anchor="start" x="1006" y="-173.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">SMTP 587 · api.pwnedpasswords.com 443</text>
+<text text-anchor="start" x="1026" y="-165.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">IdP discovery and metadata 443</text>
+</g>
+</g>
+</svg>

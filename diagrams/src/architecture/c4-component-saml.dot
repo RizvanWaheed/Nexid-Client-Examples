@@ -1,0 +1,56 @@
+// C4 model, level 3: components of the saml container
+digraph c4_component_saml {
+  rankdir=LR; ranksep=0.7; nodesep=0.18; splines=spline;
+  label=<<b>C4 Level 3 · Components of the saml service</b><br/><font point-size="9" color="#6A6E73">one assembly per Clean Architecture layer · dependencies point inwards · ports (interfaces) owned by Application</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#85BBF0" color="#5D82A8" fontcolor="#0B2540" penwidth=1.0 margin="0.12,0.05" fontsize=10];
+  edge [color="#707070" fontsize=8.5];
+
+  gw [label=<<b>Gateway</b><br/><font point-size="8.5">[Container]</font>> fillcolor="#438DD5" fontcolor="#FFFFFF" color="#2E6295"];
+  ar [label=<<b>appregistry</b><br/><font point-size="8.5">[Container] policy decision</font>> fillcolor="#438DD5" fontcolor="#FFFFFF" color="#2E6295"];
+  dir [label=<<b>directory</b><br/><font point-size="8.5">[Container] users, claims data</font>> fillcolor="#438DD5" fontcolor="#FFFFFF" color="#2E6295"];
+  ses [label=<<b>session</b><br/><font point-size="8.5">[Container] pending tokens, amr</font>> fillcolor="#438DD5" fontcolor="#FFFFFF" color="#2E6295"];
+  pg [label=<<b>Database · saml schema</b><br/><font point-size="8.5">[Container: database]</font>> shape=cylinder fillcolor="#2E6295" fontcolor="#FFFFFF" color="#1D3F60"];
+  sp [label=<<b>Service providers / partner IdPs</b><br/><font point-size="8.5">[External]</font>> fillcolor="#8C8C8C" fontcolor="#FFFFFF" color="#6B6B6B"];
+
+  subgraph cluster_api { label=<<b>Nexid.Protocol.Saml.Api</b>  <font point-size="9">[presentation, composition root]</font>>; style="rounded,filled"; fillcolor="#F7F7F8"; color="#8A8D90";
+    idpEp [label=<<b>SamlIdentityProviderEndpoints</b><br/><font point-size="8.5">/saml/{tenant}/sso, slo, metadata</font>>];
+    spEp [label=<<b>SamlServiceProviderEndpoints</b><br/><font point-size="8.5">/saml/{tenant}/sp/acs, sp/metadata</font>>];
+    adminEp [label=<<b>AdminSamlEndpoints</b><br/><font point-size="8.5">/api/admin/saml, apps/{id}/saml</font>>];
+    httpAd [label=<<b>SamlHttp · SamlMessageProtector</b><br/><font point-size="8.5">bindings, relay state protection</font>>];
+  }
+  subgraph cluster_app { label=<<b>Nexid.Protocol.Saml.Application</b>  <font point-size="9">[use cases, ports]</font>>; style="rounded,filled"; fillcolor="#EEF5FC"; color="#5D82A8";
+    sso [label=<<b>SamlSsoInteractor</b><br/><font point-size="8.5">AuthnRequest → Response, step-up</font>>];
+    slo [label=<<b>SamlLogoutInteractor</b><br/><font point-size="8.5">SLO chain across participations</font>>];
+    fed [label=<<b>SamlFederationInteractor</b><br/><font point-size="8.5">Nexid as SP, account resolution</font>>];
+    meta [label=<<b>SamlMetadataService · SigningKeyService</b><br/><font point-size="8.5">metadata, key rotation</font>>];
+    adm [label=<<b>ServiceProviderAdminService · IdentityProviderAdminService</b>>];
+    ports [label=<<b>Ports</b><br/><font point-size="8.5">ISamlCodec · IMetadataFetcher · ICertificateFactory · ISamlDbContext</font>> shape=component fillcolor="#FFFFFF" fontcolor="#0B2540"];
+    handlers [label=<<b>Event handlers</b><br/><font point-size="8.5">ApplicationDeleted · UserErased</font>>];
+  }
+  subgraph cluster_dom { label=<<b>Nexid.Protocol.Saml.Domain</b>  <font point-size="9">[entities, no dependencies]</font>>; style="rounded,filled"; fillcolor="#FFFFFF"; color="#5D82A8";
+    dom [label=<<b>SamlServiceProvider · SamlIdentityProvider · SamlParticipation · SamlLogoutChain<br/>TenantSigningKey · ConsumedAssertion · AttributeProfile · NameIdFormat</b>> fillcolor="#DCEBFA"];
+  }
+  subgraph cluster_inf { label=<<b>Nexid.Protocol.Saml.Infrastructure</b>  <font point-size="9">[adapters]</font>>; style="rounded,filled"; fillcolor="#F7F7F8"; color="#8A8D90";
+    codec [label=<<b>SamlCodec</b><br/><font point-size="8.5">XML, XML-DSig, XML-Enc</font>>];
+    fetch [label=<<b>MetadataFetcher</b><br/><font point-size="8.5">HTTPS fetch, 2 MiB cap</font>>];
+    cert [label=<<b>CertificateFactory</b>>];
+    db [label=<<b>SamlDbContext</b><br/><font point-size="8.5">EF Core, tenant query filter</font>>];
+    hk [label=<<b>SamlHousekeepingWorker</b><br/><font point-size="8.5">purges replay cache, SLO chains, old participations</font>>];
+  }
+
+  { rank=same; gw; sp; }
+  { rank=same; idpEp; spEp; adminEp; httpAd; }
+  { rank=same; sso; slo; fed; meta; adm; handlers; }
+  { rank=same; ports; dom; }
+  { rank=same; codec; fetch; cert; db; hk; }
+  { rank=same; ar; dir; ses; pg; }
+
+  gw -> idpEp [label=" HTTP"]; gw -> adminEp; sp -> spEp [label=" HTTP-POST"];
+  idpEp -> sso; idpEp -> slo; spEp -> fed; adminEp -> adm; adminEp -> meta; idpEp -> httpAd [style=dashed arrowhead=open];
+  sso -> ports; slo -> ports; fed -> ports; meta -> ports; adm -> ports;
+  sso -> dom; fed -> dom; slo -> dom; handlers -> dom;
+  ports -> codec [dir=back style=dashed arrowtail=empty label=" implemented by"]; ports -> fetch [dir=back style=dashed arrowtail=empty];
+  ports -> cert [dir=back style=dashed arrowtail=empty]; ports -> db [dir=back style=dashed arrowtail=empty];
+  codec -> ar [style=invis]; db -> pg [label=" Npgsql"];
+  sso -> ar [label=" decide" constraint=false]; sso -> dir [label=" claims data" constraint=false]; sso -> ses [label=" pending, amr" constraint=false];
+}

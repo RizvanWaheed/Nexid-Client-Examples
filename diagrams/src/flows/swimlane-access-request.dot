@@ -1,0 +1,32 @@
+// Cross-functional (swimlane) process: access request to time-limited grant
+digraph swimlane_access_request {
+  rankdir=LR; ranksep=0.4; nodesep=0.25;
+  label=<<b>Access request · cross-functional flow (swimlanes)</b><br/><font point-size="9" color="#6A6E73">one lane per actor or service · events and calls cross lanes · end state: role granted with optional expiry, or rejected</font>>;
+  node [fontsize=9.5 margin="0.1,0.05" shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255"];
+  edge [fontsize=8.5];
+
+  subgraph cluster_l1 { h_l1 [shape=point style=invis width=0]; t_l1 [shape=point style=invis width=0]; label=<<b>Requester</b>  <font point-size="9">account console</font>>; style="filled"; fillcolor="#FFF4E5"; color="#E07A00"; margin=8;
+    a1 [label="Open Account → Access" shape=oval fillcolor="#F2F2F2"]; a2 [label="Pick requestable role\nor group, give reason"]; a9 [label="Access visible in\nAccount → Access" shape=oval fillcolor="#EEF7EE" color="#3E8635"]; }
+  subgraph cluster_l2 { h_l2 [shape=point style=invis width=0]; t_l2 [shape=point style=invis width=0]; label=<<b>governance</b>  <font point-size="9">service</font>>; style="filled"; fillcolor="#FDEDEC"; color="#C9190B"; margin=8;
+    g1 [label="Validate: requestable,\nno duplicate pending"]; g2 [label="AccessRequest\nStatus = Pending" shape=cylinder]; g5 [label="Record decision"];
+    g6 [label="Approved?" shape=diamond style=filled fillcolor="#FFFDE7" color="#C9A800"]; g7 [label="Status = Rejected" shape=cylinder]; }
+  subgraph cluster_l3 { h_l3 [shape=point style=invis width=0]; t_l3 [shape=point style=invis width=0]; label=<<b>Approver</b>  <font point-size="9">admin console or Account → Access</font>>; style="filled"; fillcolor="#E7F1FA"; color="#0066CC"; margin=8;
+    p1 [label="Review pending request"]; p2 [label="Approve (optional N days)\nor reject"]; }
+  subgraph cluster_l4 { h_l4 [shape=point style=invis width=0]; t_l4 [shape=point style=invis width=0]; label=<<b>directory</b>  <font point-size="9">service</font>>; style="filled"; fillcolor="#E6F6F7"; color="#00838F"; margin=8;
+    d1 [label="POST /internal/entitlements/grant\nRoleAssignment / membership\nExpiresAt = now + N days"]; d2 [label="EntitlementExpiryWorker\nremoves at ExpiresAt" shape=box style="rounded,filled,dashed"]; }
+  subgraph cluster_l5 { h_l5 [shape=point style=invis width=0]; t_l5 [shape=point style=invis width=0]; label=<<b>audit</b>  <font point-size="9">service</font>>; style="filled"; fillcolor="#F2F2F2"; color="#4F5255"; margin=8;
+    u1 [label="AuditRecorded\nrequest · decision · grant" shape=cylinder]; }
+
+  { rank=min; h_l1; h_l2; h_l3; h_l4; h_l5; }
+  { rank=max; t_l1; t_l2; t_l3; t_l4; t_l5; }
+  h_l1 -> h_l2 -> h_l3 -> h_l4 -> h_l5 [style=invis];
+  t_l1 -> t_l2 -> t_l3 -> t_l4 -> t_l5 [style=invis];
+  h_l1 -> a1 [style=invis]; a9 -> t_l1 [style=invis];
+  h_l2 -> g1 [style=invis]; g7 -> t_l2 [style=invis];
+  h_l3 -> p1 [style=invis]; p2 -> t_l3 [style=invis];
+  h_l4 -> d1 [style=invis]; d2 -> t_l4 [style=invis];
+  h_l5 -> u1 [style=invis]; u1 -> t_l5 [style=invis];
+  a1 -> a2 -> g1 -> g2 -> p1 -> p2 -> g5 -> g6;
+  g6 -> d1 [label=" yes"]; g6 -> g7 [label=" no"]; d1 -> a9; d1 -> d2 [style=dotted];
+  g2 -> u1 [style=dashed color="#8A8D90"]; g5 -> u1 [style=dashed color="#8A8D90"]; d1 -> u1 [style=dashed color="#8A8D90"];
+}

@@ -1,0 +1,28 @@
+// UML use-case diagram
+digraph use_cases {
+  rankdir=LR; ranksep=1.0; nodesep=0.12;
+  label=<<b>Use-case diagram</b><br/><font point-size="9" color="#6A6E73">UML notation · actors outside the system boundary · «include» shared behaviour · «extend» optional behaviour</font>>;
+  node [fontsize=9.5];
+  edge [arrowhead=none color="#4F5255"];
+
+  node [shape=box style="rounded" color="#08427B" fontcolor="#08427B" penwidth=1.4 margin="0.1,0.05"];
+  eu [label="«actor»\nEnd user"]; ad [label="«actor»\nTenant administrator"]; ap [label="«actor»\nApprover / reviewer"];
+  rp [label="«actor»\nRelying application"]; nas [label="«actor»\nNetwork device"]; src [label="«actor»\nHR / IdP (SCIM)"];
+
+  subgraph cluster_sys { label=<<b>Nexid</b>>; style="rounded"; color="#1168BD"; penwidth=1.6; margin=16;
+    node [shape=ellipse style=filled fillcolor="#E7F1FA" color="#0066CC" fontcolor="#151515" penwidth=1.0 margin="0.06,0.03"];
+    uc1 [label="Sign in (SSO)"]; uc2 [label="Authenticate with\nsecond factor"]; uc3 [label="Enrol authenticator /\npasskey"]; uc4 [label="Request access"];
+    uc5 [label="Submit privacy request"]; uc6 [label="Manage users and groups"]; uc7 [label="Register application"];
+    uc8 [label="Configure sign-in policy"]; uc9 [label="Run access review"]; uc10 [label="Approve access request"];
+    uc11 [label="Verify audit chain"]; uc12 [label="Issue token / assertion"]; uc13 [label="Authenticate network user"];
+    uc14 [label="Provision identities"]; uc15 [label="Evaluate policy"];
+  }
+
+  eu -> uc1; eu -> uc3; eu -> uc4; eu -> uc5;
+  ad -> uc6; ad -> uc7; ad -> uc8; ad -> uc9; ad -> uc11;
+  ap -> uc10; ap -> uc9;
+  rp -> uc12; nas -> uc13; src -> uc14;
+  edge [style=dashed arrowhead=open fontsize=8 fontcolor="#6A6E73"];
+  uc1 -> uc15 [label="«include»"]; uc12 -> uc15 [label="«include»"]; uc13 -> uc15 [label="«include»"];
+  uc2 -> uc1 [label="«extend»"]; uc12 -> uc1 [label="«include»"];
+}

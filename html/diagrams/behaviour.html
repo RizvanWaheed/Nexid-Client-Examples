@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behaviour - Nexid 1.5.0</title>
+<meta name="description" content="Sequence diagrams of the main protocol flows and state machines of the main entities.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-diagram" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="index.html" class="active">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Diagrams"><div class="side-cat">Diagrams</div><ul><li><a href="index.html">Overview and catalogue<span class="count">94</span></a></li><li><a href="architecture.html">Architecture<span class="count">9</span></a></li><li><a href="microservices.html">Microservices<span class="count">9</span></a></li><li><a href="infrastructure.html">Infrastructure<span class="count">7</span></a></li><li><a href="database.html">Database and ERD<span class="count">27</span></a></li><li><a href="flows.html">Flows and processes<span class="count">10</span></a></li><li><a href="behaviour.html" class="current" aria-current="page">Behaviour<span class="count">9</span></a></li><li><a href="security.html">Security<span class="count">4</span></a></li><li><a href="engineering.html">Engineering<span class="count">3</span></a></li><li><a href="authorization.html">Authorization<span class="count">16</span></a></li></ul></aside>
+  <main id="main" class="guide-main diagrams-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Diagrams</a><span class="sep">›</span><span>Behaviour</span></nav>
+    <header class="guide-head"><h1>Behaviour</h1><p class="lead">Sequence diagrams of the main protocol flows and state machines of the main entities.</p></header>
+    <article class="content"><h2 id="sequence-openid-connect-authorization-code-with-pkce"><a class="anchor" href="#sequence-openid-connect-authorization-code-with-pkce" aria-hidden="true">#</a>Sequence: OpenID Connect authorization code with PKCE</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    autonumber
+    actor U as User
+    participant C as Client app
+    box rgb(255,244,229) Edge
+        participant G as gateway + SPA
+    end
+    box rgb(241,234,251) Protocol
+        participant O as oidc
+        participant T as oauth
+    end
+    box rgb(231,241,250) Core
+        participant S as session
+        participant A as appregistry
+    end
+    participant P as password
+    C-&gt;&gt;U: redirect to /connect/authorize (code_challenge S256, state, nonce)
+    U-&gt;&gt;G: GET /connect/authorize
+    G-&gt;&gt;O: forward (no session)
+    O--&gt;&gt;U: 302 /login?returnUrl=…
+    U-&gt;&gt;G: POST /api/auth/password/verify
+    G-&gt;&gt;P: verify (policy, lockout, HIBP)
+    P--&gt;&gt;G: factor assertion (pwd)
+    G-&gt;&gt;S: POST /api/session/establish
+    S--&gt;&gt;U: Set-Cookie nexid_session
+    U-&gt;&gt;G: GET /connect/authorize (with cookie)
+    G-&gt;&gt;O: forward + context token
+    O-&gt;&gt;A: decide(app, user, amr)
+    A--&gt;&gt;O: Allow + claims, roles
+    O--&gt;&gt;U: 302 redirect_uri?code=…&amp;state=…
+    U-&gt;&gt;C: code
+    C-&gt;&gt;T: POST /connect/token (code, code_verifier, client auth)
+    T-&gt;&gt;T: verify PKCE, redeem code once
+    T--&gt;&gt;C: id_token, access_token, refresh_token
+</pre></div><figcaption><span class="fig-n">Figure 1.</span> Sequence: OpenID Connect authorization code with PKCE<span class="fig-meta"> · Sequence</span></figcaption></figure>
+<h2 id="sequence-saml-sp-initiated-single-sign-on"><a class="anchor" href="#sequence-saml-sp-initiated-single-sign-on" aria-hidden="true">#</a>Sequence: SAML SP-initiated single sign-on</h2>
+<figure class="figure" id="dgm-2"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    autonumber
+    actor U as User
+    participant SP as Service provider
+    participant SA as saml
+    participant S as session
+    participant A as appregistry
+    participant D as directory
+    SP-&gt;&gt;U: AuthnRequest (HTTP-Redirect, signed if required)
+    U-&gt;&gt;SA: GET /saml/{tenant}/sso?SAMLRequest=…
+    SA-&gt;&gt;SA: find SP by Issuer, check ACS URL and signature
+    alt no session
+        SA--&gt;&gt;U: 302 login (pending request protected)
+        U-&gt;&gt;S: sign in, session cookie
+        U-&gt;&gt;SA: resume SSO
+    end
+    SA-&gt;&gt;A: decide(app, user, amr)
+    A--&gt;&gt;SA: Allow
+    SA-&gt;&gt;D: claims data (attributes, groups)
+    SA-&gt;&gt;SA: build assertion, sign (and encrypt) with tenant key
+    SA-&gt;&gt;SA: record SamlParticipation (for Single Logout)
+    SA--&gt;&gt;U: auto-POST form to ACS
+    U-&gt;&gt;SP: SAMLResponse + RelayState
+</pre></div><figcaption><span class="fig-n">Figure 2.</span> Sequence: SAML SP-initiated single sign-on<span class="fig-meta"> · Sequence</span></figcaption></figure>
+<h2 id="sequence-radius-with-access-challenge-mfa"><a class="anchor" href="#sequence-radius-with-access-challenge-mfa" aria-hidden="true">#</a>Sequence: RADIUS with Access-Challenge MFA</h2>
+<figure class="figure" id="dgm-3"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    autonumber
+    participant N as NAS (VPN)
+    participant R as radius
+    participant P as password
+    participant A as appregistry
+    participant X as Redis
+    participant T as totp
+    N-&gt;&gt;R: Access-Request (User-Name, User-Password, Message-Authenticator)
+    R-&gt;&gt;R: NAS lookup by source IP, verify authenticator
+    R-&gt;&gt;P: verify password
+    P--&gt;&gt;R: ok
+    R-&gt;&gt;A: decide(app, user, amr=pwd)
+    A--&gt;&gt;R: MfaRequired
+    R-&gt;&gt;X: store challenge state (2 min)
+    R--&gt;&gt;N: Access-Challenge (State, Reply-Message)
+    N-&gt;&gt;R: Access-Request (State, User-Password = 6-digit code)
+    R-&gt;&gt;X: load and delete state
+    R-&gt;&gt;T: verify code
+    T--&gt;&gt;R: ok
+    R--&gt;&gt;N: Access-Accept (Filter-Id = roles)
+</pre></div><figcaption><span class="fig-n">Figure 3.</span> Sequence: RADIUS with Access-Challenge MFA<span class="fig-meta"> · Sequence</span></figcaption></figure>
+<h2 id="state-machine-user-lifecycle"><a class="anchor" href="#state-machine-user-lifecycle" aria-hidden="true">#</a>State machine: user lifecycle</h2>
+<figure class="figure" id="dgm-4"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --&gt; PendingVerification: self-registration
+    [*] --&gt; Active: admin, JIT, LDAP, SCIM
+    PendingVerification --&gt; Active: e-mail confirmed
+    Active --&gt; Suspended: suspend
+    Suspended --&gt; Active: reactivate
+    Active --&gt; Deprovisioned: deprovision / missing in LDAP / SCIM delete
+    Suspended --&gt; Deprovisioned: deprovision
+    Deprovisioned --&gt; [*]: DSAR erasure (row kept, Pseudonymized = true)
+</pre></div><figcaption><span class="fig-n">Figure 4.</span> State machine: user lifecycle<span class="fig-meta"> · State machine</span></figcaption></figure>
+<h2 id="state-machine-browser-session"><a class="anchor" href="#state-machine-browser-session" aria-hidden="true">#</a>State machine: browser session</h2>
+<figure class="figure" id="dgm-5"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --&gt; Pending: first factor verified (PendingLogin)
+    Pending --&gt; Active: established (no second factor needed)
+    Pending --&gt; Active: second factor verified (amr += mfa)
+    Pending --&gt; [*]: abandoned (pending expiry)
+    Active --&gt; Active: request (LastSeenAt refreshed)
+    Active --&gt; SteppedUp: step-up for an application
+    SteppedUp --&gt; Active
+    Active --&gt; Expired: idle timeout or absolute lifetime
+    Active --&gt; Revoked: sign-out, admin revoke, suspension, password change
+    Expired --&gt; [*]
+    Revoked --&gt; [*]
+</pre></div><figcaption><span class="fig-n">Figure 5.</span> State machine: browser session<span class="fig-meta"> · State machine</span></figcaption></figure>
+<h2 id="state-machine-access-request"><a class="anchor" href="#state-machine-access-request" aria-hidden="true">#</a>State machine: access request</h2>
+<figure class="figure" id="dgm-6"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --&gt; Pending
+    Pending --&gt; Approved: approver accepts
+    Pending --&gt; Rejected: approver declines
+    Pending --&gt; Cancelled: requester cancels or user deprovisioned
+    Approved --&gt; [*]: entitlement granted (optional expiry)
+    Rejected --&gt; [*]
+    Cancelled --&gt; [*]
+    note right of Pending: Expired exists in AccessRequestStatus,\nbut nothing sets it yet
+</pre></div><figcaption><span class="fig-n">Figure 6.</span> State machine: access request<span class="fig-meta"> · State machine</span></figcaption></figure>
+<h2 id="state-machine-data-subject-request-lgpd"><a class="anchor" href="#state-machine-data-subject-request-lgpd" aria-hidden="true">#</a>State machine: data-subject request (LGPD)</h2>
+<figure class="figure" id="dgm-7"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --&gt; Received: self-service or recorded by admin
+    Received --&gt; InProgress: start
+    InProgress --&gt; Completed: export delivered / erasure done
+    InProgress --&gt; Rejected: reject with reason
+    Received --&gt; Rejected
+    Completed --&gt; [*]
+    Rejected --&gt; [*]
+    note right of Received: due 15 days after receipt
+</pre></div><figcaption><span class="fig-n">Figure 7.</span> State machine: data-subject request (LGPD)<span class="fig-meta"> · State machine</span></figcaption></figure>
+<h2 id="state-machine-siem-webhook-delivery"><a class="anchor" href="#state-machine-siem-webhook-delivery" aria-hidden="true">#</a>State machine: SIEM webhook delivery</h2>
+<figure class="figure" id="dgm-8"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --&gt; Pending: audit event matches subscription prefixes
+    Pending --&gt; Succeeded: 2xx
+    Pending --&gt; Pending: error, retry after 10 s × 2^(n-1), max 1 h
+    Pending --&gt; Failed: 12 attempts, or subscription disabled
+    Failed --&gt; Pending: admin retry
+    Succeeded --&gt; [*]: purged after WebhookDeliveryDays
+</pre></div><figcaption><span class="fig-n">Figure 8.</span> State machine: SIEM webhook delivery<span class="fig-meta"> · State machine</span></figcaption></figure>
+<h2 id="state-machine-access-review-item"><a class="anchor" href="#state-machine-access-review-item" aria-hidden="true">#</a>State machine: access review item</h2>
+<figure class="figure" id="dgm-9"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --&gt; Pending: campaign opened
+    Pending --&gt; Keep: reviewer keeps
+    Pending --&gt; Revoke: reviewer revokes
+    Keep --&gt; [*]: campaign closed
+    Revoke --&gt; [*]: campaign closed, entitlement removed
+    Pending --&gt; [*]: campaign closed (revoked if revoke-undecided is on)
+</pre></div><figcaption><span class="fig-n">Figure 9.</span> State machine: access review item<span class="fig-meta"> · State machine</span></figcaption></figure>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../diagrams/behaviour.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#sequence-openid-connect-authorization-code-with-pkce">Sequence: OpenID Connect authorization code with PKCE</a></li><li><a href="#sequence-saml-sp-initiated-single-sign-on">Sequence: SAML SP-initiated single sign-on</a></li><li><a href="#sequence-radius-with-access-challenge-mfa">Sequence: RADIUS with Access-Challenge MFA</a></li><li><a href="#state-machine-user-lifecycle">State machine: user lifecycle</a></li><li><a href="#state-machine-browser-session">State machine: browser session</a></li><li><a href="#state-machine-access-request">State machine: access request</a></li><li><a href="#state-machine-data-subject-request-lgpd">State machine: data-subject request (LGPD)</a></li><li><a href="#state-machine-siem-webhook-delivery">State machine: SIEM webhook delivery</a></li><li><a href="#state-machine-access-review-item">State machine: access review item</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

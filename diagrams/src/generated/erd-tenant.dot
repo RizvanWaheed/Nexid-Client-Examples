@@ -1,0 +1,13 @@
+digraph erd_tenant {
+
+  graph [fontname="Inter" fontsize=11 bgcolor="transparent" pad=0.25 nodesep=0.35 ranksep=0.55 newrank=true
+         labeljust=l labelloc=t fontcolor="#151515" splines=spline outputorder=edgesfirst];
+  node  [fontname="Inter" fontsize=10.5 shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" penwidth=1.1 margin="0.14,0.07" fontcolor="#151515"];
+  edge  [fontname="Inter" fontsize=9 color="#6A6E73" arrowsize=0.7 penwidth=1.0 fontcolor="#3C3F42"];
+
+  rankdir=LR; nodesep=0.35; ranksep=0.9; splines=spline;
+  label=<<b>Schema tenant</b>  <font point-size="9" color="#6A6E73">owned by the tenant service · 1 tables · PK primary key · FK foreign key · UK unique index · generated from TenantDbContextPersistence</font>>;
+  node [shape=plaintext style="" margin=0];
+  "Tenant" [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#0066CC" bgcolor="#FFFFFF"><tr><td colspan="4" bgcolor="#E7F1FA" align="left"><font color="#003366"><b>Tenants</b></font> <font point-size="8" color="#6A6E73">Tenant</font></td></tr><tr><td align="left" port="Id"><font point-size="8.5" color="#C9190B">PK</font></td><td align="left"><b>Id</b></td><td align="left"><font color="#6A6E73" point-size="8.5">uuid</font></td><td align="left"> </td></tr><tr><td align="left" port="Slug"><font point-size="8.5" color="#6A3BB8">UK</font></td><td align="left">Slug</td><td align="left"><font color="#6A6E73" point-size="8.5">varchar(63)</font></td><td align="left"> </td></tr><tr><td align="left" port="Name"> </td><td align="left">Name</td><td align="left"><font color="#6A6E73" point-size="8.5">varchar(256)</font></td><td align="left"> </td></tr><tr><td align="left" port="ParentTenantId"><font point-size="8.5" color="#0066CC">FK</font></td><td align="left">ParentTenantId</td><td align="left"><font color="#6A6E73" point-size="8.5">uuid</font></td><td align="left"><font color="#8A8D90">null</font></td></tr><tr><td align="left" port="Plan"> </td><td align="left">Plan</td><td align="left"><font color="#6A6E73" point-size="8.5">text (enum)</font></td><td align="left"> </td></tr><tr><td align="left" port="Status"> </td><td align="left">Status</td><td align="left"><font color="#6A6E73" point-size="8.5">text (enum)</font></td><td align="left"> </td></tr><tr><td align="left" port="CreatedAt"> </td><td align="left">CreatedAt</td><td align="left"><font color="#6A6E73" point-size="8.5">timestamptz</font></td><td align="left"> </td></tr></table>>];
+  "Tenant":ParentTenantId -> "Tenant":Id [dir=both arrowtail=crowodot arrowhead=teetee color="#0066CC" penwidth=1.1];
+}

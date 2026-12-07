@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring TLS - Nexid 1.5.0</title>
+<meta name="description" content="Learn how to secure every listener with TLS.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/mermaid.min.js" defer></script>
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html" class="current" aria-current="page">Configuring TLS</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring TLS</h1><p class="lead">Learn how to secure every listener with TLS.</p></header>
+    <article class="content"><p>Nexid exposes three kinds of listeners: HTTPS, LDAP and RADIUS. This guide shows where TLS terminates for each one, and which certificates you need.</p>
+<h2 id="where-tls-terminates"><a class="anchor" href="#where-tls-terminates" aria-hidden="true">#</a>Where TLS terminates</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">flowchart LR
+    B[Browsers, apps, SCIM clients] -- &quot;HTTPS (public certificate)&quot; --&gt; N[NGINX]
+    N -- &quot;HTTP on the LB subnet&quot; --&gt; G[gateway :8080]
+    G -- &quot;HTTP on the encrypted overlay&quot; --&gt; S[services]
+    L[LDAP clients] -- &quot;LDAPS 636 or StartTLS on 389&lt;br/&gt;(nexid_ldaps_cert)&quot; --&gt; LS[ldapserver]
+    NAS[VPN, Wi-Fi, firewalls] -- &quot;RADIUS 1812/udp&lt;br/&gt;shared secret + Message-Authenticator&quot; --&gt; R[radius]
+    S -- &quot;TLS (sslmode=require)&quot; --&gt; PG[(PostgreSQL)]
+</pre></div></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Listener</th>
+<th>Certificate</th>
+<th>Configured in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HTTPS 443</td>
+<td>Public certificate for <code>id.example.com</code> (and <code>*.id.example.com</code> for subdomain tenants)</td>
+<td>NGINX</td>
+</tr>
+<tr class="even">
+<td>LDAPS 636 / StartTLS 389</td>
+<td>Certificate for the LDAP host name, as a PKCS#12 file</td>
+<td><code>Nexid:LdapServer:CertificatePath</code>, secret <code>nexid_ldaps_cert</code></td>
+</tr>
+<tr class="odd">
+<td>Service-to-service</td>
+<td>None. The Swarm overlay network is encrypted (IPsec)</td>
+<td><code>driver_opts: encrypted: "true"</code> on the <code>backend</code> network</td>
+</tr>
+<tr class="even">
+<td>PostgreSQL</td>
+<td>Server certificate on PostgreSQL</td>
+<td><code>SSL Mode=Require</code> in <code>ConnectionStrings:Nexid</code></td>
+</tr>
+<tr class="odd">
+<td>RADIUS</td>
+<td>Not TLS. Protected by the per-NAS shared secret and the Message-Authenticator attribute</td>
+<td>Admin console</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>The token-signing certificate (<code>nexid_oidc_signing</code>) is not a TLS certificate. It signs tokens and can be self-signed. See <a href="keys-and-secrets.html">Managing keys and secrets</a>.</p>
+</div></div>
+<h2 id="configure-the-ldaps-certificate"><a class="anchor" href="#configure-the-ldaps-certificate" aria-hidden="true">#</a>Configure the LDAPS certificate</h2>
+<div class="block-title">Prerequisites</div>
+<ul>
+<li>A certificate whose subject alternative name is the host name LDAP clients use, for example <code>ldap.example.com</code>. Your clients must trust its issuing CA.</li>
+</ul>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li><p>Package the certificate and key as PKCS#12:</p>
+<pre class="bash"><code>openssl pkcs12 -export -in ldap.crt -inkey ldap.key -certfile ca-chain.crt -out ldap.pfx -passout pass:&quot;$LDAPS_CERT_PASSWORD&quot;</code></pre></li>
+<li><p>Create the secret and deploy:</p>
+<pre class="bash"><code>docker secret create nexid_ldaps_cert ldap.pfx
+docker stack deploy -c deploy/docker-stack.yml nexid</code></pre>
+<p>The stack mounts the secret at <code>/run/secrets/nexid_ldaps_cert</code>, and sets <code>Nexid__LdapServer__CertificatePath</code> and <code>Nexid__LdapServer__CertificatePassword</code>.</p></li>
+</ol>
+<div class="block-title">Verification</div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>ldap.example.com:636<span class="w"> </span>-servername<span class="w"> </span>ldap.example.com<span class="w"> </span>&lt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>x509<span class="w"> </span>-noout<span class="w"> </span>-subject<span class="w"> </span>-dates
+ldapsearch<span class="w"> </span>-H<span class="w"> </span>ldap://ldap.example.com<span class="w"> </span>-ZZ<span class="w"> </span>-x<span class="w"> </span>-D<span class="w"> </span><span class="s2">"cn=svc,o=vpn,dc=acme,dc=nexid"</span><span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span><span class="s2">"o=vpn,dc=acme,dc=nexid"</span><span class="w"> </span>-s<span class="w"> </span>base
+</code></pre></div>
+<p>With <code>Nexid:LdapServer:RequireSecureBind=true</code> (the default), a simple bind without TLS is refused with <code>confidentialityRequired</code>.</p>
+<h2 id="encrypt-database-connections"><a class="anchor" href="#encrypt-database-connections" aria-hidden="true">#</a>Encrypt database connections</h2>
+<p>Add <code>SSL Mode=Require</code> (or <code>VerifyFull</code> with <code>Root Certificate=/path/ca.crt</code>) to the connection string:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">ConnectionStrings__Nexid</span><span class="o">=</span><span class="s2">"Host=pg.internal;Database=nexid;Username=nexid;Password=__FROM_FILE__;SSL Mode=VerifyFull;Root Certificate=/run/secrets/pg_ca"</span>
+</code></pre></div>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="reverse-proxy.html">Using a reverse proxy</a></li>
+<li><a href="ldap-listener.html">Configuring the LDAP listener</a></li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="reverse-proxy.html"><small>Previous</small>Using a reverse proxy</a><a class="next" href="database.html"><small>Next</small>Configuring the database</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/tls.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#where-tls-terminates">Where TLS terminates</a></li><li><a href="#configure-the-ldaps-certificate">Configure the LDAPS certificate</a></li><li><a href="#encrypt-database-connections">Encrypt database connections</a></li><li><a href="#additional-resources">Additional resources</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

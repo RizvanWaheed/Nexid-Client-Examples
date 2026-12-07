@@ -1,0 +1,19 @@
+// One model, four engines
+digraph database_providers {
+  rankdir=TB; ranksep=0.5; nodesep=0.35;
+  label=<<b>Database providers</b><br/><font point-size="9" color="#6A6E73">Database:Provider selects the EF Core provider · the same model is adapted per engine by PortableModel and ISqlDialect</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" margin="0.14,0.07" fontsize=10];
+  cfg [label=<<b>Database:Provider</b><br/><font point-size="8.5">ConnectionStrings:Nexid · NexidRead · EnableRetryOnFailure · MigrationsAssembly</font>> fillcolor="#FFFDE7" color="#C9A800"];
+  ctx [label=<<b>ServiceDbContext</b> (each service)<br/><font point-size="8.5">ConfigureModel · OwnsJson · HasUniqueIndexWhere · HasExactlyOneOf</font>>];
+  pm [label=<<b>PortableModel.Apply</b><br/><font point-size="8.5">schema or prefix · index-safe string lengths · MySQL 3072-byte keys (ASCII ids)<br/>JSON converters (MySQL, Oracle lists) · Oracle NCLOB · MySQL UTC DateTimeOffset</font>>];
+  di [label=<<b>ISqlDialect</b><br/><font point-size="8.5">quoting · table existence · filtered vs functional indexes · append-only triggers</font>>];
+  init [label=<<b>DatabaseInitializer</b><br/><font point-size="8.5">bus tables · lease · migrate or create · functional indexes · hardening</font>>];
+  cfg -> ctx; ctx -> pm; ctx -> di; di -> init;
+  subgraph cluster_engines { label=""; style=invis;
+    pg [label=<<b>PostgreSQL 15–17</b><br/><font point-size="8.5">Npgsql · schema per service<br/>filtered indexes · jsonb · arrays</font>> shape=cylinder color="#2E6295"];
+    ss [label=<<b>SQL Server 2019+ / Always On</b><br/><font point-size="8.5">schema per service · filtered indexes<br/>nvarchar(max) JSON · INSTEAD OF trigger</font>> shape=cylinder color="#C9190B"];
+    ora [label=<<b>Oracle 19c+</b><br/><font point-size="8.5">table prefix · functional unique indexes<br/>NCLOB for long text · PL/SQL trigger</font>> shape=cylinder color="#E07A00"];
+    my [label=<<b>MySQL 8.0.16+</b><br/><font point-size="8.5">table prefix · functional key parts<br/>JSON as longtext · SIGNAL trigger</font>> shape=cylinder color="#00838F"];
+  }
+  pm -> pg; pm -> ss; pm -> ora; pm -> my;
+}

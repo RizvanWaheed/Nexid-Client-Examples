@@ -1,0 +1,25 @@
+// Layers of every authorization service and the shared building blocks
+digraph authz_clean_architecture {
+  rankdir=TB; ranksep=0.4; nodesep=0.25; compound=true;
+  label=<<b>Authorization services · Clean Architecture</b><br/><font point-size="9" color="#6A6E73">same shape in Decision, Rbac, Groups, Abac, Rebac · dependencies point inwards · own building blocks in src/SideCar/Authorization (no identity project referenced)</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#2E7D32" fontsize=9.5 margin="0.12,0.06"];
+  edge [color="#2E7D32"];
+
+  subgraph cluster_svc { label=<<b>Nexid.Authz.{Model}.*</b>>; style="rounded,dashed"; color="#2E7D32"; margin=12;
+    api [label=<<b>Api</b><br/><font point-size="8.5">Endpoints/{Surface}/{Resource}/{Action}.cs · one endpoint per file<br/>Management · Check · Internal route groups · model gate</font>> fillcolor="#FFF4E5" color="#E07A00"];
+    infra [label=<<b>Infrastructure</b><br/><font point-size="8.5">DbContext (schema authz_{model}) · HTTP clients · hosted workers</font>> fillcolor="#E7F1FA" color="#0066CC"];
+    app [label=<<b>Application</b><br/><font point-size="8.5">commands · queries · handlers (CQRS) · engine service · snapshots per revision · ports</font>> fillcolor="#EAF6EC"];
+    dom [label=<<b>Domain</b><br/><font point-size="8.5">entities · pure evaluators: RbacEvaluator · GroupGraph · AbacEvaluator · Checker · BindingResolver · EntitlementClaims</font>> fillcolor="#2E7D32" fontcolor="#FFFFFF" color="#1B4D1F"];
+    api -> app; infra -> app [label=" implements ports" fontsize=8.5]; app -> dom; api -> infra [style=dashed label=" composition root" fontsize=8.5];
+  }
+  subgraph cluster_bb { label=<<b>src/SideCar/Authorization/Nexid.Authz.*</b>>; style="rounded,filled"; fillcolor="#F2F2F2"; color="#4F5255"; margin=10;
+    sk [label=<<b>Nexid.Authz.SharedKernel</b><br/><font point-size="8.5">Effect · CombiningAlgorithm · SubjectKey · PreconditionFailed</font>>];
+    ex [label=<<b>Nexid.Authz.Expressions</b><br/><font point-size="8.5">NAEL: lexer · parser · evaluator</font>>];
+    bba [label=<<b>Nexid.Authz.Application</b><br/><font point-size="8.5">contracts · revisions · SnapshotCache</font>>];
+    bbi [label=<<b>Nexid.Authz.Infrastructure</b><br/><font point-size="8.5">meta tables · service tokens · clients</font>>];
+    bbw [label=<<b>Nexid.Authz.Web</b><br/><font point-size="8.5">authentication · policies · tenant · problem details</font>>];
+  }
+  cm [label=<<b>src/SideCar/Common/Nexid.Common.*</b><br/><font point-size="8.5">shared with identity: CQRS · exceptions · tenant-scoped DbContext · 4 database engines · leases · MapEndpoints</font>> fillcolor="#F2F2F2" color="#4F5255"];
+  dom -> sk [lhead=cluster_bb style=dashed]; dom -> ex [style=dashed];
+  bbi -> cm [style=dashed]; bba -> cm [style=dashed];
+}

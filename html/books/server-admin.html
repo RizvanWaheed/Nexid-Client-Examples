@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Administration Guide - Nexid 1.5.0</title>
+<meta name="description" content="Manage tenants, users, applications, identity sources, policies, governance and audit.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-book" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html" class="active">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Server Administration Guide</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#planning-for-nexid"><span class="n">1.</span> Planning for Nexid</a><ul><li><a href="#core-concepts-and-terms"><span class="n">1.1.</span> Core concepts and terms</a></li><li><a href="#plans"><span class="n">1.2.</span> Plans</a></li></ul></li><li><a href="#using-the-admin-console"><span class="n">2.</span> Using the admin console</a><ul><li><a href="#opening-the-console"><span class="n">2.1.</span> Opening the console</a></li><li><a href="#administering-a-child-tenant"><span class="n">2.2.</span> Administering a child tenant</a></li></ul></li><li><a href="#managing-users"><span class="n">3.</span> Managing users</a><ul><li><a href="#creating-users"><span class="n">3.1.</span> Creating users</a></li><li><a href="#user-lifecycle"><span class="n">3.2.</span> User lifecycle</a></li><li><a href="#helpdesk-actions"><span class="n">3.3.</span> Helpdesk actions</a></li></ul></li><li><a href="#managing-groups"><span class="n">4.</span> Managing groups</a></li><li><a href="#managing-applications"><span class="n">5.</span> Managing applications</a><ul><li><a href="#registering-an-application"><span class="n">5.1.</span> Registering an application</a></li><li><a href="#application-tabs"><span class="n">5.2.</span> Application tabs</a></li><li><a href="#the-reference-app"><span class="n">5.3.</span> The Reference App</a></li></ul></li><li><a href="#sign-in-policy-mfa-and-claims"><span class="n">6.</span> Sign-in policy, MFA and claims</a><ul><li><a href="#sign-in-methods"><span class="n">6.1.</span> Sign-in methods</a></li><li><a href="#how-the-decision-is-made"><span class="n">6.2.</span> How the decision is made</a></li></ul></li><li><a href="#roles-and-assignments"><span class="n">7.</span> Roles and assignments</a></li><li><a href="#access-control-authorization-services"><span class="n">8.</span> Access control (authorization services)</a></li><li><a href="#authentication"><span class="n">9.</span> Authentication</a><ul><li><a href="#password-policy"><span class="n">9.1.</span> Password policy</a></li><li><a href="#authenticator-app-totp"><span class="n">9.2.</span> Authenticator app (TOTP)</a></li><li><a href="#passkeys"><span class="n">9.3.</span> Passkeys</a></li><li><a href="#session-policy"><span class="n">9.4.</span> Session policy</a></li></ul></li><li><a href="#identity-brokering"><span class="n">10.</span> Identity brokering</a><ul><li><a href="#social-and-oidc-providers"><span class="n">10.1.</span> Social and OIDC providers</a></li><li><a href="#saml-identity-providers"><span class="n">10.2.</span> SAML identity providers</a></li></ul></li><li><a href="#user-federation-ldap-and-active-directory"><span class="n">11.</span> User federation: LDAP and Active Directory</a></li><li><a href="#windows-sign-in-kerberos"><span class="n">12.</span> Windows sign-in (Kerberos)</a></li><li><a href="#scim-provisioning"><span class="n">13.</span> SCIM provisioning</a></li><li><a href="#managing-sessions"><span class="n">14.</span> Managing sessions</a></li><li><a href="#governance"><span class="n">15.</span> Governance</a><ul><li><a href="#access-requests"><span class="n">15.1.</span> Access requests</a></li><li><a href="#access-reviews"><span class="n">15.2.</span> Access reviews</a></li><li><a href="#compliance-reports"><span class="n">15.3.</span> Compliance reports</a></li></ul></li><li><a href="#auditing-and-events"><span class="n">16.</span> Auditing and events</a><ul><li><a href="#audit-log"><span class="n">16.1.</span> Audit log</a></li><li><a href="#siem-webhooks"><span class="n">16.2.</span> SIEM webhooks</a></li></ul></li><li><a href="#privacy-and-data-subject-requests"><span class="n">17.</span> Privacy and data subject requests</a></li><li><a href="#organisation-settings"><span class="n">18.</span> Organisation settings</a></li><li><a href="#administrator-roles"><span class="n">19.</span> Administrator roles</a></li><li><a href="#using-the-account-console"><span class="n">20.</span> Using the account console</a><ul><li><a href="#signing-in"><span class="n">20.1.</span> Signing in</a></li><li><a href="#multi-factor-authentication"><span class="n">20.2.</span> Multi-factor authentication</a></li><li><a href="#passkeys-1"><span class="n">20.3.</span> Passkeys</a></li><li><a href="#other-ways-to-sign-in"><span class="n">20.4.</span> Other ways to sign in</a></li><li><a href="#your-account"><span class="n">20.5.</span> Your account</a></li><li><a href="#requesting-access"><span class="n">20.6.</span> Requesting access</a></li><li><a href="#privacy-requests"><span class="n">20.7.</span> Privacy requests</a></li><li><a href="#connecting-a-device"><span class="n">20.8.</span> Connecting a device</a></li><li><a href="#vpn-wi-fi-and-legacy-applications"><span class="n">20.9.</span> VPN, Wi-Fi and legacy applications</a></li></ul></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Server Administration Guide</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Server Administration Guide</h1><p class="lead">Manage tenants, users, applications, identity sources, policies, governance and audit.</p></header>
+    <article class="content book"><p>This guide is for tenant administrators and helpdesk staff. It explains the concepts behind Nexid and walks through every page of the admin console. It also includes the account console that end users see. Installing and operating the server is covered by the <a href="../guides/server/configuration.html">server guides</a>. Connecting applications is covered by the <a href="securing-apps.html">Securing Applications and Services Guide</a>.</p>
+<h2 id="planning-for-nexid"><a class="anchor" href="#planning-for-nexid" aria-hidden="true">#</a><span class="sectnum">1.</span> Planning for Nexid</h2>
+<h3 id="core-concepts-and-terms"><a class="anchor" href="#core-concepts-and-terms" aria-hidden="true">#</a><span class="sectnum">1.1.</span> Core concepts and terms</h3>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">flowchart LR
+    T[Tenant] --&gt; U[Users]
+    T --&gt; G[Groups]
+    T --&gt; A[Applications]
+    T --&gt; IS[Identity sources]
+    A --&gt; R[Roles]
+    G -- members --&gt; U
+    R -- assigned to --&gt; G
+    R -- assigned to --&gt; U
+    A --&gt; P[Sign-in policy]
+    IS -- authenticate or provision --&gt; U
+    U -- sign in --&gt; S[Session]
+    S -- per request --&gt; PDP{Policy decision}
+    P --&gt; PDP
+    PDP --&gt;|allow, MFA required, deny| A
+</pre></div></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tenant</strong></td>
+<td>An organisation. It has its own users, groups, applications, keys, settings and audit log, and is identified by a slug such as <code>acme</code>. Tenants can have child tenants</td>
+</tr>
+<tr class="even">
+<td><strong>User</strong></td>
+<td>A person who signs in. Each user has a source (<code>Local</code>, <code>Ldap</code>, <code>External</code> or <code>Scim</code>) and a status (<code>Active</code>, <code>Suspended</code>, <code>Deprovisioned</code> or <code>PendingVerification</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Group</strong></td>
+<td>A set of users. Groups carry application roles, and memberships can expire</td>
+</tr>
+<tr class="even">
+<td><strong>Application</strong></td>
+<td>Anything users sign in to. Each application uses one protocol: OIDC, OAuth, SAML, WS-Federation, LDAP or RADIUS</td>
+</tr>
+<tr class="odd">
+<td><strong>Role</strong></td>
+<td>A permission defined by an application, such as <code>viewer</code> or <code>admin</code>. It is delivered to the application in tokens, assertions or attributes</td>
+</tr>
+<tr class="even">
+<td><strong>Assignment</strong></td>
+<td>A role given to a user or a group, directly, through an approved access request, or from a directory</td>
+</tr>
+<tr class="odd">
+<td><strong>Identity source</strong></td>
+<td>Somewhere identities come from or are verified: social and OIDC providers, SAML IdPs, LDAP/Active Directory, Kerberos and SCIM clients</td>
+</tr>
+<tr class="even">
+<td><strong>Sign-in policy</strong></td>
+<td>Per-application rules: allowed sign-in methods, MFA, whether only assigned users may sign in, and whether the application is enabled</td>
+</tr>
+<tr class="odd">
+<td><strong>Policy decision</strong></td>
+<td>The check Nexid runs whenever a user enters an application through any protocol. The outcome is <em>allow</em>, <em>MFA required</em>, <em>re-authenticate</em> or <em>deny</em></td>
+</tr>
+<tr class="even">
+<td><strong>Session</strong></td>
+<td>The browser session created at sign-in. It records how the user authenticated (<code>amr</code>: <code>pwd</code>, <code>otp</code>, <code>hwk</code>, <code>fed</code>, <code>kerberos</code> …)</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="figure" id="fig-use-cases"><div class="diagram static" data-title="Use-case diagram" data-name="use-cases"><svg width="1083" height="821" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 811.94 616.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="use-cases-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 598)">
+<title>use_cases</title>
+<text text-anchor="start" x="191.5" y="-568.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Use&#45;case diagram</text>
+<text text-anchor="start" x="8" y="-558.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">UML notation · actors outside the system boundary · «include» shared behaviour · «extend» optional behaviour</text>
+<g id="use-cases-clust1" class="cluster">
+<title>cluster_sys</title>
+<path fill="transparent" stroke="#1168bd" stroke-width="1.6" d="M175,-52C175,-52 755.94,-52 755.94,-52 761.94,-52 767.94,-58 767.94,-64 767.94,-64 767.94,-488 767.94,-488 767.94,-494 761.94,-500 755.94,-500 755.94,-500 175,-500 175,-500 169,-500 163,-494 163,-488 163,-488 163,-64 163,-64 163,-58 169,-52 175,-52"/>
+<text text-anchor="start" x="171" y="-488.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid</text>
+</g>
+<g id="use-cases-edge1" class="edge">
+<title>eu&#45;&gt;uc1</title>
+<path fill="none" stroke="#4f5255" d="M274.38,-526.98C288.31,-522.03 304.81,-514.09 315.77,-502 347.49,-467.01 331.43,-444.64 351.77,-402 391.82,-318 453.83,-225.38 479.67,-188.01"/>
+</g>
+<g id="use-cases-edge2" class="edge">
+<title>eu&#45;&gt;uc3</title>
+<path fill="none" stroke="#4f5255" d="M274.41,-524.58C316.94,-509.2 401.58,-478.57 451.72,-460.43"/>
+</g>
+<g id="use-cases-edge3" class="edge">
+<title>eu&#45;&gt;uc4</title>
+<path fill="none" stroke="#4f5255" d="M274.54,-522.89C287.25,-517.16 302.6,-509.75 315.77,-502 367.1,-471.77 371.82,-451.31 424.77,-424 434.69,-418.88 446,-414.49 456.47,-410.97"/>
+</g>
+<g id="use-cases-edge4" class="edge">
+<title>eu&#45;&gt;uc5</title>
+<path fill="none" stroke="#4f5255" d="M274.4,-525.62C287.83,-520.37 303.85,-512.57 315.77,-502 338.18,-482.12 332.47,-467.93 351.77,-445 379.93,-411.53 387.1,-401.23 424.77,-379 431.85,-374.82 439.8,-371.25 447.68,-368.26"/>
+</g>
+<g id="use-cases-edge5" class="edge">
+<title>ad&#45;&gt;uc6</title>
+<path fill="none" stroke="#4f5255" d="M78.37,-374.19C99.72,-389.38 132.08,-410.64 163,-424 172.76,-428.22 183.52,-431.79 193.97,-434.74"/>
+</g>
+<g id="use-cases-edge6" class="edge">
+<title>ad&#45;&gt;uc7</title>
+<path fill="none" stroke="#4f5255" d="M106.06,-368.18C136.55,-375.31 174.6,-384.21 203.37,-390.94"/>
+</g>
+<g id="use-cases-edge7" class="edge">
+<title>ad&#45;&gt;uc8</title>
+<path fill="none" stroke="#4f5255" d="M106.06,-356C129.99,-356 158.56,-356 183.66,-356"/>
+</g>
+<g id="use-cases-edge8" class="edge">
+<title>ad&#45;&gt;uc9</title>
+<path fill="none" stroke="#4f5255" d="M78.87,-337.89C100.27,-323 132.44,-302.29 163,-289 175.95,-283.37 190.63,-278.78 204.02,-275.21"/>
+</g>
+<g id="use-cases-edge9" class="edge">
+<title>ad&#45;&gt;uc11</title>
+<path fill="none" stroke="#4f5255" d="M106.06,-343.82C137.89,-336.38 177.94,-327.01 207.1,-320.19"/>
+</g>
+<g id="use-cases-edge11" class="edge">
+<title>ap&#45;&gt;uc9</title>
+<path fill="none" stroke="#4f5255" d="M105.56,-249.9C134.83,-253.24 171.19,-257.4 199.63,-260.65"/>
+</g>
+<g id="use-cases-edge10" class="edge">
+<title>ap&#45;&gt;uc10</title>
+<path fill="none" stroke="#4f5255" d="M105.56,-237.84C131.04,-234.79 161.9,-231.1 188.23,-227.95"/>
+</g>
+<g id="use-cases-edge12" class="edge">
+<title>rp&#45;&gt;uc12</title>
+<path fill="none" stroke="#4f5255" d="M102.55,-131C128.15,-131 159.77,-131 186.85,-131"/>
+</g>
+<g id="use-cases-edge13" class="edge">
+<title>nas&#45;&gt;uc13</title>
+<path fill="none" stroke="#4f5255" d="M289.92,-30.47C333.61,-43.58 402.12,-64.14 446.95,-77.6"/>
+</g>
+<g id="use-cases-edge14" class="edge">
+<title>src&#45;&gt;uc14</title>
+<path fill="none" stroke="#4f5255" d="M95.74,-86C125.47,-86 165.54,-86 196.88,-86"/>
+</g>
+<g id="use-cases-edge15" class="edge">
+<title>uc1&#45;&gt;uc15</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M527.85,-164.66C565,-157.78 624.48,-146.77 665.22,-139.23"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="672.35,-137.91 666.04,-142.28 668.91,-138.55 665.47,-139.19 665.47,-139.19 665.47,-139.19 668.91,-138.55 664.89,-136.09 672.35,-137.91 672.35,-137.91"/>
+<text text-anchor="middle" x="614.95" y="-153.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="use-cases-edge18" class="edge">
+<title>uc2&#45;&gt;uc1</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M303.88,-174.86C347.53,-173.96 407.5,-172.73 447.81,-171.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="454.85,-171.76 447.91,-175.05 451.35,-171.83 447.85,-171.9 447.85,-171.9 447.85,-171.9 451.35,-171.83 447.78,-168.75 454.85,-171.76 454.85,-171.76"/>
+<text text-anchor="middle" x="370.27" y="-175.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«extend»</text>
+</g>
+<g id="use-cases-edge19" class="edge">
+<title>uc12&#45;&gt;uc1</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M300.56,-139.58C345.16,-146.92 408.5,-157.33 449.81,-164.13"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="456.76,-165.27 449.34,-167.24 453.3,-164.7 449.85,-164.13 449.85,-164.13 449.85,-164.13 453.3,-164.7 450.36,-161.02 456.76,-165.27 456.76,-165.27"/>
+<text text-anchor="middle" x="370.27" y="-155.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="use-cases-edge16" class="edge">
+<title>uc12&#45;&gt;uc15</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M307.75,-131C400.32,-131 577.22,-131 662.03,-131"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="669.21,-131 662.21,-134.15 665.71,-131 662.21,-131 662.21,-131 662.21,-131 665.71,-131 662.21,-127.85 669.21,-131 669.21,-131"/>
+<text text-anchor="middle" x="492.61" y="-133.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="use-cases-edge17" class="edge">
+<title>uc13&#45;&gt;uc15</title>
+<path fill="none" stroke="#4f5255" stroke-dasharray="5,2" d="M548.69,-101.2C584.88,-107.9 631.6,-116.54 665.38,-122.8"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="672.39,-124.09 664.93,-125.92 668.94,-123.46 665.5,-122.82 665.5,-122.82 665.5,-122.82 668.94,-123.46 666.08,-119.72 672.39,-124.09 672.39,-124.09"/>
+<text text-anchor="middle" x="614.95" y="-117.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">«include»</text>
+</g>
+<g id="use-cases-node1" class="node">
+<title>eu</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M262.38,-552C262.38,-552 232.38,-552 232.38,-552 226.38,-552 220.38,-546 220.38,-540 220.38,-540 220.38,-528 220.38,-528 220.38,-522 226.38,-516 232.38,-516 232.38,-516 262.38,-516 262.38,-516 268.38,-516 274.38,-522 274.38,-528 274.38,-528 274.38,-540 274.38,-540 274.38,-546 268.38,-552 262.38,-552"/>
+<text text-anchor="middle" x="247.38" y="-536.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="247.38" y="-526.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">End user</text>
+</g>
+<g id="use-cases-node2" class="node">
+<title>ad</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M94,-374C94,-374 12,-374 12,-374 6,-374 0,-368 0,-362 0,-362 0,-350 0,-350 0,-344 6,-338 12,-338 12,-338 94,-338 94,-338 100,-338 106,-344 106,-350 106,-350 106,-362 106,-362 106,-368 100,-374 94,-374"/>
+<text text-anchor="middle" x="53" y="-358.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-348.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Tenant administrator</text>
+</g>
+<g id="use-cases-node3" class="node">
+<title>ap</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M93.5,-262C93.5,-262 12.5,-262 12.5,-262 6.5,-262 0.5,-256 0.5,-250 0.5,-250 0.5,-238 0.5,-238 0.5,-232 6.5,-226 12.5,-226 12.5,-226 93.5,-226 93.5,-226 99.5,-226 105.5,-232 105.5,-238 105.5,-238 105.5,-250 105.5,-250 105.5,-256 99.5,-262 93.5,-262"/>
+<text text-anchor="middle" x="53" y="-246.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-236.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Approver / reviewer</text>
+</g>
+<g id="use-cases-node4" class="node">
+<title>rp</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M90.5,-149C90.5,-149 15.5,-149 15.5,-149 9.5,-149 3.5,-143 3.5,-137 3.5,-137 3.5,-125 3.5,-125 3.5,-119 9.5,-113 15.5,-113 15.5,-113 90.5,-113 90.5,-113 96.5,-113 102.5,-119 102.5,-125 102.5,-125 102.5,-137 102.5,-137 102.5,-143 96.5,-149 90.5,-149"/>
+<text text-anchor="middle" x="53" y="-133.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-123.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Relying application</text>
+</g>
+<g id="use-cases-node5" class="node">
+<title>nas</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M277.88,-36C277.88,-36 216.88,-36 216.88,-36 210.88,-36 204.88,-30 204.88,-24 204.88,-24 204.88,-12 204.88,-12 204.88,-6 210.88,0 216.88,0 216.88,0 277.88,0 277.88,0 283.88,0 289.88,-6 289.88,-12 289.88,-12 289.88,-24 289.88,-24 289.88,-30 283.88,-36 277.88,-36"/>
+<text text-anchor="middle" x="247.38" y="-20.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="247.38" y="-10.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">Network device</text>
+</g>
+<g id="use-cases-node6" class="node">
+<title>src</title>
+<path fill="none" stroke="#08427b" stroke-width="1.4" d="M83.5,-104C83.5,-104 22.5,-104 22.5,-104 16.5,-104 10.5,-98 10.5,-92 10.5,-92 10.5,-80 10.5,-80 10.5,-74 16.5,-68 22.5,-68 22.5,-68 83.5,-68 83.5,-68 89.5,-68 95.5,-74 95.5,-80 95.5,-80 95.5,-92 95.5,-92 95.5,-98 89.5,-104 83.5,-104"/>
+<text text-anchor="middle" x="53" y="-88.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">«actor»</text>
+<text text-anchor="middle" x="53" y="-78.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#08427b">HR / IdP (SCIM)</text>
+</g>
+<g id="use-cases-node7" class="node">
+<title>uc1</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-171" rx="37.4" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-168.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Sign in (SSO)</text>
+</g>
+<g id="use-cases-node8" class="node">
+<title>uc2</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-176" rx="56.2" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-178.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authenticate with</text>
+<text text-anchor="middle" x="247.38" y="-168.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">second factor</text>
+</g>
+<g id="use-cases-node9" class="node">
+<title>uc3</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-446" rx="66.32" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-448.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Enrol authenticator /</text>
+<text text-anchor="middle" x="492.61" y="-438.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">passkey</text>
+</g>
+<g id="use-cases-node10" class="node">
+<title>uc4</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-401" rx="42.75" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-398.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Request access</text>
+</g>
+<g id="use-cases-node11" class="node">
+<title>uc5</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-356" rx="60.57" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-353.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Submit privacy request</text>
+</g>
+<g id="use-cases-node12" class="node">
+<title>uc6</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-446" rx="68.27" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-443.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Manage users and groups</text>
+</g>
+<g id="use-cases-node13" class="node">
+<title>uc7</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-401" rx="52.79" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-398.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Register application</text>
+</g>
+<g id="use-cases-node14" class="node">
+<title>uc8</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-356" rx="63.5" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-353.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Configure sign&#45;in policy</text>
+</g>
+<g id="use-cases-node15" class="node">
+<title>uc9</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-266" rx="49.86" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-263.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Run access review</text>
+</g>
+<g id="use-cases-node16" class="node">
+<title>uc10</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-221" rx="64.08" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-218.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approve access request</text>
+</g>
+<g id="use-cases-node17" class="node">
+<title>uc11</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-311" rx="46.85" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-308.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Verify audit chain</text>
+</g>
+<g id="use-cases-node18" class="node">
+<title>uc12</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-131" rx="60.48" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-128.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Issue token / assertion</text>
+</g>
+<g id="use-cases-node19" class="node">
+<title>uc13</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="492.61" cy="-91" rx="67.68" ry="18"/>
+<text text-anchor="middle" x="492.61" y="-88.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authenticate network user</text>
+</g>
+<g id="use-cases-node20" class="node">
+<title>uc14</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="247.38" cy="-86" rx="50.45" ry="18"/>
+<text text-anchor="middle" x="247.38" y="-83.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Provision identities</text>
+</g>
+<g id="use-cases-node21" class="node">
+<title>uc15</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" cx="710.69" cy="-131" rx="41.49" ry="18"/>
+<text text-anchor="middle" x="710.69" y="-128.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Evaluate policy</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 1.</span> Use-case diagram<span class="fig-meta"></span></figcaption></figure>
+<h3 id="plans"><a class="anchor" href="#plans" aria-hidden="true">#</a><span class="sectnum">1.2.</span> Plans</h3>
+<p>A tenant's plan determines which features it can use.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Plan</th>
+<th>Active identities</th>
+<th>Child tenants</th>
+<th>LDAP connectors, Kerberos</th>
+<th>Federation (social, OIDC, SAML IdPs)</th>
+<th>SIEM webhooks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Free</td>
+<td>5</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Pro</td>
+<td>1 000</td>
+<td>10</td>
+<td>✓</td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Enterprise</td>
+<td>unlimited</td>
+<td>unlimited</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="using-the-admin-console"><a class="anchor" href="#using-the-admin-console" aria-hidden="true">#</a><span class="sectnum">2.</span> Using the admin console</h2>
+<h3 id="opening-the-console"><a class="anchor" href="#opening-the-console" aria-hidden="true">#</a><span class="sectnum">2.1.</span> Opening the console</h3>
+<p>Sign in as a tenant administrator and open <code>https://id.example.com/admin</code>. The console is grouped as follows:</p>
+<figure class="figure" id="dgm-2"><div class="diagram"><pre class="mermaid">flowchart LR
+    ADM[&quot;/admin&quot;] --&gt; OV[Overview]
+    ADM --&gt; DIR[Directory]
+    ADM --&gt; ACC[Access]
+    ADM --&gt; GOV[Governance]
+    ADM --&gt; COM[Compliance]
+    ADM --&gt; ORG[Organisation]
+    OV --&gt; D[Dashboard]
+    DIR --&gt; U[Users] &amp; G[Groups]
+    ACC --&gt; AP[Applications] &amp; SO[Social &amp; OIDC federation] &amp; SA[SAML federation] &amp; LD[LDAP / Active Directory] &amp; KR[&quot;Windows sign-in (Kerberos)&quot;] &amp; SC[SCIM provisioning] &amp; SS[Sessions]
+    GOV --&gt; AR[Access requests] &amp; RV[Access reviews] &amp; RP[Compliance reports]
+    COM --&gt; AU[Audit log] &amp; SI[SIEM webhooks] &amp; PR[&quot;DSAR (LGPD)&quot;]
+    ORG --&gt; ST[Settings &amp; branding]
+</pre></div></figure>
+<h3 id="administering-a-child-tenant"><a class="anchor" href="#administering-a-child-tenant" aria-hidden="true">#</a><span class="sectnum">2.2.</span> Administering a child tenant</h3>
+<p>If your tenant has child tenants, a <strong>Managing</strong> selector appears at the top of the console. Choose a child tenant there to administer it. A banner then reminds you that your changes apply to the child organisation.</p>
+<h2 id="managing-users"><a class="anchor" href="#managing-users" aria-hidden="true">#</a><span class="sectnum">3.</span> Managing users</h2>
+<h3 id="creating-users"><a class="anchor" href="#creating-users" aria-hidden="true">#</a><span class="sectnum">3.1.</span> Creating users</h3>
+<p>Users are created in five ways:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Way</th>
+<th>Source</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Users → New user</strong></td>
+<td><code>Local</code></td>
+<td>An invitation e-mail lets the user set a password</td>
+</tr>
+<tr class="even">
+<td>Self-registration</td>
+<td><code>Local</code></td>
+<td>If registration is enabled. The user starts as <code>PendingVerification</code> until they confirm their e-mail</td>
+</tr>
+<tr class="odd">
+<td>Just-in-time</td>
+<td><code>External</code> or <code>Ldap</code></td>
+<td>First sign-in through an identity provider or LDAP connector with provisioning enabled</td>
+</tr>
+<tr class="even">
+<td>LDAP synchronisation</td>
+<td><code>Ldap</code></td>
+<td>Scheduled sync of an LDAP connector</td>
+</tr>
+<tr class="odd">
+<td>SCIM</td>
+<td><code>Scim</code></td>
+<td>Pushed by HR, Entra ID, Okta or another SCIM client</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Procedure: create a user</strong></p>
+<ol type="1">
+<li>Open <strong>Users</strong> and click <strong>New user</strong>.</li>
+<li>Enter the e-mail and, optionally, the display name, given and family name, department and job title.</li>
+<li>Choose whether to send an invitation.</li>
+<li>Click <strong>Create user</strong>.</li>
+</ol>
+<h3 id="user-lifecycle"><a class="anchor" href="#user-lifecycle" aria-hidden="true">#</a><span class="sectnum">3.2.</span> User lifecycle</h3>
+<figure class="figure" id="dgm-3"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; PendingVerification: self-registration
+    [*] --&gt; Active: created by an administrator, JIT, LDAP or SCIM
+    PendingVerification --&gt; Active: e-mail confirmed
+    Active --&gt; Suspended: Suspend (reason)
+    Suspended --&gt; Active: Reactivate
+    Active --&gt; Deprovisioned: Deprovision, missing from LDAP, SCIM delete
+    Suspended --&gt; Deprovisioned: Deprovision
+    Deprovisioned --&gt; [*]: erasure (DSAR)
+</pre></div></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Suspend</strong></td>
+<td>Blocks sign-in everywhere. Browser sessions and OAuth refresh tokens are revoked at once. Every protocol refuses the user on the next policy decision</td>
+</tr>
+<tr class="even">
+<td><strong>Reactivate</strong></td>
+<td>Allows sign-in again</td>
+</tr>
+<tr class="odd">
+<td><strong>Deprovision</strong></td>
+<td>Leaver. Same as suspend, plus the user disappears from LDAP and SCIM views and pending access requests are cancelled</td>
+</tr>
+</tbody>
+</table></div>
+<p>You cannot suspend or deprovision yourself.</p>
+<figure class="figure" id="fig-provisioning-jml"><div class="diagram static" data-title="Joiner · mover · leaver (identity lifecycle)" data-name="provisioning-jml"><svg width="1537" height="563" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1153.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="provisioning-jml-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 404)">
+<title>provisioning_jml</title>
+<text text-anchor="start" x="79.5" y="-374.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Joiner · mover · leaver (identity lifecycle)</text>
+<text text-anchor="start" x="8" y="-364.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">every source converges on the directory · leavers fan out through UserStatusChanged</text>
+<g id="provisioning-jml-clust1" class="cluster">
+<title>cluster_src</title>
+<path fill="transparent" stroke="#8a8d90" stroke-dasharray="5,2" d="M20,-220C20,-220 389,-220 389,-220 395,-220 401,-226 401,-232 401,-232 401,-338 401,-338 401,-344 395,-350 389,-350 389,-350 20,-350 20,-350 14,-350 8,-344 8,-338 8,-338 8,-232 8,-232 8,-226 14,-220 20,-220"/>
+<text text-anchor="start" x="16" y="-338.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Sources</text>
+</g>
+<g id="provisioning-jml-clust2" class="cluster">
+<title>cluster_ev</title>
+<path fill="#f7f7f8" stroke="#4f5255" d="M734,-123C734,-123 873,-123 873,-123 879,-123 885,-129 885,-135 885,-135 885,-301 885,-301 885,-307 879,-313 873,-313 873,-313 734,-313 734,-313 728,-313 722,-307 722,-301 722,-301 722,-135 722,-135 722,-129 728,-123 734,-123"/>
+<text text-anchor="start" x="730" y="-301.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Lifecycle events</text>
+</g>
+<g id="provisioning-jml-clust3" class="cluster">
+<title>cluster_eff</title>
+<path fill="transparent" stroke="#8a8d90" stroke-dasharray="5,2" d="M926,-8C926,-8 1097,-8 1097,-8 1103,-8 1109,-14 1109,-20 1109,-20 1109,-300 1109,-300 1109,-306 1103,-312 1097,-312 1097,-312 926,-312 926,-312 920,-312 914,-306 914,-300 914,-300 914,-20 914,-20 914,-14 920,-8 926,-8"/>
+<text text-anchor="start" x="922" y="-300.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Effects</text>
+</g>
+<g id="provisioning-jml-edge1" class="edge">
+<title>hr&#45;&gt;scim</title>
+<path fill="none" stroke="#6a6e73" d="M106.58,-285.87C155.31,-259.96 239.15,-215.38 240,-215 247.76,-211.57 256.1,-208.25 264.31,-205.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="265.44,-207.36 271.16,-202.64 263.75,-202.77 265.44,-207.36"/>
+<text text-anchor="middle" x="183.5" y="-264.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> provisioning API</text>
+</g>
+<g id="provisioning-jml-edge3" class="edge">
+<title>ad&#45;&gt;ldap</title>
+<path fill="none" stroke="#6a6e73" d="M104.7,-227.89C138.04,-209.48 191.89,-180.65 240,-159 246.24,-156.19 252.84,-153.4 259.44,-150.72"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="260.44,-152.96 266.03,-148.09 258.62,-148.41 260.44,-152.96"/>
+<text text-anchor="middle" x="183.5" y="-204.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> directory&#45;sync</text>
+</g>
+<g id="provisioning-jml-edge5" class="edge">
+<title>jit&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M370.25,-285.91C417.33,-269.76 486.19,-246.15 535.17,-229.35"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="536.12,-231.61 541.94,-227.03 534.53,-226.98 536.12,-231.61"/>
+</g>
+<g id="provisioning-jml-edge6" class="edge">
+<title>adm&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M366.07,-239.51C402.67,-234.62 454.03,-227.76 498.78,-221.79"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="499.29,-224.19 505.9,-220.83 498.64,-219.33 499.29,-224.19"/>
+</g>
+<g id="provisioning-jml-edge2" class="edge">
+<title>scim&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M361.7,-191.35C398.45,-194.14 452.09,-198.2 498.61,-201.73"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="498.55,-204.18 505.72,-202.27 498.92,-199.3 498.55,-204.18"/>
+<text text-anchor="middle" x="449.5" y="-202.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> provisioning API</text>
+</g>
+<g id="provisioning-jml-edge4" class="edge">
+<title>ldap&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M380.7,-148.03C423.44,-160.22 479.93,-176.33 524.11,-188.92"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="523.69,-191.35 531.09,-190.92 525.03,-186.64 523.69,-191.35"/>
+<text text-anchor="middle" x="449.5" y="-178.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> directory&#45;sync</text>
+</g>
+<g id="provisioning-jml-edge7" class="edge">
+<title>dir&#45;&gt;j</title>
+<path fill="none" stroke="#6a6e73" d="M660.55,-227.03C690.82,-235.56 726.35,-245.56 754.29,-253.43"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="753.82,-255.84 761.23,-255.38 755.15,-251.12 753.82,-255.84"/>
+</g>
+<g id="provisioning-jml-edge8" class="edge">
+<title>dir&#45;&gt;m</title>
+<path fill="none" stroke="#6a6e73" d="M685.06,-209C698.68,-209 712.64,-209 725.96,-209"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="726.3,-211.45 733.3,-209 726.3,-206.55 726.3,-211.45"/>
+</g>
+<g id="provisioning-jml-edge9" class="edge">
+<title>dir&#45;&gt;l</title>
+<path fill="none" stroke="#6a6e73" d="M659.43,-190.98C681.41,-184.68 706.28,-177.56 729.04,-171.04"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="729.98,-173.32 736.03,-169.04 728.63,-168.61 729.98,-173.32"/>
+</g>
+<g id="provisioning-jml-edge10" class="edge">
+<title>l&#45;&gt;e1</title>
+<path fill="none" stroke="#6a6e73" d="M869.41,-169.1C875.02,-172.22 880.33,-175.83 885,-180 906.21,-198.92 892.19,-218.78 914,-237 919.96,-241.98 926.76,-246.11 933.92,-249.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="933.2,-251.88 940.59,-252.47 935.17,-247.4 933.2,-251.88"/>
+</g>
+<g id="provisioning-jml-edge11" class="edge">
+<title>l&#45;&gt;e2</title>
+<path fill="none" stroke="#6a6e73" d="M872.24,-169.07C893.82,-175.15 917.76,-181.89 939.57,-188.03"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="939.16,-190.46 946.57,-190 940.49,-185.74 939.16,-190.46"/>
+</g>
+<g id="provisioning-jml-edge12" class="edge">
+<title>l&#45;&gt;e3</title>
+<path fill="none" stroke="#6a6e73" d="M877.13,-150C895.54,-150 915.36,-150 933.96,-150"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="934.29,-152.45 941.29,-150 934.29,-147.55 934.29,-152.45"/>
+</g>
+<g id="provisioning-jml-edge13" class="edge">
+<title>l&#45;&gt;e4</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M872.24,-130.93C894.66,-124.61 919.62,-117.59 942.09,-111.26"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="942.91,-113.58 948.98,-109.32 941.58,-108.86 942.91,-113.58"/>
+</g>
+<g id="provisioning-jml-edge14" class="edge">
+<title>l&#45;&gt;e5</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M823.85,-130.79C844.55,-111.22 879.14,-81.22 914,-63 920.83,-59.43 928.16,-56.23 935.62,-53.38"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="936.77,-55.57 942.5,-50.86 935.08,-50.97 936.77,-55.57"/>
+</g>
+<g id="provisioning-jml-node1" class="node">
+<title>hr</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M105,-322C105,-322 38,-322 38,-322 32,-322 26,-316 26,-310 26,-310 26,-298 26,-298 26,-292 32,-286 38,-286 38,-286 105,-286 105,-286 111,-286 117,-292 117,-298 117,-298 117,-310 117,-310 117,-316 111,-322 105,-322"/>
+<text text-anchor="middle" x="71.5" y="-306.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">HR / Entra / Okta</text>
+<text text-anchor="middle" x="71.5" y="-296.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SCIM 2.0</text>
+</g>
+<g id="provisioning-jml-node2" class="node">
+<title>ad</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M115,-264C115,-264 28,-264 28,-264 22,-264 16,-258 16,-252 16,-252 16,-240 16,-240 16,-234 22,-228 28,-228 28,-228 115,-228 115,-228 121,-228 127,-234 127,-240 127,-240 127,-252 127,-252 127,-258 121,-264 115,-264"/>
+<text text-anchor="middle" x="71.5" y="-248.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Active Directory</text>
+<text text-anchor="middle" x="71.5" y="-238.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">LDAP connector sync</text>
+</g>
+<g id="provisioning-jml-node3" class="node">
+<title>jit</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M381,-322C381,-322 252,-322 252,-322 246,-322 240,-316 240,-310 240,-310 240,-298 240,-298 240,-292 246,-286 252,-286 252,-286 381,-286 381,-286 387,-286 393,-292 393,-298 393,-298 393,-310 393,-310 393,-316 387,-322 381,-322"/>
+<text text-anchor="middle" x="316.5" y="-306.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Just&#45;in&#45;time</text>
+<text text-anchor="middle" x="316.5" y="-296.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">first federated or LDAP sign&#45;in</text>
+</g>
+<g id="provisioning-jml-node4" class="node">
+<title>adm</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M354,-264C354,-264 279,-264 279,-264 273,-264 267,-258 267,-252 267,-252 267,-240 267,-240 267,-234 273,-228 279,-228 279,-228 354,-228 354,-228 360,-228 366,-234 366,-240 366,-240 366,-252 366,-252 366,-258 360,-264 354,-264"/>
+<text text-anchor="middle" x="316.5" y="-248.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Administrator</text>
+<text text-anchor="middle" x="316.5" y="-238.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">or self&#45;registration</text>
+</g>
+<g id="provisioning-jml-node5" class="node">
+<title>scim</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M349.5,-206C349.5,-206 283.5,-206 283.5,-206 277.5,-206 271.5,-200 271.5,-194 271.5,-194 271.5,-182 271.5,-182 271.5,-176 277.5,-170 283.5,-170 283.5,-170 349.5,-170 349.5,-170 355.5,-170 361.5,-176 361.5,-182 361.5,-182 361.5,-194 361.5,-194 361.5,-200 355.5,-206 349.5,-206"/>
+<text text-anchor="start" x="305.5" y="-190.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">scim</text>
+<text text-anchor="start" x="278.5" y="-181.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">filter, PATCH, PUT</text>
+</g>
+<g id="provisioning-jml-node6" class="node">
+<title>ldap</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M379,-148C379,-148 254,-148 254,-148 248,-148 242,-142 242,-136 242,-136 242,-124 242,-124 242,-118 248,-112 254,-112 254,-112 379,-112 379,-112 385,-112 391,-118 391,-124 391,-124 391,-136 391,-136 391,-142 385,-148 379,-148"/>
+<text text-anchor="start" x="306.5" y="-132.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldap</text>
+<text text-anchor="start" x="249" y="-123.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">scheduled sync, database lease</text>
+</g>
+<g id="provisioning-jml-node7" class="node">
+<title>dir</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M673,-227C673,-227 518,-227 518,-227 512,-227 506,-221 506,-215 506,-215 506,-203 506,-203 506,-197 512,-191 518,-191 518,-191 673,-191 673,-191 679,-191 685,-197 685,-203 685,-203 685,-215 685,-215 685,-221 679,-227 673,-227"/>
+<text text-anchor="start" x="574" y="-216.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">directory</text>
+<text text-anchor="start" x="526" y="-207.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">User · Group · GroupMembership</text>
+<text text-anchor="start" x="513" y="-198.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Source = Scim | Ldap | External | Local</text>
+</g>
+<g id="provisioning-jml-node8" class="node">
+<title>j</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M833.5,-285C833.5,-285 773.5,-285 773.5,-285 767.5,-285 761.5,-279 761.5,-273 761.5,-273 761.5,-261 761.5,-261 761.5,-255 767.5,-249 773.5,-249 773.5,-249 833.5,-249 833.5,-249 839.5,-249 845.5,-255 845.5,-261 845.5,-261 845.5,-273 845.5,-273 845.5,-279 839.5,-285 833.5,-285"/>
+<text text-anchor="middle" x="803.5" y="-269.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Joiner</text>
+<text text-anchor="middle" x="803.5" y="-259.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserRegistered</text>
+</g>
+<g id="provisioning-jml-node9" class="node">
+<title>m</title>
+<path fill="#fffde7" stroke="#c9a800" stroke-width="1.1" d="M861.5,-227C861.5,-227 745.5,-227 745.5,-227 739.5,-227 733.5,-221 733.5,-215 733.5,-215 733.5,-203 733.5,-203 733.5,-197 739.5,-191 745.5,-191 745.5,-191 861.5,-191 861.5,-191 867.5,-191 873.5,-197 873.5,-203 873.5,-203 873.5,-215 873.5,-215 873.5,-221 867.5,-227 861.5,-227"/>
+<text text-anchor="middle" x="803.5" y="-211.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Mover</text>
+<text text-anchor="middle" x="803.5" y="-201.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">groups / attributes changed</text>
+</g>
+<g id="provisioning-jml-node10" class="node">
+<title>l</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M865,-169C865,-169 742,-169 742,-169 736,-169 730,-163 730,-157 730,-157 730,-143 730,-143 730,-137 736,-131 742,-131 742,-131 865,-131 865,-131 871,-131 877,-137 877,-143 877,-143 877,-157 877,-157 877,-163 871,-169 865,-169"/>
+<text text-anchor="middle" x="803.5" y="-157.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Leaver</text>
+<text text-anchor="middle" x="803.5" y="-147.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserStatusChanged</text>
+<text text-anchor="middle" x="803.5" y="-137.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(Suspended / Deprovisioned)</text>
+</g>
+<g id="provisioning-jml-node11" class="node">
+<title>e1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1070,-284C1070,-284 953,-284 953,-284 947,-284 941,-278 941,-272 941,-272 941,-260 941,-260 941,-254 947,-248 953,-248 953,-248 1070,-248 1070,-248 1076,-248 1082,-254 1082,-260 1082,-260 1082,-272 1082,-272 1082,-278 1076,-284 1070,-284"/>
+<text text-anchor="middle" x="1011.5" y="-263.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">session: revoke all sessions</text>
+</g>
+<g id="provisioning-jml-node12" class="node">
+<title>e2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1089,-226C1089,-226 934,-226 934,-226 928,-226 922,-220 922,-214 922,-214 922,-202 922,-202 922,-196 928,-190 934,-190 934,-190 1089,-190 1089,-190 1095,-190 1101,-196 1101,-202 1101,-202 1101,-214 1101,-214 1101,-220 1095,-226 1089,-226"/>
+<text text-anchor="middle" x="1011.5" y="-205.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">oauth: revoke refresh tokens, grants</text>
+</g>
+<g id="provisioning-jml-node13" class="node">
+<title>e3</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1069.5,-168C1069.5,-168 953.5,-168 953.5,-168 947.5,-168 941.5,-162 941.5,-156 941.5,-156 941.5,-144 941.5,-144 941.5,-138 947.5,-132 953.5,-132 953.5,-132 1069.5,-132 1069.5,-132 1075.5,-132 1081.5,-138 1081.5,-144 1081.5,-144 1081.5,-156 1081.5,-156 1081.5,-162 1075.5,-168 1069.5,-168"/>
+<text text-anchor="middle" x="1011.5" y="-152.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">governance: cancel pending</text>
+<text text-anchor="middle" x="1011.5" y="-142.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">requests (deprovision)</text>
+</g>
+<g id="provisioning-jml-node14" class="node">
+<title>e4</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1062,-110C1062,-110 961,-110 961,-110 955,-110 949,-104 949,-98 949,-98 949,-86 949,-86 949,-80 955,-74 961,-74 961,-74 1062,-74 1062,-74 1068,-74 1074,-80 1074,-86 1074,-86 1074,-98 1074,-98 1074,-104 1068,-110 1062,-110"/>
+<text text-anchor="middle" x="1011.5" y="-94.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ldapserver / scim views:</text>
+<text text-anchor="middle" x="1011.5" y="-84.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">user disappears</text>
+</g>
+<g id="provisioning-jml-node15" class="node">
+<title>e5</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1068.5,-52C1068.5,-52 954.5,-52 954.5,-52 948.5,-52 942.5,-46 942.5,-40 942.5,-40 942.5,-28 942.5,-28 942.5,-22 948.5,-16 954.5,-16 954.5,-16 1068.5,-16 1068.5,-16 1074.5,-16 1080.5,-22 1080.5,-28 1080.5,-28 1080.5,-40 1080.5,-40 1080.5,-46 1074.5,-52 1068.5,-52"/>
+<text text-anchor="middle" x="1011.5" y="-36.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">every protocol: PDP denies</text>
+<text text-anchor="middle" x="1011.5" y="-26.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">account_inactive</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 2.</span> Joiner · mover · leaver (identity lifecycle)<span class="fig-meta"></span></figcaption></figure>
+<h3 id="helpdesk-actions"><a class="anchor" href="#helpdesk-actions" aria-hidden="true">#</a><span class="sectnum">3.3.</span> Helpdesk actions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Action</th>
+<th>Where</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Send reset e-mail</td>
+<td>User → <strong>Security</strong></td>
+<td>E-mails a single-use password reset link</td>
+</tr>
+<tr class="even">
+<td>Unlock</td>
+<td>User → <strong>Security → Lockout</strong></td>
+<td>Clears a lockout after failed attempts</td>
+</tr>
+<tr class="odd">
+<td>Reset MFA</td>
+<td>User → <strong>Reset MFA</strong></td>
+<td>Removes the authenticator app and all passkeys. The user enrols again at the next sign-in that needs MFA</td>
+</tr>
+<tr class="even">
+<td>Revoke sessions</td>
+<td>User → <strong>Revoke sessions</strong></td>
+<td>Signs the user out of every browser</td>
+</tr>
+<tr class="odd">
+<td>View entitlements</td>
+<td>User → <strong>Access</strong></td>
+<td>Groups and roles, with where each came from and when it expires</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="managing-groups"><a class="anchor" href="#managing-groups" aria-hidden="true">#</a><span class="sectnum">4.</span> Managing groups</h2>
+<ul>
+<li>Create groups under <strong>Groups</strong>, and add members with an optional expiry date. Expired memberships are removed automatically.</li>
+<li>Assign application roles to a group. All members inherit them, which is easier to maintain than per-user assignments.</li>
+<li>Mark a group as <strong>requestable</strong> so users can ask to join it from the account console.</li>
+<li>Groups that come from an LDAP connector or a SCIM client are managed at their source. Changes made in Nexid are overwritten by the next sync.</li>
+</ul>
+<h2 id="managing-applications"><a class="anchor" href="#managing-applications" aria-hidden="true">#</a><span class="sectnum">5.</span> Managing applications</h2>
+<h3 id="registering-an-application"><a class="anchor" href="#registering-an-application" aria-hidden="true">#</a><span class="sectnum">5.1.</span> Registering an application</h3>
+<figure class="figure" id="dgm-4"><div class="diagram"><pre class="mermaid">flowchart TD
+    A[Register application] --&gt; N[Name + type]
+    N --&gt; T{Type}
+    T --&gt;|Web / SPA / Native| O[OIDC: redirect URIs → client id, secret shown once]
+    T --&gt;|Machine| M[OAuth client credentials → client id, secret shown once]
+    T --&gt;|SAML| S[Protocol tab: import SP metadata, NameID, attributes,&lt;br/&gt;give the SP Nexid&#x27;s metadata URL]
+    T --&gt;|WS-Federation| W[Protocol tab: realm, reply URLs, token type]
+    T --&gt;|LDAP| L[Protocol tab: o= name, released attributes,&lt;br/&gt;create a service account]
+    T --&gt;|RADIUS| R[Protocol tab: add NAS clients by IP, shared secret, MFA mode]
+    O &amp; M &amp; S &amp; W &amp; L &amp; R --&gt; P[Sign-in policy, roles, assignment]
+</pre></div></figure>
+<p>An application shows <strong>"protocol not configured"</strong> until its Protocol tab is saved. For the values each type needs, see the <a href="securing-apps.html">Securing Applications and Services Guide</a>.</p>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>Open <strong>Applications</strong> and click <strong>Register application</strong>.</li>
+<li>Enter a name and choose the type.</li>
+<li>Save, then open the <strong>Protocol</strong> tab and complete the protocol settings. The application can't be used until this tab is saved.</li>
+<li>Set the <strong>Sign-in policy</strong>, define <strong>Roles</strong> and add <strong>Assignments</strong>.</li>
+</ol>
+<h3 id="application-tabs"><a class="anchor" href="#application-tabs" aria-hidden="true">#</a><span class="sectnum">5.2.</span> Application tabs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Overview</td>
+<td>Name, owner, enabled flag, protocol, and the protocol key (client ID, entity ID, realm, LDAP <code>o=</code> name)</td>
+</tr>
+<tr class="even">
+<td>Protocol</td>
+<td>Protocol-specific settings: redirect URIs and secrets (OIDC/OAuth), SP metadata, NameID and attributes (SAML), realm and reply URLs (WS-Fed), released attributes and service accounts (LDAP), NAS clients and MFA mode (RADIUS)</td>
+</tr>
+<tr class="odd">
+<td>Sign-in policy</td>
+<td>Allowed methods, MFA, assignment requirement</td>
+</tr>
+<tr class="even">
+<td>Claims</td>
+<td>Custom claims from user attributes, static values, group names or app roles</td>
+</tr>
+<tr class="odd">
+<td>Roles</td>
+<td>Roles of this application, and whether each is requestable, privileged or time-limited</td>
+</tr>
+<tr class="even">
+<td>Assignments</td>
+<td>Users and groups that hold each role</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-reference-app"><a class="anchor" href="#the-reference-app" aria-hidden="true">#</a><span class="sectnum">5.3.</span> The Reference App</h3>
+<p>Every tenant has a <strong>Reference App</strong>, an OIDC client created during onboarding. It shows the tokens of a real sign-in at <code>/reference</code>. You can disable it, but not delete it.</p>
+<h2 id="sign-in-policy-mfa-and-claims"><a class="anchor" href="#sign-in-policy-mfa-and-claims" aria-hidden="true">#</a><span class="sectnum">6.</span> Sign-in policy, MFA and claims</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Allowed sign-in methods</td>
+<td>Password, passkey, social, LDAP, enterprise federation (OIDC/SAML), Windows (Kerberos). Users who signed in another way are asked to sign in again</td>
+</tr>
+<tr class="even">
+<td>MFA</td>
+<td><strong>Optional</strong> · <strong>Required</strong> · <strong>Required for groups</strong>. Users without a second factor are asked to step up or enrol</td>
+</tr>
+<tr class="odd">
+<td>Only assigned users</td>
+<td>Users need a role on the application, directly or through a group</td>
+</tr>
+<tr class="even">
+<td>Enabled</td>
+<td>Disabling blocks every protocol for this application at once</td>
+</tr>
+<tr class="odd">
+<td>Claims</td>
+<td>Custom claims from user attributes, static values or groups, sent in the ID token or access token. SAML and WS-Fed receive the claims marked <em>ID token</em> as attributes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same policy applies whatever protocol the application uses. For example, a VPN on RADIUS and a SaaS app on SAML both enforce "Required for group <em>Finance</em>".</p>
+<h3 id="sign-in-methods"><a class="anchor" href="#sign-in-methods" aria-hidden="true">#</a><span class="sectnum">6.1.</span> Sign-in methods</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method in the policy</th>
+<th>Satisfied by</th>
+<th><code>amr</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Password</td>
+<td>Nexid password</td>
+<td><code>pwd</code></td>
+</tr>
+<tr class="even">
+<td>Passkey</td>
+<td>WebAuthn passkey or security key</td>
+<td><code>hwk</code></td>
+</tr>
+<tr class="odd">
+<td>Social login</td>
+<td>Google, Microsoft, Apple, GitHub</td>
+<td><code>fed</code></td>
+</tr>
+<tr class="even">
+<td>Enterprise federation (OIDC/SAML)</td>
+<td>Enterprise OIDC providers and SAML IdPs</td>
+<td><code>fed</code></td>
+</tr>
+<tr class="odd">
+<td>LDAP / AD</td>
+<td>Password checked against an LDAP connector</td>
+<td><code>pwd</code>, <code>ldap</code></td>
+</tr>
+<tr class="even">
+<td>Windows (Kerberos)</td>
+<td>Kerberos ticket</td>
+<td><code>kerberos</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>When a second factor completes, <code>mfa</code> is added together with the factor's own value (<code>otp</code> for the authenticator app, <code>hwk</code> for a passkey). If a user's session was established with a method the application doesn't allow, the user is asked to sign in again with an allowed method.</p>
+<h3 id="how-the-decision-is-made"><a class="anchor" href="#how-the-decision-is-made" aria-hidden="true">#</a><span class="sectnum">6.2.</span> How the decision is made</h3>
+<p>Every protocol asks the same policy decision point, in this order:</p>
+<figure class="figure" id="fig-policy-decision"><div class="diagram static" data-title="Policy decision flowchart" data-name="policy-decision"><svg width="988" height="1017" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 741.00 763.43" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="policy-decision-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 745.43)">
+<title>policy_decision</title>
+<text text-anchor="start" x="285" y="-715.63" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Policy decision flowchart</text>
+<text text-anchor="start" x="8" y="-706.23" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">POST /internal/applications/{id}/decide · evaluated on every protocol hop (OIDC, SAML, WS&#45;Fed, LDAP bind, RADIUS, Kerberos) · order as in PolicyDecisionPoint.cs</text>
+<g id="policy-decision-edge1" class="edge">
+<title>start&#45;&gt;q1</title>
+<path fill="none" stroke="#6a6e73" d="M220.75,-656.99C220.75,-650.95 220.75,-644.06 220.75,-637.05"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.2,-637.03 220.75,-630.03 218.3,-637.03 223.2,-637.03"/>
+</g>
+<g id="policy-decision-edge2" class="edge">
+<title>q1&#45;&gt;q2</title>
+<path fill="none" stroke="#6a6e73" d="M220.75,-547.79C220.75,-538.77 220.75,-529.25 220.75,-520.4"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.2,-520.14 220.75,-513.14 218.3,-520.14 223.2,-520.14"/>
+<text text-anchor="middle" x="229.25" y="-528.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="policy-decision-edge3" class="edge">
+<title>q1&#45;&gt;d1</title>
+<path fill="none" stroke="#6a6e73" d="M343.02,-589C364.99,-589 387.17,-589 406.94,-589"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="407.11,-591.45 414.11,-589 407.11,-586.55 407.11,-591.45"/>
+<text text-anchor="middle" x="378.5" y="-594.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="policy-decision-edge4" class="edge">
+<title>q2&#45;&gt;q3</title>
+<path fill="none" stroke="#6a6e73" d="M220.75,-452.83C220.75,-444.09 220.75,-434.39 220.75,-425.25"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.2,-425.07 220.75,-418.07 218.3,-425.07 223.2,-425.07"/>
+<text text-anchor="middle" x="229.25" y="-433.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="policy-decision-edge5" class="edge">
+<title>q2&#45;&gt;d2</title>
+<path fill="none" stroke="#6a6e73" d="M349.9,-483C371.14,-483 393.06,-483 414.03,-483"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="414.1,-485.45 421.1,-483 414.1,-480.55 414.1,-485.45"/>
+<text text-anchor="middle" x="385.5" y="-488.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="policy-decision-edge6" class="edge">
+<title>q3&#45;&gt;q4</title>
+<path fill="none" stroke="#6a6e73" d="M220.75,-357.75C220.75,-349.23 220.75,-339.69 220.75,-330.36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.2,-330.28 220.75,-323.28 218.3,-330.28 223.2,-330.28"/>
+<text text-anchor="middle" x="229.25" y="-338.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="policy-decision-edge7" class="edge">
+<title>q3&#45;&gt;d3</title>
+<path fill="none" stroke="#6a6e73" d="M292.94,-388C313.65,-388 336.34,-388 357.4,-388"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="357.48,-390.45 364.48,-388 357.48,-385.55 357.48,-390.45"/>
+<text text-anchor="middle" x="328.75" y="-393.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="policy-decision-edge8" class="edge">
+<title>q4&#45;&gt;q5</title>
+<path fill="none" stroke="#6a6e73" d="M220.75,-240.79C220.75,-231.77 220.75,-222.25 220.75,-213.4"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.2,-213.14 220.75,-206.14 218.3,-213.14 223.2,-213.14"/>
+<text text-anchor="middle" x="227.25" y="-221.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="policy-decision-edge9" class="edge">
+<title>q4&#45;&gt;d4</title>
+<path fill="none" stroke="#6a6e73" d="M379.94,-282C401.44,-282 423.05,-282 443.26,-282"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="443.35,-284.45 450.35,-282 443.35,-279.55 443.35,-284.45"/>
+<text text-anchor="middle" x="415.25" y="-287.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="policy-decision-edge10" class="edge">
+<title>q5&#45;&gt;allow</title>
+<path fill="none" stroke="#6a6e73" d="M220.75,-145.76C220.75,-136.78 220.75,-127.01 220.75,-118.4"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.2,-118.18 220.75,-111.18 218.3,-118.18 223.2,-118.18"/>
+<text text-anchor="middle" x="227.25" y="-126.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="policy-decision-edge11" class="edge">
+<title>q5&#45;&gt;d5</title>
+<path fill="none" stroke="#6a6e73" d="M329.81,-176C351.82,-176 374.38,-176 394.56,-176"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="394.59,-178.45 401.59,-176 394.59,-173.55 394.59,-178.45"/>
+<text text-anchor="middle" x="365.75" y="-181.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="policy-decision-edge12" class="edge">
+<title>allow&#45;&gt;map</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M220.75,-74.75C220.75,-66.68 220.75,-56.96 220.75,-48.26"/>
+</g>
+<g id="policy-decision-node1" class="node">
+<title>start</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="220.75" cy="-678.21" rx="101.23" ry="21.43"/>
+<text text-anchor="middle" x="220.75" y="-681.21" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">decide(appId, userId, amr,</text>
+<text text-anchor="middle" x="220.75" y="-670.21" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">mfaRequestedByClient)</text>
+</g>
+<g id="policy-decision-node2" class="node">
+<title>q1</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="220.75,-630 98.75,-589 220.75,-548 342.75,-589 220.75,-630"/>
+<text text-anchor="middle" x="220.75" y="-597.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Application ready?</text>
+<text text-anchor="middle" x="220.75" y="-586.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(enabled and protocol</text>
+<text text-anchor="middle" x="220.75" y="-575.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">configured)</text>
+</g>
+<g id="policy-decision-node3" class="node">
+<title>q2</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="220.75,-513 91.75,-483 220.75,-453 349.75,-483 220.75,-513"/>
+<text text-anchor="middle" x="220.75" y="-486" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Session amr satisfies</text>
+<text text-anchor="middle" x="220.75" y="-475" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">AllowedLoginMethods?</text>
+</g>
+<g id="policy-decision-node4" class="node">
+<title>q3</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="220.75,-418 148.75,-388 220.75,-358 292.75,-388 220.75,-418"/>
+<text text-anchor="middle" x="220.75" y="-391" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">User status</text>
+<text text-anchor="middle" x="220.75" y="-380" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Active?</text>
+</g>
+<g id="policy-decision-node5" class="node">
+<title>q4</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="220.75,-323 61.75,-282 220.75,-241 379.75,-282 220.75,-323"/>
+<text text-anchor="middle" x="220.75" y="-290.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">MFA required by policy</text>
+<text text-anchor="middle" x="220.75" y="-279.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(Required / group / client acr)</text>
+<text text-anchor="middle" x="220.75" y="-268.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">and amr lacks mfa?</text>
+</g>
+<g id="policy-decision-node6" class="node">
+<title>q5</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="220.75,-206 111.75,-176 220.75,-146 329.75,-176 220.75,-206"/>
+<text text-anchor="middle" x="220.75" y="-179" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">RequireAssignment</text>
+<text text-anchor="middle" x="220.75" y="-168" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">and no role?</text>
+</g>
+<g id="policy-decision-node7" class="node">
+<title>allow</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M285.25,-111C285.25,-111 156.25,-111 156.25,-111 150.25,-111 144.25,-105 144.25,-99 144.25,-99 144.25,-87 144.25,-87 144.25,-81 150.25,-75 156.25,-75 156.25,-75 285.25,-75 285.25,-75 291.25,-75 297.25,-81 297.25,-87 297.25,-87 297.25,-99 297.25,-99 297.25,-105 291.25,-111 285.25,-111"/>
+<text text-anchor="start" x="206.75" y="-95.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Allow</text>
+<text text-anchor="start" x="153.25" y="-86.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">user, claims, roles, group names</text>
+</g>
+<g id="policy-decision-node8" class="node">
+<title>d1</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M525.25,-607C525.25,-607 426.25,-607 426.25,-607 420.25,-607 414.25,-601 414.25,-595 414.25,-595 414.25,-583 414.25,-583 414.25,-577 420.25,-571 426.25,-571 426.25,-571 525.25,-571 525.25,-571 531.25,-571 537.25,-577 537.25,-583 537.25,-583 537.25,-595 537.25,-595 537.25,-601 531.25,-607 525.25,-607"/>
+<text text-anchor="start" x="423.25" y="-587.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Denied</text>
+<text text-anchor="start" x="458.25" y="-587.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> · app_disabled</text>
+</g>
+<g id="policy-decision-node9" class="node">
+<title>d2</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M632.25,-501C632.25,-501 433.25,-501 433.25,-501 427.25,-501 421.25,-495 421.25,-489 421.25,-489 421.25,-477 421.25,-477 421.25,-471 427.25,-465 433.25,-465 433.25,-465 632.25,-465 632.25,-465 638.25,-465 644.25,-471 644.25,-477 644.25,-477 644.25,-489 644.25,-489 644.25,-495 638.25,-501 632.25,-501"/>
+<text text-anchor="start" x="430.25" y="-485.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">LoginRequired</text>
+<text text-anchor="start" x="501.25" y="-485.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> · login_method_not_allowed</text>
+<text text-anchor="start" x="442.25" y="-476.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">user signs in again with an allowed method</text>
+</g>
+<g id="policy-decision-node10" class="node">
+<title>d3</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M494.75,-406C494.75,-406 376.75,-406 376.75,-406 370.75,-406 364.75,-400 364.75,-394 364.75,-394 364.75,-382 364.75,-382 364.75,-376 370.75,-370 376.75,-370 376.75,-370 494.75,-370 494.75,-370 500.75,-370 506.75,-376 506.75,-382 506.75,-382 506.75,-394 506.75,-394 506.75,-400 500.75,-406 494.75,-406"/>
+<text text-anchor="start" x="373.75" y="-386.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Denied</text>
+<text text-anchor="start" x="408.75" y="-386.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> · account_inactive</text>
+</g>
+<g id="policy-decision-node11" class="node">
+<title>d4</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M632.75,-300C632.75,-300 462.75,-300 462.75,-300 456.75,-300 450.75,-294 450.75,-288 450.75,-288 450.75,-276 450.75,-276 450.75,-270 456.75,-264 462.75,-264 462.75,-264 632.75,-264 632.75,-264 638.75,-264 644.75,-270 644.75,-276 644.75,-276 644.75,-288 644.75,-288 644.75,-294 638.75,-300 632.75,-300"/>
+<text text-anchor="start" x="479.75" y="-284.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">MfaRequired</text>
+<text text-anchor="start" x="542.75" y="-284.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> · mfa_required</text>
+<text text-anchor="start" x="459.75" y="-275.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">step&#45;up: TOTP or passkey, then re&#45;decide</text>
+</g>
+<g id="policy-decision-node12" class="node">
+<title>d5</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M513.75,-194C513.75,-194 413.75,-194 413.75,-194 407.75,-194 401.75,-188 401.75,-182 401.75,-182 401.75,-170 401.75,-170 401.75,-164 407.75,-158 413.75,-158 413.75,-158 513.75,-158 513.75,-158 519.75,-158 525.75,-164 525.75,-170 525.75,-170 525.75,-182 525.75,-182 525.75,-188 519.75,-194 513.75,-194"/>
+<text text-anchor="start" x="410.75" y="-174.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Denied</text>
+<text text-anchor="start" x="445.75" y="-174.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> · not_assigned</text>
+</g>
+<g id="policy-decision-node13" class="node">
+<title>map</title>
+<polygon fill="#ffffff" stroke="#8a8d90" stroke-width="1.1" points="375.25,-48 60.25,-48 60.25,0 381.25,0 381.25,-42 375.25,-48"/>
+<polyline fill="none" stroke="#8a8d90" stroke-width="1.1" points="375.25,-48 375.25,-42 "/>
+<polyline fill="none" stroke="#8a8d90" stroke-width="1.1" points="381.25,-42 375.25,-42 "/>
+<text text-anchor="middle" x="220.75" y="-36.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Protocol mapping</text>
+<text text-anchor="middle" x="220.75" y="-26.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">OIDC: access_denied · login_required · interaction_required</text>
+<text text-anchor="middle" x="220.75" y="-16.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">SAML: Responder / RequestDenied</text>
+<text text-anchor="middle" x="220.75" y="-6.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">LDAP: invalidCredentials · RADIUS: Access&#45;Reject or Access&#45;Challenge</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 3.</span> Policy decision flowchart<span class="fig-meta"></span></figcaption></figure>
+<h2 id="roles-and-assignments"><a class="anchor" href="#roles-and-assignments" aria-hidden="true">#</a><span class="sectnum">7.</span> Roles and assignments</h2>
+<ol type="1">
+<li>On the application's <strong>Roles</strong> tab, create roles such as <code>viewer</code>, <code>editor</code> and <code>admin</code>. You can mark a role as:
+<ul>
+<li><strong>Requestable</strong>: users can ask for it.</li>
+<li><strong>Privileged</strong>: shown in reports. You can also set a maximum duration.</li>
+</ul></li>
+<li>Assign roles to groups (recommended) or to individual users.</li>
+<li>Roles reach the application in these forms:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Protocol</th>
+<th>How roles are delivered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OIDC / OAuth</td>
+<td><code>role</code> claim</td>
+</tr>
+<tr class="even">
+<td>SAML / WS-Fed</td>
+<td>role attribute</td>
+</tr>
+<tr class="odd">
+<td>LDAP</td>
+<td><code>nexidRole</code> attribute, plus <code>memberOf</code> for groups</td>
+</tr>
+<tr class="even">
+<td>RADIUS</td>
+<td><code>Filter-Id</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="access-control-authorization-services"><a class="anchor" href="#access-control-authorization-services" aria-hidden="true">#</a><span class="sectnum">8.</span> Access control (authorization services)</h2>
+<p>Application roles (above) say what a user is allowed to receive in a token. The <strong>authorization services</strong> answer the finer question applications ask after sign-in: <em>may this user do this action on this resource?</em> They provide role-based, group-based, attribute-based and relationship-based access control as separate services, combined by a decision point (see the <a href="authorization.html">Authorization Guide</a>). Two places in the console configure them.</p>
+<p><strong>Settings → Access control</strong> — the organisation's access profile:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Access-control models</td>
+<td>Which of role-based (RBAC), group-based, attribute-based (ABAC) and relationship-based (ReBAC) the organisation uses. A disabled model is never asked for a decision, and its APIs refuse requests (<code>403 model_disabled</code>).</td>
+</tr>
+<tr class="even">
+<td>Entitlements after authentication</td>
+<td><strong>In the token (claims)</strong>: roles, groups, permissions and attributes as <code>authz_*</code> claims. <strong>In Redis (cache)</strong>: written at sign-in, the token carries only a reference. <strong>Separate API after authentication</strong> (default): nothing in the token.</td>
+</tr>
+<tr class="odd">
+<td>Delivered content</td>
+<td>Roles, groups, permissions, and the attribute names to deliver (e.g. <code>department</code>).</td>
+</tr>
+<tr class="even">
+<td>Every token / ID token</td>
+<td>Deliver for every token of the organisation, or only for clients that request <code>authz.entitlements</code>; also in the ID token.</td>
+</tr>
+<tr class="odd">
+<td>Size limit and cache lifetime</td>
+<td>Above the size limit the token falls back to the cache reference (<code>authz_overage</code>). Match the cache lifetime to the access-token lifetime.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Warnings under the form list bindings of the decision point that name a disabled model.</p>
+<p><strong>Applications → (application) → OpenID Connect / OAuth 2.0 → Authorization APIs</strong> — which authorization scopes the client may request:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Scope</th>
+<th>Lets the client</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>authz.check</code></td>
+<td>ask for decisions and read users' entitlements (backends enforcing access)</td>
+</tr>
+<tr class="even">
+<td><code>authz.read</code></td>
+<td>read roles, groups, policies, relationships, the decision log</td>
+</tr>
+<tr class="odd">
+<td><code>authz.admin</code></td>
+<td>manage them</td>
+</tr>
+<tr class="even">
+<td><code>authz.entitlements</code></td>
+<td>receive entitlement claims in its tokens when the profile delivers by token or cache</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every change to the access profile is recorded in the audit log (<code>admin.tenant.authorization_profile_updated</code>).</p>
+<figure class="figure" id="fig-authz-entitlement-delivery"><div class="diagram static" data-title="Entitlement delivery per organisation" data-name="authz-entitlement-delivery"><svg width="2500" height="528" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1875.00 395.57" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="authz-entitlement-delivery-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 377.57)">
+<title>authz_entitlement_delivery</title>
+<text text-anchor="start" x="104.5" y="-347.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Entitlement delivery per organisation</text>
+<text text-anchor="start" x="8" y="-338.37" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">access profile · delivery = token | cache | api · content = roles, groups, permissions, attributes</text>
+<g id="authz-entitlement-delivery-clust1" class="cluster">
+<title>cluster_token</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M926,-37.57C926,-37.57 1085,-37.57 1085,-37.57 1091,-37.57 1097,-43.57 1097,-49.57 1097,-49.57 1097,-109.57 1097,-109.57 1097,-115.57 1091,-121.57 1085,-121.57 1085,-121.57 926,-121.57 926,-121.57 920,-121.57 914,-115.57 914,-109.57 914,-109.57 914,-49.57 914,-49.57 914,-43.57 920,-37.57 926,-37.57"/>
+<text text-anchor="start" x="922" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">token</text>
+<text text-anchor="start" x="953" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="960" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">claims</text>
+</g>
+<g id="authz-entitlement-delivery-clust2" class="cluster">
+<title>cluster_cache</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M738,-129.57C738,-129.57 1282,-129.57 1282,-129.57 1288,-129.57 1294,-135.57 1294,-141.57 1294,-141.57 1294,-203.57 1294,-203.57 1294,-209.57 1288,-215.57 1282,-215.57 1282,-215.57 738,-215.57 738,-215.57 732,-215.57 726,-209.57 726,-203.57 726,-203.57 726,-141.57 726,-141.57 726,-135.57 732,-129.57 738,-129.57"/>
+<text text-anchor="start" x="734" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">cache</text>
+<text text-anchor="start" x="768" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="775" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Redis + reference</text>
+</g>
+<g id="authz-entitlement-delivery-clust3" class="cluster">
+<title>cluster_api</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M951,-247.57C951,-247.57 1607,-247.57 1607,-247.57 1613,-247.57 1619,-253.57 1619,-259.57 1619,-259.57 1619,-311.57 1619,-311.57 1619,-317.57 1613,-323.57 1607,-323.57 1607,-323.57 951,-323.57 951,-323.57 945,-323.57 939,-317.57 939,-311.57 939,-311.57 939,-259.57 939,-259.57 939,-253.57 945,-247.57 951,-247.57"/>
+<text text-anchor="start" x="947" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">api</text>
+<text text-anchor="start" x="964" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="971" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">separate call after authentication</text>
+</g>
+<g id="authz-entitlement-delivery-edge1" class="edge">
+<title>prof&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M180.43,-53.58C194.87,-57.66 209.98,-62.11 224,-66.57 293.89,-88.77 373.29,-117.7 424.66,-136.92"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="423.99,-139.28 431.4,-139.45 425.71,-134.7 423.99,-139.28"/>
+<text text-anchor="middle" x="314" y="-120.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> read</text>
+</g>
+<g id="authz-entitlement-delivery-edge2" class="edge">
+<title>token&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" d="M200.2,-157.57C259.83,-157.57 338.37,-157.57 396.88,-157.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="396.92,-160.02 403.92,-157.57 396.92,-155.12 396.92,-160.02"/>
+<text text-anchor="middle" x="314" y="-159.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> /internal/v1/token&#45;entitlements</text>
+</g>
+<g id="authz-entitlement-delivery-edge3" class="edge">
+<title>dec&#45;&gt;t1</title>
+<path fill="none" stroke="#6a6e73" d="M556,-144.96C648.37,-129.43 805.48,-103.02 907.09,-85.94"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="907.51,-88.36 914,-84.78 906.69,-83.52 907.51,-88.36"/>
+<text text-anchor="middle" x="646" y="-141.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> fits maxTokenBytes</text>
+</g>
+<g id="authz-entitlement-delivery-edge4" class="edge">
+<title>dec&#45;&gt;t2</title>
+<path fill="none" stroke="#6a6e73" d="M556.29,-157.57C604.28,-157.57 666.95,-157.57 718.76,-157.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="719,-160.02 726,-157.57 719,-155.12 719,-160.02"/>
+<text text-anchor="middle" x="646" y="-159.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> cache, or overage</text>
+</g>
+<g id="authz-entitlement-delivery-edge5" class="edge">
+<title>dec&#45;&gt;r</title>
+<path fill="none" stroke="#2e7d32" d="M556.04,-169.15C564.45,-170.35 572.91,-171.51 581,-172.57 808.42,-202.16 868.75,-197.87 1097,-175.57 1099.59,-175.31 1102.22,-175.05 1104.87,-174.77"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1105.24,-177.19 1111.94,-174 1104.71,-172.32 1105.24,-177.19"/>
+<text text-anchor="middle" x="817.5" y="-194.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> SET (cacheSeconds)</text>
+</g>
+<g id="authz-entitlement-delivery-edge6" class="edge">
+<title>dec&#45;&gt;t3</title>
+<path fill="none" stroke="#6a6e73" d="M495.36,-175.7C513.02,-196.49 545.1,-229.62 581,-244.57 696.44,-292.63 844.82,-290.61 931.81,-283.78"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="932.22,-286.2 939,-283.19 931.82,-281.32 932.22,-286.2"/>
+<text text-anchor="middle" x="646" y="-279.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> api</text>
+</g>
+<g id="authz-entitlement-delivery-edge7" class="edge">
+<title>t1&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1087.32,-79.7C1225.09,-96.96 1504.82,-132.02 1652.38,-150.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1652.49,-153 1659.74,-151.44 1653.1,-148.14 1652.49,-153"/>
+<text text-anchor="middle" x="1342.5" y="-117.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> claims</text>
+</g>
+<g id="authz-entitlement-delivery-edge8" class="edge">
+<title>t2&#45;&gt;r</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M899.23,-158.63C959.44,-159.43 1041.78,-160.52 1104.62,-161.35"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1104.76,-163.8 1111.79,-161.44 1104.82,-158.9 1104.76,-163.8"/>
+<text text-anchor="middle" x="1005.5" y="-162.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> names</text>
+</g>
+<g id="authz-entitlement-delivery-edge10" class="edge">
+<title>r&#45;&gt;api</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M1259.62,-185.03C1314.6,-205.4 1394.98,-235.17 1448.35,-254.95"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1447.63,-257.3 1455.05,-257.43 1449.34,-252.7 1447.63,-257.3"/>
+<text text-anchor="middle" x="1342.5" y="-227.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> stale or missing</text>
+</g>
+<g id="authz-entitlement-delivery-edge9" class="edge">
+<title>r&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1284.26,-162.57C1384.01,-162.57 1548.73,-162.57 1652.78,-162.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1652.85,-165.02 1659.85,-162.57 1652.85,-160.12 1652.85,-165.02"/>
+<text text-anchor="middle" x="1505" y="-164.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> fresh entry</text>
+</g>
+<g id="authz-entitlement-delivery-edge11" class="edge">
+<title>t3&#45;&gt;api</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M1062.12,-275.57C1142.06,-275.57 1291.08,-275.57 1393.81,-275.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1393.82,-278.02 1400.82,-275.57 1393.82,-273.12 1393.82,-278.02"/>
+</g>
+<g id="authz-entitlement-delivery-edge12" class="edge">
+<title>api&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1544.69,-257.54C1587.77,-237.46 1657.33,-205.05 1702.99,-183.78"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1704.23,-185.9 1709.54,-180.72 1702.16,-181.46 1704.23,-185.9"/>
+</g>
+<g id="authz-entitlement-delivery-edge13" class="edge">
+<title>writes&#45;&gt;r</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M179.21,-83.69C372.95,-47.34 935.3,48.43 1097,-31.57 1139.5,-52.59 1168.88,-101.29 1184.32,-133.02"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1182.19,-134.25 1187.4,-139.52 1186.61,-132.15 1182.19,-134.25"/>
+<text text-anchor="middle" x="646" y="-23.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> publish revision → entries stale</text>
+</g>
+<g id="authz-entitlement-delivery-node1" class="node">
+<title>prof</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="218,-53.57 0,-53.57 0,-17.57 224,-17.57 224,-47.57 218,-53.57"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="218,-53.57 218,-47.57 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="224,-47.57 218,-47.57 "/>
+<text text-anchor="start" x="78.5" y="-41.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Access profile</text>
+<text text-anchor="start" x="43.5" y="-33.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">enabled models · delivery · content ·</text>
+<text text-anchor="start" x="9" y="-25.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">attributes · allTokens · maxTokenBytes · cacheSeconds</text>
+</g>
+<g id="authz-entitlement-delivery-node2" class="node">
+<title>token</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M188,-175.57C188,-175.57 36,-175.57 36,-175.57 30,-175.57 24,-169.57 24,-163.57 24,-163.57 24,-151.57 24,-151.57 24,-145.57 30,-139.57 36,-139.57 36,-139.57 188,-139.57 188,-139.57 194,-139.57 200,-145.57 200,-151.57 200,-151.57 200,-163.57 200,-163.57 200,-169.57 194,-175.57 188,-175.57"/>
+<text text-anchor="start" x="58" y="-159.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Token endpoint</text>
+<text text-anchor="start" x="131" y="-159.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> (oauth)</text>
+<text text-anchor="start" x="33" y="-151.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">code · refresh · device · client_credentials</text>
+</g>
+<g id="authz-entitlement-delivery-node3" class="node">
+<title>dec</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M544,-175.57C544,-175.57 416,-175.57 416,-175.57 410,-175.57 404,-169.57 404,-163.57 404,-163.57 404,-151.57 404,-151.57 404,-145.57 410,-139.57 416,-139.57 416,-139.57 544,-139.57 544,-139.57 550,-139.57 556,-145.57 556,-151.57 556,-151.57 556,-163.57 556,-163.57 556,-169.57 550,-175.57 544,-175.57"/>
+<text text-anchor="start" x="445" y="-163.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authz&#45;decision</text>
+<text text-anchor="start" x="413" y="-155.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">merge groups → rbac, abac shares</text>
+<text text-anchor="start" x="448" y="-147.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">no partial results</text>
+</g>
+<g id="authz-entitlement-delivery-node4" class="node">
+<title>t1</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1081,-91.57 924,-91.57 924,-47.57 1087,-47.57 1087,-85.57 1081,-91.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1081,-91.57 1081,-85.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1087,-85.57 1081,-85.57 "/>
+<text text-anchor="start" x="969" y="-81.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_mode=token</text>
+<text text-anchor="start" x="946.5" y="-72.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_roles · authz_groups</text>
+<text text-anchor="start" x="933" y="-63.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_permissions · authz_denied</text>
+<text text-anchor="start" x="942" y="-54.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_attributes · authz_rev</text>
+</g>
+<g id="authz-entitlement-delivery-node5" class="node">
+<title>t2</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="893,-175.57 736,-175.57 736,-139.57 899,-139.57 899,-169.57 893,-175.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="893,-175.57 893,-169.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="899,-169.57 893,-169.57 "/>
+<text text-anchor="start" x="781" y="-164.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_mode=cache</text>
+<text text-anchor="start" x="745" y="-155.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_ctx=ent:{tenant}:{subject}</text>
+<text text-anchor="start" x="797" y="-146.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_rev</text>
+</g>
+<g id="authz-entitlement-delivery-node6" class="node">
+<title>r</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M1284,-181.44C1284,-183.75 1245.45,-185.63 1198,-185.63 1150.55,-185.63 1112,-183.75 1112,-181.44 1112,-181.44 1112,-143.7 1112,-143.7 1112,-141.38 1150.55,-139.5 1198,-139.5 1245.45,-139.5 1284,-141.38 1284,-143.7 1284,-143.7 1284,-181.44 1284,-181.44"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1284,-181.44C1284,-179.12 1245.45,-177.24 1198,-177.24 1150.55,-177.24 1112,-179.12 1112,-181.44"/>
+<text text-anchor="start" x="1185" y="-168.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Redis</text>
+<text text-anchor="start" x="1121" y="-160.42" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">nexid&#45;authz:ent:{tenant}:{subject}</text>
+<text text-anchor="start" x="1125.5" y="-152.42" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">nexid&#45;authz:rev:{tenant}:{model}</text>
+</g>
+<g id="authz-entitlement-delivery-node7" class="node">
+<title>t3</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1056,-293.57 949,-293.57 949,-257.57 1062,-257.57 1062,-287.57 1056,-293.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1056,-293.57 1056,-287.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1062,-287.57 1056,-287.57 "/>
+<text text-anchor="start" x="958" y="-273.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">no entitlement claims</text>
+</g>
+<g id="authz-entitlement-delivery-node8" class="node">
+<title>api</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1597,-293.57C1597,-293.57 1413,-293.57 1413,-293.57 1407,-293.57 1401,-287.57 1401,-281.57 1401,-281.57 1401,-269.57 1401,-269.57 1401,-263.57 1407,-257.57 1413,-257.57 1413,-257.57 1597,-257.57 1597,-257.57 1603,-257.57 1609,-263.57 1609,-269.57 1609,-269.57 1609,-281.57 1609,-281.57 1609,-287.57 1603,-293.57 1597,-293.57"/>
+<text text-anchor="start" x="1410" y="-278.47" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">GET /v1/decision/entitlements/{subject}</text>
+<text text-anchor="start" x="1440.5" y="-268.97" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">POST /access/v1/evaluation</text>
+</g>
+<g id="authz-entitlement-delivery-node9" class="node">
+<title>app</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M1827,-180.57C1827,-180.57 1672,-180.57 1672,-180.57 1666,-180.57 1660,-174.57 1660,-168.57 1660,-168.57 1660,-156.57 1660,-156.57 1660,-150.57 1666,-144.57 1672,-144.57 1672,-144.57 1827,-144.57 1827,-144.57 1833,-144.57 1839,-150.57 1839,-156.57 1839,-156.57 1839,-168.57 1839,-168.57 1839,-174.57 1833,-180.57 1827,-180.57"/>
+<text text-anchor="start" x="1723" y="-168.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Application</text>
+<text text-anchor="start" x="1669" y="-160.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Nexid.Authz.Client · IEntitlementsProvider ·</text>
+<text text-anchor="start" x="1681.5" y="-152.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RequirePermission · RequireAccess</text>
+</g>
+<g id="authz-entitlement-delivery-node10" class="node">
+<title>writes</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M167,-114.57C167,-114.57 57,-114.57 57,-114.57 51,-114.57 45,-108.57 45,-102.57 45,-102.57 45,-90.57 45,-90.57 45,-84.57 51,-78.57 57,-78.57 57,-78.57 167,-78.57 167,-78.57 173,-78.57 179,-84.57 179,-90.57 179,-90.57 179,-102.57 179,-102.57 179,-108.57 173,-114.57 167,-114.57"/>
+<text text-anchor="start" x="81.5" y="-98.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Model writes</text>
+<text text-anchor="start" x="54" y="-90.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">rbac · groups · abac · decision</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 4.</span> Entitlement delivery per organisation<span class="fig-meta"></span></figcaption></figure>
+<h2 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true">#</a><span class="sectnum">9.</span> Authentication</h2>
+<h3 id="password-policy"><a class="anchor" href="#password-policy" aria-hidden="true">#</a><span class="sectnum">9.1.</span> Password policy</h3>
+<p>Configure it under <strong>Settings &amp; branding</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Minimum length</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Require uppercase, lowercase, digit, symbol</td>
+<td>off</td>
+</tr>
+<tr class="odd">
+<td>Reject breached passwords (Have I Been Pwned)</td>
+<td>on</td>
+</tr>
+<tr class="even">
+<td>Reject when seen in at least N breaches</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Lock after failed attempts</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Lockout duration (minutes)</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>The breached-password check sends only the first five characters of the password's SHA-1 hash (k-anonymity). If the service can't be reached, the password is accepted, unless the server sets <code>Nexid:HibpFailClosed=true</code>.</p>
+</div></div>
+<h3 id="authenticator-app-totp"><a class="anchor" href="#authenticator-app-totp" aria-hidden="true">#</a><span class="sectnum">9.2.</span> Authenticator app (TOTP)</h3>
+<p>Users enrol under <strong>Account → Security → Authenticator app</strong>. Enrolment produces <strong>10 single-use recovery codes</strong>. Codes are RFC 6238 TOTP (SHA-1, 6 digits, 30 seconds), and each code can be used only once.</p>
+<h3 id="passkeys"><a class="anchor" href="#passkeys" aria-hidden="true">#</a><span class="sectnum">9.3.</span> Passkeys</h3>
+<p>Passkeys (WebAuthn) are phishing-resistant and count as a strong factor. A passkey can be the only factor, or the second factor after a password. The server's relying-party ID must match your domain. See <a href="../guides/server/hostname.html">Configuring the hostname</a>.</p>
+<h3 id="session-policy"><a class="anchor" href="#session-policy" aria-hidden="true">#</a><span class="sectnum">9.4.</span> Session policy</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Idle timeout (minutes)</td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>Absolute lifetime (hours)</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>"Remember me" lifetime (days)</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Max concurrent sessions per user</td>
+<td>20 (the oldest is closed)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="identity-brokering"><a class="anchor" href="#identity-brokering" aria-hidden="true">#</a><span class="sectnum">10.</span> Identity brokering</h2>
+<p>Identity brokering lets users sign in with an account they already have elsewhere. Nexid supports social providers, enterprise OIDC providers and SAML IdPs. This requires the Pro or Enterprise plan.</p>
+<h3 id="social-and-oidc-providers"><a class="anchor" href="#social-and-oidc-providers" aria-hidden="true">#</a><span class="sectnum">10.1.</span> Social and OIDC providers</h3>
+<p>Open <strong>Social &amp; OIDC federation</strong> and add a provider of kind Google, Microsoft, Apple, GitHub or OIDC.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Client ID and secret</td>
+<td>From the provider's app registration. Apple uses a team ID, key ID and private key instead of a secret</td>
+</tr>
+<tr class="even">
+<td>Authority</td>
+<td>OIDC only: the issuer URL, for example <code>https://login.example.com/realms/corp</code></td>
+</tr>
+<tr class="odd">
+<td>Scopes</td>
+<td>Default <code>openid email profile</code></td>
+</tr>
+<tr class="even">
+<td>Auto-provision</td>
+<td>Create a user on first sign-in</td>
+</tr>
+<tr class="odd">
+<td>Link by verified e-mail</td>
+<td>Attach the provider account to an existing user whose e-mail matches. The provider must mark the e-mail as verified</td>
+</tr>
+<tr class="even">
+<td>Default group</td>
+<td>Group that new users join</td>
+</tr>
+</tbody>
+</table></div>
+<p>Register <code>https://id.example.com/api/auth/external/callback</code> as the redirect URI at the provider.</p>
+<h3 id="saml-identity-providers"><a class="anchor" href="#saml-identity-providers" aria-hidden="true">#</a><span class="sectnum">10.2.</span> SAML identity providers</h3>
+<p>Use this when users authenticate at ADFS, Entra ID, Okta, Shibboleth or Keycloak.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SP metadata / entity id</td>
+<td><code>https://id.example.com/saml/acme/sp/metadata</code></td>
+</tr>
+<tr class="even">
+<td>ACS (HTTP-POST)</td>
+<td><code>https://id.example.com/saml/acme/sp/acs</code></td>
+</tr>
+<tr class="odd">
+<td>SLO</td>
+<td><code>https://id.example.com/saml/acme/slo</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="block-title">Set-up</div>
+<ol type="1">
+<li>Open Admin → SAML federation → <strong>Add identity provider</strong>.</li>
+<li>Import the IdP metadata.</li>
+<li>Choose how accounts are matched and created:
+<ul>
+<li>existing linked accounts only, or</li>
+<li><strong>link by e-mail</strong> (only if the IdP's e-mail can be trusted), or</li>
+<li><strong>JIT provisioning</strong>, optionally with a default group.</li>
+</ul></li>
+<li>At the IdP, create a relying party with Nexid's SP metadata URL. Release the e-mail address, plus given and family name if you want them.</li>
+</ol>
+<p>The login page then shows a button for the IdP.</p>
+<div class="block-title">Security checks on every response</div>
+<ul>
+<li>Response and assertion signatures (signed assertions are required by default).</li>
+<li>Signature-wrapping defences: unique IDs and the exact signed element is consumed.</li>
+<li>Destination, Recipient, InResponseTo and Audience.</li>
+<li>Validity window with configurable clock skew.</li>
+<li>One-time use: a replay cache in the database, shared by all replicas.</li>
+<li>Encrypted assertions are decrypted with the tenant key. RSA-OAEP only.</li>
+</ul>
+<h2 id="user-federation-ldap-and-active-directory"><a class="anchor" href="#user-federation-ldap-and-active-directory" aria-hidden="true">#</a><span class="sectnum">11.</span> User federation: LDAP and Active Directory</h2>
+<p>An LDAP connector lets users sign in with their directory password, and keeps users and groups synchronised.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host, port, SSL</td>
+<td>—, 636, on</td>
+<td>Use LDAPS</td>
+</tr>
+<tr class="even">
+<td>Active Directory</td>
+<td>on</td>
+<td>Enables AD-specific attributes (<code>objectGUID</code>, <code>sAMAccountName</code>, <code>memberOf</code>)</td>
+</tr>
+<tr class="odd">
+<td>Bind DN and password</td>
+<td>—</td>
+<td>A read-only service account</td>
+</tr>
+<tr class="even">
+<td>Base DN</td>
+<td>—</td>
+<td>Where users are searched</td>
+</tr>
+<tr class="odd">
+<td>User filter</td>
+<td><code>(&amp;(objectClass=user)(objectCategory=person))</code></td>
+<td>Which entries are users</td>
+</tr>
+<tr class="even">
+<td>Login attribute</td>
+<td><code>sAMAccountName</code></td>
+<td>What users type as user name</td>
+</tr>
+<tr class="odd">
+<td>Attribute map</td>
+<td><code>objectGUID</code>, <code>sAMAccountName</code>, <code>mail</code>, <code>displayName</code>, <code>givenName</code>, <code>sn</code>, <code>department</code>, <code>title</code>, <code>memberOf</code></td>
+<td>Directory attribute for each user field</td>
+</tr>
+<tr class="even">
+<td>JIT provisioning</td>
+<td>on</td>
+<td>Create the user at first successful sign-in</td>
+</tr>
+<tr class="odd">
+<td>Sync group memberships</td>
+<td>on</td>
+<td>Import groups and memberships</td>
+</tr>
+<tr class="even">
+<td>Deprovision missing</td>
+<td>off</td>
+<td>Deprovision users who disappear from the directory</td>
+</tr>
+<tr class="odd">
+<td>Sync interval</td>
+<td>60 minutes</td>
+<td>Scheduled synchronisation. <strong>Sync now</strong> runs it at once</td>
+</tr>
+</tbody>
+</table></div>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>Open <strong>LDAP / Active Directory</strong> and click <strong>Add connector</strong>.</li>
+<li>Fill in the connection and the bind account, then click <strong>Test connection</strong>.</li>
+<li>Adjust the filter and the attribute map, then save.</li>
+<li>Click <strong>Sync now</strong> and check the result shown on the connector.</li>
+</ol>
+<div class="admonition tip"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Tip</span></div><div class="adm-body"><p>Only one replica synchronises at a time (a database lease), so the schedule is safe with any number of <code>ldap</code> replicas.</p>
+</div></div>
+<h2 id="windows-sign-in-kerberos"><a class="anchor" href="#windows-sign-in-kerberos" aria-hidden="true">#</a><span class="sectnum">12.</span> Windows sign-in (Kerberos)</h2>
+<p>After the server has a keytab (see <a href="../guides/server/kerberos.html">Configuring Kerberos</a>), add the realm under <strong>Windows sign-in (Kerberos)</strong>, and choose how a principal such as <code>alice@CORP.EXAMPLE.COM</code> maps to a Nexid user:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Mapping</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Principal as e-mail</td>
+<td><code>alice@corp.example.com</code> is the user's e-mail or UPN</td>
+</tr>
+<tr class="even">
+<td>Name as user name</td>
+<td><code>alice</code> is the Nexid user name. This is typical when users are synced by <code>sAMAccountName</code></td>
+</tr>
+<tr class="odd">
+<td>Name + e-mail domain</td>
+<td><code>alice@</code> plus the configured domain is the user's e-mail, for when the realm and the mail domain differ</td>
+</tr>
+</tbody>
+</table></div>
+<p>The user must already exist. Kerberos counts as a first factor, so applications that require MFA still ask for one.</p>
+<h2 id="scim-provisioning"><a class="anchor" href="#scim-provisioning" aria-hidden="true">#</a><span class="sectnum">13.</span> SCIM provisioning</h2>
+<p>SCIM lets an HR system or another identity provider create, update and remove users and groups in Nexid.</p>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>Open <strong>SCIM provisioning</strong> and click <strong>Create token</strong>.</li>
+<li>Copy the bearer token. It is shown once.</li>
+<li>In the source system, set the SCIM base URL to <code>https://id.example.com/scim/v2/{tenant}</code> and paste the token.</li>
+</ol>
+<p>Users created by SCIM have the source <code>Scim</code>. A SCIM <code>DELETE</code>, or setting <code>active=false</code>, deprovisions the user. Disable a client to stop it immediately. For per-product instructions, see <a href="securing-apps.html">SCIM 2.0 provisioning</a>.</p>
+<h2 id="managing-sessions"><a class="anchor" href="#managing-sessions" aria-hidden="true">#</a><span class="sectnum">14.</span> Managing sessions</h2>
+<p><strong>Sessions</strong> lists the active browser sessions of the tenant, with user, device, IP address, sign-in methods and last activity. Revoke one session, or every session of a user. Users can see and end their own sessions under <strong>Account → Sessions</strong>.</p>
+<h2 id="governance"><a class="anchor" href="#governance" aria-hidden="true">#</a><span class="sectnum">15.</span> Governance</h2>
+<h3 id="access-requests"><a class="anchor" href="#access-requests" aria-hidden="true">#</a><span class="sectnum">15.1.</span> Access requests</h3>
+<figure class="figure" id="dgm-5"><div class="diagram"><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Pending: user requests a role or group, with a reason
+    Pending --&gt; Approved: approver accepts
+    Pending --&gt; Rejected: approver declines
+    Pending --&gt; Cancelled: requester cancels, or the user is deprovisioned
+    Approved --&gt; [*]: access granted, optionally for N days
+</pre></div></figure>
+<ul>
+<li>A role or group must be marked <strong>requestable</strong> before users can request it.</li>
+<li>Approvers decide in <strong>Access requests</strong>, or under <strong>Account → Access</strong> if they are not administrators.</li>
+<li>An approval can grant access for a limited number of days. When that period ends, the access is removed automatically.</li>
+</ul>
+<figure class="figure" id="fig-swimlane-access-request"><div class="diagram static" data-title="Access request · cross-functional flow (swimlanes)" data-name="swimlane-access-request"><svg width="2309" height="661" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1732.01 496.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="swimlane-access-request-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 478)">
+<title>swimlane_access_request</title>
+<text text-anchor="start" x="111.5" y="-448.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Access request · cross&#45;functional flow (swimlanes)</text>
+<text text-anchor="start" x="8" y="-438.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">one lane per actor or service · events and calls cross lanes · end state: role granted with optional expiry, or rejected</text>
+<g id="swimlane-access-request-clust1" class="cluster">
+<title>cluster_l1</title>
+<polygon fill="#fff4e5" stroke="#e07a00" points="13.63,-348 13.63,-424 1688.01,-424 1688.01,-348 13.63,-348"/>
+<text text-anchor="start" x="21.63" y="-412.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Requester</text>
+<text text-anchor="start" x="76.63" y="-412.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="83.63" y="-412.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">account console</text>
+</g>
+<g id="swimlane-access-request-clust2" class="cluster">
+<title>cluster_l2</title>
+<polygon fill="#fdedec" stroke="#c9190b" points="13.63,-184 13.63,-258 1688.01,-258 1688.01,-184 13.63,-184"/>
+<text text-anchor="start" x="21.63" y="-246.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">governance</text>
+<text text-anchor="start" x="87.63" y="-246.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="94.63" y="-246.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">service</text>
+</g>
+<g id="swimlane-access-request-clust3" class="cluster">
+<title>cluster_l3</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="13.63,-104 13.63,-176 1688.01,-176 1688.01,-104 13.63,-104"/>
+<text text-anchor="start" x="21.63" y="-164.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Approver</text>
+<text text-anchor="start" x="73.63" y="-164.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="80.63" y="-164.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">admin console or Account → Access</text>
+</g>
+<g id="swimlane-access-request-clust4" class="cluster">
+<title>cluster_l4</title>
+<polygon fill="#e6f6f7" stroke="#00838f" points="13.63,-266 13.63,-340 1688.01,-340 1688.01,-266 13.63,-266"/>
+<text text-anchor="start" x="21.63" y="-328.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">directory</text>
+<text text-anchor="start" x="71.63" y="-328.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="78.63" y="-328.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">service</text>
+</g>
+<g id="swimlane-access-request-clust5" class="cluster">
+<title>cluster_l5</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" points="13.63,-22 13.63,-96 1688.01,-96 1688.01,-22 13.63,-22"/>
+<text text-anchor="start" x="21.63" y="-84.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">audit</text>
+<text text-anchor="start" x="49.63" y="-84.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="56.63" y="-84.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">service</text>
+</g>
+<g id="swimlane-access-request-edge19" class="edge">
+<title>a1&#45;&gt;a2</title>
+<path fill="none" stroke="#6a6e73" d="M198.32,-374C205.95,-374 213.67,-374 221.2,-374"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="221.66,-376.45 228.66,-374 221.66,-371.55 221.66,-376.45"/>
+</g>
+<g id="swimlane-access-request-edge20" class="edge">
+<title>a2&#45;&gt;g1</title>
+<path fill="none" stroke="#6a6e73" d="M302.81,-355.93C328.52,-326.31 379.63,-267.45 408.16,-234.58"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="410.13,-236.04 412.87,-229.15 406.43,-232.83 410.13,-236.04"/>
+</g>
+<g id="swimlane-access-request-edge21" class="edge">
+<title>g1&#45;&gt;g2</title>
+<path fill="none" stroke="#6a6e73" d="M485.17,-211C493,-211 501.04,-211 508.81,-211"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="508.85,-213.45 515.85,-211 508.85,-208.55 508.85,-213.45"/>
+</g>
+<g id="swimlane-access-request-edge22" class="edge">
+<title>g2&#45;&gt;p1</title>
+<path fill="none" stroke="#6a6e73" d="M593.1,-192.42C613.22,-180.34 639.54,-164.55 660.67,-151.87"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="662.02,-153.92 666.76,-148.22 659.5,-149.72 662.02,-153.92"/>
+</g>
+<g id="swimlane-access-request-edge30" class="edge">
+<title>g2&#45;&gt;u1</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M564.98,-191.9C573.93,-139.96 606.45,0 697.13,0 697.13,0 697.13,0 1305.51,0 1375.8,0 1454.71,-15.99 1509.46,-29.7"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1508.96,-32.1 1516.34,-31.45 1510.16,-27.35 1508.96,-32.1"/>
+</g>
+<g id="swimlane-access-request-edge25" class="edge">
+<title>g5&#45;&gt;g6</title>
+<path fill="none" stroke="#6a6e73" d="M1042.28,-210.34C1050.11,-210.41 1058.39,-210.47 1066.56,-210.54"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1066.99,-212.99 1074.01,-210.6 1067.03,-208.09 1066.99,-212.99"/>
+</g>
+<g id="swimlane-access-request-edge31" class="edge">
+<title>g5&#45;&gt;u1</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M1015.54,-191.74C1045.79,-158.56 1115.34,-89.27 1191.01,-62 1296.6,-23.94 1429.07,-30 1508.45,-38.81"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1508.25,-41.26 1515.49,-39.62 1508.81,-36.39 1508.25,-41.26"/>
+</g>
+<g id="swimlane-access-request-edge27" class="edge">
+<title>g6&#45;&gt;g7</title>
+<path fill="none" stroke="#6a6e73" d="M1176.07,-211C1235.44,-211 1333.5,-211 1393.81,-211"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1393.97,-213.45 1400.97,-211 1393.97,-208.55 1393.97,-213.45"/>
+<text text-anchor="middle" x="1199.51" y="-213.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="swimlane-access-request-edge26" class="edge">
+<title>g6&#45;&gt;d1</title>
+<path fill="none" stroke="#6a6e73" d="M1145.02,-222.03C1164.46,-232.84 1195.35,-249.49 1223.01,-262 1229.9,-265.12 1237.21,-268.22 1244.5,-271.18"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1243.77,-273.52 1251.18,-273.85 1245.59,-268.97 1243.77,-273.52"/>
+<text text-anchor="middle" x="1199.51" y="-256.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="swimlane-access-request-edge23" class="edge">
+<title>p1&#45;&gt;p2</title>
+<path fill="none" stroke="#6a6e73" d="M759.38,-130C767.06,-130 774.99,-130 782.84,-130"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="783.03,-132.45 790.03,-130 783.03,-127.55 783.03,-132.45"/>
+</g>
+<g id="swimlane-access-request-edge24" class="edge">
+<title>p2&#45;&gt;g5</title>
+<path fill="none" stroke="#6a6e73" d="M889.78,-148.15C910.56,-160.07 937.85,-175.72 959.77,-188.29"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="958.81,-190.56 966.1,-191.92 961.24,-186.31 958.81,-190.56"/>
+</g>
+<g id="swimlane-access-request-edge28" class="edge">
+<title>d1&#45;&gt;a9</title>
+<path fill="none" stroke="#6a6e73" d="M1368.02,-312.04C1415.1,-326.38 1478.99,-345.84 1523.89,-359.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1523.24,-361.88 1530.65,-361.58 1524.67,-357.19 1523.24,-361.88"/>
+</g>
+<g id="swimlane-access-request-edge29" class="edge">
+<title>d1&#45;&gt;d2</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M1386.16,-292.7C1425.15,-292.56 1471.47,-292.39 1508.83,-292.25"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1509.19,-294.7 1516.18,-292.23 1509.17,-289.8 1509.19,-294.7"/>
+</g>
+<g id="swimlane-access-request-edge32" class="edge">
+<title>d1&#45;&gt;u1</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M1319.5,-273.83C1337.12,-250.37 1368.96,-210.04 1401.01,-180 1445.96,-137.86 1504.47,-96.85 1541.65,-72.26"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1543.38,-74.05 1547.88,-68.16 1540.68,-69.96 1543.38,-74.05"/>
+</g>
+<g id="swimlane-access-request-node3" class="node">
+<title>a1</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="125.38" cy="-374" rx="72.99" ry="18"/>
+<text text-anchor="middle" x="125.38" y="-371.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Open Account → Access</text>
+</g>
+<g id="swimlane-access-request-node4" class="node">
+<title>a2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M331.13,-392C331.13,-392 241.13,-392 241.13,-392 235.13,-392 229.13,-386 229.13,-380 229.13,-380 229.13,-368 229.13,-368 229.13,-362 235.13,-356 241.13,-356 241.13,-356 331.13,-356 331.13,-356 337.13,-356 343.13,-362 343.13,-368 343.13,-368 343.13,-380 343.13,-380 343.13,-386 337.13,-392 331.13,-392"/>
+<text text-anchor="middle" x="286.13" y="-376.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Pick requestable role</text>
+<text text-anchor="middle" x="286.13" y="-366.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">or group, give reason</text>
+</g>
+<g id="swimlane-access-request-node5" class="node">
+<title>a9</title>
+<ellipse fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" cx="1579.01" cy="-376" rx="70.01" ry="19.6"/>
+<text text-anchor="middle" x="1579.01" y="-378.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Access visible in</text>
+<text text-anchor="middle" x="1579.01" y="-368.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Account → Access</text>
+</g>
+<g id="swimlane-access-request-node8" class="node">
+<title>g1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M473.13,-229C473.13,-229 386.13,-229 386.13,-229 380.13,-229 374.13,-223 374.13,-217 374.13,-217 374.13,-205 374.13,-205 374.13,-199 380.13,-193 386.13,-193 386.13,-193 473.13,-193 473.13,-193 479.13,-193 485.13,-199 485.13,-205 485.13,-205 485.13,-217 485.13,-217 485.13,-223 479.13,-229 473.13,-229"/>
+<text text-anchor="middle" x="429.63" y="-213.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Validate: requestable,</text>
+<text text-anchor="middle" x="429.63" y="-203.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">no duplicate pending</text>
+</g>
+<g id="swimlane-access-request-node9" class="node">
+<title>g2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M606.13,-226.55C606.13,-228.45 585.96,-230 561.13,-230 536.3,-230 516.13,-228.45 516.13,-226.55 516.13,-226.55 516.13,-195.45 516.13,-195.45 516.13,-193.55 536.3,-192 561.13,-192 585.96,-192 606.13,-193.55 606.13,-195.45 606.13,-195.45 606.13,-226.55 606.13,-226.55"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M606.13,-226.55C606.13,-224.64 585.96,-223.09 561.13,-223.09 536.3,-223.09 516.13,-224.64 516.13,-226.55"/>
+<text text-anchor="middle" x="561.13" y="-213.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">AccessRequest</text>
+<text text-anchor="middle" x="561.13" y="-203.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Status = Pending</text>
+</g>
+<g id="swimlane-access-request-node10" class="node">
+<title>g5</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1030.13,-228C1030.13,-228 967.13,-228 967.13,-228 961.13,-228 955.13,-222 955.13,-216 955.13,-216 955.13,-204 955.13,-204 955.13,-198 961.13,-192 967.13,-192 967.13,-192 1030.13,-192 1030.13,-192 1036.13,-192 1042.13,-198 1042.13,-204 1042.13,-204 1042.13,-216 1042.13,-216 1042.13,-222 1036.13,-228 1030.13,-228"/>
+<text text-anchor="middle" x="998.63" y="-207.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Record decision</text>
+</g>
+<g id="swimlane-access-request-node11" class="node">
+<title>g6</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1124.57,-229 1073.19,-211 1124.57,-193 1175.94,-211 1124.57,-229"/>
+<text text-anchor="middle" x="1124.57" y="-208.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approved?</text>
+</g>
+<g id="swimlane-access-request-node12" class="node">
+<title>g7</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1494.01,-225.73C1494.01,-227.53 1473.16,-229 1447.51,-229 1421.85,-229 1401.01,-227.53 1401.01,-225.73 1401.01,-225.73 1401.01,-196.27 1401.01,-196.27 1401.01,-194.47 1421.85,-193 1447.51,-193 1473.16,-193 1494.01,-194.47 1494.01,-196.27 1494.01,-196.27 1494.01,-225.73 1494.01,-225.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1494.01,-225.73C1494.01,-223.92 1473.16,-222.45 1447.51,-222.45 1421.85,-222.45 1401.01,-223.92 1401.01,-225.73"/>
+<text text-anchor="middle" x="1447.51" y="-208.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Status = Rejected</text>
+</g>
+<g id="swimlane-access-request-node15" class="node">
+<title>p1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M747.13,-148C747.13,-148 649.13,-148 649.13,-148 643.13,-148 637.13,-142 637.13,-136 637.13,-136 637.13,-124 637.13,-124 637.13,-118 643.13,-112 649.13,-112 649.13,-112 747.13,-112 747.13,-112 753.13,-112 759.13,-118 759.13,-124 759.13,-124 759.13,-136 759.13,-136 759.13,-142 753.13,-148 747.13,-148"/>
+<text text-anchor="middle" x="698.13" y="-127.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Review pending request</text>
+</g>
+<g id="swimlane-access-request-node16" class="node">
+<title>p2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M912.13,-148C912.13,-148 802.13,-148 802.13,-148 796.13,-148 790.13,-142 790.13,-136 790.13,-136 790.13,-124 790.13,-124 790.13,-118 796.13,-112 802.13,-112 802.13,-112 912.13,-112 912.13,-112 918.13,-112 924.13,-118 924.13,-124 924.13,-124 924.13,-136 924.13,-136 924.13,-142 918.13,-148 912.13,-148"/>
+<text text-anchor="middle" x="857.13" y="-132.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approve (optional N days)</text>
+<text text-anchor="middle" x="857.13" y="-122.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">or reject</text>
+</g>
+<g id="swimlane-access-request-node19" class="node">
+<title>d1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1374.01,-312C1374.01,-312 1235.01,-312 1235.01,-312 1229.01,-312 1223.01,-306 1223.01,-300 1223.01,-300 1223.01,-286 1223.01,-286 1223.01,-280 1229.01,-274 1235.01,-274 1235.01,-274 1374.01,-274 1374.01,-274 1380.01,-274 1386.01,-280 1386.01,-286 1386.01,-286 1386.01,-300 1386.01,-300 1386.01,-306 1380.01,-312 1374.01,-312"/>
+<text text-anchor="middle" x="1304.51" y="-300.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">POST /internal/entitlements/grant</text>
+<text text-anchor="middle" x="1304.51" y="-290.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">RoleAssignment / membership</text>
+<text text-anchor="middle" x="1304.51" y="-280.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ExpiresAt = now + N days</text>
+</g>
+<g id="swimlane-access-request-node20" class="node">
+<title>d2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" stroke-dasharray="5,2" d="M1629.51,-310C1629.51,-310 1528.51,-310 1528.51,-310 1522.51,-310 1516.51,-304 1516.51,-298 1516.51,-298 1516.51,-286 1516.51,-286 1516.51,-280 1522.51,-274 1528.51,-274 1528.51,-274 1629.51,-274 1629.51,-274 1635.51,-274 1641.51,-280 1641.51,-286 1641.51,-286 1641.51,-298 1641.51,-298 1641.51,-304 1635.51,-310 1629.51,-310"/>
+<text text-anchor="middle" x="1579.01" y="-294.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">EntitlementExpiryWorker</text>
+<text text-anchor="middle" x="1579.01" y="-284.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">removes at ExpiresAt</text>
+</g>
+<g id="swimlane-access-request-node23" class="node">
+<title>u1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1642.51,-64.55C1642.51,-66.45 1614.05,-68 1579.01,-68 1543.97,-68 1515.51,-66.45 1515.51,-64.55 1515.51,-64.55 1515.51,-33.45 1515.51,-33.45 1515.51,-31.55 1543.97,-30 1579.01,-30 1614.05,-30 1642.51,-31.55 1642.51,-33.45 1642.51,-33.45 1642.51,-64.55 1642.51,-64.55"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1642.51,-64.55C1642.51,-62.64 1614.05,-61.09 1579.01,-61.09 1543.97,-61.09 1515.51,-62.64 1515.51,-64.55"/>
+<text text-anchor="middle" x="1579.01" y="-51.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">AuditRecorded</text>
+<text text-anchor="middle" x="1579.01" y="-41.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">request · decision · grant</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 5.</span> Access request · cross-functional flow (swimlanes)<span class="fig-meta"></span></figcaption></figure>
+<h3 id="access-reviews"><a class="anchor" href="#access-reviews" aria-hidden="true">#</a><span class="sectnum">15.2.</span> Access reviews</h3>
+<p>An access review asks a reviewer to confirm, item by item, that people should keep their access.</p>
+<figure class="figure" id="dgm-6"><div class="diagram"><pre class="mermaid">flowchart LR
+    C[&quot;New campaign&lt;br/&gt;scope: application or group,&lt;br/&gt;reviewer, due date,&lt;br/&gt;revoke undecided on/off&quot;] --&gt; I[Items: one per user and entitlement]
+    I --&gt; R{Reviewer decides each item}
+    R --&gt;|Keep| K[kept]
+    R --&gt;|Revoke| X[access removed when the campaign closes]
+    R --&gt;|no decision| U{Revoke undecided?}
+    U --&gt;|on| X
+    U --&gt;|off| K
+    K &amp; X --&gt; CL[Close campaign: results in the audit log]
+</pre></div></figure>
+<p>Reviewers who are not administrators decide under <strong>Account → Access</strong>.</p>
+<h3 id="compliance-reports"><a class="anchor" href="#compliance-reports" aria-hidden="true">#</a><span class="sectnum">15.3.</span> Compliance reports</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Report</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Summary</td>
+<td>Users by status, MFA coverage, passkey users, privileged users, and users inactive for 90 days</td>
+</tr>
+<tr class="even">
+<td>Users without MFA</td>
+<td>Active users with no second factor enrolled</td>
+</tr>
+<tr class="odd">
+<td>Inactive users</td>
+<td>Users who haven't signed in within N days (default 90)</td>
+</tr>
+<tr class="even">
+<td>Privileged access</td>
+<td>Holders of roles marked <em>privileged</em></td>
+</tr>
+<tr class="odd">
+<td>Entitlements</td>
+<td>Who has which role in which application, and through what</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every report except the summary downloads as CSV. Each download is itself audited.</p>
+<h2 id="auditing-and-events"><a class="anchor" href="#auditing-and-events" aria-hidden="true">#</a><span class="sectnum">16.</span> Auditing and events</h2>
+<h3 id="audit-log"><a class="anchor" href="#audit-log" aria-hidden="true">#</a><span class="sectnum">16.1.</span> Audit log</h3>
+<ul>
+<li>Every sign-in, administrative change, protocol event and provisioning call is recorded with its actor, target, IP address, user agent and outcome.</li>
+<li>The log is hash-chained per tenant. <strong>Verify chain</strong> recomputes the chain and reports the first broken link, if there is one.</li>
+<li>Filter by type, actor, target, outcome, date and free text, and export the result as CSV.</li>
+</ul>
+<h3 id="siem-webhooks"><a class="anchor" href="#siem-webhooks" aria-hidden="true">#</a><span class="sectnum">16.2.</span> SIEM webhooks</h3>
+<p>Stream audit events to Splunk, Sentinel, Elastic or any HTTPS endpoint. Open <strong>SIEM webhooks</strong> and click <strong>Add destination</strong>. This requires the Enterprise plan.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>URL</td>
+<td>An HTTPS endpoint</td>
+</tr>
+<tr class="even">
+<td>Format</td>
+<td><code>Json</code>, or <code>Cef</code> (ArcSight Common Event Format)</td>
+</tr>
+<tr class="odd">
+<td>Event prefixes</td>
+<td>Event-type prefixes to forward, such as <code>user.login</code> or <code>admin.</code>. Leave empty to forward everything</td>
+</tr>
+<tr class="even">
+<td>Secret</td>
+<td>Signs each request. Rotate it with <strong>Rotate secret</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each request carries the header <code>X-Nexid-Signature: t={unix time},v1={HMAC-SHA256(secret, "{t}.{body}")}</code>. Failed deliveries are retried with exponential back-off (10 s, 20 s, 40 s … up to 1 h), 12 times. After that the delivery is marked failed, and you can retry it from <strong>Deliveries</strong>. To verify signatures on the receiving side, see <a href="securing-apps.html">Audit streaming to SIEM</a>.</p>
+<h2 id="privacy-and-data-subject-requests"><a class="anchor" href="#privacy-and-data-subject-requests" aria-hidden="true">#</a><span class="sectnum">17.</span> Privacy and data subject requests</h2>
+<p>Data-subject requests under the LGPD are tracked in <strong>DSAR (LGPD)</strong>. Users submit requests themselves under <strong>Account → Privacy</strong>. Administrators can also record requests received by other channels.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Request type</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Access</td>
+<td>Nexid collects the subject's data from every service into a JSON export</td>
+</tr>
+<tr class="even">
+<td>Portability</td>
+<td>The same export, in a machine-readable format for transfer</td>
+</tr>
+<tr class="odd">
+<td>Rectification</td>
+<td>Tracked, and an administrator corrects the data</td>
+</tr>
+<tr class="even">
+<td>Erasure</td>
+<td>Personal data is deleted from every service. Audit entries are pseudonymised, so the hash chain stays valid</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each request has a due date <strong>15 days</strong> after it is received (LGPD). Requests move from <code>Received</code> to <code>InProgress</code>, then to <code>Completed</code> or <code>Rejected</code>.</p>
+<h2 id="organisation-settings"><a class="anchor" href="#organisation-settings" aria-hidden="true">#</a><span class="sectnum">18.</span> Organisation settings</h2>
+<p>Open <strong>Settings &amp; branding</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Organisation</td>
+<td>Name, identifier (slug), plan and license usage</td>
+</tr>
+<tr class="even">
+<td>Branding</td>
+<td>Login title and subtitle, logo and favicon URLs (HTTPS), support e-mail, terms and privacy policy URLs, privacy policy version (recorded with consent)</td>
+</tr>
+<tr class="odd">
+<td>Registration</td>
+<td>Self-registration on or off, allowed e-mail domains</td>
+</tr>
+<tr class="even">
+<td>Security policies</td>
+<td>Password policy and session policy (see <a href="#authentication">Authentication</a>)</td>
+</tr>
+<tr class="odd">
+<td>Access control</td>
+<td>Authorization models and entitlement delivery (see <a href="#access-control-authorization-services">Access control</a>)</td>
+</tr>
+<tr class="even">
+<td>Sub-tenants</td>
+<td>Create child tenants with their own administrator. They count against your plan's child-tenant limit</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="administrator-roles"><a class="anchor" href="#administrator-roles" aria-hidden="true">#</a><span class="sectnum">19.</span> Administrator roles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Can</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tenant administrator</td>
+<td>Everything in the console</td>
+</tr>
+<tr class="even">
+<td>Auditor</td>
+<td>Read-only access to users, applications, the audit log, reports and governance</td>
+</tr>
+<tr class="odd">
+<td>User</td>
+<td>Account pages only. Approvers and reviewers act from <em>Access</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>To grant a role, open the user and set <strong>Portal role</strong> to <em>Tenant administrator</em> or <em>Auditor</em>. Keep at least two tenant administrators, so one can reset the other's MFA.</p>
+<h2 id="using-the-account-console"><a class="anchor" href="#using-the-account-console" aria-hidden="true">#</a><span class="sectnum">20.</span> Using the account console</h2>
+<p>This chapter is for end users. Share it with your organisation, or link to it from your intranet.</p>
+<h3 id="signing-in"><a class="anchor" href="#signing-in" aria-hidden="true">#</a><span class="sectnum">20.1.</span> Signing in</h3>
+<figure class="figure" id="dgm-7"><div class="diagram"><pre class="mermaid">flowchart TD
+    S([Open an application]) --&gt; R[Redirected to the Nexid login page&lt;br/&gt;showing the application name]
+    R --&gt; M{Choose a method}
+    M --&gt;|E-mail / user name + password| P[Password]
+    M --&gt;|Passkey| K[Fingerprint, face or security key]
+    M --&gt;|Button: Google, Microsoft, company SSO| F[Partner sign-in]
+    M --&gt;|Sign in with Windows| W[Automatic on company PCs]
+    P &amp; K &amp; F &amp; W --&gt; Q{Second step needed?}
+    Q --&gt;|no| OK([Back in the application])
+    Q --&gt;|yes| T[Enter authenticator code or use a passkey]
+    T --&gt; OK
+</pre></div></figure>
+<ul>
+<li><strong>Forgot password:</strong> click <em>Forgot password?</em>, enter your e-mail and follow the link. The link is valid for a limited time and works once.</li>
+<li><strong>Locked account:</strong> after several wrong passwords the account is locked for a few minutes. Wait, or reset the password.</li>
+<li><strong>Remember me:</strong> keeps you signed in on this device for longer. Don't use it on shared computers.</li>
+<li><strong>New account:</strong> if your organisation allows self-registration, choose <em>Create account</em> and confirm your e-mail address.</li>
+</ul>
+<h3 id="multi-factor-authentication"><a class="anchor" href="#multi-factor-authentication" aria-hidden="true">#</a><span class="sectnum">20.2.</span> Multi-factor authentication</h3>
+<p>Some applications, or your organisation as a whole, require a second step.</p>
+<ol type="1">
+<li>Open <strong>Account → Security → Authenticator app → Set up</strong>.</li>
+<li>Scan the QR code with Microsoft Authenticator, Google Authenticator, 1Password or a similar app.</li>
+<li>Enter the 6-digit code to confirm.</li>
+<li><strong>Save your recovery codes.</strong> Each one works once if you lose your phone.</li>
+</ol>
+<p>If an application requires MFA and you haven't set it up, Nexid takes you through set-up during sign-in. Lost every factor? Ask your administrator to <em>reset MFA</em>.</p>
+<h3 id="passkeys-1"><a class="anchor" href="#passkeys-1" aria-hidden="true">#</a><span class="sectnum">20.3.</span> Passkeys</h3>
+<p>Passkeys replace the password with your device's biometrics or PIN, and they cannot be phished.</p>
+<ol type="1">
+<li>Open <strong>Account → Security → Passkeys → Add</strong>.</li>
+<li>Confirm with Windows Hello, Touch ID, Android or a FIDO2 security key.</li>
+<li>Next time, choose <strong>Sign in with a passkey</strong>.</li>
+</ol>
+<h3 id="other-ways-to-sign-in"><a class="anchor" href="#other-ways-to-sign-in" aria-hidden="true">#</a><span class="sectnum">20.4.</span> Other ways to sign in</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Button or method</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Google / Microsoft / Apple / GitHub</td>
+<td>You sign in at that provider. The first time, your account may be linked or created automatically</td>
+</tr>
+<tr class="even">
+<td>Company SSO (SAML)</td>
+<td>You sign in at your company's identity provider, for example ADFS, Entra or Okta</td>
+</tr>
+<tr class="odd">
+<td>Sign in with Windows</td>
+<td>On a company PC inside the network, you are signed in automatically. If nothing happens, use another method</td>
+</tr>
+<tr class="even">
+<td>Company LDAP / AD password</td>
+<td>Your normal network password works on the Nexid login page</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="your-account"><a class="anchor" href="#your-account" aria-hidden="true">#</a><span class="sectnum">20.5.</span> Your account</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Account</td>
+<td>View your profile and the applications you can open</td>
+</tr>
+<tr class="even">
+<td>Security</td>
+<td>Change password, manage the authenticator app, recovery codes, passkeys and linked sign-in providers</td>
+</tr>
+<tr class="odd">
+<td>Sessions</td>
+<td>See where you are signed in (device, location, time) and sign out other sessions</td>
+</tr>
+<tr class="even">
+<td>Access</td>
+<td>See your groups and roles, request more access, and approve requests if you are an approver or reviewer</td>
+</tr>
+<tr class="odd">
+<td>Privacy</td>
+<td>Download your data, or ask for correction or deletion (LGPD)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Signing out</strong> of Nexid also signs you out of the SAML and WS-Federation applications you used in that session.</p>
+<h3 id="requesting-access"><a class="anchor" href="#requesting-access" aria-hidden="true">#</a><span class="sectnum">20.6.</span> Requesting access</h3>
+<p>Open <strong>Account → Access</strong>, choose a requestable group or role, and give a reason. Track the request on the same page, or cancel it while it is pending. If you are an approver or a reviewer, your pending decisions appear here too.</p>
+<h3 id="privacy-requests"><a class="anchor" href="#privacy-requests" aria-hidden="true">#</a><span class="sectnum">20.7.</span> Privacy requests</h3>
+<p>Open <strong>Account → Privacy</strong>. You can ask for one of four things:</p>
+<ul>
+<li>a copy of your data</li>
+<li>a portable export</li>
+<li>a correction</li>
+<li>deletion</li>
+</ul>
+<p>You'll be told when the request is completed, within the legal deadline. Deletion removes your sign-in methods and personal data from every service. The audit history is kept, but in pseudonymised form.</p>
+<h3 id="connecting-a-device"><a class="anchor" href="#connecting-a-device" aria-hidden="true">#</a><span class="sectnum">20.8.</span> Connecting a device</h3>
+<p>When a TV, console or command-line tool shows a code:</p>
+<ol type="1">
+<li>Open <code>https://id.example.com/device</code> on your phone or computer.</li>
+<li>Sign in.</li>
+<li>Type the code exactly as shown.</li>
+<li>Check the application name and the access it asks for, then click <strong>Allow</strong>. Click <strong>Deny</strong> if you didn't start this.</li>
+</ol>
+<h3 id="vpn-wi-fi-and-legacy-applications"><a class="anchor" href="#vpn-wi-fi-and-legacy-applications" aria-hidden="true">#</a><span class="sectnum">20.9.</span> VPN, Wi-Fi and legacy applications</h3>
+<p>Some systems don't open a browser. Use your Nexid user name and password:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>If MFA is required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VPN / Wi-Fi (RADIUS)</td>
+<td>Either you are asked for a code after the password, or you type the password followed immediately by the 6-digit code (<code>MyPassword123456</code>). Your administrator will tell you which</td>
+</tr>
+<tr class="even">
+<td>Legacy applications (LDAP)</td>
+<td>Type the password followed by the 6-digit code</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../books/server-admin.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

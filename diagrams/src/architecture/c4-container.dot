@@ -1,0 +1,87 @@
+// C4 model, level 2: containers
+digraph c4_container {
+  rankdir=TB; ranksep=0.55; nodesep=0.2; splines=spline; compound=true;
+  label=<<b>C4 Level 2 · Container diagram</b><br/><font point-size="9" color="#6A6E73">26 deployable containers (21 identity + 5 authorization), one database (schema or prefix per service), Redis, NGINX</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#438DD5" color="#2E6295" fontcolor="#FFFFFF" penwidth=1.1 margin="0.12,0.06"];
+  edge [color="#707070" fontsize=8.5 fontcolor="#3C3F42"];
+
+  user  [label=<<b>User / administrator</b><br/><font point-size="8.5">[Person]</font>> fillcolor="#08427B" color="#052E56" shape=box];
+  clients [label=<<b>Applications, NAS, LDAP clients,<br/>SCIM clients, partner IdPs</b><br/><font point-size="8.5">[External systems]</font>> fillcolor="#8C8C8C" color="#6B6B6B"];
+  nginx [label=<<b>NGINX + Keepalived</b><br/><font point-size="8.5">[Load balancer pair, VIP]</font><br/><font point-size="9">TLS 1.2+, /internal blocked,<br/>stream proxy for LDAP/RADIUS</font>> fillcolor="#999999" color="#6B6B6B"];
+
+  subgraph cluster_nexid {
+    label=<<b>Nexid</b> <font point-size="9">[Software system · Docker Swarm stack]</font>>; style="rounded,dashed"; color="#1168BD"; fontcolor="#0B4884"; penwidth=1.4; margin=14;
+
+    subgraph cluster_edge { label=<<b>Edge</b>>; style="rounded,filled"; fillcolor="#FFF4E555"; color="#E07A00"; fontcolor="#6B3A00";
+      gateway [label=<<b>Gateway</b><br/><font point-size="8.5">[Container: ASP.NET Core 10, YARP]</font><br/><font point-size="9">Routing, session introspection,<br/>context token, CSRF, rate limits</font>>];
+      spa [label=<<b>Console SPA</b><br/><font point-size="8.5">[Container: Angular 22, served by gateway]</font><br/><font point-size="9">Login, account and admin consoles</font>>];
+    }
+    subgraph cluster_protocol { label=<<b>Protocol services</b>>; style="rounded,filled"; fillcolor="#F1EAFB55"; color="#6A3BB8"; fontcolor="#3A1F6B";
+      oidc [label=<<b>oidc</b><br/><font point-size="8.5">[OpenIddict]</font><br/><font point-size="9">authorize, userinfo, end-session</font>>];
+      oauth [label=<<b>oauth</b><br/><font point-size="8.5">[OpenIddict]</font><br/><font point-size="9">token, device, introspect, revoke</font>>];
+      saml [label=<<b>saml</b><br/><font point-size="9">IdP + SP, SLO chains</font>>];
+      wsfed [label=<<b>wsfed</b><br/><font point-size="9">passive profile</font>>];
+      ldapserver [label=<<b>ldapserver</b><br/><font point-size="9">LDAPv3 389/636</font>>];
+      radius [label=<<b>radius</b><br/><font point-size="9">RADIUS 1812/udp</font>>];
+      scim [label=<<b>scim</b><br/><font point-size="9">SCIM 2.0 server</font>>];
+    }
+    subgraph cluster_auth { label=<<b>Authentication methods</b>>; style="rounded,filled"; fillcolor="#E6F6F755"; color="#00838F"; fontcolor="#004D54";
+      password [label=<<b>password</b><br/><font point-size="9">policy, HIBP, lockout</font>>];
+      totp [label=<<b>totp</b><br/><font point-size="9">RFC 6238, recovery codes</font>>];
+      passkey [label=<<b>passkey</b><br/><font point-size="9">WebAuthn</font>>];
+      federation [label=<<b>federation</b><br/><font point-size="9">social + OIDC IdPs</font>>];
+      ldap [label=<<b>ldap</b><br/><font point-size="9">AD connectors, sync</font>>];
+      kerberos [label=<<b>kerberos</b><br/><font point-size="9">SPNEGO, GSSAPI</font>>];
+    }
+    subgraph cluster_core { label=<<b>Identity core</b>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; fontcolor="#003366";
+      session [label=<<b>session</b><br/><font point-size="9">sessions, step-up, amr</font>>];
+      appregistry [label=<<b>appregistry</b><br/><font point-size="9">apps, policy decision point</font>>];
+      directory [label=<<b>directory</b><br/><font point-size="9">users, groups, roles</font>>];
+      tenant [label=<<b>tenant</b><br/><font point-size="9">tenants, plans, onboarding saga</font>>];
+    }
+    subgraph cluster_gov { label=<<b>Governance and compliance</b>>; style="rounded,filled"; fillcolor="#FDEDEC55"; color="#C9190B"; fontcolor="#6B0D06";
+      governance [label=<<b>governance</b><br/><font point-size="9">requests, reviews, reports</font>>];
+      audit [label=<<b>audit</b><br/><font point-size="9">hash chain, SIEM webhooks</font>>];
+      privacy [label=<<b>privacy</b><br/><font point-size="9">LGPD DSAR, erasure</font>>];
+    }
+    subgraph cluster_authz { label=<<b>Authorization</b> <font point-size="9">src/Services/Authz.* · own building blocks and service key</font>>; style="rounded,filled"; fillcolor="#EAF6EC55"; color="#2E7D32"; fontcolor="#1B4D1F";
+      azdecision [label=<<b>authz-decision</b><br/><font point-size="8.5">[Container: ASP.NET Core 10]</font><br/><font point-size="9">AuthZEN PDP, bindings, combining,<br/>access profile, entitlements</font>> fillcolor="#2E7D32" color="#1B4D1F"];
+      azrbac [label=<<b>authz-rbac</b><br/><font point-size="9">roles, scoped assignments, SoD</font>> fillcolor="#43A047" color="#1B4D1F"];
+      azgroups [label=<<b>authz-groups</b><br/><font point-size="9">static/dynamic groups, grants</font>> fillcolor="#43A047" color="#1B4D1F"];
+      azabac [label=<<b>authz-abac</b><br/><font point-size="9">NAEL policies, obligations</font>> fillcolor="#43A047" color="#1B4D1F"];
+      azrebac [label=<<b>authz-rebac</b><br/><font point-size="9">Zanzibar schema, tuples</font>> fillcolor="#43A047" color="#1B4D1F"];
+    }
+    subgraph cluster_data { label=<<b>Data</b>>; style="rounded,filled"; fillcolor="#F2F2F2"; color="#4F5255"; fontcolor="#222222";
+      pg [label=<<b>Database</b><br/><font point-size="8.5">[Container: PostgreSQL · SQL Server · Oracle · MySQL]</font><br/><font point-size="9">19 identity schemas + 5 authz_* schemas + bus outbox</font>> shape=cylinder fillcolor="#2E6295" color="#1D3F60" height=1.0];
+      redis [label=<<b>Redis</b><br/><font point-size="8.5">[Container: cache]</font><br/><font point-size="9">challenge state · decision cache ·<br/>entitlements, model revisions</font>> shape=cylinder fillcolor="#2E6295" color="#1D3F60" height=1.0];
+    }
+  }
+
+  // one row per tier, top to bottom
+  { rank=same; gateway; spa; }
+  { rank=same; oidc; oauth; saml; wsfed; ldapserver; radius; scim; }
+  { rank=same; password; totp; passkey; federation; ldap; kerberos; }
+  { rank=same; session; appregistry; directory; tenant; }
+  { rank=same; governance; audit; privacy; }
+  { rank=same; azdecision; azrbac; azgroups; azabac; azrebac; }
+  { rank=same; pg; redis; }
+  edge [style=invis weight=30];
+  nginx -> gateway -> saml -> federation -> appregistry -> governance -> azdecision -> pg;
+  edge [style=solid weight=1 color="#707070"];
+
+  user -> nginx [label="  HTTPS 443"];
+  clients -> nginx [label="  HTTPS, LDAPS, RADIUS"];
+  nginx -> gateway [label="  HTTP 8080"];
+  nginx -> ldapserver [label="  TCP 389/636" style=dashed];
+  nginx -> radius [label="  UDP 1812" style=dashed];
+  gateway -> oidc [label="  /connect, /saml, /wsfed, /scim" lhead=cluster_protocol];
+  gateway -> session [label="  introspect cookie"];
+  saml -> password [ltail=cluster_protocol lhead=cluster_auth label="  pending sign-in, factors"];
+  passkey -> redis [label="  ceremony state" style=dashed constraint=false];
+  federation -> appregistry [ltail=cluster_auth lhead=cluster_core label="  users, sessions, PDP"];
+  governance -> directory [ltail=cluster_gov lhead=cluster_core label="  grant / revoke"];
+  appregistry -> pg [ltail=cluster_core lhead=cluster_data label="  EF Core · schema per service · bus.events outbox"];
+  gateway -> azdecision [label="  /access/v1, /v1/{decision,rbac,groups,abac,rebac}" lhead=cluster_authz color="#2E7D32" fontcolor="#1B4D1F" constraint=false];
+  oauth -> azdecision [label="  token entitlements (authz_*)" color="#2E7D32" fontcolor="#1B4D1F" constraint=false];
+  azdecision -> redis [label="  entitlements, cache" color="#2E7D32" style=dashed];
+}

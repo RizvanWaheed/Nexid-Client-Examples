@@ -1,0 +1,106 @@
+# Nexid documentation
+
+The documentation is organised the way large identity-server projects document themselves: short task **guides**, long reference **books**, generated **API references**, a generated **configuration** tab and **release notes**.
+
+**Read it as a website:** open [`html/index.html`](html/index.html). It works offline from disk. Rebuild it with `python3 docs/tools/build_site.py`, which regenerates the references and the diagrams too.
+**Read it on GitHub:** follow the links below. Every diagram is [Mermaid](https://mermaid.js.org) and renders natively.
+
+## Guides
+
+| Category | Guides |
+|---|---|
+| Getting started | [Docker Compose](guides/getting-started/docker-compose.md) · [Aspire](guides/getting-started/aspire.md) · [Docker Swarm](guides/getting-started/docker-swarm.md) · [Client examples](guides/getting-started/client-examples.md) |
+| Server | [Configuring Nexid](guides/server/configuration.md) · [Production](guides/server/production.md) · [Containers](guides/server/containers.md) · [Hostname and tenants](guides/server/hostname.md) · [Reverse proxy](guides/server/reverse-proxy.md) · [TLS](guides/server/tls.md) · [Database](guides/server/database.md) · [Caching](guides/server/caching.md) · [Keys and secrets](guides/server/keys-and-secrets.md) · [Authorization](guides/server/authorization.md) · [LDAP listener](guides/server/ldap-listener.md) · [RADIUS listener](guides/server/radius-listener.md) · [Kerberos](guides/server/kerberos.md) · [Health checks](guides/server/health.md) · [Observability](guides/server/observability.md) |
+| High availability | [Concepts](guides/high-availability/concepts.md) · [Deploying on Swarm](guides/high-availability/deploy-swarm.md) · [Scaling](guides/high-availability/scaling.md) · [Backup and DR](guides/high-availability/backup-restore.md) |
+| Operations | [Runbooks](guides/operations/runbooks.md) |
+
+## Books
+
+| Book | Audience |
+|---|---|
+| [Server Administration Guide](books/server-admin.md) | Tenant administrators, helpdesk, end users (account console chapter) |
+| [Securing Applications and Services Guide](books/securing-apps.md) | Engineers connecting applications, SaaS, devices and legacy systems |
+| [Server Developer Guide](books/server-developer.md) | Engineers working on Nexid |
+| [Data Model Guide](books/data-model.md) | Engineers and DBAs: schemas, ERDs, data flows, retention |
+| [Authorization Guide](books/authorization.md) | Engineers and administrators: roles, groups, attributes and relationships; AuthZEN decisions; SDK |
+| [Upgrading Guide](books/upgrading.md) | Operators: versioning, migrations, rolling upgrades |
+
+## Diagrams
+
+The [Diagrams](diagrams/index.md) section collects every engineering diagram:
+* [Architecture](diagrams/architecture.md): C4 levels 1–4, Clean Architecture, layered view.
+* [Microservices](diagrams/microservices.md): bounded-context map, generated dependency graph, event catalogue and topology, gateway routes, outbox, saga.
+* [Infrastructure](diagrams/infrastructure.md): deployment, network zones, HA, DR, CI/CD, key hierarchy.
+* [Database and ERD](diagrams/database.md): a generated crow's-foot ERD for every schema, the logical model and the bus.
+* [Flows and processes](diagrams/flows.md): data-flow diagrams at levels 0 and 1, sign-in and policy flowcharts, swimlanes, joiner/mover/leaver, use cases.
+* [Behaviour](diagrams/behaviour.md): sequence diagrams and state machines.
+* [Security](diagrams/security.md): threat model, STRIDE, requirements traceability.
+* [Authorization](diagrams/authorization.md): identity/authorization context, service layers, decision sequence and state, combining algorithms, ReBAC evaluation, ERD, deployment.
+* [Engineering](diagrams/engineering.md): capability map, branching flow, RADIUS packet.
+
+Graphviz sources are in `diagrams/src/` (`generated/` is rebuilt from the code), and the rendered SVGs are committed in `diagrams/svg/`. Regenerate them with `python3 docs/tools/gen_diagrams.py`, which needs Graphviz.
+
+## Reference (generated)
+
+[Administration REST API](reference/admin-rest-api.md) · [Account REST API](reference/account-rest-api.md) · [Sign-in API](reference/sign-in-api.md) · [Protocol endpoints](reference/protocol-endpoints.md) · [Internal service API](reference/internal-api.md) · [Authorization REST API](reference/authorization-rest-api.md) · [All configuration](reference/all-configuration.md)
+
+These pages are generated from the source by `docs/tools/gen_reference.py`. Don't edit them by hand.
+
+## Configuration (generated)
+
+[Overview](configuration/index.md) · [Server settings](configuration/server.md) · [Fixed in code](configuration/fixed-in-code.md) · [Web console](configuration/web-console.md)
+
+The default of every setting and where it is set: in an `*Options` class, in `appsettings.json` / `appsettings.Development.json`,
+in the deployment files, or in the web console's environment files and `angular.json`. Generated by `docs/tools/gen_configuration.py`
+(run by `build_site.py`). Don't edit them by hand.
+
+## Client examples
+
+[`examples/`](../examples/README.md) has runnable clients of every protocol — OIDC web apps, a SPA, APIs, client
+credentials, device flow, SAML, WS-Federation, Kerberos, LDAP, RADIUS, SCIM and Nexid Authorization — in .NET, Node.js,
+Java, Python and PHP (plus Angular and React SPAs), with a seed script for the local stack. See [Client examples](guides/getting-started/client-examples.md).
+
+## Release notes
+
+[1.5.0](release-notes/1.5.0.md) · [1.4.1](release-notes/1.4.1.md) · [1.4.0](release-notes/1.4.0.md) · [1.3.0](release-notes/1.3.0.md) · [1.2.0](release-notes/1.2.0.md) · [1.1.0](release-notes/1.1.0.md) · [1.0.0](release-notes/1.0.0.md)
+
+## Writing documentation
+
+* Every page starts with front matter (`title`, `summary`, and `category`/`order` for guides or `kind: book`).
+* Callouts use GitHub alert syntax: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`.
+* Procedures use a bold **Prerequisites**, **Procedure** and **Verification** paragraph, followed by a numbered list.
+* Books are numbered automatically. Don't number headings by hand.
+* Embed a Graphviz figure with a normal image link to its SVG, for example `![C4 Level 2 · Container diagram](../diagrams/svg/c4-container.svg)`. The alt text becomes the numbered caption, and the site inlines the SVG so readers can zoom it and download it.
+* New Graphviz diagrams go in `diagrams/src/<category>/<name>.dot`. Use the palette in `tools/gen_diagrams.py` (the `TIERS` table). The shared theme is injected automatically.
+
+## Service catalogue
+
+| Service | Schema | Port(s) | Responsibility |
+|---|---|---|---|
+| gateway | — | 8080/tcp | Edge: session cookie → internal context token, tenant resolution, CSRF, rate limits, SPA |
+| session | `session` | 8080 | Sign-in orchestration, sessions, MFA pending/step-up |
+| password | `password` | 8080 | Passwords, e-mail confirmation, reset, HIBP, lockout |
+| totp | `totp` | 8080 | Authenticator apps (RFC 6238), recovery codes |
+| passkey | `passkey` | 8080 | WebAuthn / FIDO2 |
+| federation | `federation` | 8080 | Social and enterprise OIDC identity providers |
+| ldap | `ldap` | 8080 | LDAP/AD bind authentication, JIT, synchronisation |
+| kerberos | `kerberos` | 8080 | Windows Integrated Authentication (SPNEGO) |
+| appregistry | `appregistry` | 8080 | Applications of every protocol, policy decision point |
+| oidc | `oauth` (shared, read) | 8080 | OpenID Connect provider |
+| oauth | `oauth` (owner) | 8080 | OAuth 2.0 authorization server, clients |
+| saml | `saml` | 8080 | SAML 2.0 IdP and SP |
+| wsfed | `wsfed` | 8080 | WS-Federation passive STS |
+| ldapserver | `ldapserver` | 8080, 389/636 | Read-only LDAPv3 virtual directory |
+| radius | `radius` | 8080, 1812/udp | RADIUS authentication server |
+| scim | `scim` | 8080 | SCIM 2.0 inbound provisioning |
+| directory | `directory` | 8080 | Users, groups, roles, entitlements, lifecycle |
+| tenant | `tenant` | 8080 | Tenants, hierarchy, branding, policies, onboarding |
+| governance | `governance` | 8080 | Access requests and reviews, compliance reports |
+| audit | `audit` | 8080 | Hash-chained audit log, SIEM webhooks |
+| privacy | `privacy` | 8080 | LGPD data-subject requests |
+| authz-decision | `authz_decision` | 8080 | Nexid Authorization: AuthZEN decision point, access profile, entitlements, explain |
+| authz-rbac | `authz_rbac` | 8080 | Roles with inheritance and scoped assignments |
+| authz-groups | `authz_groups` | 8080 | Authorization groups, members and permit/deny grants |
+| authz-abac | `authz_abac` | 8080 | Attribute definitions and policies (NAEL conditions, obligations) |
+| authz-rebac | `authz_rebac` | 8080 | Relationship schema, tuples, checks and lookups |
+| — | `bus` | — | Shared event log (transactional outbox) |

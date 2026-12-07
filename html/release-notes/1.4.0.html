@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.4.0 - Nexid 1.5.0</title>
+<meta name="description" content="Authorization services — RBAC, groups, ABAC and ReBAC as separate microservices with an AuthZEN decision point, per-organisation access profiles and entitlement delivery in tokens, Redis or an API.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.5.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Nexid 1.4.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#highlights">Highlights</a><ul><li><a href="#authorization-services">Authorization services</a></li><li><a href="#access-profile-per-organisation">Access profile per organisation</a></li><li><a href="#identity-integration">Identity integration</a></li><li><a href="#sdk">SDK</a></li><li><a href="#documentation">Documentation</a></li></ul></li><li><a href="#upgrading-from-13">Upgrading from 1.3</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Nexid 1.4.0</h1><p class="lead">Authorization services — RBAC, groups, ABAC and ReBAC as separate microservices with an AuthZEN decision point, per-organisation access profiles and entitlement delivery in tokens, Redis or an API.</p></header>
+    <article class="content book"><h2 id="highlights"><a class="anchor" href="#highlights" aria-hidden="true">#</a>Highlights</h2>
+<h3 id="authorization-services"><a class="anchor" href="#authorization-services" aria-hidden="true">#</a>Authorization services</h3>
+<ul>
+<li>New <code>src/Authorization</code>: five microservices with their own building blocks, schemas (<code>authz_*</code>) and service key — <code>authz-decision</code> (OpenID AuthZEN 1.0 decision point), <code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code> (NAEL policy language) and <code>authz-rebac</code> (Zanzibar-style relationships). See the <a href="../books/authorization.html">Authorization Guide</a>.</li>
+<li>Engine <strong>bindings</strong> per resource type and action with six combining algorithms; decisions <strong>fail closed</strong> (only Permit allows), with an optional decision cache, an asynchronous decision log and <code>POST /v1/decision/explain</code>.</li>
+<li>Consistency tokens: every write returns a revision; reads can ask for <code>at_least_as_fresh</code> or <code>fully_consistent</code>.</li>
+<li>Public through the Nexid gateway (<code>/access/v1</code>, <code>/.well-known/authzen-configuration</code>, <code>/v1/{decision,rbac,groups,abac,rebac}</code>), started by the Aspire AppHost, Docker Compose and the Swarm stack.</li>
+</ul>
+<h3 id="access-profile-per-organisation"><a class="anchor" href="#access-profile-per-organisation" aria-hidden="true">#</a>Access profile per organisation</h3>
+<ul>
+<li><strong>Settings → Access control</strong> in the console (and <code>PUT /v1/decision/profile</code>): which access-control models the organisation uses, and how entitlements reach applications after authentication — <strong>token</strong> (<code>authz_*</code> claims), <strong>cache</strong> (Redis entry named by <code>authz_ctx</code>) or <strong>api</strong> (separate call, default).</li>
+<li>Disabled models are never asked for decisions and their APIs answer <code>403 model_disabled</code>.</li>
+<li>Content: roles, groups, permissions and named attributes; every token or only clients requesting <code>authz.entitlements</code>; size limit with automatic fallback to the cache (<code>authz_overage</code>).</li>
+<li>Model writes publish their revision to Redis, so cached entitlements are recomputed as soon as access changes.</li>
+</ul>
+<h3 id="identity-integration"><a class="anchor" href="#identity-integration" aria-hidden="true">#</a>Identity integration</h3>
+<ul>
+<li>OAuth registers the scopes <code>authz.check</code>, <code>authz.read</code>, <code>authz.admin</code> (audience <code>nexid-authz</code>) and <code>authz.entitlements</code>; administrators allow them per client under <strong>Authorization APIs</strong>.</li>
+<li>The token endpoint adds entitlement claims per the organisation's profile (code, refresh, device, client credentials). Issuance never fails because of authorization: without an answer within 1.5 s the token carries <code>authz_mode=api</code>.</li>
+</ul>
+<h3 id="sdk"><a class="anchor" href="#sdk" aria-hidden="true">#</a>SDK</h3>
+<ul>
+<li><code>Nexid.Authz.Client</code>: AuthZEN client, <code>IEntitlementsProvider</code> (token, Redis or API), <code>.RequireAccess(...)</code> and <code>.RequirePermission(...)</code> for ASP.NET Core; fails closed.</li>
+</ul>
+<h3 id="documentation"><a class="anchor" href="#documentation" aria-hidden="true">#</a>Documentation</h3>
+<ul>
+<li>New <a href="../books/authorization.html">Authorization Guide</a>, <a href="../guides/server/authorization.html">Configuring authorization</a>, generated <a href="../reference/authorization-rest-api.html">Authorization REST API</a> reference and <a href="../diagrams/authorization.html">Authorization diagrams</a> (models, service calls, decision pipeline, entitlement delivery, token issuance, ReBAC evaluation, trust boundaries, ERDs).</li>
+<li>Updated container, deployment, key-hierarchy and service-dependency diagrams; data model, administration, securing-apps, developer, runbook and scaling chapters.</li>
+</ul>
+<h2 id="upgrading-from-13"><a class="anchor" href="#upgrading-from-13" aria-hidden="true">#</a>Upgrading from 1.3</h2>
+<p>Create the <code>nexid_authz_internal_key</code> secret and deploy the new stack file; see <a href="../books/upgrading.html#upgrading-to-14-authorization-services">Upgrading to 1.4</a>. Organisations start with delivery <strong>api</strong>, so existing tokens and applications are unchanged.</p>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.4.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

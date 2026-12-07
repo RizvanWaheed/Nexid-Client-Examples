@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Compose - Nexid 1.5.0</title>
+<meta name="description" content="Get started with Nexid on a workstation using Docker Compose.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="docker-compose.html" class="current" aria-current="page">Docker Compose</a></li><li><a href="aspire.html">Aspire</a></li><li><a href="docker-swarm.html">Docker Swarm</a></li><li><a href="kubernetes.html">Kubernetes</a></li><li><a href="client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="../server/configuration.html">Configuring Nexid</a></li><li><a href="../server/production.html">Configuring Nexid for production</a></li><li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="../server/containers.html">Running Nexid in containers</a></li><li><a href="../server/hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="../server/reverse-proxy.html">Using a reverse proxy</a></li><li><a href="../server/tls.html">Configuring TLS</a></li><li><a href="../server/database.html">Configuring the database</a></li><li><a href="../server/caching.html">Configuring caching</a></li><li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="../server/authorization.html">Configuring authorization</a></li><li><a href="../server/ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="../server/radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="../server/kerberos.html">Configuring Kerberos</a></li><li><a href="../server/localization.html">Configuring languages</a></li><li><a href="../server/health.html">Enabling health checks</a></li><li><a href="../server/observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Getting started</span></nav>
+    <header class="guide-head"><h1>Docker Compose</h1><p class="lead">Get started with Nexid on a workstation using Docker Compose.</p></header>
+    <article class="content"><p>This guide starts the complete platform on one machine: the gateway, the 20 microservices, a database (PostgreSQL by default; SQL Server, Oracle or MySQL with <code>--env-file deploy/db/&lt;engine&gt;.env</code>) and Redis. It then walks you through signing in to the admin console and securing your first application. It takes about ten minutes.</p>
+<div class="admonition warning"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Warning</span></div><div class="adm-body"><p>The Compose stack runs every service with <code>ASPNETCORE_ENVIRONMENT=Development</code>. That setting enables development signing certificates and a built-in internal key, so it is for evaluation and development only. For servers, follow <a href="docker-swarm.html">Get started on Docker Swarm</a>.</p>
+</div></div>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start" aria-hidden="true">#</a>Before you start</h2>
+<div class="block-title">Prerequisites</div>
+<ul>
+<li>Docker Engine 24 or later with the Compose plugin, and at least 8 GB of memory available to Docker.</li>
+<li>Free ports <code>8080/tcp</code>, <code>389/tcp</code> and <code>1812/udp</code> on the host.</li>
+<li>The Nexid repository checked out.</li>
+</ul>
+<h2 id="start-nexid"><a class="anchor" href="#start-nexid" aria-hidden="true">#</a>Start Nexid</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li><p>Optionally, choose the password of the first administrator. If you skip this step, the development default <code>Nexid-Dev-Only-Pa55phrase!</code> is used.</p>
+<pre class="bash"><code>export NEXID_ADMIN_PASSWORD=&#39;choose-a-long-passphrase&#39;</code></pre></li>
+<li><p>Build and start the stack from the repository root:</p>
+<pre class="bash"><code>docker compose up --build -d</code></pre>
+<p>The first build compiles every service and the Angular application, which takes a few minutes. On an empty database the <code>tenant</code> service creates the first tenant, <code>acme</code>, together with its administrator.</p></li>
+<li><p>Wait until the gateway reports ready:</p>
+<pre class="bash"><code>curl -fsS http://localhost:8080/health/ready &amp;&amp; echo ready</code></pre></li>
+</ol>
+<p>To start only some modules, for example OpenID Connect with an authenticator app, list them with the database engine: <code>COMPOSE_PROFILES=postgres,oidc,totp docker compose up --build -d</code>. The core services always start. See <a href="../server/deployment-profiles.html">Deploying only the modules you need</a>.</p>
+<div class="block-title">Verification</div>
+<ul>
+<li><code>docker compose ps</code> lists every service as <code>running</code>.</li>
+<li><code>http://localhost:8080/.well-known/openid-configuration</code> returns the OpenID Connect discovery document.</li>
+</ul>
+<h2 id="log-in-to-the-admin-console"><a class="anchor" href="#log-in-to-the-admin-console" aria-hidden="true">#</a>Log in to the admin console</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>Open <code>http://localhost:8080/login?tenant=acme</code>.</li>
+<li>Sign in as <code>admin@acme.test</code> with the password from the previous section.</li>
+<li>Open <code>http://localhost:8080/admin</code>.</li>
+</ol>
+<p>The console is organised into the same areas as the <a href="../../books/server-admin.html">Server Administration Guide</a>: Directory, Access, Governance, Compliance and Organisation.</p>
+<div class="admonition tip"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Tip</span></div><div class="adm-body"><p>Turn on the authenticator app for the administrator now, under <strong>Account → Security</strong>. Then experiment with the MFA settings on an application.</p>
+</div></div>
+<h2 id="secure-your-first-application"><a class="anchor" href="#secure-your-first-application" aria-hidden="true">#</a>Secure your first application</h2>
+<p>Every tenant comes with a <strong>Reference App</strong>, an OpenID Connect client that the onboarding process registers for you. Use it to watch a complete authorization-code flow with PKCE.</p>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>Open <code>http://localhost:8080/reference</code> and click <strong>Sign in</strong>.</li>
+<li>Approve the sign-in. The page shows the ID token claims and the access token that Nexid issued.</li>
+<li>In the admin console, open <strong>Applications → Reference App → Sign-in policy</strong>, set <strong>MFA</strong> to <strong>Required</strong> and sign in again. Nexid now asks for the second factor.</li>
+</ol>
+<h2 id="try-the-other-protocols"><a class="anchor" href="#try-the-other-protocols" aria-hidden="true">#</a>Try the other protocols</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Protocol</th>
+<th>Try it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SAML 2.0 IdP metadata</td>
+<td><code>http://localhost:8080/saml/acme/metadata</code></td>
+</tr>
+<tr class="even">
+<td>WS-Federation metadata</td>
+<td><code>http://localhost:8080/wsfed/acme/FederationMetadata/2007-06/FederationMetadata.xml</code></td>
+</tr>
+<tr class="odd">
+<td>SCIM 2.0</td>
+<td><code>http://localhost:8080/scim/v2/acme/ServiceProviderConfig</code> (needs a bearer token from <strong>SCIM provisioning</strong>)</td>
+</tr>
+<tr class="even">
+<td>LDAP</td>
+<td>Register an application of type LDAP, create a service account, then run <code>ldapsearch -H ldap://localhost -x -D "cn=svc,o=vpn,dc=acme,dc=nexid" -W -b "o=vpn,dc=acme,dc=nexid"</code></td>
+</tr>
+<tr class="odd">
+<td>RADIUS</td>
+<td>Register an application of type RADIUS, add <code>127.0.0.1</code> as a NAS client, then run <code>radtest alice 'password' localhost 0 'shared-secret'</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="work-on-the-code"><a class="anchor" href="#work-on-the-code" aria-hidden="true">#</a>Work on the code</h2>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>--build<span class="w"> </span>saml<span class="w"> </span>oidc<span class="w">      </span><span class="c1"># rebuild and restart selected services</span>
+<span class="nb">cd</span><span class="w"> </span>web<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>start<span class="w">                      </span><span class="c1"># Angular dev server on :4200, proxied to the gateway</span>
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>gateway<span class="w"> </span>session<span class="w">   </span><span class="c1"># follow logs</span>
+docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">                   </span><span class="c1"># stop and delete the database volume</span>
+</code></pre></div>
+<h2 id="authorization-services"><a class="anchor" href="#authorization-services" aria-hidden="true">#</a>Authorization services</h2>
+<p><code>docker compose up</code> also builds and starts <code>authz-decision</code>, <code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code> and <code>authz-rebac</code> on the same database and Redis. To run fewer, use profiles: <code>COMPOSE_PROFILES=postgres,…,authz-rbac</code> starts RBAC and the decision point; <code>authz</code> starts all five. They are public through the gateway (<code>/access/v1</code>, <code>/v1/decision</code>, <code>/v1/rbac</code>, <code>/v1/groups</code>, <code>/v1/abac</code>, <code>/v1/rebac</code>). By default they require Nexid access tokens; <code>AUTHZ_DEV_AUTH=true docker compose up</code> lets you call them without a token (tenant in <code>X-Authz-Tenant</code>). <code>AUTHZ_INTERNAL_KEY</code> sets their shared key (both sides fall back to a development key when it is empty). See <a href="../server/authorization.html">Configuring authorization</a>.</p>
+<h2 id="next-steps"><a class="anchor" href="#next-steps" aria-hidden="true">#</a>Next steps</h2>
+<ul>
+<li><a href="../../books/securing-apps.html">Securing Applications and Services Guide</a>: connect your own applications.</li>
+<li><a href="../../books/server-admin.html">Server Administration Guide</a>: users, groups, identity sources and policies.</li>
+<li><a href="../../books/server-developer.html">Server Developer Guide</a>: how the services are built.</li>
+</ul>
+</article>
+    <nav class="pager"><span></span><a class="next" href="aspire.html"><small>Next</small>Aspire</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/getting-started/docker-compose.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#before-you-start">Before you start</a></li><li><a href="#start-nexid">Start Nexid</a></li><li><a href="#log-in-to-the-admin-console">Log in to the admin console</a></li><li><a href="#secure-your-first-application">Secure your first application</a></li><li><a href="#try-the-other-protocols">Try the other protocols</a></li><li><a href="#work-on-the-code">Work on the code</a></li><li><a href="#authorization-services">Authorization services</a></li><li><a href="#next-steps">Next steps</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

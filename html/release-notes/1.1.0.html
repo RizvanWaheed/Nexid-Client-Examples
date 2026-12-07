@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.1.0 - Nexid 1.5.0</title>
+<meta name="description" content="CQRS in every service, and PostgreSQL, SQL Server, Oracle and MySQL support from one build.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.5.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Nexid 1.1.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#highlights">Highlights</a><ul><li><a href="#cqrs-in-every-service">CQRS in every service</a></li><li><a href="#four-database-engines">Four database engines</a></li></ul></li><li><a href="#upgrading-from-10">Upgrading from 1.0</a></li><li><a href="#fixes">Fixes</a></li><li><a href="#additional-resources">Additional resources</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Nexid 1.1.0</h1><p class="lead">CQRS in every service, and PostgreSQL, SQL Server, Oracle and MySQL support from one build.</p></header>
+    <article class="content book"><p>Nexid 1.1.0 separates commands from queries in every service and runs on four database engines from the same build.</p>
+<h2 id="highlights"><a class="anchor" href="#highlights" aria-hidden="true">#</a>Highlights</h2>
+<h3 id="cqrs-in-every-service"><a class="anchor" href="#cqrs-in-every-service" aria-hidden="true">#</a>CQRS in every service</h3>
+<ul>
+<li>Every HTTP endpoint now dispatches exactly one command or query through <code>IDispatcher</code>. The 277 use cases live as <code>…Command</code>/<code>…Query</code> records with one handler each, in <code>Features/&lt;Surface&gt;/&lt;Resource&gt;/</code> of the Application layer (Infrastructure for the few that need Fido2 or OpenIddict).</li>
+<li>Pipeline behaviours run around every handler: tracing and timing (<code>ActivitySource</code> <code>Nexid.Cqrs</code>) and validation (<code>IRequestValidator&lt;T&gt;</code>).</li>
+<li>Query handlers read through a read-only DbContext. Set <code>ConnectionStrings:NexidRead</code> to send them to a read replica, for example an Always On readable secondary with <code>ApplicationIntent=ReadOnly</code>.</li>
+<li>Handlers return a transport-neutral <code>Outcome</code>; the Application layer no longer references ASP.NET Core result types.</li>
+</ul>
+<h3 id="four-database-engines"><a class="anchor" href="#four-database-engines" aria-hidden="true">#</a>Four database engines</h3>
+<ul>
+<li><code>Database:Provider</code> selects <code>PostgreSql</code> (default), <code>SqlServer</code>, <code>Oracle</code> or <code>MySql</code>.</li>
+<li>PostgreSQL and SQL Server keep one schema per service; Oracle and MySQL keep all services in one schema with a table prefix per service.</li>
+<li>The event log, consumer offsets, distributed locks, webhook claims and the audit hash chain no longer use PostgreSQL-specific features (<code>xid8</code>, advisory locks, <code>FOR UPDATE SKIP LOCKED</code>). They use a sequencer, leases in the new <code>bus.leases</code> table and conditional updates, with the same SQL on every engine.</li>
+<li>Partial unique indexes, check constraints, JSON documents, long text and index key limits are mapped per engine.</li>
+<li><code>Database:EnableRetryOnFailure</code> turns on transient-failure retries (recommended for Always On).</li>
+<li>Compose presets for each engine: <code>docker compose --env-file deploy/db/&lt;engine&gt;.env up</code>.</li>
+</ul>
+<h2 id="upgrading-from-10"><a class="anchor" href="#upgrading-from-10" aria-hidden="true">#</a>Upgrading from 1.0</h2>
+<p>Existing PostgreSQL installations must convert the <code>bus</code> tables before starting 1.1. See <a href="../books/upgrading.html#upgrading-to-11-event-log-and-leases">Upgrading to 1.1</a>. No service data changes.</p>
+<h2 id="fixes"><a class="anchor" href="#fixes" aria-hidden="true">#</a>Fixes</h2>
+<ul>
+<li><code>ISecretProtector</code> was registered as a factory that resolved itself, which failed on first use; it now resolves <code>SecretProtector</code>.</li>
+<li>Endpoints whose handler was a lambda with <code>=&gt;</code> lost their request body and response type in the generated API reference; the reference now lists them (and the response types of all dispatched requests).</li>
+<li>SCIM response helpers were named <code>User</code> and <code>Scim</code>; <code>Scim</code> collided with the <code>Nexid.Protocol.Scim</code> namespace. They are now <code>UserResult</code> and <code>ScimResult</code>.</li>
+</ul>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="../guides/server/database.html">Configuring the database</a></li>
+<li><a href="../books/server-developer.html">Server Developer Guide: CQRS and persistence</a></li>
+</ul>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.1.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

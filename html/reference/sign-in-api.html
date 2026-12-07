@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in API - Nexid 1.5.0</title>
+<meta name="description" content="Browser sign-in, MFA, passkey, federation and onboarding flows.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-reference" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="admin-rest-api.html" class="active">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Sign-in API</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#overview">Overview</a></li><li><a href="#auth">auth</a></li><li><a href="#onboarding">Onboarding</a></li><li><a href="#session">Session</a></li><li><a href="#schemas">Schemas</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">API documentation</a><span class="sep">›</span><span>Sign-in API</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Sign-in API</h1><p class="lead">Browser sign-in, MFA, passkey, federation and onboarding flows.</p></header>
+    <article class="content book"><p>The Sign-in API is called by the login pages. It creates and steps up sessions. Most calls are anonymous and protected by rate limits, lockout and anti-automation checks. Applications should not call it directly: integrate through a protocol (OIDC, SAML, WS-Fed) instead.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>This reference is generated from the source by <code>docs/tools/gen_reference.py</code>. It lists 24 endpoints.</p>
+</div></div>
+<h2 id="overview"><a class="anchor" href="#overview" aria-hidden="true">#</a>Overview</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Methods</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#resource-auth">auth</a></td>
+<td>GET, POST</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-onboarding">Onboarding</a></td>
+<td>GET, POST</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-session">Session</a></td>
+<td>POST</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="auth"><a class="anchor" href="#auth" aria-hidden="true">#</a>auth</h2>
+<p><a id="resource-auth"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--api-auth-context"><code>/api/auth/context</code></a></td>
+<td>Get context</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--api-auth-external-callback"><code>/api/auth/external/callback</code></a></td>
+<td>Identity provider callback</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-external-callback"><code>/api/auth/external/callback</code></a></td>
+<td>Identity provider callback (form post)</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--api-auth-external-providerid"><code>/api/auth/external/{providerId}</code></a></td>
+<td>Start sign-in with an identity provider</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--api-auth-kerberos"><code>/api/auth/kerberos</code></a></td>
+<td>List kerberos</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-passkey-mfa-options"><code>/api/auth/passkey/mfa/options</code></a></td>
+<td>Get passkey options for step-up</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-passkey-mfa-verify"><code>/api/auth/passkey/mfa/verify</code></a></td>
+<td>Verify passkey as second factor</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-passkey-options"><code>/api/auth/passkey/options</code></a></td>
+<td>Get passkey sign-in options</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-passkey-verify"><code>/api/auth/passkey/verify</code></a></td>
+<td>Sign in with a passkey</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-password-confirm-email"><code>/api/auth/password/confirm-email</code></a></td>
+<td>Confirm e-mail address</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-password-forgot"><code>/api/auth/password/forgot</code></a></td>
+<td>Request a password reset e-mail</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-password-register"><code>/api/auth/password/register</code></a></td>
+<td>Self-register an account</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-password-reset"><code>/api/auth/password/reset</code></a></td>
+<td>Reset password with a token</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-password-verify"><code>/api/auth/password/verify</code></a></td>
+<td>Sign in with password</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--api-auth-saml-idpid"><code>/api/auth/saml/{idpId}</code></a></td>
+<td>Get SAML</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-totp-recovery"><code>/api/auth/totp/recovery</code></a></td>
+<td>Use a recovery code</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-auth-totp-verify"><code>/api/auth/totp/verify</code></a></td>
+<td>Verify authenticator code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="get-context"><a class="anchor" href="#get-context" aria-hidden="true">#</a>Get context</h3>
+<p><a id="GET--api-auth-context"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/auth/context</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>returnUrl</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-authcontextresponsecontracts">AuthContextResponse</a></p>
+<h3 id="identity-provider-callback"><a class="anchor" href="#identity-provider-callback" aria-hidden="true">#</a>Identity provider callback</h3>
+<p><a id="GET--api-auth-external-callback"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/auth/external/callback</span>
+</code></pre></div>
+<p>HTTP edge: reads the callback parameters and the one-time state cookie, then redirects to where the handler decides.</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>federation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: string</p>
+<h3 id="identity-provider-callback-form-post"><a class="anchor" href="#identity-provider-callback-form-post" aria-hidden="true">#</a>Identity provider callback (form post)</h3>
+<p><a id="POST--api-auth-external-callback"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/external/callback</span>
+</code></pre></div>
+<p>HTTP edge: reads the callback parameters and the one-time state cookie, then redirects to where the handler decides.</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>federation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: string</p>
+<h3 id="start-sign-in-with-an-identity-provider"><a class="anchor" href="#start-sign-in-with-an-identity-provider" aria-hidden="true">#</a>Start sign-in with an identity provider</h3>
+<p><a id="GET--api-auth-external-providerid"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/auth/external/{providerId}</span>
+</code></pre></div>
+<p>HTTP edge: the handler builds the challenge; this stores it in the protected state cookie and redirects.</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>federation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>providerId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>returnUrl</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td><code>mode</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-externalloginstartexternallogins">ExternalLoginStart</a></p>
+<h3 id="list-kerberos"><a class="anchor" href="#list-kerberos" aria-hidden="true">#</a>List kerberos</h3>
+<p><a id="GET--api-auth-kerberos"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/auth/kerberos</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>kerberos</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>returnUrl</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-kerberossigninresultcontracts">KerberosSignInResult</a></p>
+<h3 id="get-passkey-options-for-step-up"><a class="anchor" href="#get-passkey-options-for-step-up" aria-hidden="true">#</a>Get passkey options for step-up</h3>
+<p><a id="POST--api-auth-passkey-mfa-options"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/passkey/mfa/options</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>passkey</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-pendingoptionsrequestcontracts">PendingOptionsRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-ceremonyoptionsresponsecontracts">CeremonyOptionsResponse</a></p>
+<h3 id="verify-passkey-as-second-factor"><a class="anchor" href="#verify-passkey-as-second-factor" aria-hidden="true">#</a>Verify passkey as second factor</h3>
+<p><a id="POST--api-auth-passkey-mfa-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/passkey/mfa/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>passkey</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-passkeyverifyrequestcontracts">PasskeyVerifyRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-passkey-sign-in-options"><a class="anchor" href="#get-passkey-sign-in-options" aria-hidden="true">#</a>Get passkey sign-in options</h3>
+<p><a id="POST--api-auth-passkey-options"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/passkey/options</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>passkey</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-passkeyoptionsrequestcontracts">PasskeyOptionsRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-ceremonyoptionsresponsecontracts">CeremonyOptionsResponse</a></p>
+<h3 id="sign-in-with-a-passkey"><a class="anchor" href="#sign-in-with-a-passkey" aria-hidden="true">#</a>Sign in with a passkey</h3>
+<p><a id="POST--api-auth-passkey-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/passkey/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>passkey</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-passkeyverifyrequestcontracts">PasskeyVerifyRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="confirm-e-mail-address"><a class="anchor" href="#confirm-e-mail-address" aria-hidden="true">#</a>Confirm e-mail address</h3>
+<p><a id="POST--api-auth-password-confirm-email"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/password/confirm-email</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-confirmemailrequestcontracts">ConfirmEmailRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="request-a-password-reset-e-mail"><a class="anchor" href="#request-a-password-reset-e-mail" aria-hidden="true">#</a>Request a password reset e-mail</h3>
+<p><a id="POST--api-auth-password-forgot"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/password/forgot</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-forgotpasswordrequestcontracts">ForgotPasswordRequest</a></p>
+<p><strong>Response</strong> <code>202</code></p>
+<h3 id="self-register-an-account"><a class="anchor" href="#self-register-an-account" aria-hidden="true">#</a>Self-register an account</h3>
+<p><a id="POST--api-auth-password-register"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/password/register</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-registerrequestcontracts">RegisterRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="reset-password-with-a-token"><a class="anchor" href="#reset-password-with-a-token" aria-hidden="true">#</a>Reset password with a token</h3>
+<p><a id="POST--api-auth-password-reset"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/password/reset</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-resetpasswordrequestcontracts">ResetPasswordRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="sign-in-with-password"><a class="anchor" href="#sign-in-with-password" aria-hidden="true">#</a>Sign in with password</h3>
+<p><a id="POST--api-auth-password-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/password/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-verifypasswordrequestcontracts">VerifyPasswordRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-saml"><a class="anchor" href="#get-saml" aria-hidden="true">#</a>Get SAML</h3>
+<p><a id="GET--api-auth-saml-idpid"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/auth/saml/{idpId}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>saml</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>idpId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>returnUrl</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: (SamlOutbound Outbound, SpChallengeState State)</p>
+<h3 id="use-a-recovery-code"><a class="anchor" href="#use-a-recovery-code" aria-hidden="true">#</a>Use a recovery code</h3>
+<p><a id="POST--api-auth-totp-recovery"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/totp/recovery</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>totp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-verifycoderequestcontracts">VerifyCodeRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="verify-authenticator-code"><a class="anchor" href="#verify-authenticator-code" aria-hidden="true">#</a>Verify authenticator code</h3>
+<p><a id="POST--api-auth-totp-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/auth/totp/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>totp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-verifycoderequestcontracts">VerifyCodeRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h2 id="onboarding"><a class="anchor" href="#onboarding" aria-hidden="true">#</a>Onboarding</h2>
+<p><a id="resource-onboarding"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--api-onboarding-reference-client"><code>/api/onboarding/reference-client</code></a></td>
+<td>Get reference client</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-onboarding-signup"><code>/api/onboarding/signup</code></a></td>
+<td>Sign up a new organisation</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--api-onboarding-slug-available"><code>/api/onboarding/slug-available</code></a></td>
+<td>Get slug available</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="get-reference-client"><a class="anchor" href="#get-reference-client" aria-hidden="true">#</a>Get reference client</h3>
+<p><a id="GET--api-onboarding-reference-client"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/onboarding/reference-client</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-referenceclientresponsecontracts">ReferenceClientResponse</a></p>
+<h3 id="sign-up-a-new-organisation"><a class="anchor" href="#sign-up-a-new-organisation" aria-hidden="true">#</a>Sign up a new organisation</h3>
+<p><a id="POST--api-onboarding-signup"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/onboarding/signup</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-signuprequestcontracts">SignupRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-slug-available"><a class="anchor" href="#get-slug-available" aria-hidden="true">#</a>Get slug available</h3>
+<p><a id="GET--api-onboarding-slug-available"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /api/onboarding/slug-available</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>slug</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-slugavailabilityresponsecontracts">SlugAvailabilityResponse</a></p>
+<h2 id="session"><a class="anchor" href="#session" aria-hidden="true">#</a>Session</h2>
+<p><a id="resource-session"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-session-establish"><code>/api/session/establish</code></a></td>
+<td>Establish the session after authentication</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-session-logout"><code>/api/session/logout</code></a></td>
+<td>Sign out</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--api-session-pending"><code>/api/session/pending</code></a></td>
+<td>Get the pending sign-in state</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--api-session-step-up"><code>/api/session/step-up</code></a></td>
+<td>Step up</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="establish-the-session-after-authentication"><a class="anchor" href="#establish-the-session-after-authentication" aria-hidden="true">#</a>Establish the session after authentication</h3>
+<p><a id="POST--api-session-establish"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/session/establish</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-establishsessionrequestcontracts">EstablishSessionRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-establishsessionresponsecontracts">EstablishSessionResponse</a></p>
+<h3 id="sign-out"><a class="anchor" href="#sign-out" aria-hidden="true">#</a>Sign out</h3>
+<p><a id="POST--api-session-logout"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/session/logout</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-the-pending-sign-in-state"><a class="anchor" href="#get-the-pending-sign-in-state" aria-hidden="true">#</a>Get the pending sign-in state</h3>
+<p><a id="POST--api-session-pending"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/session/pending</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-pendingstatusrequestcontracts">PendingStatusRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-pendingstatusresponsecontracts">PendingStatusResponse</a></p>
+<h3 id="step-up"><a class="anchor" href="#step-up" aria-hidden="true">#</a>Step up</h3>
+<p><a id="POST--api-session-step-up"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/session/step-up</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>anonymous or signed-in user</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-stepupresponsecontracts">StepUpResponse</a></p>
+<h2 id="schemas"><a class="anchor" href="#schemas" aria-hidden="true">#</a>Schemas</h2>
+<h3 id="authapplicationview"><a class="anchor" href="#authapplicationview" aria-hidden="true">#</a>AuthApplicationView</h3>
+<p><a id="schema-authapplicationviewcontracts"></a></p>
+<p>C# type <code>AuthApplicationViewContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>logoUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>mfaRequired</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="authcontextresponse"><a class="anchor" href="#authcontextresponse" aria-hidden="true">#</a>AuthContextResponse</h3>
+<p><a id="schema-authcontextresponsecontracts"></a></p>
+<p>C# type <code>AuthContextResponseContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td><a href="#schema-authtenantviewcontracts">AuthTenantView</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>branding</code></td>
+<td><a href="#schema-tenantbrandingdomain">TenantBranding</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>methods</code></td>
+<td><a href="#schema-loginmethodsviewcontracts">LoginMethodsView</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>selfRegistration</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>passwordPolicy</code></td>
+<td><a href="#schema-passwordpolicyviewcontracts">PasswordPolicyView</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>application</code></td>
+<td><a href="#schema-authapplicationviewcontracts">AuthApplicationView</a>, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>authenticated</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>localization</code></td>
+<td><a href="#schema-authlocalizationviewcontracts">AuthLocalizationView</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="authlocalizationview"><a class="anchor" href="#authlocalizationview" aria-hidden="true">#</a>AuthLocalizationView</h3>
+<p><a id="schema-authlocalizationviewcontracts"></a></p>
+<p>C# type <code>AuthLocalizationViewContracts</code>.</p>
+<p>Languages the sign-in pages offer: the tenant default and the effective supported list (never empty).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>defaultLocale</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>supportedLocales</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="authtenantview"><a class="anchor" href="#authtenantview" aria-hidden="true">#</a>AuthTenantView</h3>
+<p><a id="schema-authtenantviewcontracts"></a></p>
+<p>C# type <code>AuthTenantViewContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>slug</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ceremonyoptionsresponse"><a class="anchor" href="#ceremonyoptionsresponse" aria-hidden="true">#</a>CeremonyOptionsResponse</h3>
+<p><a id="schema-ceremonyoptionsresponsecontracts"></a></p>
+<p>C# type <code>CeremonyOptionsResponseContracts</code>.</p>
+<p>WebAuthn options serialised by Fido2NetLib (base64url binary fields) plus the ceremony id.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>flowId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>options</code></td>
+<td>any JSON, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="confirmemailrequest"><a class="anchor" href="#confirmemailrequest" aria-hidden="true">#</a>ConfirmEmailRequest</h3>
+<p><a id="schema-confirmemailrequestcontracts"></a></p>
+<p>C# type <code>ConfirmEmailRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>token</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="establishsessionrequest"><a class="anchor" href="#establishsessionrequest" aria-hidden="true">#</a>EstablishSessionRequest</h3>
+<p><a id="schema-establishsessionrequestcontracts"></a></p>
+<p>C# type <code>EstablishSessionRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>assertion</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>rememberMe</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="establishsessionresponse"><a class="anchor" href="#establishsessionresponse" aria-hidden="true">#</a>EstablishSessionResponse</h3>
+<p><a id="schema-establishsessionresponsecontracts"></a></p>
+<p>C# type <code>EstablishSessionResponseContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>status</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>pendingToken</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>methods</code></td>
+<td>array of string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="externalchallengestate"><a class="anchor" href="#externalchallengestate" aria-hidden="true">#</a>ExternalChallengeState</h3>
+<p><a id="schema-externalchallengestateservices"></a></p>
+<p>C# type <code>ExternalChallengeStateServices</code>.</p>
+<p>Correlation state kept in an encrypted, short-lived cookie between challenge and callback.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>providerId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>tenantId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>state</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>codeVerifier</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>nonce</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>returnUrl</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>mode</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>linkUserId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>expiresAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="externalloginstart"><a class="anchor" href="#externalloginstart" aria-hidden="true">#</a>ExternalLoginStart</h3>
+<p><a id="schema-externalloginstartexternallogins"></a></p>
+<p>C# type <code>ExternalLoginStartExternalLogins</code>.</p>
+<p>Where to send the browser; <code>State</code> is set when a challenge was built and must be stored in the state cookie.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>redirectUrl</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>state</code></td>
+<td><a href="#schema-externalchallengestateservices">ExternalChallengeState</a>, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forgotpasswordrequest"><a class="anchor" href="#forgotpasswordrequest" aria-hidden="true">#</a>ForgotPasswordRequest</h3>
+<p><a id="schema-forgotpasswordrequestcontracts"></a></p>
+<p>C# type <code>ForgotPasswordRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="kerberossigninresult"><a class="anchor" href="#kerberossigninresult" aria-hidden="true">#</a>KerberosSignInResult</h3>
+<p><a id="schema-kerberossigninresultcontracts"></a></p>
+<p>C# type <code>KerberosSignInResultContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>assertion</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>error</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="loginmethodsview"><a class="anchor" href="#loginmethodsview" aria-hidden="true">#</a>LoginMethodsView</h3>
+<p><a id="schema-loginmethodsviewcontracts"></a></p>
+<p>C# type <code>LoginMethodsViewContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>password</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>passkey</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ldap</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>kerberos</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Windows integrated sign-in (SPNEGO) is configured for this tenant.</td>
+</tr>
+<tr class="odd">
+<td><code>providers</code></td>
+<td>array of <a href="#schema-loginproviderviewcontracts">LoginProviderView</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="loginproviderview"><a class="anchor" href="#loginproviderview" aria-hidden="true">#</a>LoginProviderView</h3>
+<p><a id="schema-loginproviderviewcontracts"></a></p>
+<p>C# type <code>LoginProviderViewContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>kind</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>startPath</code></td>
+<td>string</td>
+<td>yes</td>
+<td>Where the browser starts the redirect to the provider (Federation or SAML service).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="passkeyoptionsrequest"><a class="anchor" href="#passkeyoptionsrequest" aria-hidden="true">#</a>PasskeyOptionsRequest</h3>
+<p><a id="schema-passkeyoptionsrequestcontracts"></a></p>
+<p>C# type <code>PasskeyOptionsRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>username</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="passkeyverifyrequest"><a class="anchor" href="#passkeyverifyrequest" aria-hidden="true">#</a>PasskeyVerifyRequest</h3>
+<p><a id="schema-passkeyverifyrequestcontracts"></a></p>
+<p>C# type <code>PasskeyVerifyRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>flowId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>credential</code></td>
+<td>AuthenticatorAssertionRawResponse</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="passwordpolicyview"><a class="anchor" href="#passwordpolicyview" aria-hidden="true">#</a>PasswordPolicyView</h3>
+<p><a id="schema-passwordpolicyviewcontracts"></a></p>
+<p>C# type <code>PasswordPolicyViewContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>minLength</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>requireUppercase</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>requireLowercase</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>requireDigit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>requireSymbol</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>hibpEnabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pendingoptionsrequest"><a class="anchor" href="#pendingoptionsrequest" aria-hidden="true">#</a>PendingOptionsRequest</h3>
+<p><a id="schema-pendingoptionsrequestcontracts"></a></p>
+<p>C# type <code>PendingOptionsRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pendingToken</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pendingstatusrequest"><a class="anchor" href="#pendingstatusrequest" aria-hidden="true">#</a>PendingStatusRequest</h3>
+<p><a id="schema-pendingstatusrequestcontracts"></a></p>
+<p>C# type <code>PendingStatusRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pendingToken</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pendingstatusresponse"><a class="anchor" href="#pendingstatusresponse" aria-hidden="true">#</a>PendingStatusResponse</h3>
+<p><a id="schema-pendingstatusresponsecontracts"></a></p>
+<p>C# type <code>PendingStatusResponseContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>methods</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="referenceclientresponse"><a class="anchor" href="#referenceclientresponse" aria-hidden="true">#</a>ReferenceClientResponse</h3>
+<p><a id="schema-referenceclientresponsecontracts"></a></p>
+<p>C# type <code>ReferenceClientResponseContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>clientId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>authority</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>redirectUri</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>postLogoutRedirectUri</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>scopes</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="registerrequest"><a class="anchor" href="#registerrequest" aria-hidden="true">#</a>RegisterRequest</h3>
+<p><a id="schema-registerrequestcontracts"></a></p>
+<p>C# type <code>RegisterRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>acceptTerms</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resetpasswordrequest"><a class="anchor" href="#resetpasswordrequest" aria-hidden="true">#</a>ResetPasswordRequest</h3>
+<p><a id="schema-resetpasswordrequestcontracts"></a></p>
+<p>C# type <code>ResetPasswordRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>token</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="samloutbound"><a class="anchor" href="#samloutbound" aria-hidden="true">#</a>SamlOutbound</h3>
+<p><a id="schema-samloutboundcontracts"></a></p>
+<p>C# type <code>SamlOutboundContracts</code>.</p>
+<p>An outbound message: a redirect URL, or an auto-posted form to <code>Url</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>isPost</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>url</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>fields</code></td>
+<td>map of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="signuprequest"><a class="anchor" href="#signuprequest" aria-hidden="true">#</a>SignupRequest</h3>
+<p><a id="schema-signuprequestcontracts"></a></p>
+<p>C# type <code>SignupRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>organisationName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>slug</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>acceptTerms</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="slugavailabilityresponse"><a class="anchor" href="#slugavailabilityresponse" aria-hidden="true">#</a>SlugAvailabilityResponse</h3>
+<p><a id="schema-slugavailabilityresponsecontracts"></a></p>
+<p>C# type <code>SlugAvailabilityResponseContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>slug</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>available</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>error</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="spchallengestate"><a class="anchor" href="#spchallengestate" aria-hidden="true">#</a>SpChallengeState</h3>
+<p><a id="schema-spchallengestatecontracts"></a></p>
+<p>C# type <code>SpChallengeStateContracts</code>.</p>
+<p>Outstanding AuthnRequest of the SP role, kept in an encrypted cookie until the IdP posts back.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenantId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>identityProviderId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>requestId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>returnUrl</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>expiresAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stepupresponse"><a class="anchor" href="#stepupresponse" aria-hidden="true">#</a>StepUpResponse</h3>
+<p><a id="schema-stepupresponsecontracts"></a></p>
+<p>C# type <code>StepUpResponseContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pendingToken</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>methods</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>alreadySatisfied</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tenantbranding"><a class="anchor" href="#tenantbranding" aria-hidden="true">#</a>TenantBranding</h3>
+<p><a id="schema-tenantbrandingdomain"></a></p>
+<p>C# type <code>TenantBrandingDomain</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>logoUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>faviconUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>primaryColor</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>accentColor</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>backgroundColor</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>surfaceColor</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>textColor</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>loginTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>loginSubtitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>privacyPolicyUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>termsUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>supportEmail</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="verifycoderequest"><a class="anchor" href="#verifycoderequest" aria-hidden="true">#</a>VerifyCodeRequest</h3>
+<p><a id="schema-verifycoderequestcontracts"></a></p>
+<p>C# type <code>VerifyCodeRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pendingToken</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>code</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="verifypasswordrequest"><a class="anchor" href="#verifypasswordrequest" aria-hidden="true">#</a>VerifyPasswordRequest</h3>
+<p><a id="schema-verifypasswordrequestcontracts"></a></p>
+<p>C# type <code>VerifyPasswordRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../reference/sign-in-api.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

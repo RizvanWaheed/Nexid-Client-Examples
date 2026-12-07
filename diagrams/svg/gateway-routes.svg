@@ -1,0 +1,705 @@
+<svg width="927" height="1951" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 695.00 1463.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1445)">
+<title>gateway_routes</title>
+<text text-anchor="start" x="154.5" y="-1415.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Gateway routing map</text>
+<text text-anchor="start" x="8" y="-1405.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">65 YARP routes from Gateway/Routing/ServiceRoutesRouting.cs · public prefix → owning service</text>
+<g id="edge1" class="edge">
+<title>gw&#45;&gt;g0</title>
+<path fill="none" stroke="#c7c7c7" d="M183.14,-382.17C217.68,-379.19 256.78,-375.82 290.28,-372.93"/>
+</g>
+<g id="edge4" class="edge">
+<title>gw&#45;&gt;g1</title>
+<path fill="none" stroke="#c7c7c7" d="M148.85,-346.91C185.62,-320.57 235.62,-288.03 284,-267 301.05,-259.59 321.13,-254.29 337.64,-250.75"/>
+</g>
+<g id="edge6" class="edge">
+<title>gw&#45;&gt;g2</title>
+<path fill="none" stroke="#c7c7c7" d="M105.03,-433.18C130.95,-518.92 195.52,-715.14 284,-863 288.1,-869.85 292.64,-876.72 297.42,-883.47"/>
+</g>
+<g id="edge19" class="edge">
+<title>gw&#45;&gt;g3</title>
+<path fill="none" stroke="#c7c7c7" d="M135.33,-433.29C174.78,-473.16 234.49,-533.52 283.88,-583.44"/>
+</g>
+<g id="edge44" class="edge">
+<title>gw&#45;&gt;g4</title>
+<path fill="none" stroke="#c7c7c7" d="M94.39,-433.4C101.45,-552.08 134.3,-888.01 284,-1112 293.24,-1125.82 306.34,-1137.94 319.57,-1147.89"/>
+</g>
+<g id="edge52" class="edge">
+<title>gw&#45;&gt;g5</title>
+<path fill="none" stroke="#c7c7c7" d="M183.14,-361.31C219.27,-349.87 260.37,-336.86 294.86,-325.94"/>
+</g>
+<g id="edge56" class="edge">
+<title>gw&#45;&gt;g6</title>
+<path fill="none" stroke="#c7c7c7" d="M96.31,-433.23C110.96,-589.84 168.75,-1124.45 284,-1243 296.75,-1256.11 316.12,-1261.81 333.3,-1264.14"/>
+</g>
+<g id="edge58" class="edge">
+<title>gw&#45;&gt;g7</title>
+<path fill="none" stroke="#c7c7c7" d="M97.46,-433.26C116.3,-592.04 187.31,-1141.06 284,-1285 294.03,-1299.94 309.24,-1312.15 324.13,-1321.5"/>
+</g>
+<g id="edge65" class="edge">
+<title>gw&#45;&gt;g8</title>
+<path fill="none" stroke="#c7c7c7" d="M98.99,-433.33C120.05,-568.36 190.58,-977.96 284,-1069 299.98,-1084.57 325.35,-1089.59 344.49,-1090.99"/>
+</g>
+<g id="edge67" class="edge">
+<title>gw&#45;&gt;g9</title>
+<path fill="none" stroke="#c7c7c7" d="M183.14,-411.85C239.39,-425.4 307.71,-441.87 344.32,-450.69"/>
+</g>
+<g id="edge69" class="edge">
+<title>gw&#45;&gt;g10</title>
+<path fill="none" stroke="#c7c7c7" d="M120.97,-346.64C154.37,-299.25 214.16,-224.55 284,-183 301.84,-172.38 324.71,-166.85 342.45,-163.99"/>
+</g>
+<g id="edge71" class="edge">
+<title>gw&#45;&gt;g11</title>
+<path fill="none" stroke="#c7c7c7" d="M131.28,-346.79C167.31,-309.24 224.25,-256.11 284,-225 299.26,-217.06 317.54,-211.86 333.37,-208.53"/>
+</g>
+<g id="edge73" class="edge">
+<title>gw&#45;&gt;g12</title>
+<path fill="none" stroke="#c7c7c7" d="M113.94,-346.75C144.07,-290.56 204.28,-193.47 284,-141 299.92,-130.52 320.51,-125.03 337.61,-122.16"/>
+</g>
+<g id="edge75" class="edge">
+<title>gw&#45;&gt;g13</title>
+<path fill="none" stroke="#c7c7c7" d="M108.89,-346.85C135.54,-282.67 194.47,-162.77 284,-99 301.04,-86.86 324.16,-81.41 342.21,-78.96"/>
+</g>
+<g id="edge77" class="edge">
+<title>gw&#45;&gt;g14</title>
+<path fill="none" stroke="#c7c7c7" d="M106,-346.84C130.27,-276.15 187.9,-135.7 284,-57 297.97,-45.56 316.65,-38.56 333.08,-34.31"/>
+</g>
+<g id="edge80" class="edge">
+<title>gw&#45;&gt;g15</title>
+<path fill="none" stroke="#c7c7c7" d="M183.14,-398.15C239.39,-403.21 307.71,-409.35 344.32,-412.65"/>
+</g>
+<g id="edge2" class="edge">
+<title>g0:e&#45;&gt;oidc</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M452.5,-364C594.97,-364 463.57,-561.12 560,-666 564.69,-671.1 570.8,-675.11 577.09,-678.21"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.58,-680.1 582.39,-680.62 578.17,-676.59 576.58,-680.1"/>
+</g>
+<g id="edge3" class="edge">
+<title>g0:e&#45;&gt;authz&#45;decision</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M452.5,-349C513.73,-349 566.95,-291.05 592.45,-257.78"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="594.24,-258.61 596.01,-253.06 591.17,-256.3 594.24,-258.61"/>
+</g>
+<g id="edge5" class="edge">
+<title>g1:e&#45;&gt;authz&#45;decision</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M405.5,-235C455.72,-235 512.93,-235 553.78,-235"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="554.19,-236.93 559.69,-235 554.19,-233.08 554.19,-236.93"/>
+</g>
+<g id="edge7" class="edge">
+<title>g2:e&#45;&gt;session</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M445.5,-1041C490.06,-1041 540.63,-1050.59 573.47,-1058.13"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="573.19,-1060.04 578.98,-1059.41 574.06,-1056.29 573.19,-1060.04"/>
+</g>
+<g id="edge8" class="edge">
+<title>g2:e&#45;&gt;password</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M445.5,-1026C487.1,-1026 534.67,-1025.67 567.64,-1025.39"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="567.72,-1027.31 573.21,-1025.34 567.69,-1023.46 567.72,-1027.31"/>
+</g>
+<g id="edge9" class="edge">
+<title>g2:e&#45;&gt;totp</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M445.5,-1011C522.83,-1011 502.12,-1090.72 560,-1142 565.47,-1146.84 571.68,-1151.56 577.79,-1155.85"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="576.8,-1157.51 582.42,-1159.04 578.98,-1154.33 576.8,-1157.51"/>
+</g>
+<g id="edge10" class="edge">
+<title>g2:e&#45;&gt;passkey</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M445.5,-996C510.78,-996 507.53,-1049.16 560,-1088 565.24,-1091.88 570.9,-1095.89 576.44,-1099.71"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="575.42,-1101.35 581.04,-1102.87 577.6,-1098.17 575.42,-1101.35"/>
+</g>
+<g id="edge11" class="edge">
+<title>g2:e&#45;&gt;federation</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M445.5,-981C486.7,-981 533.75,-981 566.68,-981"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="566.75,-982.93 572.25,-981 566.75,-979.08 566.75,-982.93"/>
+</g>
+<g id="edge12" class="edge">
+<title>g2:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M445.5,-965C586.97,-965 462.9,-770.89 560,-668 563.19,-664.62 567,-661.71 571.07,-659.23"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="572.07,-660.88 575.93,-656.51 570.19,-657.52 572.07,-660.88"/>
+</g>
+<g id="edge13" class="edge">
+<title>g2:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M445.5,-950C580.77,-950 466.29,-765.55 560,-668 563.22,-664.65 567.05,-661.76 571.12,-659.29"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="572.13,-660.93 576,-656.57 570.25,-657.57 572.13,-660.93"/>
+</g>
+<g id="edge14" class="edge">
+<title>g2:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M445.5,-935C574.62,-935 469.65,-760.24 560,-668 563.21,-664.72 566.99,-661.89 571.01,-659.45"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="571.95,-661.13 575.82,-656.77 570.08,-657.77 571.95,-661.13"/>
+</g>
+<g id="edge15" class="edge">
+<title>g2:e&#45;&gt;governance</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M445.5,-920C585.73,-920 463.58,-727.82 560,-626 561.27,-624.66 562.64,-623.39 564.08,-622.19"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="565.35,-623.65 568.61,-618.82 563.05,-620.56 565.35,-623.65"/>
+</g>
+<g id="edge16" class="edge">
+<title>g2:e&#45;&gt;governance</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M445.5,-905C579.54,-905 466.96,-722.49 560,-626 561.28,-624.67 562.66,-623.41 564.11,-622.22"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="565.38,-623.68 568.66,-618.87 563.1,-620.58 565.38,-623.68"/>
+</g>
+<g id="edge17" class="edge">
+<title>g2:e&#45;&gt;governance</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M445.5,-890C573.39,-890 470.61,-717.47 560,-626 561.29,-624.68 562.68,-623.43 564.14,-622.25"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="565.4,-623.71 568.7,-618.91 563.13,-620.6 565.4,-623.71"/>
+</g>
+<g id="edge18" class="edge">
+<title>g2:e&#45;&gt;privacy</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M445.5,-875C453.53,-875 454.5,-869.64 459,-863 533,-753.84 470.48,-680.84 560,-584 564.13,-579.53 569.35,-575.9 574.82,-572.98"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="575.79,-574.65 579.88,-570.5 574.1,-571.19 575.79,-574.65"/>
+</g>
+<g id="edge20" class="edge">
+<title>g3:e&#45;&gt;session</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-835C562.57,-835 485.95,-972.59 560,-1045 563.97,-1048.88 568.74,-1052.15 573.72,-1054.88"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="572.97,-1056.66 578.75,-1057.44 574.72,-1053.23 572.97,-1056.66"/>
+</g>
+<g id="edge21" class="edge">
+<title>g3:e&#45;&gt;password</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M459,-820C551.51,-820 492.53,-938.71 560,-1002 562.59,-1004.43 565.48,-1006.64 568.52,-1008.65"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="567.72,-1010.42 573.41,-1011.64 569.73,-1007.13 567.72,-1010.42"/>
+</g>
+<g id="edge22" class="edge">
+<title>g3:e&#45;&gt;federation</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M459,-805C468.95,-805 553.43,-910.92 590.82,-958.42"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="589.37,-959.69 594.29,-962.83 592.4,-957.31 589.37,-959.69"/>
+</g>
+<g id="edge32" class="edge">
+<title>g3:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-654C496.77,-654 539.83,-651.42 570.01,-649.19"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="570.52,-651.09 575.86,-648.75 570.23,-647.25 570.52,-651.09"/>
+</g>
+<g id="edge33" class="edge">
+<title>g3:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-639C496.76,-639 539.82,-641.26 570,-643.21"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="570.24,-645.15 575.86,-643.59 570.5,-641.31 570.24,-645.15"/>
+</g>
+<g id="edge35" class="edge">
+<title>g3:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-609C497.76,-609 540.57,-620.87 570.41,-631.16"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="570,-633.05 575.82,-633.06 571.27,-629.42 570,-633.05"/>
+</g>
+<g id="edge36" class="edge">
+<title>g3:e&#45;&gt;directory</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-594C481,-594 533.97,-614.34 570.56,-629.58"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="570.01,-631.44 575.83,-631.79 571.5,-627.89 570.01,-631.44"/>
+</g>
+<g id="edge38" class="edge">
+<title>g3:e&#45;&gt;governance</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M459,-564C495.04,-564 534.36,-574.98 563.63,-585.44"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="563.15,-587.31 568.98,-587.38 564.46,-583.7 563.15,-587.31"/>
+</g>
+<g id="edge39" class="edge">
+<title>g3:e&#45;&gt;governance</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M459,-549C479.82,-549 527.88,-568.03 563.93,-583.71"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="563.34,-585.55 569.15,-585.99 564.89,-582.02 563.34,-585.55"/>
+</g>
+<g id="edge40" class="edge">
+<title>g3:e&#45;&gt;governance</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M459,-534C508.7,-534 514.92,-561.07 560,-582 561.16,-582.54 562.33,-583.08 563.52,-583.63"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="562.97,-585.5 568.77,-586.05 564.58,-582 562.97,-585.5"/>
+</g>
+<g id="edge43" class="edge">
+<title>g3:e&#45;&gt;privacy</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M459,-489C509.29,-489 514.65,-518.28 560,-540 564.72,-542.26 569.71,-544.59 574.64,-546.86"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="574.14,-548.75 579.94,-549.28 575.74,-545.25 574.14,-548.75"/>
+</g>
+<g id="edge23" class="edge">
+<title>g3:e&#45;&gt;ldap</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M459,-790C517.96,-790 510.22,-844.4 560,-876 565.32,-879.38 571.24,-882.51 577.07,-885.3"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="576.58,-887.19 582.38,-887.76 578.2,-883.7 576.58,-887.19"/>
+</g>
+<g id="edge24" class="edge">
+<title>g3:e&#45;&gt;saml</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-775C510.99,-775 513.82,-810.12 560,-834 565.47,-836.83 571.38,-839.68 577.12,-842.34"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.54,-844.19 582.34,-844.73 578.14,-840.69 576.54,-844.19"/>
+</g>
+<g id="edge28" class="edge">
+<title>g3:e&#45;&gt;saml</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-715C528.37,-715 504.63,-792.21 560,-834 565.25,-837.96 571.32,-841.42 577.36,-844.34"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.6,-846.12 582.4,-846.68 578.22,-842.62 576.6,-846.12"/>
+</g>
+<g id="edge25" class="edge">
+<title>g3:e&#45;&gt;kerberos</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M459,-760C481.16,-760 534.35,-781.25 570.92,-797.09"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="570.38,-798.96 576.19,-799.39 571.92,-795.43 570.38,-798.96"/>
+</g>
+<g id="edge26" class="edge">
+<title>g3:e&#45;&gt;scim</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-745C559.77,-745 487.48,-611.97 560,-542 564.89,-537.29 570.96,-533.47 577.14,-530.41"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="578.14,-532.08 582.33,-528.03 576.53,-528.58 578.14,-532.08"/>
+</g>
+<g id="edge27" class="edge">
+<title>g3:e&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-730C564.96,-730 531.16,-1094.04 560,-1196 571.6,-1237.01 588.83,-1283.55 599.33,-1310.75"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="597.55,-1311.49 601.33,-1315.93 601.14,-1310.1 597.55,-1311.49"/>
+</g>
+<g id="edge29" class="edge">
+<title>g3:e&#45;&gt;wsfed</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-700C558.58,-700 488.13,-568.93 560,-500 564.9,-495.3 570.98,-491.49 577.16,-488.44"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="578.16,-490.1 582.35,-486.05 576.55,-486.6 578.16,-490.1"/>
+</g>
+<g id="edge30" class="edge">
+<title>g3:e&#45;&gt;ldapserver</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-685C512.38,-685 513.12,-724.46 560,-750 562.06,-751.12 564.18,-752.23 566.34,-753.33"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="565.63,-755.13 571.42,-755.86 567.35,-751.68 565.63,-755.13"/>
+</g>
+<g id="edge31" class="edge">
+<title>g3:e&#45;&gt;radius</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M459,-669C471.31,-669 537.08,-697.71 577.18,-715.73"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.61,-717.59 582.41,-718.09 578.19,-714.08 576.61,-717.59"/>
+</g>
+<g id="edge34" class="edge">
+<title>g3:e&#45;&gt;appregistry</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-624C545.36,-624 495.36,-515.27 560,-458 561.38,-456.77 562.85,-455.6 564.37,-454.49"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="565.6,-455.98 569.09,-451.32 563.46,-452.79 565.6,-455.98"/>
+</g>
+<g id="edge37" class="edge">
+<title>g3:e&#45;&gt;tenant</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M459,-579C560.97,-579 501.75,-456.69 560,-373 567.08,-362.83 576.16,-352.72 584.55,-344.21"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="586.06,-345.41 588.59,-340.17 583.34,-342.69 586.06,-345.41"/>
+</g>
+<g id="edge41" class="edge">
+<title>g3:e&#45;&gt;audit</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M459,-519C523.11,-519 507.47,-452.76 560,-416 565.33,-412.27 571.39,-408.93 577.37,-406.05"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="578.19,-407.79 582.37,-403.74 576.57,-404.3 578.19,-407.79"/>
+</g>
+<g id="edge42" class="edge">
+<title>g3:e&#45;&gt;audit</title>
+<path fill="none" stroke="#c9190b" stroke-width="0.8" d="M459,-504C518.54,-504 509.92,-448.19 560,-416 565.3,-412.59 571.21,-409.44 577.04,-406.65"/>
+<polygon fill="#c9190b" stroke="#c9190b" stroke-width="0.8" points="578.17,-408.25 582.35,-404.19 576.55,-404.76 578.17,-408.25"/>
+</g>
+<g id="edge45" class="edge">
+<title>g4:e&#45;&gt;password</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M423.5,-1214C519.36,-1214 484.02,-1105.45 560,-1047 562.69,-1044.93 565.61,-1043 568.64,-1041.21"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="569.6,-1042.88 573.46,-1038.52 567.72,-1039.52 569.6,-1042.88"/>
+</g>
+<g id="edge46" class="edge">
+<title>g4:e&#45;&gt;totp</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M423.5,-1199C477.61,-1199 539.88,-1188.78 576.62,-1181.68"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="577.26,-1183.51 582.29,-1180.57 576.52,-1179.73 577.26,-1183.51"/>
+</g>
+<g id="edge47" class="edge">
+<title>g4:e&#45;&gt;passkey</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M423.5,-1184C477.67,-1184 536.22,-1159.5 572.63,-1141.06"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="573.82,-1142.61 577.83,-1138.38 572.06,-1139.18 573.82,-1142.61"/>
+</g>
+<g id="edge48" class="edge">
+<title>g4:e&#45;&gt;federation</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M423.5,-1168C518.33,-1168 485.07,-1062.12 560,-1004 562.39,-1002.14 564.96,-1000.39 567.62,-998.74"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="568.72,-1000.33 572.48,-995.88 566.77,-997.01 568.72,-1000.33"/>
+</g>
+<g id="edge49" class="edge">
+<title>g4:e&#45;&gt;saml</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M423.5,-1153C447.6,-1153 446.19,-1132.41 459,-1112 519.22,-1016.06 480.64,-958.83 560,-878 564.81,-873.1 570.9,-869.2 577.14,-866.12"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="578.18,-867.76 582.38,-863.72 576.58,-864.26 578.18,-867.76"/>
+</g>
+<g id="edge50" class="edge">
+<title>g4:e&#45;&gt;kerberos</title>
+<path fill="none" stroke="#00838f" stroke-width="0.8" d="M423.5,-1138C443.06,-1138 447.25,-1127.63 459,-1112 537.5,-1007.6 471.17,-931.76 560,-836 563.25,-832.49 567.17,-829.5 571.36,-826.97"/>
+<polygon fill="#00838f" stroke="#00838f" stroke-width="0.8" points="572.49,-828.54 576.37,-824.19 570.62,-825.17 572.49,-828.54"/>
+</g>
+<g id="edge51" class="edge">
+<title>g4:e&#45;&gt;tenant</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M423.5,-1123C592.9,-1123 486.61,-525.68 560,-373 565.19,-362.21 573.51,-352.21 581.8,-343.98"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="583.22,-345.28 585.86,-340.08 580.56,-342.5 583.22,-345.28"/>
+</g>
+<g id="edge53" class="edge">
+<title>g5:e&#45;&gt;appregistry</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M448.5,-308C516.88,-308 503.3,-375.79 560,-414 561.5,-415.01 563.04,-415.99 564.63,-416.94"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="563.75,-418.66 569.48,-419.72 565.66,-415.32 563.75,-418.66"/>
+</g>
+<g id="edge54" class="edge">
+<title>g5:e&#45;&gt;tenant</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M448.5,-292C493.78,-292 545.06,-303.75 577.09,-312.55"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="576.64,-314.42 582.45,-314.04 577.67,-310.71 576.64,-314.42"/>
+</g>
+<g id="edge55" class="edge">
+<title>g5:e&#45;&gt;tenant</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M448.5,-277C494.46,-277 545.17,-294.42 576.93,-307.58"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="576.43,-309.46 582.24,-309.82 577.92,-305.91 576.43,-309.46"/>
+</g>
+<g id="edge57" class="edge">
+<title>g6:e&#45;&gt;session</title>
+<path fill="none" stroke="#0066cc" stroke-width="0.8" d="M409.5,-1255C505.52,-1255 491.51,-1167.3 560,-1100 564.34,-1095.74 569.29,-1091.67 574.34,-1087.93"/>
+<polygon fill="#0066cc" stroke="#0066cc" stroke-width="0.8" points="575.63,-1089.37 578.98,-1084.6 573.39,-1086.24 575.63,-1089.37"/>
+</g>
+<g id="edge64" class="edge">
+<title>g7:e&#45;&gt;oidc</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M418.5,-1297C437.27,-1297 446.5,-1299.01 459,-1285 631.7,-1091.36 401.04,-915.07 560,-710 564.47,-704.24 570.79,-699.93 577.4,-696.74"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="578.21,-698.48 582.48,-694.51 576.67,-694.96 578.21,-698.48"/>
+</g>
+<g id="edge59" class="edge">
+<title>g7:e&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M418.5,-1373C475.31,-1373 539.76,-1356.06 577.1,-1344.51"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="577.74,-1346.33 582.41,-1342.85 576.59,-1342.66 577.74,-1346.33"/>
+</g>
+<g id="edge60" class="edge">
+<title>g7:e&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M418.5,-1358C474.36,-1358 538.74,-1347.66 576.39,-1340.56"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="577.16,-1342.37 582.2,-1339.45 576.44,-1338.59 577.16,-1342.37"/>
+</g>
+<g id="edge61" class="edge">
+<title>g7:e&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M418.5,-1342C474.13,-1342 538.83,-1338.53 576.57,-1336.17"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="577.02,-1338.07 582.39,-1335.8 576.78,-1334.22 577.02,-1338.07"/>
+</g>
+<g id="edge62" class="edge">
+<title>g7:e&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M418.5,-1327C474.11,-1327 538.82,-1330.03 576.57,-1332.11"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.79,-1334.05 582.39,-1332.43 577,-1330.2 576.79,-1334.05"/>
+</g>
+<g id="edge63" class="edge">
+<title>g7:e&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M418.5,-1312C474.45,-1312 539.05,-1321.53 576.68,-1328.04"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.74,-1330.01 582.49,-1329.06 577.4,-1326.22 576.74,-1330.01"/>
+</g>
+<g id="edge66" class="edge">
+<title>g8:e&#45;&gt;saml</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M394.5,-1081C423.66,-1081 435.51,-1086.28 459,-1069 536.36,-1012.1 490.07,-943.81 560,-878 564.94,-873.35 571.04,-869.55 577.23,-866.51"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="578.22,-868.17 582.42,-864.12 576.62,-864.67 578.22,-868.17"/>
+</g>
+<g id="edge68" class="edge">
+<title>g9:e&#45;&gt;scim</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M394.5,-447C430.86,-447 526.66,-485.23 576.83,-506.35"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.31,-508.23 582.13,-508.59 577.81,-504.68 576.31,-508.23"/>
+</g>
+<g id="edge70" class="edge">
+<title>g10:e&#45;&gt;authz&#45;abac</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M400.5,-151C456.83,-151 521.75,-151 563.86,-151"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="563.9,-152.93 569.4,-151 563.9,-149.08 563.9,-152.93"/>
+</g>
+<g id="edge72" class="edge">
+<title>g11:e&#45;&gt;authz&#45;decision</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M409.5,-193C459.14,-193 514.27,-205.67 553.9,-217.09"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="553.81,-219.07 559.63,-218.76 554.89,-215.37 553.81,-219.07"/>
+</g>
+<g id="edge74" class="edge">
+<title>g12:e&#45;&gt;authz&#45;groups</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M405.5,-109C457.34,-109 516.62,-109 557.68,-109"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="557.85,-110.93 563.35,-109 557.85,-107.08 557.85,-110.93"/>
+</g>
+<g id="edge76" class="edge">
+<title>g13:e&#45;&gt;authz&#45;rbac</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M400.5,-67C457.18,-67 522.54,-67 564.64,-67"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="564.66,-68.93 570.16,-67 564.66,-65.08 564.66,-68.93"/>
+</g>
+<g id="edge78" class="edge">
+<title>g14:e&#45;&gt;authz&#45;rebac</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M409.5,-26C461.57,-26 521.24,-23.23 561.55,-20.95"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="561.98,-22.86 567.36,-20.62 561.76,-19.01 561.98,-22.86"/>
+</g>
+<g id="edge79" class="edge">
+<title>g14:e&#45;&gt;authz&#45;rebac</title>
+<path fill="none" stroke="#2e7d32" stroke-width="0.8" d="M409.5,-11C461.56,-11 521.23,-13.42 561.55,-15.42"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8" points="561.76,-17.36 567.35,-15.71 561.96,-13.51 561.76,-17.36"/>
+</g>
+<g id="edge81" class="edge">
+<title>g15:e&#45;&gt;wsfed</title>
+<path fill="none" stroke="#6a3bb8" stroke-width="0.8" d="M396.5,-405C432.56,-405 527.44,-443.23 577.13,-464.35"/>
+<polygon fill="#6a3bb8" stroke="#6a3bb8" stroke-width="0.8" points="576.57,-466.21 582.38,-466.59 578.08,-462.66 576.57,-466.21"/>
+</g>
+<g id="node1" class="node">
+<title>gw</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M171,-433C171,-433 12,-433 12,-433 6,-433 0,-427 0,-421 0,-421 0,-359 0,-359 0,-353 6,-347 12,-347 12,-347 171,-347 171,-347 177,-347 183,-353 183,-359 183,-359 183,-421 183,-421 183,-427 177,-433 171,-433"/>
+<text text-anchor="start" x="69.5" y="-392.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b3a00">gateway</text>
+<text text-anchor="start" x="10" y="-383.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6b3a00">YARP · auth context · rate limits · CSRF</text>
+</g>
+<g id="node2" class="node">
+<title>g0</title>
+<path fill="#ffffff" stroke="transparent" d="M302.5,-341C302.5,-341 440.5,-341 440.5,-341 446.5,-341 452.5,-347 452.5,-353 452.5,-353 452.5,-379 452.5,-379 452.5,-385 446.5,-391 440.5,-391 440.5,-391 302.5,-391 302.5,-391 296.5,-391 290.5,-385 290.5,-379 290.5,-379 290.5,-353 290.5,-353 290.5,-347 296.5,-341 302.5,-341"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="291.5,-372 291.5,-390 451.5,-390 451.5,-372 291.5,-372"/>
+<text text-anchor="start" x="294.5" y="-379.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/.well&#45;known</text>
+<text text-anchor="start" x="294.5" y="-362.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/.well&#45;known/**</text>
+<text text-anchor="start" x="294.5" y="-347.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/.well&#45;known/authzen&#45;configuration</text>
+<path fill="none" stroke="#c7c7c7" d="M302.5,-341C302.5,-341 440.5,-341 440.5,-341 446.5,-341 452.5,-347 452.5,-353 452.5,-353 452.5,-379 452.5,-379 452.5,-385 446.5,-391 440.5,-391 440.5,-391 302.5,-391 302.5,-391 296.5,-391 290.5,-385 290.5,-379 290.5,-379 290.5,-353 290.5,-353 290.5,-347 296.5,-341 302.5,-341"/>
+</g>
+<g id="node3" class="node">
+<title>oidc</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M624.5,-706C624.5,-706 594.5,-706 594.5,-706 588.5,-706 582.5,-700 582.5,-694 582.5,-694 582.5,-682 582.5,-682 582.5,-676 588.5,-670 594.5,-670 594.5,-670 624.5,-670 624.5,-670 630.5,-670 636.5,-676 636.5,-682 636.5,-682 636.5,-694 636.5,-694 636.5,-700 630.5,-706 624.5,-706"/>
+<text text-anchor="start" x="598" y="-686.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">oidc</text>
+</g>
+<g id="node4" class="node">
+<title>authz&#45;decision</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M647,-253C647,-253 572,-253 572,-253 566,-253 560,-247 560,-241 560,-241 560,-229 560,-229 560,-223 566,-217 572,-217 572,-217 647,-217 647,-217 653,-217 659,-223 659,-229 659,-229 659,-241 659,-241 659,-247 653,-253 647,-253"/>
+<text text-anchor="start" x="570" y="-233.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz&#45;decision</text>
+</g>
+<g id="node5" class="node">
+<title>g1</title>
+<path fill="#ffffff" stroke="transparent" d="M349.67,-227.5C349.67,-227.5 393.33,-227.5 393.33,-227.5 399.17,-227.5 405,-233.33 405,-239.17 405,-239.17 405,-250.83 405,-250.83 405,-256.67 399.17,-262.5 393.33,-262.5 393.33,-262.5 349.67,-262.5 349.67,-262.5 343.83,-262.5 338,-256.67 338,-250.83 338,-250.83 338,-239.17 338,-239.17 338,-233.33 343.83,-227.5 349.67,-227.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="339.5,-243 339.5,-261 404.5,-261 404.5,-243 339.5,-243"/>
+<text text-anchor="start" x="342.5" y="-250.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/access</text>
+<text text-anchor="start" x="342.5" y="-233.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/access/v1/**</text>
+<path fill="none" stroke="#c7c7c7" d="M349.67,-227.5C349.67,-227.5 393.33,-227.5 393.33,-227.5 399.17,-227.5 405,-233.33 405,-239.17 405,-239.17 405,-250.83 405,-250.83 405,-256.67 399.17,-262.5 393.33,-262.5 393.33,-262.5 349.67,-262.5 349.67,-262.5 343.83,-262.5 338,-256.67 338,-250.83 338,-250.83 338,-239.17 338,-239.17 338,-233.33 343.83,-227.5 349.67,-227.5"/>
+</g>
+<g id="node6" class="node">
+<title>g2</title>
+<path fill="#ffffff" stroke="transparent" d="M309.5,-867C309.5,-867 433.5,-867 433.5,-867 439.5,-867 445.5,-873 445.5,-879 445.5,-879 445.5,-1055 445.5,-1055 445.5,-1061 439.5,-1067 433.5,-1067 433.5,-1067 309.5,-1067 309.5,-1067 303.5,-1067 297.5,-1061 297.5,-1055 297.5,-1055 297.5,-879 297.5,-879 297.5,-873 303.5,-867 309.5,-867"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="298.5,-1048 298.5,-1066 444.5,-1066 444.5,-1048 298.5,-1048"/>
+<text text-anchor="start" x="301.5" y="-1055.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/api/account</text>
+<text text-anchor="start" x="301.5" y="-1038.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/sessions/**</text>
+<text text-anchor="start" x="301.5" y="-1023.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/password/**</text>
+<text text-anchor="start" x="301.5" y="-1008.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/mfa/**</text>
+<text text-anchor="start" x="301.5" y="-993.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/passkeys/**</text>
+<text text-anchor="start" x="301.5" y="-978.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/external&#45;logins/**</text>
+<text text-anchor="start" x="301.5" y="-963.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/me</text>
+<text text-anchor="start" x="301.5" y="-948.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/entitlements</text>
+<text text-anchor="start" x="301.5" y="-933.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/catalog</text>
+<text text-anchor="start" x="301.5" y="-918.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/access&#45;requests/**</text>
+<text text-anchor="start" x="301.5" y="-903.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/approvals/**</text>
+<text text-anchor="start" x="301.5" y="-888.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/reviews/**</text>
+<text text-anchor="start" x="301.5" y="-873.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/account/privacy/**</text>
+<path fill="none" stroke="#c7c7c7" d="M309.5,-867C309.5,-867 433.5,-867 433.5,-867 439.5,-867 445.5,-873 445.5,-879 445.5,-879 445.5,-1055 445.5,-1055 445.5,-1061 439.5,-1067 433.5,-1067 433.5,-1067 309.5,-1067 309.5,-1067 303.5,-1067 297.5,-1061 297.5,-1055 297.5,-1055 297.5,-879 297.5,-879 297.5,-873 303.5,-867 309.5,-867"/>
+</g>
+<g id="node7" class="node">
+<title>session</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M628,-1085C628,-1085 591,-1085 591,-1085 585,-1085 579,-1079 579,-1073 579,-1073 579,-1061 579,-1061 579,-1055 585,-1049 591,-1049 591,-1049 628,-1049 628,-1049 634,-1049 640,-1055 640,-1061 640,-1061 640,-1073 640,-1073 640,-1079 634,-1085 628,-1085"/>
+<text text-anchor="start" x="589" y="-1065.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">session</text>
+</g>
+<g id="node8" class="node">
+<title>password</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M633.5,-1043C633.5,-1043 585.5,-1043 585.5,-1043 579.5,-1043 573.5,-1037 573.5,-1031 573.5,-1031 573.5,-1019 573.5,-1019 573.5,-1013 579.5,-1007 585.5,-1007 585.5,-1007 633.5,-1007 633.5,-1007 639.5,-1007 645.5,-1013 645.5,-1019 645.5,-1019 645.5,-1031 645.5,-1031 645.5,-1037 639.5,-1043 633.5,-1043"/>
+<text text-anchor="start" x="583.5" y="-1023.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">password</text>
+</g>
+<g id="node9" class="node">
+<title>totp</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M624.5,-1193C624.5,-1193 594.5,-1193 594.5,-1193 588.5,-1193 582.5,-1187 582.5,-1181 582.5,-1181 582.5,-1169 582.5,-1169 582.5,-1163 588.5,-1157 594.5,-1157 594.5,-1157 624.5,-1157 624.5,-1157 630.5,-1157 636.5,-1163 636.5,-1169 636.5,-1169 636.5,-1181 636.5,-1181 636.5,-1187 630.5,-1193 624.5,-1193"/>
+<text text-anchor="start" x="598.5" y="-1173.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">totp</text>
+</g>
+<g id="node10" class="node">
+<title>passkey</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M629,-1139C629,-1139 590,-1139 590,-1139 584,-1139 578,-1133 578,-1127 578,-1127 578,-1115 578,-1115 578,-1109 584,-1103 590,-1103 590,-1103 629,-1103 629,-1103 635,-1103 641,-1109 641,-1115 641,-1115 641,-1127 641,-1127 641,-1133 635,-1139 629,-1139"/>
+<text text-anchor="start" x="588" y="-1119.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">passkey</text>
+</g>
+<g id="node11" class="node">
+<title>federation</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M634.5,-999C634.5,-999 584.5,-999 584.5,-999 578.5,-999 572.5,-993 572.5,-987 572.5,-987 572.5,-975 572.5,-975 572.5,-969 578.5,-963 584.5,-963 584.5,-963 634.5,-963 634.5,-963 640.5,-963 646.5,-969 646.5,-975 646.5,-975 646.5,-987 646.5,-987 646.5,-993 640.5,-999 634.5,-999"/>
+<text text-anchor="start" x="582.5" y="-979.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">federation</text>
+</g>
+<g id="node12" class="node">
+<title>directory</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M631,-664C631,-664 588,-664 588,-664 582,-664 576,-658 576,-652 576,-652 576,-640 576,-640 576,-634 582,-628 588,-628 588,-628 631,-628 631,-628 637,-628 643,-634 643,-640 643,-640 643,-652 643,-652 643,-658 637,-664 631,-664"/>
+<text text-anchor="start" x="586" y="-644.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">directory</text>
+</g>
+<g id="node13" class="node">
+<title>governance</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M638,-622C638,-622 581,-622 581,-622 575,-622 569,-616 569,-610 569,-610 569,-598 569,-598 569,-592 575,-586 581,-586 581,-586 638,-586 638,-586 644,-586 650,-592 650,-598 650,-598 650,-610 650,-610 650,-616 644,-622 638,-622"/>
+<text text-anchor="start" x="579" y="-602.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">governance</text>
+</g>
+<g id="node14" class="node">
+<title>privacy</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M627,-580C627,-580 592,-580 592,-580 586,-580 580,-574 580,-568 580,-568 580,-556 580,-556 580,-550 586,-544 592,-544 592,-544 627,-544 627,-544 633,-544 639,-550 639,-556 639,-556 639,-568 639,-568 639,-574 633,-580 627,-580"/>
+<text text-anchor="start" x="590" y="-560.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">privacy</text>
+</g>
+<g id="node15" class="node">
+<title>g3</title>
+<path fill="#ffffff" stroke="transparent" d="M296,-481C296,-481 447,-481 447,-481 453,-481 459,-487 459,-493 459,-493 459,-849 459,-849 459,-855 453,-861 447,-861 447,-861 296,-861 296,-861 290,-861 284,-855 284,-849 284,-849 284,-493 284,-493 284,-487 290,-481 296,-481"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="285.5,-842 285.5,-860 458.5,-860 458.5,-842 285.5,-842"/>
+<text text-anchor="start" x="288.5" y="-849.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/api/admin</text>
+<text text-anchor="start" x="288.5" y="-832.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/sessions/**</text>
+<text text-anchor="start" x="288.5" y="-817.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/users/{userId}/password/**</text>
+<text text-anchor="start" x="288.5" y="-802.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/identity&#45;providers/**</text>
+<text text-anchor="start" x="288.5" y="-787.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/ldap/**</text>
+<text text-anchor="start" x="288.5" y="-772.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/saml/**</text>
+<text text-anchor="start" x="288.5" y="-757.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/kerberos/**</text>
+<text text-anchor="start" x="288.5" y="-742.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/scim/**</text>
+<text text-anchor="start" x="288.5" y="-727.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/oauth/**</text>
+<text text-anchor="start" x="288.5" y="-712.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/saml/**</text>
+<text text-anchor="start" x="288.5" y="-697.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/wsfed/**</text>
+<text text-anchor="start" x="288.5" y="-682.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/ldap/**</text>
+<text text-anchor="start" x="288.5" y="-667.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/radius/**</text>
+<text text-anchor="start" x="288.5" y="-652.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/roles/**</text>
+<text text-anchor="start" x="288.5" y="-637.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/{appId}/assignments</text>
+<text text-anchor="start" x="288.5" y="-622.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/apps/**</text>
+<text text-anchor="start" x="288.5" y="-607.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/users/**</text>
+<text text-anchor="start" x="288.5" y="-592.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/groups/**</text>
+<text text-anchor="start" x="288.5" y="-577.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/tenant/**</text>
+<text text-anchor="start" x="288.5" y="-562.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/access&#45;requests/**</text>
+<text text-anchor="start" x="288.5" y="-547.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/reviews/**</text>
+<text text-anchor="start" x="288.5" y="-532.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/reports/**</text>
+<text text-anchor="start" x="288.5" y="-517.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/audit/**</text>
+<text text-anchor="start" x="288.5" y="-502.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/webhooks/**</text>
+<text text-anchor="start" x="288.5" y="-487.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/admin/privacy/**</text>
+<path fill="none" stroke="#c7c7c7" d="M296,-481C296,-481 447,-481 447,-481 453,-481 459,-487 459,-493 459,-493 459,-849 459,-849 459,-855 453,-861 447,-861 447,-861 296,-861 296,-861 290,-861 284,-855 284,-849 284,-849 284,-493 284,-493 284,-487 290,-481 296,-481"/>
+</g>
+<g id="node16" class="node">
+<title>ldap</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M624.5,-916C624.5,-916 594.5,-916 594.5,-916 588.5,-916 582.5,-910 582.5,-904 582.5,-904 582.5,-892 582.5,-892 582.5,-886 588.5,-880 594.5,-880 594.5,-880 624.5,-880 624.5,-880 630.5,-880 636.5,-886 636.5,-892 636.5,-892 636.5,-904 636.5,-904 636.5,-910 630.5,-916 624.5,-916"/>
+<text text-anchor="start" x="598" y="-896.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">ldap</text>
+</g>
+<g id="node17" class="node">
+<title>saml</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M624.5,-874C624.5,-874 594.5,-874 594.5,-874 588.5,-874 582.5,-868 582.5,-862 582.5,-862 582.5,-850 582.5,-850 582.5,-844 588.5,-838 594.5,-838 594.5,-838 624.5,-838 624.5,-838 630.5,-838 636.5,-844 636.5,-850 636.5,-850 636.5,-862 636.5,-862 636.5,-868 630.5,-874 624.5,-874"/>
+<text text-anchor="start" x="597" y="-854.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">saml</text>
+</g>
+<g id="node18" class="node">
+<title>kerberos</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M630.5,-832C630.5,-832 588.5,-832 588.5,-832 582.5,-832 576.5,-826 576.5,-820 576.5,-820 576.5,-808 576.5,-808 576.5,-802 582.5,-796 588.5,-796 588.5,-796 630.5,-796 630.5,-796 636.5,-796 642.5,-802 642.5,-808 642.5,-808 642.5,-820 642.5,-820 642.5,-826 636.5,-832 630.5,-832"/>
+<text text-anchor="start" x="586.5" y="-812.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">kerberos</text>
+</g>
+<g id="node19" class="node">
+<title>scim</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M624.5,-538C624.5,-538 594.5,-538 594.5,-538 588.5,-538 582.5,-532 582.5,-526 582.5,-526 582.5,-514 582.5,-514 582.5,-508 588.5,-502 594.5,-502 594.5,-502 624.5,-502 624.5,-502 630.5,-502 636.5,-508 636.5,-514 636.5,-514 636.5,-526 636.5,-526 636.5,-532 630.5,-538 624.5,-538"/>
+<text text-anchor="start" x="597" y="-518.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">scim</text>
+</g>
+<g id="node20" class="node">
+<title>oauth</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M624.5,-1352C624.5,-1352 594.5,-1352 594.5,-1352 588.5,-1352 582.5,-1346 582.5,-1340 582.5,-1340 582.5,-1328 582.5,-1328 582.5,-1322 588.5,-1316 594.5,-1316 594.5,-1316 624.5,-1316 624.5,-1316 630.5,-1316 636.5,-1322 636.5,-1328 636.5,-1328 636.5,-1340 636.5,-1340 636.5,-1346 630.5,-1352 624.5,-1352"/>
+<text text-anchor="start" x="594" y="-1332.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">oauth</text>
+</g>
+<g id="node21" class="node">
+<title>wsfed</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M624.5,-496C624.5,-496 594.5,-496 594.5,-496 588.5,-496 582.5,-490 582.5,-484 582.5,-484 582.5,-472 582.5,-472 582.5,-466 588.5,-460 594.5,-460 594.5,-460 624.5,-460 624.5,-460 630.5,-460 636.5,-466 636.5,-472 636.5,-472 636.5,-484 636.5,-484 636.5,-490 630.5,-496 624.5,-496"/>
+<text text-anchor="start" x="593.5" y="-476.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">wsfed</text>
+</g>
+<g id="node22" class="node">
+<title>ldapserver</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M635.5,-790C635.5,-790 583.5,-790 583.5,-790 577.5,-790 571.5,-784 571.5,-778 571.5,-778 571.5,-766 571.5,-766 571.5,-760 577.5,-754 583.5,-754 583.5,-754 635.5,-754 635.5,-754 641.5,-754 647.5,-760 647.5,-766 647.5,-766 647.5,-778 647.5,-778 647.5,-784 641.5,-790 635.5,-790"/>
+<text text-anchor="start" x="581.5" y="-770.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">ldapserver</text>
+</g>
+<g id="node23" class="node">
+<title>radius</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M624.5,-748C624.5,-748 594.5,-748 594.5,-748 588.5,-748 582.5,-742 582.5,-736 582.5,-736 582.5,-724 582.5,-724 582.5,-718 588.5,-712 594.5,-712 594.5,-712 624.5,-712 624.5,-712 630.5,-712 636.5,-718 636.5,-724 636.5,-724 636.5,-736 636.5,-736 636.5,-742 630.5,-748 624.5,-748"/>
+<text text-anchor="start" x="592.5" y="-728.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">radius</text>
+</g>
+<g id="node24" class="node">
+<title>appregistry</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M637.5,-454C637.5,-454 581.5,-454 581.5,-454 575.5,-454 569.5,-448 569.5,-442 569.5,-442 569.5,-430 569.5,-430 569.5,-424 575.5,-418 581.5,-418 581.5,-418 637.5,-418 637.5,-418 643.5,-418 649.5,-424 649.5,-430 649.5,-430 649.5,-442 649.5,-442 649.5,-448 643.5,-454 637.5,-454"/>
+<text text-anchor="start" x="579.5" y="-434.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">appregistry</text>
+</g>
+<g id="node25" class="node">
+<title>tenant</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M624.5,-340C624.5,-340 594.5,-340 594.5,-340 588.5,-340 582.5,-334 582.5,-328 582.5,-328 582.5,-316 582.5,-316 582.5,-310 588.5,-304 594.5,-304 594.5,-304 624.5,-304 624.5,-304 630.5,-304 636.5,-310 636.5,-316 636.5,-316 636.5,-328 636.5,-328 636.5,-334 630.5,-340 624.5,-340"/>
+<text text-anchor="start" x="592.5" y="-320.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">tenant</text>
+</g>
+<g id="node26" class="node">
+<title>audit</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M624.5,-412C624.5,-412 594.5,-412 594.5,-412 588.5,-412 582.5,-406 582.5,-400 582.5,-400 582.5,-388 582.5,-388 582.5,-382 588.5,-376 594.5,-376 594.5,-376 624.5,-376 624.5,-376 630.5,-376 636.5,-382 636.5,-388 636.5,-388 636.5,-400 636.5,-400 636.5,-406 630.5,-412 624.5,-412"/>
+<text text-anchor="start" x="596" y="-392.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">audit</text>
+</g>
+<g id="node27" class="node">
+<title>g4</title>
+<path fill="#ffffff" stroke="transparent" d="M332,-1115.5C332,-1115.5 411,-1115.5 411,-1115.5 417,-1115.5 423,-1121.5 423,-1127.5 423,-1127.5 423,-1228.5 423,-1228.5 423,-1234.5 417,-1240.5 411,-1240.5 411,-1240.5 332,-1240.5 332,-1240.5 326,-1240.5 320,-1234.5 320,-1228.5 320,-1228.5 320,-1127.5 320,-1127.5 320,-1121.5 326,-1115.5 332,-1115.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="321.5,-1221 321.5,-1239 422.5,-1239 422.5,-1221 321.5,-1221"/>
+<text text-anchor="start" x="324.5" y="-1228.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/api/auth</text>
+<text text-anchor="start" x="324.5" y="-1211.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/password/**</text>
+<text text-anchor="start" x="324.5" y="-1196.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/totp/**</text>
+<text text-anchor="start" x="324.5" y="-1181.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/passkey/**</text>
+<text text-anchor="start" x="324.5" y="-1166.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/external/**</text>
+<text text-anchor="start" x="324.5" y="-1151.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/saml/**</text>
+<text text-anchor="start" x="324.5" y="-1136.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/kerberos/**</text>
+<text text-anchor="start" x="324.5" y="-1121.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/auth/context</text>
+<path fill="none" stroke="#c7c7c7" d="M332,-1115.5C332,-1115.5 411,-1115.5 411,-1115.5 417,-1115.5 423,-1121.5 423,-1127.5 423,-1127.5 423,-1228.5 423,-1228.5 423,-1234.5 417,-1240.5 411,-1240.5 411,-1240.5 332,-1240.5 332,-1240.5 326,-1240.5 320,-1234.5 320,-1228.5 320,-1228.5 320,-1127.5 320,-1127.5 320,-1121.5 326,-1115.5 332,-1115.5"/>
+</g>
+<g id="node28" class="node">
+<title>g5</title>
+<path fill="#ffffff" stroke="transparent" d="M307,-269.5C307,-269.5 436,-269.5 436,-269.5 442,-269.5 448,-275.5 448,-281.5 448,-281.5 448,-322.5 448,-322.5 448,-328.5 442,-334.5 436,-334.5 436,-334.5 307,-334.5 307,-334.5 301,-334.5 295,-328.5 295,-322.5 295,-322.5 295,-281.5 295,-281.5 295,-275.5 301,-269.5 307,-269.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="296.5,-315 296.5,-333 447.5,-333 447.5,-315 296.5,-315"/>
+<text text-anchor="start" x="299.5" y="-322.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/api/onboarding</text>
+<text text-anchor="start" x="299.5" y="-305.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/onboarding/reference&#45;client</text>
+<text text-anchor="start" x="299.5" y="-290.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/onboarding/slug&#45;available</text>
+<text text-anchor="start" x="299.5" y="-275.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/onboarding/**</text>
+<path fill="none" stroke="#c7c7c7" d="M307,-269.5C307,-269.5 436,-269.5 436,-269.5 442,-269.5 448,-275.5 448,-281.5 448,-281.5 448,-322.5 448,-322.5 448,-328.5 442,-334.5 436,-334.5 436,-334.5 307,-334.5 307,-334.5 301,-334.5 295,-328.5 295,-322.5 295,-322.5 295,-281.5 295,-281.5 295,-275.5 301,-269.5 307,-269.5"/>
+</g>
+<g id="node29" class="node">
+<title>g6</title>
+<path fill="#ffffff" stroke="transparent" d="M345.17,-1247.5C345.17,-1247.5 397.83,-1247.5 397.83,-1247.5 403.67,-1247.5 409.5,-1253.33 409.5,-1259.17 409.5,-1259.17 409.5,-1270.83 409.5,-1270.83 409.5,-1276.67 403.67,-1282.5 397.83,-1282.5 397.83,-1282.5 345.17,-1282.5 345.17,-1282.5 339.33,-1282.5 333.5,-1276.67 333.5,-1270.83 333.5,-1270.83 333.5,-1259.17 333.5,-1259.17 333.5,-1253.33 339.33,-1247.5 345.17,-1247.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="334.5,-1263 334.5,-1281 408.5,-1281 408.5,-1263 334.5,-1263"/>
+<text text-anchor="start" x="337.5" y="-1270.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/api/session</text>
+<text text-anchor="start" x="337.5" y="-1253.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/api/session/**</text>
+<path fill="none" stroke="#c7c7c7" d="M345.17,-1247.5C345.17,-1247.5 397.83,-1247.5 397.83,-1247.5 403.67,-1247.5 409.5,-1253.33 409.5,-1259.17 409.5,-1259.17 409.5,-1270.83 409.5,-1270.83 409.5,-1276.67 403.67,-1282.5 397.83,-1282.5 397.83,-1282.5 345.17,-1282.5 345.17,-1282.5 339.33,-1282.5 333.5,-1276.67 333.5,-1270.83 333.5,-1270.83 333.5,-1259.17 333.5,-1259.17 333.5,-1253.33 339.33,-1247.5 345.17,-1247.5"/>
+</g>
+<g id="node30" class="node">
+<title>g7</title>
+<path fill="#ffffff" stroke="transparent" d="M336.5,-1289C336.5,-1289 406.5,-1289 406.5,-1289 412.5,-1289 418.5,-1295 418.5,-1301 418.5,-1301 418.5,-1387 418.5,-1387 418.5,-1393 412.5,-1399 406.5,-1399 406.5,-1399 336.5,-1399 336.5,-1399 330.5,-1399 324.5,-1393 324.5,-1387 324.5,-1387 324.5,-1301 324.5,-1301 324.5,-1295 330.5,-1289 336.5,-1289"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="325.5,-1380 325.5,-1398 417.5,-1398 417.5,-1380 325.5,-1380"/>
+<text text-anchor="start" x="328.5" y="-1387.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/connect</text>
+<text text-anchor="start" x="328.5" y="-1370.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/connect/token</text>
+<text text-anchor="start" x="328.5" y="-1355.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/connect/introspect</text>
+<text text-anchor="start" x="328.5" y="-1340.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/connect/revoke</text>
+<text text-anchor="start" x="328.5" y="-1325.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/connect/device</text>
+<text text-anchor="start" x="328.5" y="-1310.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/connect/verify</text>
+<text text-anchor="start" x="328.5" y="-1295.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/connect/**</text>
+<path fill="none" stroke="#c7c7c7" d="M336.5,-1289C336.5,-1289 406.5,-1289 406.5,-1289 412.5,-1289 418.5,-1295 418.5,-1301 418.5,-1301 418.5,-1387 418.5,-1387 418.5,-1393 412.5,-1399 406.5,-1399 406.5,-1399 336.5,-1399 336.5,-1399 330.5,-1399 324.5,-1393 324.5,-1387 324.5,-1387 324.5,-1301 324.5,-1301 324.5,-1295 330.5,-1289 336.5,-1289"/>
+</g>
+<g id="node31" class="node">
+<title>g8</title>
+<path fill="#ffffff" stroke="transparent" d="M360.67,-1073.5C360.67,-1073.5 382.33,-1073.5 382.33,-1073.5 388.17,-1073.5 394,-1079.33 394,-1085.17 394,-1085.17 394,-1096.83 394,-1096.83 394,-1102.67 388.17,-1108.5 382.33,-1108.5 382.33,-1108.5 360.67,-1108.5 360.67,-1108.5 354.83,-1108.5 349,-1102.67 349,-1096.83 349,-1096.83 349,-1085.17 349,-1085.17 349,-1079.33 354.83,-1073.5 360.67,-1073.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="350.5,-1089 350.5,-1107 393.5,-1107 393.5,-1089 350.5,-1089"/>
+<text text-anchor="start" x="353.5" y="-1096.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/saml</text>
+<text text-anchor="start" x="353.5" y="-1079.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/saml/**</text>
+<path fill="none" stroke="#c7c7c7" d="M360.67,-1073.5C360.67,-1073.5 382.33,-1073.5 382.33,-1073.5 388.17,-1073.5 394,-1079.33 394,-1085.17 394,-1085.17 394,-1096.83 394,-1096.83 394,-1102.67 388.17,-1108.5 382.33,-1108.5 382.33,-1108.5 360.67,-1108.5 360.67,-1108.5 354.83,-1108.5 349,-1102.67 349,-1096.83 349,-1096.83 349,-1085.17 349,-1085.17 349,-1079.33 354.83,-1073.5 360.67,-1073.5"/>
+</g>
+<g id="node32" class="node">
+<title>g9</title>
+<path fill="#ffffff" stroke="transparent" d="M360.67,-439.5C360.67,-439.5 382.33,-439.5 382.33,-439.5 388.17,-439.5 394,-445.33 394,-451.17 394,-451.17 394,-462.83 394,-462.83 394,-468.67 388.17,-474.5 382.33,-474.5 382.33,-474.5 360.67,-474.5 360.67,-474.5 354.83,-474.5 349,-468.67 349,-462.83 349,-462.83 349,-451.17 349,-451.17 349,-445.33 354.83,-439.5 360.67,-439.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="350.5,-455 350.5,-473 393.5,-473 393.5,-455 350.5,-455"/>
+<text text-anchor="start" x="353.5" y="-462.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/scim</text>
+<text text-anchor="start" x="353.5" y="-445.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/scim/**</text>
+<path fill="none" stroke="#c7c7c7" d="M360.67,-439.5C360.67,-439.5 382.33,-439.5 382.33,-439.5 388.17,-439.5 394,-445.33 394,-451.17 394,-451.17 394,-462.83 394,-462.83 394,-468.67 388.17,-474.5 382.33,-474.5 382.33,-474.5 360.67,-474.5 360.67,-474.5 354.83,-474.5 349,-468.67 349,-462.83 349,-462.83 349,-451.17 349,-451.17 349,-445.33 354.83,-439.5 360.67,-439.5"/>
+</g>
+<g id="node33" class="node">
+<title>g10</title>
+<path fill="#ffffff" stroke="transparent" d="M354.17,-143.5C354.17,-143.5 388.83,-143.5 388.83,-143.5 394.67,-143.5 400.5,-149.33 400.5,-155.17 400.5,-155.17 400.5,-166.83 400.5,-166.83 400.5,-172.67 394.67,-178.5 388.83,-178.5 388.83,-178.5 354.17,-178.5 354.17,-178.5 348.33,-178.5 342.5,-172.67 342.5,-166.83 342.5,-166.83 342.5,-155.17 342.5,-155.17 342.5,-149.33 348.33,-143.5 354.17,-143.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="343.5,-159 343.5,-177 399.5,-177 399.5,-159 343.5,-159"/>
+<text text-anchor="start" x="346.5" y="-166.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/v1/abac</text>
+<text text-anchor="start" x="346.5" y="-149.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/v1/abac/**</text>
+<path fill="none" stroke="#c7c7c7" d="M354.17,-143.5C354.17,-143.5 388.83,-143.5 388.83,-143.5 394.67,-143.5 400.5,-149.33 400.5,-155.17 400.5,-155.17 400.5,-166.83 400.5,-166.83 400.5,-172.67 394.67,-178.5 388.83,-178.5 388.83,-178.5 354.17,-178.5 354.17,-178.5 348.33,-178.5 342.5,-172.67 342.5,-166.83 342.5,-166.83 342.5,-155.17 342.5,-155.17 342.5,-149.33 348.33,-143.5 354.17,-143.5"/>
+</g>
+<g id="node34" class="node">
+<title>authz&#45;abac</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M637.5,-169C637.5,-169 581.5,-169 581.5,-169 575.5,-169 569.5,-163 569.5,-157 569.5,-157 569.5,-145 569.5,-145 569.5,-139 575.5,-133 581.5,-133 581.5,-133 637.5,-133 637.5,-133 643.5,-133 649.5,-139 649.5,-145 649.5,-145 649.5,-157 649.5,-157 649.5,-163 643.5,-169 637.5,-169"/>
+<text text-anchor="start" x="579.5" y="-149.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz&#45;abac</text>
+</g>
+<g id="node35" class="node">
+<title>g11</title>
+<path fill="#ffffff" stroke="transparent" d="M345.17,-185.5C345.17,-185.5 397.83,-185.5 397.83,-185.5 403.67,-185.5 409.5,-191.33 409.5,-197.17 409.5,-197.17 409.5,-208.83 409.5,-208.83 409.5,-214.67 403.67,-220.5 397.83,-220.5 397.83,-220.5 345.17,-220.5 345.17,-220.5 339.33,-220.5 333.5,-214.67 333.5,-208.83 333.5,-208.83 333.5,-197.17 333.5,-197.17 333.5,-191.33 339.33,-185.5 345.17,-185.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="334.5,-201 334.5,-219 408.5,-219 408.5,-201 334.5,-201"/>
+<text text-anchor="start" x="337.5" y="-208.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/v1/decision</text>
+<text text-anchor="start" x="337.5" y="-191.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/v1/decision/**</text>
+<path fill="none" stroke="#c7c7c7" d="M345.17,-185.5C345.17,-185.5 397.83,-185.5 397.83,-185.5 403.67,-185.5 409.5,-191.33 409.5,-197.17 409.5,-197.17 409.5,-208.83 409.5,-208.83 409.5,-214.67 403.67,-220.5 397.83,-220.5 397.83,-220.5 345.17,-220.5 345.17,-220.5 339.33,-220.5 333.5,-214.67 333.5,-208.83 333.5,-208.83 333.5,-197.17 333.5,-197.17 333.5,-191.33 339.33,-185.5 345.17,-185.5"/>
+</g>
+<g id="node36" class="node">
+<title>g12</title>
+<path fill="#ffffff" stroke="transparent" d="M349.67,-101.5C349.67,-101.5 393.33,-101.5 393.33,-101.5 399.17,-101.5 405,-107.33 405,-113.17 405,-113.17 405,-124.83 405,-124.83 405,-130.67 399.17,-136.5 393.33,-136.5 393.33,-136.5 349.67,-136.5 349.67,-136.5 343.83,-136.5 338,-130.67 338,-124.83 338,-124.83 338,-113.17 338,-113.17 338,-107.33 343.83,-101.5 349.67,-101.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="339.5,-117 339.5,-135 404.5,-135 404.5,-117 339.5,-117"/>
+<text text-anchor="start" x="342.5" y="-124.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/v1/groups</text>
+<text text-anchor="start" x="342.5" y="-107.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/v1/groups/**</text>
+<path fill="none" stroke="#c7c7c7" d="M349.67,-101.5C349.67,-101.5 393.33,-101.5 393.33,-101.5 399.17,-101.5 405,-107.33 405,-113.17 405,-113.17 405,-124.83 405,-124.83 405,-130.67 399.17,-136.5 393.33,-136.5 393.33,-136.5 349.67,-136.5 349.67,-136.5 343.83,-136.5 338,-130.67 338,-124.83 338,-124.83 338,-113.17 338,-113.17 338,-107.33 343.83,-101.5 349.67,-101.5"/>
+</g>
+<g id="node37" class="node">
+<title>authz&#45;groups</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M643.5,-127C643.5,-127 575.5,-127 575.5,-127 569.5,-127 563.5,-121 563.5,-115 563.5,-115 563.5,-103 563.5,-103 563.5,-97 569.5,-91 575.5,-91 575.5,-91 643.5,-91 643.5,-91 649.5,-91 655.5,-97 655.5,-103 655.5,-103 655.5,-115 655.5,-115 655.5,-121 649.5,-127 643.5,-127"/>
+<text text-anchor="start" x="573.5" y="-107.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz&#45;groups</text>
+</g>
+<g id="node38" class="node">
+<title>g13</title>
+<path fill="#ffffff" stroke="transparent" d="M354.17,-59.5C354.17,-59.5 388.83,-59.5 388.83,-59.5 394.67,-59.5 400.5,-65.33 400.5,-71.17 400.5,-71.17 400.5,-82.83 400.5,-82.83 400.5,-88.67 394.67,-94.5 388.83,-94.5 388.83,-94.5 354.17,-94.5 354.17,-94.5 348.33,-94.5 342.5,-88.67 342.5,-82.83 342.5,-82.83 342.5,-71.17 342.5,-71.17 342.5,-65.33 348.33,-59.5 354.17,-59.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="343.5,-75 343.5,-93 399.5,-93 399.5,-75 343.5,-75"/>
+<text text-anchor="start" x="346.5" y="-82.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/v1/rbac</text>
+<text text-anchor="start" x="346.5" y="-65.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/v1/rbac/**</text>
+<path fill="none" stroke="#c7c7c7" d="M354.17,-59.5C354.17,-59.5 388.83,-59.5 388.83,-59.5 394.67,-59.5 400.5,-65.33 400.5,-71.17 400.5,-71.17 400.5,-82.83 400.5,-82.83 400.5,-88.67 394.67,-94.5 388.83,-94.5 388.83,-94.5 354.17,-94.5 354.17,-94.5 348.33,-94.5 342.5,-88.67 342.5,-82.83 342.5,-82.83 342.5,-71.17 342.5,-71.17 342.5,-65.33 348.33,-59.5 354.17,-59.5"/>
+</g>
+<g id="node39" class="node">
+<title>authz&#45;rbac</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M636.5,-85C636.5,-85 582.5,-85 582.5,-85 576.5,-85 570.5,-79 570.5,-73 570.5,-73 570.5,-61 570.5,-61 570.5,-55 576.5,-49 582.5,-49 582.5,-49 636.5,-49 636.5,-49 642.5,-49 648.5,-55 648.5,-61 648.5,-61 648.5,-73 648.5,-73 648.5,-79 642.5,-85 636.5,-85"/>
+<text text-anchor="start" x="580.5" y="-65.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz&#45;rbac</text>
+</g>
+<g id="node40" class="node">
+<title>g14</title>
+<path fill="#ffffff" stroke="transparent" d="M345.5,-3C345.5,-3 397.5,-3 397.5,-3 403.5,-3 409.5,-9 409.5,-15 409.5,-15 409.5,-41 409.5,-41 409.5,-47 403.5,-53 397.5,-53 397.5,-53 345.5,-53 345.5,-53 339.5,-53 333.5,-47 333.5,-41 333.5,-41 333.5,-15 333.5,-15 333.5,-9 339.5,-3 345.5,-3"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="334.5,-34 334.5,-52 408.5,-52 408.5,-34 334.5,-34"/>
+<text text-anchor="start" x="337.5" y="-41.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/v1/rebac</text>
+<text text-anchor="start" x="337.5" y="-24.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/v1/rebac/check</text>
+<text text-anchor="start" x="337.5" y="-9.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/v1/rebac/**</text>
+<path fill="none" stroke="#c7c7c7" d="M345.5,-3C345.5,-3 397.5,-3 397.5,-3 403.5,-3 409.5,-9 409.5,-15 409.5,-15 409.5,-41 409.5,-41 409.5,-47 403.5,-53 397.5,-53 397.5,-53 345.5,-53 345.5,-53 339.5,-53 333.5,-47 333.5,-41 333.5,-41 333.5,-15 333.5,-15 333.5,-9 339.5,-3 345.5,-3"/>
+</g>
+<g id="node41" class="node">
+<title>authz&#45;rebac</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M639.5,-36C639.5,-36 579.5,-36 579.5,-36 573.5,-36 567.5,-30 567.5,-24 567.5,-24 567.5,-12 567.5,-12 567.5,-6 573.5,0 579.5,0 579.5,0 639.5,0 639.5,0 645.5,0 651.5,-6 651.5,-12 651.5,-12 651.5,-24 651.5,-24 651.5,-30 645.5,-36 639.5,-36"/>
+<text text-anchor="start" x="577.5" y="-16.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz&#45;rebac</text>
+</g>
+<g id="node42" class="node">
+<title>g15</title>
+<path fill="#ffffff" stroke="transparent" d="M358.67,-397.5C358.67,-397.5 384.33,-397.5 384.33,-397.5 390.17,-397.5 396,-403.33 396,-409.17 396,-409.17 396,-420.83 396,-420.83 396,-426.67 390.17,-432.5 384.33,-432.5 384.33,-432.5 358.67,-432.5 358.67,-432.5 352.83,-432.5 347,-426.67 347,-420.83 347,-420.83 347,-409.17 347,-409.17 347,-403.33 352.83,-397.5 358.67,-397.5"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="348.5,-413 348.5,-431 395.5,-431 395.5,-413 348.5,-413"/>
+<text text-anchor="start" x="351.5" y="-420.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">/wsfed</text>
+<text text-anchor="start" x="351.5" y="-403.6" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">/wsfed/**</text>
+<path fill="none" stroke="#c7c7c7" d="M358.67,-397.5C358.67,-397.5 384.33,-397.5 384.33,-397.5 390.17,-397.5 396,-403.33 396,-409.17 396,-409.17 396,-420.83 396,-420.83 396,-426.67 390.17,-432.5 384.33,-432.5 384.33,-432.5 358.67,-432.5 358.67,-432.5 352.83,-432.5 347,-426.67 347,-420.83 347,-420.83 347,-409.17 347,-409.17 347,-403.33 352.83,-397.5 358.67,-397.5"/>
+</g>
+</g>
+</svg>

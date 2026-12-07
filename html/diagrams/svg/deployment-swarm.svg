@@ -1,0 +1,216 @@
+<svg width="2148" height="1387" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1611.00 1040.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1022)">
+<title>deployment_swarm</title>
+<text text-anchor="start" x="177.5" y="-992.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Deployment diagram · Docker Swarm</text>
+<text text-anchor="start" x="8" y="-982.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">«device» hosts · «execution environment» Docker Engine · «artifact» container tasks · global = one task per node · ×n = replicas</text>
+<g id="clust1" class="cluster">
+<title>cluster_lb</title>
+<polygon fill="#fff4e5" stroke="#e07a00" points="274,-892 274,-968 970.5,-968 970.5,-892 274,-892"/>
+<text text-anchor="start" x="282" y="-956.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">«device» lb&#45;1, lb&#45;2</text>
+<text text-anchor="start" x="382" y="-956.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="389" y="-956.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Linux · NGINX · Keepalived · VIP 203.0.113.10</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_swarm</title>
+<path fill="transparent" stroke="#0066cc" stroke-dasharray="5,2" d="M622.5,-8C622.5,-8 1154.5,-8 1154.5,-8 1160.5,-8 1166.5,-14 1166.5,-20 1166.5,-20 1166.5,-872 1166.5,-872 1166.5,-878 1160.5,-884 1154.5,-884 1154.5,-884 622.5,-884 622.5,-884 616.5,-884 610.5,-878 610.5,-872 610.5,-872 610.5,-20 610.5,-20 610.5,-14 616.5,-8 622.5,-8"/>
+<text text-anchor="start" x="618.5" y="-872.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«execution environment» Docker Swarm</text>
+<text text-anchor="start" x="838.5" y="-872.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="845.5" y="-872.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">3 managers (Raft quorum) · overlay network &quot;backend&quot; (encrypted IPsec)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_n1</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="783.5,-616 783.5,-850 992.5,-850 992.5,-616 783.5,-616"/>
+<text text-anchor="start" x="791.5" y="-838.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«device» node&#45;1</text>
+<text text-anchor="start" x="882.5" y="-838.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="889.5" y="-838.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">10.0.10.11 · manager</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_n2</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="788.5,-368 788.5,-602 987.5,-602 987.5,-368 788.5,-368"/>
+<text text-anchor="start" x="796.5" y="-590.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«device» node&#45;2</text>
+<text text-anchor="start" x="889.5" y="-590.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="896.5" y="-590.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">10.0.10.12 · manager</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_n3</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="706.5,-66 706.5,-354 1069.5,-354 1069.5,-66 706.5,-66"/>
+<text text-anchor="start" x="714.5" y="-342.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">«device» node&#45;3</text>
+<text text-anchor="start" x="807.5" y="-342.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="814.5" y="-342.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">10.0.10.13 · manager</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_db</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" points="1264,-516 1264,-637 1567,-637 1567,-516 1264,-516"/>
+<text text-anchor="start" x="1272" y="-625.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">«device» database hosts</text>
+<text text-anchor="start" x="1408" y="-625.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="1415" y="-625.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">PostgreSQL 17 · Patroni / repmgr</text>
+</g>
+<g id="edge1" class="edge">
+<title>inet&#45;&gt;ng</title>
+<path fill="none" stroke="#6a6e73" d="M151.05,-920C189.38,-920 236.37,-920 276.63,-920"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="276.8,-922.45 283.8,-920 276.8,-917.55 276.8,-922.45"/>
+<text text-anchor="middle" x="217.5" y="-922.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> 443 · 636 · 1812</text>
+</g>
+<g id="edge3" class="edge">
+<title>ng&#45;&gt;ka</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M450.24,-920C550.85,-920 719.56,-920 815.18,-920"/>
+</g>
+<g id="edge2" class="edge">
+<title>ng&#45;&gt;g2</title>
+<path fill="none" stroke="#6a6e73" d="M370.62,-901.85C382.23,-828.66 436.15,-553.17 604.71,-429.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="606.25,-431.08 610.5,-425 603.39,-427.1 606.25,-431.08"/>
+<text text-anchor="middle" x="537.5" y="-571.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> round robin to node:8080</text>
+</g>
+<g id="edge17" class="edge">
+<title>s2&#45;&gt;pgp</title>
+<path fill="none" stroke="#6a6e73" d="M1166.5,-556C1205.4,-556 1240.82,-556 1266.56,-556"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1266.85,-558.45 1273.85,-556 1266.85,-553.55 1266.85,-558.45"/>
+<text text-anchor="middle" x="1213" y="-558.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> Npgsql 5432</text>
+</g>
+<g id="edge18" class="edge">
+<title>pgp&#45;&gt;pgs</title>
+<path fill="none" stroke="#6a6e73" d="M1345.25,-553.91C1376.2,-552.05 1421.95,-549.3 1457.39,-547.16"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1457.94,-549.59 1464.78,-546.72 1457.65,-544.69 1457.94,-549.59"/>
+<text text-anchor="middle" x="1405" y="-554.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> WAL stream</text>
+</g>
+<g id="edge19" class="edge">
+<title>pgp&#45;&gt;wal</title>
+<path fill="none" stroke="#6a6e73" d="M1345.25,-561.75C1379.68,-567.44 1432.42,-576.17 1468.91,-582.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1468.67,-584.65 1475.98,-583.37 1469.47,-579.81 1468.67,-584.65"/>
+<text text-anchor="middle" x="1405" y="-578.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> archive</text>
+</g>
+<g id="node1" class="node">
+<title>inet</title>
+<path fill="#ffffff" stroke="#8a8d90" stroke-width="1.1" stroke-dasharray="5,2" d="M139,-938C139,-938 12,-938 12,-938 6,-938 0,-932 0,-926 0,-926 0,-914 0,-914 0,-908 6,-902 12,-902 12,-902 139,-902 139,-902 145,-902 151,-908 151,-914 151,-914 151,-926 151,-926 151,-932 145,-938 139,-938"/>
+<text text-anchor="start" x="6" y="-918.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Internet / corporate networks</text>
+</g>
+<g id="node2" class="node">
+<title>ng</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="450,-938 284,-938 284,-902 450,-902 450,-938"/>
+<text text-anchor="start" x="330.5" y="-922.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">«artifact» nginx</text>
+<text text-anchor="start" x="290" y="-913.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">http 443/80 · stream 636, 389, 1812/udp</text>
+</g>
+<g id="node3" class="node">
+<title>ka</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="960.5,-938 815.5,-938 815.5,-902 960.5,-902 960.5,-938"/>
+<text text-anchor="start" x="839" y="-922.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">«artifact» keepalived</text>
+<text text-anchor="start" x="821.5" y="-913.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">VRRP · MASTER 150 / BACKUP 100</text>
+</g>
+<g id="node4" class="node">
+<title>g1</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="951,-660 825,-660 825,-624 951,-624 951,-660"/>
+<text text-anchor="start" x="831" y="-640.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="871" y="-640.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="875" y="-640.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 8080</text>
+</g>
+<g id="node5" class="node">
+<title>l1</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="963,-714 813,-714 813,-678 963,-678 963,-714"/>
+<text text-anchor="start" x="819" y="-694.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldapserver</text>
+<text text-anchor="start" x="869" y="-694.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="873" y="-694.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 389/636</text>
+</g>
+<g id="node6" class="node">
+<title>r1</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="952.5,-768 823.5,-768 823.5,-732 952.5,-732 952.5,-768"/>
+<text text-anchor="start" x="829.5" y="-748.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">radius</text>
+<text text-anchor="start" x="858.5" y="-748.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="862.5" y="-748.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 1812/udp</text>
+</g>
+<g id="node7" class="node">
+<title>s1</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="984.5,-822 791.5,-822 791.5,-786 984.5,-786 984.5,-822"/>
+<text text-anchor="start" x="850.5" y="-806.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">replicated tasks</text>
+<text text-anchor="start" x="797.5" y="-797.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">session · appregistry · directory · oidc · oauth …</text>
+</g>
+<g id="node8" class="node">
+<title>g2</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="951,-412 825,-412 825,-376 951,-376 951,-412"/>
+<text text-anchor="start" x="831" y="-392.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="871" y="-392.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="875" y="-392.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 8080</text>
+</g>
+<g id="node9" class="node">
+<title>l2</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="933.5,-466 842.5,-466 842.5,-430 933.5,-430 933.5,-466"/>
+<text text-anchor="start" x="848.5" y="-446.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldapserver</text>
+<text text-anchor="start" x="898.5" y="-446.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="902.5" y="-446.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="node10" class="node">
+<title>r2</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="923,-520 853,-520 853,-484 923,-484 923,-520"/>
+<text text-anchor="start" x="859" y="-500.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">radius</text>
+<text text-anchor="start" x="888" y="-500.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="892" y="-500.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="node11" class="node">
+<title>s2</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="968.5,-574 807.5,-574 807.5,-538 968.5,-538 968.5,-574"/>
+<text text-anchor="start" x="850.5" y="-558.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">replicated tasks</text>
+<text text-anchor="start" x="813.5" y="-549.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">saml · wsfed · scim · password · totp …</text>
+</g>
+<g id="node12" class="node">
+<title>g3</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="951,-110 825,-110 825,-74 951,-74 951,-110"/>
+<text text-anchor="start" x="831" y="-90.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="871" y="-90.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="875" y="-90.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global · host 8080</text>
+</g>
+<g id="node13" class="node">
+<title>l3</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="933.5,-164 842.5,-164 842.5,-128 933.5,-128 933.5,-164"/>
+<text text-anchor="start" x="848.5" y="-144.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldapserver</text>
+<text text-anchor="start" x="898.5" y="-144.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="902.5" y="-144.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="node14" class="node">
+<title>r3</title>
+<polygon fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" points="923,-218 853,-218 853,-182 923,-182 923,-218"/>
+<text text-anchor="start" x="859" y="-198.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">radius</text>
+<text text-anchor="start" x="888" y="-198.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> </text>
+<text text-anchor="start" x="892" y="-198.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">global</text>
+</g>
+<g id="node15" class="node">
+<title>s3</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="985.5,-272 790.5,-272 790.5,-236 985.5,-236 985.5,-272"/>
+<text text-anchor="start" x="850.5" y="-256.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">replicated tasks</text>
+<text text-anchor="start" x="796.5" y="-247.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">governance · audit · privacy · kerberos · redis ×1</text>
+</g>
+<g id="node16" class="node">
+<title>a3</title>
+<polygon fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" points="1061.5,-326 714.5,-326 714.5,-290 1061.5,-290 1061.5,-326"/>
+<text text-anchor="start" x="843.5" y="-310.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authorization tasks</text>
+<text text-anchor="start" x="720.5" y="-301.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">authz&#45;decision · authz&#45;rbac · authz&#45;groups · authz&#45;abac · authz&#45;rebac (×2 each, spread)</text>
+</g>
+<g id="node17" class="node">
+<title>secrets</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1063,-58 707,-58 707,-22 1069,-22 1069,-52 1063,-58"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="1063,-58 1063,-52 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="1069,-52 1063,-52 "/>
+<text text-anchor="start" x="829" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">«artifact» Docker secrets</text>
+<text text-anchor="start" x="713" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">internal key · authz internal key · db password · oidc signing · ldaps cert · krb5 keytab / conf</text>
+</g>
+<g id="node18" class="node">
+<title>pgp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1345,-570.73C1345,-572.53 1329.09,-574 1309.5,-574 1289.91,-574 1274,-572.53 1274,-570.73 1274,-570.73 1274,-541.27 1274,-541.27 1274,-539.47 1289.91,-538 1309.5,-538 1329.09,-538 1345,-539.47 1345,-541.27 1345,-541.27 1345,-570.73 1345,-570.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1345,-570.73C1345,-568.92 1329.09,-567.45 1309.5,-567.45 1289.91,-567.45 1274,-568.92 1274,-570.73"/>
+<text text-anchor="start" x="1291" y="-558.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">primary</text>
+<text text-anchor="start" x="1280" y="-549.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">10.0.20.10:5432</text>
+</g>
+<g id="node19" class="node">
+<title>pgs</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1557,-558.73C1557,-560.53 1536.38,-562 1511,-562 1485.62,-562 1465,-560.53 1465,-558.73 1465,-558.73 1465,-529.27 1465,-529.27 1465,-527.47 1485.62,-526 1511,-526 1536.38,-526 1557,-527.47 1557,-529.27 1557,-529.27 1557,-558.73 1557,-558.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1557,-558.73C1557,-556.92 1536.38,-555.45 1511,-555.45 1485.62,-555.45 1465,-556.92 1465,-558.73"/>
+<text text-anchor="start" x="1491.5" y="-546.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">standby</text>
+<text text-anchor="start" x="1471" y="-537.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">streaming replication</text>
+</g>
+<g id="node20" class="node">
+<title>wal</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1546,-607 1543,-611 1522,-611 1519,-607 1476,-607 1476,-571 1546,-571 1546,-607"/>
+<text text-anchor="start" x="1482" y="-591.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">WAL archive</text>
+<text text-anchor="start" x="1483.5" y="-582.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">object storage</text>
+</g>
+</g>
+</svg>

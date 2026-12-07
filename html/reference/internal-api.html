@@ -1,0 +1,4738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal service API - Nexid 1.5.0</title>
+<meta name="description" content="Service-to-service endpoints on the backend network.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-reference" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="admin-rest-api.html" class="active">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Internal service API</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#overview">Overview</a></li><li><a href="#applications">applications</a></li><li><a href="#catalog">catalog</a></li><li><a href="#credentials">credentials</a></li><li><a href="#directory-sync">directory-sync</a></li><li><a href="#directory-view">directory-view</a></li><li><a href="#entitlements">entitlements</a></li><li><a href="#groups">Groups</a></li><li><a href="#identity-providers-social-and-oidc">Identity providers (social and OIDC)</a></li><li><a href="#ldap--active-directory-connectors">LDAP / Active Directory connectors</a></li><li><a href="#login-options">login-options</a></li><li><a href="#oauth">oauth</a></li><li><a href="#passwords">passwords</a></li><li><a href="#privacy-dsar">Privacy (DSAR)</a></li><li><a href="#provisioning">provisioning</a></li><li><a href="#compliance-reports">Compliance reports</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#tenants">Tenants</a></li><li><a href="#totp">TOTP</a></li><li><a href="#users">Users</a></li><li><a href="#schemas">Schemas</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">API documentation</a><span class="sep">›</span><span>Internal service API</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Internal service API</h1><p class="lead">Service-to-service endpoints on the backend network.</p></header>
+    <article class="content book"><p>Services call each other on <code>http://{service}:8080/internal/...</code> with a short-lived service token. These routes are excluded from the public API, blocked at NGINX (<code>location ^~ /internal/ { return 404; }</code>) and reachable only on the encrypted overlay network. They are documented for developers working on Nexid itself and are not a stable contract.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>This reference is generated from the source by <code>docs/tools/gen_reference.py</code>. It lists 61 endpoints.</p>
+</div></div>
+<h2 id="overview"><a class="anchor" href="#overview" aria-hidden="true">#</a>Overview</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Methods</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#resource-applications">applications</a></td>
+<td>GET, POST</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-catalog">catalog</a></td>
+<td>GET</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-credentials">credentials</a></td>
+<td>POST</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-directory-sync">directory-sync</a></td>
+<td>POST</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-directory-view">directory-view</a></td>
+<td>GET</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-entitlements">entitlements</a></td>
+<td>GET, POST</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-groups">Groups</a></td>
+<td>POST</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-identity-providers">Identity providers (social and OIDC)</a></td>
+<td>GET</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-ldap">LDAP / Active Directory connectors</a></td>
+<td>GET, POST</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-login-options">login-options</a></td>
+<td>GET</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-oauth">oauth</a></td>
+<td>POST</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-passwords">passwords</a></td>
+<td>GET, POST</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-privacy">Privacy (DSAR)</a></td>
+<td>GET</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-provisioning">provisioning</a></td>
+<td>GET, POST</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-reports">Compliance reports</a></td>
+<td>GET</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-sessions">Sessions</a></td>
+<td>GET, POST</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-tenants">Tenants</a></td>
+<td>GET</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><a href="#resource-totp">TOTP</a></td>
+<td>GET, POST</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><a href="#resource-users">Users</a></td>
+<td>GET, POST</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="applications"><a class="anchor" href="#applications" aria-hidden="true">#</a>applications</h2>
+<p><a id="resource-applications"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-applications-by-key-protocol-key"><code>/internal/applications/by-key/{protocol}/{key}</code></a></td>
+<td>Get by key</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-applications-reference"><code>/internal/applications/reference</code></a></td>
+<td>Get the tenant reference application</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-applications-reference"><code>/internal/applications/reference</code></a></td>
+<td>Create the tenant reference application</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-applications-id"><code>/internal/applications/{id}</code></a></td>
+<td>Get application</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-applications-id-decide"><code>/internal/applications/{id}/decide</code></a></td>
+<td>Policy decision for an application</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-applications-id-protocol-key"><code>/internal/applications/{id}/protocol-key</code></a></td>
+<td>Register the protocol key of an application</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="get-by-key"><a class="anchor" href="#get-by-key" aria-hidden="true">#</a>Get by key</h3>
+<p><a id="GET--internal-applications-by-key-protocol-key"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/applications/by-key/{protocol}/{key}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>protocol</code></td>
+<td>path</td>
+<td><a href="#schema-appprotocoldomain">AppProtocol</a> (enum)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>key</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-the-tenant-reference-application"><a class="anchor" href="#get-the-tenant-reference-application" aria-hidden="true">#</a>Get the tenant reference application</h3>
+<p><a id="GET--internal-applications-reference"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/applications/reference</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="create-the-tenant-reference-application"><a class="anchor" href="#create-the-tenant-reference-application" aria-hidden="true">#</a>Create the tenant reference application</h3>
+<p><a id="POST--internal-applications-reference"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/applications/reference</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-createreferenceapprequestcontracts">CreateReferenceAppRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-referenceappdtocontracts">ReferenceAppDto</a></p>
+<h3 id="get-application"><a class="anchor" href="#get-application" aria-hidden="true">#</a>Get application</h3>
+<p><a id="GET--internal-applications-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/applications/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="policy-decision-for-an-application"><a class="anchor" href="#policy-decision-for-an-application" aria-hidden="true">#</a>Policy decision for an application</h3>
+<p><a id="POST--internal-applications-id-decide"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/applications/{id}/decide</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-apppolicyrequestcontracts">AppPolicyRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-apppolicydecisioncontracts">AppPolicyDecision</a></p>
+<h3 id="register-the-protocol-key-of-an-application"><a class="anchor" href="#register-the-protocol-key-of-an-application" aria-hidden="true">#</a>Register the protocol key of an application</h3>
+<p><a id="POST--internal-applications-id-protocol-key"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/applications/{id}/protocol-key</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-setprotocolkeyrequestcontracts">SetProtocolKeyRequest</a></p>
+<p><strong>Response</strong> <code>204</code></p>
+<h2 id="catalog"><a class="anchor" href="#catalog" aria-hidden="true">#</a>catalog</h2>
+<p><a id="resource-catalog"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-catalog-kind-id"><code>/internal/catalog/{kind}/{id}</code></a></td>
+<td>Resolve a catalog item</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resolve-a-catalog-item"><a class="anchor" href="#resolve-a-catalog-item" aria-hidden="true">#</a>Resolve a catalog item</h3>
+<p><a id="GET--internal-catalog-kind-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/catalog/{kind}/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kind</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h2 id="credentials"><a class="anchor" href="#credentials" aria-hidden="true">#</a>credentials</h2>
+<p><a id="resource-credentials"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-credentials-check"><code>/internal/credentials/check</code></a></td>
+<td>Check</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="check"><a class="anchor" href="#check" aria-hidden="true">#</a>Check</h3>
+<p><a id="POST--internal-credentials-check"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/credentials/check</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-credentialcheckrequestcontracts">CredentialCheckRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-credentialcheckresultcontracts">CredentialCheckResult</a></p>
+<h2 id="directory-sync"><a class="anchor" href="#directory-sync" aria-hidden="true">#</a>directory-sync</h2>
+<p><a id="resource-directory-sync"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-directory-sync"><code>/internal/directory-sync</code></a></td>
+<td>Apply an LDAP synchronisation batch</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="apply-an-ldap-synchronisation-batch"><a class="anchor" href="#apply-an-ldap-synchronisation-batch" aria-hidden="true">#</a>Apply an LDAP synchronisation batch</h3>
+<p><a id="POST--internal-directory-sync"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/directory-sync</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-directorysyncbatchcontracts">DirectorySyncBatch</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-directorysyncresultcontracts">DirectorySyncResult</a></p>
+<h2 id="directory-view"><a class="anchor" href="#directory-view" aria-hidden="true">#</a>directory-view</h2>
+<p><a id="resource-directory-view"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-directory-view"><code>/internal/directory-view</code></a></td>
+<td>Get directory view</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="get-directory-view"><a class="anchor" href="#get-directory-view" aria-hidden="true">#</a>Get directory view</h3>
+<p><a id="GET--internal-directory-view"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/directory-view</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>applicationId</code></td>
+<td>query</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>assignedOnly</code></td>
+<td>query</td>
+<td>boolean, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-directoryviewcontracts">DirectoryView</a></p>
+<h2 id="entitlements"><a class="anchor" href="#entitlements" aria-hidden="true">#</a>entitlements</h2>
+<p><a id="resource-entitlements"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-entitlements-grant"><code>/internal/entitlements/grant</code></a></td>
+<td>Grant an entitlement</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-entitlements-review-source"><code>/internal/entitlements/review-source</code></a></td>
+<td>Get review source</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-entitlements-revoke"><code>/internal/entitlements/revoke</code></a></td>
+<td>Revoke an entitlement</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="grant-an-entitlement"><a class="anchor" href="#grant-an-entitlement" aria-hidden="true">#</a>Grant an entitlement</h3>
+<p><a id="POST--internal-entitlements-grant"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/entitlements/grant</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-grantentitlementrequestcontracts">GrantEntitlementRequest</a></p>
+<p><strong>Response</strong> <code>204</code></p>
+<h3 id="get-review-source"><a class="anchor" href="#get-review-source" aria-hidden="true">#</a>Get review source</h3>
+<p><a id="GET--internal-entitlements-review-source"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/entitlements/review-source</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>applicationId</code></td>
+<td>query</td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td><code>groupId</code></td>
+<td>query</td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of <a href="#schema-reviewsourceitemcontracts">ReviewSourceItem</a></p>
+<h3 id="revoke-an-entitlement"><a class="anchor" href="#revoke-an-entitlement" aria-hidden="true">#</a>Revoke an entitlement</h3>
+<p><a id="POST--internal-entitlements-revoke"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/entitlements/revoke</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-revokeentitlementrequestcontracts">RevokeEntitlementRequest</a></p>
+<p><strong>Response</strong> <code>204</code></p>
+<h2 id="groups"><a class="anchor" href="#groups" aria-hidden="true">#</a>Groups</h2>
+<p><a id="resource-groups"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-groups-existing"><code>/internal/groups/existing</code></a></td>
+<td>Filter existing group ids</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="filter-existing-group-ids"><a class="anchor" href="#filter-existing-group-ids" aria-hidden="true">#</a>Filter existing group ids</h3>
+<p><a id="POST--internal-groups-existing"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/groups/existing</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-groupidsrequestcontracts">GroupIdsRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: array of string (uuid)</p>
+<h2 id="identity-providers-social-and-oidc"><a class="anchor" href="#identity-providers-social-and-oidc" aria-hidden="true">#</a>Identity providers (social and OIDC)</h2>
+<p><a id="resource-identity-providers"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-identity-providers-public"><code>/internal/identity-providers/public</code></a></td>
+<td>List identity providers shown on the login page</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="list-identity-providers-shown-on-the-login-page"><a class="anchor" href="#list-identity-providers-shown-on-the-login-page" aria-hidden="true">#</a>List identity providers shown on the login page</h3>
+<p><a id="GET--internal-identity-providers-public"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/identity-providers/public</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>federation</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of <a href="#schema-publicproviderdtocontracts">PublicProviderDto</a></p>
+<h2 id="ldap--active-directory-connectors"><a class="anchor" href="#ldap--active-directory-connectors" aria-hidden="true">#</a>LDAP / Active Directory connectors</h2>
+<p><a id="resource-ldap"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-ldap-authenticate"><code>/internal/ldap/authenticate</code></a></td>
+<td>Authenticate against an LDAP connector</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-ldap-enabled"><code>/internal/ldap/enabled</code></a></td>
+<td>Is an LDAP connector enabled</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="authenticate-against-an-ldap-connector"><a class="anchor" href="#authenticate-against-an-ldap-connector" aria-hidden="true">#</a>Authenticate against an LDAP connector</h3>
+<p><a id="POST--internal-ldap-authenticate"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/ldap/authenticate</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>ldap</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-ldapauthenticaterequestcontracts">LdapAuthenticateRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="is-an-ldap-connector-enabled"><a class="anchor" href="#is-an-ldap-connector-enabled" aria-hidden="true">#</a>Is an LDAP connector enabled</h3>
+<p><a id="GET--internal-ldap-enabled"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/ldap/enabled</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>ldap</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-booldtocontracts">BoolDto</a></p>
+<h2 id="login-options"><a class="anchor" href="#login-options" aria-hidden="true">#</a>login-options</h2>
+<p><a id="resource-login-options"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-login-options"><code>/internal/login-options</code></a></td>
+<td>List login options</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="list-login-options"><a class="anchor" href="#list-login-options" aria-hidden="true">#</a>List login options</h3>
+<p><a id="GET--internal-login-options"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/login-options</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>kerberos</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-kerberosloginoptionscontracts">KerberosLoginOptions</a></p>
+<h2 id="oauth"><a class="anchor" href="#oauth" aria-hidden="true">#</a>oauth</h2>
+<p><a id="resource-oauth"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-oauth-clients"><code>/internal/oauth/clients</code></a></td>
+<td>Create an OAuth client</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="create-an-oauth-client"><a class="anchor" href="#create-an-oauth-client" aria-hidden="true">#</a>Create an OAuth client</h3>
+<p><a id="POST--internal-oauth-clients"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/oauth/clients</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>oauth</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-registeroauthclientrequestcontracts">RegisterOAuthClientRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-oauthclientregisteredcontracts">OAuthClientRegistered</a></p>
+<h2 id="passwords"><a class="anchor" href="#passwords" aria-hidden="true">#</a>passwords</h2>
+<p><a id="resource-passwords"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-passwords-validate"><code>/internal/passwords/validate</code></a></td>
+<td>Validate</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-passwords-userid"><code>/internal/passwords/{userId}</code></a></td>
+<td>Set initial password</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-passwords-userid-confirmation-email"><code>/internal/passwords/{userId}/confirmation-email</code></a></td>
+<td>Send confirmation e-mail</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-passwords-userid-exists"><code>/internal/passwords/{userId}/exists</code></a></td>
+<td>Does the user have a password</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-passwords-userid-invitation"><code>/internal/passwords/{userId}/invitation</code></a></td>
+<td>Send invitation e-mail</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="validate"><a class="anchor" href="#validate" aria-hidden="true">#</a>Validate</h3>
+<p><a id="POST--internal-passwords-validate"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/passwords/validate</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-validatepasswordrequestcontracts">ValidatePasswordRequest</a></p>
+<p><strong>Response</strong> <code>204</code></p>
+<h3 id="set-initial-password"><a class="anchor" href="#set-initial-password" aria-hidden="true">#</a>Set initial password</h3>
+<p><a id="POST--internal-passwords-userid"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/passwords/{userId}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-setpasswordrequestcontracts">SetPasswordRequest</a></p>
+<p><strong>Response</strong> <code>204</code></p>
+<h3 id="send-confirmation-e-mail"><a class="anchor" href="#send-confirmation-e-mail" aria-hidden="true">#</a>Send confirmation e-mail</h3>
+<p><a id="POST--internal-passwords-userid-confirmation-email"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/passwords/{userId}/confirmation-email</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>204</code></p>
+<h3 id="does-the-user-have-a-password"><a class="anchor" href="#does-the-user-have-a-password" aria-hidden="true">#</a>Does the user have a password</h3>
+<p><a id="GET--internal-passwords-userid-exists"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/passwords/{userId}/exists</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-booldtocontracts">BoolDto</a></p>
+<h3 id="send-invitation-e-mail"><a class="anchor" href="#send-invitation-e-mail" aria-hidden="true">#</a>Send invitation e-mail</h3>
+<p><a id="POST--internal-passwords-userid-invitation"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/passwords/{userId}/invitation</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>password</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>204</code></p>
+<h2 id="privacy-dsar"><a class="anchor" href="#privacy-dsar" aria-hidden="true">#</a>Privacy (DSAR)</h2>
+<p><a id="resource-privacy"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-privacy-export-userid"><code>/internal/privacy/export/{userId}</code></a></td>
+<td>Export a user's data from this service</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="export-a-users-data-from-this-service"><a class="anchor" href="#export-a-users-data-from-this-service" aria-hidden="true">#</a>Export a user's data from this service</h3>
+<p><a id="GET--internal-privacy-export-userid"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/privacy/export/{userId}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>audit</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h2 id="provisioning"><a class="anchor" href="#provisioning" aria-hidden="true">#</a>provisioning</h2>
+<p><a id="resource-provisioning"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-groups"><code>/internal/provisioning/groups</code></a></td>
+<td>Create group (SCIM)</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-groups-query"><code>/internal/provisioning/groups/query</code></a></td>
+<td>Query groups (SCIM filter)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-provisioning-groups-id"><code>/internal/provisioning/groups/{id}</code></a></td>
+<td>Get group (SCIM)</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-groups-id-delete"><code>/internal/provisioning/groups/{id}/delete</code></a></td>
+<td>Delete group (SCIM)</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-groups-id-members"><code>/internal/provisioning/groups/{id}/members</code></a></td>
+<td>Add member to group</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-groups-id-replace"><code>/internal/provisioning/groups/{id}/replace</code></a></td>
+<td>Replace group (SCIM)</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-users"><code>/internal/provisioning/users</code></a></td>
+<td>Create user (SCIM)</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-users-query"><code>/internal/provisioning/users/query</code></a></td>
+<td>Query users (SCIM filter)</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-provisioning-users-id"><code>/internal/provisioning/users/{id}</code></a></td>
+<td>Get user (SCIM)</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-users-id-delete"><code>/internal/provisioning/users/{id}/delete</code></a></td>
+<td>Delete user (SCIM)</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-provisioning-users-id-replace"><code>/internal/provisioning/users/{id}/replace</code></a></td>
+<td>Replace user (SCIM)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="create-group-scim"><a class="anchor" href="#create-group-scim" aria-hidden="true">#</a>Create group (SCIM)</h3>
+<p><a id="POST--internal-provisioning-groups"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/groups</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-provisiongrouprequestcontracts">ProvisionGroupRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="query-groups-scim-filter"><a class="anchor" href="#query-groups-scim-filter" aria-hidden="true">#</a>Query groups (SCIM filter)</h3>
+<p><a id="POST--internal-provisioning-groups-query"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/groups/query</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-provisioningquerycontracts">ProvisioningQuery</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgrouppagecontracts">ProvisionedGroupPage</a></p>
+<h3 id="get-group-scim"><a class="anchor" href="#get-group-scim" aria-hidden="true">#</a>Get group (SCIM)</h3>
+<p><a id="GET--internal-provisioning-groups-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/provisioning/groups/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="delete-group-scim"><a class="anchor" href="#delete-group-scim" aria-hidden="true">#</a>Delete group (SCIM)</h3>
+<p><a id="POST--internal-provisioning-groups-id-delete"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/groups/{id}/delete</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>204</code></p>
+<h3 id="add-member-to-group"><a class="anchor" href="#add-member-to-group" aria-hidden="true">#</a>Add member to group</h3>
+<p><a id="POST--internal-provisioning-groups-id-members"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/groups/{id}/members</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-groupmemberschangecontracts">GroupMembersChange</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="replace-group-scim"><a class="anchor" href="#replace-group-scim" aria-hidden="true">#</a>Replace group (SCIM)</h3>
+<p><a id="POST--internal-provisioning-groups-id-replace"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/groups/{id}/replace</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-provisiongrouprequestcontracts">ProvisionGroupRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></p>
+<h3 id="create-user-scim"><a class="anchor" href="#create-user-scim" aria-hidden="true">#</a>Create user (SCIM)</h3>
+<p><a id="POST--internal-provisioning-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-provisionuserrequestcontracts">ProvisionUserRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedusercontracts">ProvisionedUser</a></p>
+<h3 id="query-users-scim-filter"><a class="anchor" href="#query-users-scim-filter" aria-hidden="true">#</a>Query users (SCIM filter)</h3>
+<p><a id="POST--internal-provisioning-users-query"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/users/query</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-provisioningquerycontracts">ProvisioningQuery</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisioneduserpagecontracts">ProvisionedUserPage</a></p>
+<h3 id="get-user-scim"><a class="anchor" href="#get-user-scim" aria-hidden="true">#</a>Get user (SCIM)</h3>
+<p><a id="GET--internal-provisioning-users-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/provisioning/users/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="delete-user-scim"><a class="anchor" href="#delete-user-scim" aria-hidden="true">#</a>Delete user (SCIM)</h3>
+<p><a id="POST--internal-provisioning-users-id-delete"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/users/{id}/delete</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>204</code></p>
+<h3 id="replace-user-scim"><a class="anchor" href="#replace-user-scim" aria-hidden="true">#</a>Replace user (SCIM)</h3>
+<p><a id="POST--internal-provisioning-users-id-replace"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/provisioning/users/{id}/replace</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-provisionuserrequestcontracts">ProvisionUserRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-provisionedusercontracts">ProvisionedUser</a></p>
+<h2 id="compliance-reports"><a class="anchor" href="#compliance-reports" aria-hidden="true">#</a>Compliance reports</h2>
+<p><a id="resource-reports"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-active-sessions"><code>/internal/reports/active-sessions</code></a></td>
+<td>List active sessions</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-applications"><code>/internal/reports/applications</code></a></td>
+<td>Applications report data</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-applications-mfa"><code>/internal/reports/applications-mfa</code></a></td>
+<td>Get applications MFA</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-audit-counts"><code>/internal/reports/audit-counts</code></a></td>
+<td>List audit counts</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-dsar-counts"><code>/internal/reports/dsar-counts</code></a></td>
+<td>List DSAR counts</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-entitlements"><code>/internal/reports/entitlements</code></a></td>
+<td>Entitlements report data</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-factor-users"><code>/internal/reports/factor-users</code></a></td>
+<td>List factor users</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-mfa-users"><code>/internal/reports/mfa-users</code></a></td>
+<td>List MFA users</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-reports-users"><code>/internal/reports/users</code></a></td>
+<td>Users report data</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="list-active-sessions"><a class="anchor" href="#list-active-sessions" aria-hidden="true">#</a>List active sessions</h3>
+<p><a id="GET--internal-reports-active-sessions"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/active-sessions</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-countdtocontracts">CountDto</a></p>
+<h3 id="applications-report-data"><a class="anchor" href="#applications-report-data" aria-hidden="true">#</a>Applications report data</h3>
+<p><a id="GET--internal-reports-applications"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/applications</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-countdtocontracts">CountDto</a></p>
+<h3 id="get-applications-mfa"><a class="anchor" href="#get-applications-mfa" aria-hidden="true">#</a>Get applications MFA</h3>
+<p><a id="GET--internal-reports-applications-mfa"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/applications-mfa</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>appregistry</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-countdtocontracts">CountDto</a></p>
+<h3 id="list-audit-counts"><a class="anchor" href="#list-audit-counts" aria-hidden="true">#</a>List audit counts</h3>
+<p><a id="GET--internal-reports-audit-counts"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/audit-counts</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>audit</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-auditcountsdtocontracts">AuditCountsDto</a></p>
+<h3 id="list-dsar-counts"><a class="anchor" href="#list-dsar-counts" aria-hidden="true">#</a>List DSAR counts</h3>
+<p><a id="GET--internal-reports-dsar-counts"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/dsar-counts</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>privacy</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-dsarcountsdtocontracts">DsarCountsDto</a></p>
+<h3 id="entitlements-report-data"><a class="anchor" href="#entitlements-report-data" aria-hidden="true">#</a>Entitlements report data</h3>
+<p><a id="GET--internal-reports-entitlements"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/entitlements</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of <a href="#schema-entitlementreportrowcontracts">EntitlementReportRow</a></p>
+<h3 id="list-factor-users"><a class="anchor" href="#list-factor-users" aria-hidden="true">#</a>List factor users</h3>
+<p><a id="GET--internal-reports-factor-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/factor-users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>method</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of string (uuid)</p>
+<h3 id="list-mfa-users"><a class="anchor" href="#list-mfa-users" aria-hidden="true">#</a>List MFA users</h3>
+<p><a id="GET--internal-reports-mfa-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/mfa-users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of string (uuid)</p>
+<h3 id="users-report-data"><a class="anchor" href="#users-report-data" aria-hidden="true">#</a>Users report data</h3>
+<p><a id="GET--internal-reports-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/reports/users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of <a href="#schema-userreportrowcontracts">UserReportRow</a></p>
+<h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+<p><a id="resource-sessions"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-sessions-introspect"><code>/internal/sessions/introspect</code></a></td>
+<td>Introspect a session cookie</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-sessions-id-active"><code>/internal/sessions/{id}/active</code></a></td>
+<td>Is the session active</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-sessions-id-revoke"><code>/internal/sessions/{id}/revoke</code></a></td>
+<td>Revoke a session</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="introspect-a-session-cookie"><a class="anchor" href="#introspect-a-session-cookie" aria-hidden="true">#</a>Introspect a session cookie</h3>
+<p><a id="POST--internal-sessions-introspect"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/sessions/introspect</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-tokenrequestcontracts">TokenRequest</a></p>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="is-the-session-active"><a class="anchor" href="#is-the-session-active" aria-hidden="true">#</a>Is the session active</h3>
+<p><a id="GET--internal-sessions-id-active"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/sessions/{id}/active</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-booldtocontracts">BoolDto</a></p>
+<h3 id="revoke-a-session"><a class="anchor" href="#revoke-a-session" aria-hidden="true">#</a>Revoke a session</h3>
+<p><a id="POST--internal-sessions-id-revoke"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/sessions/{id}/revoke</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>reason</code></td>
+<td>query</td>
+<td>string, nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>204</code></p>
+<h2 id="tenants"><a class="anchor" href="#tenants" aria-hidden="true">#</a>Tenants</h2>
+<p><a id="resource-tenants"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-tenants-by-slug-slug"><code>/internal/tenants/by-slug/{slug}</code></a></td>
+<td>Get by slug</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-tenants-ancestorid-descendants-descendantid"><code>/internal/tenants/{ancestorId}/descendants/{descendantId}</code></a></td>
+<td>Is a tenant a descendant</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-tenants-id"><code>/internal/tenants/{id}</code></a></td>
+<td>Get tenant</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-tenants-id-children"><code>/internal/tenants/{id}/children</code></a></td>
+<td>List child tenants</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="get-by-slug"><a class="anchor" href="#get-by-slug" aria-hidden="true">#</a>Get by slug</h3>
+<p><a id="GET--internal-tenants-by-slug-slug"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/tenants/by-slug/{slug}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>slug</code></td>
+<td>path</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="is-a-tenant-a-descendant"><a class="anchor" href="#is-a-tenant-a-descendant" aria-hidden="true">#</a>Is a tenant a descendant</h3>
+<p><a id="GET--internal-tenants-ancestorid-descendants-descendantid"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/tenants/{ancestorId}/descendants/{descendantId}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ancestorId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>descendantId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-booldtocontracts">BoolDto</a></p>
+<h3 id="get-tenant"><a class="anchor" href="#get-tenant" aria-hidden="true">#</a>Get tenant</h3>
+<p><a id="GET--internal-tenants-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/tenants/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="list-child-tenants"><a class="anchor" href="#list-child-tenants" aria-hidden="true">#</a>List child tenants</h3>
+<p><a id="GET--internal-tenants-id-children"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/tenants/{id}/children</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>tenant</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: array of <a href="#schema-tenantchilddtocontracts">TenantChildDto</a></p>
+<h2 id="totp"><a class="anchor" href="#totp" aria-hidden="true">#</a>TOTP</h2>
+<p><a id="resource-totp"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-totp-userid-enabled"><code>/internal/totp/{userId}/enabled</code></a></td>
+<td>Is the authenticator app enabled</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-totp-userid-verify"><code>/internal/totp/{userId}/verify</code></a></td>
+<td>Verify a TOTP code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="is-the-authenticator-app-enabled"><a class="anchor" href="#is-the-authenticator-app-enabled" aria-hidden="true">#</a>Is the authenticator app enabled</h3>
+<p><a id="GET--internal-totp-userid-enabled"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/totp/{userId}/enabled</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>totp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-booldtocontracts">BoolDto</a></p>
+<h3 id="verify-a-totp-code"><a class="anchor" href="#verify-a-totp-code" aria-hidden="true">#</a>Verify a TOTP code</h3>
+<p><a id="POST--internal-totp-userid-verify"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/totp/{userId}/verify</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>totp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-totpcheckrequestcontracts">TotpCheckRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-booldtocontracts">BoolDto</a></p>
+<h2 id="users"><a class="anchor" href="#users" aria-hidden="true">#</a>Users</h2>
+<p><a id="resource-users"></a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Path</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-users"><code>/internal/users</code></a></td>
+<td>Create user</td>
+</tr>
+<tr class="even">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-users-brief"><code>/internal/users/brief</code></a></td>
+<td>Get brief user records</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-users-count-active"><code>/internal/users/count-active</code></a></td>
+<td>Get count active</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-users-lookup"><code>/internal/users/lookup</code></a></td>
+<td>Look up a user by name or e-mail</td>
+</tr>
+<tr class="odd">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-users-id"><code>/internal/users/{id}</code></a></td>
+<td>Get user</td>
+</tr>
+<tr class="even">
+<td><code>GET</code></td>
+<td><a href="#GET--internal-users-id-claims-data"><code>/internal/users/{id}/claims-data</code></a></td>
+<td>Get claim source data of user</td>
+</tr>
+<tr class="odd">
+<td><code>POST</code></td>
+<td><a href="#POST--internal-users-id-email-confirmed"><code>/internal/users/{id}/email-confirmed</code></a></td>
+<td>Mark e-mail as confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="create-user"><a class="anchor" href="#create-user" aria-hidden="true">#</a>Create user</h3>
+<p><a id="POST--internal-users"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/users</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-createuserrequestcontracts">CreateUserRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-userdtocontracts">UserDto</a></p>
+<h3 id="get-brief-user-records"><a class="anchor" href="#get-brief-user-records" aria-hidden="true">#</a>Get brief user records</h3>
+<p><a id="POST--internal-users-brief"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/users/brief</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Request body</strong> <code>application/json</code>: <a href="#schema-useridsrequestcontracts">UserIdsRequest</a></p>
+<p><strong>Response</strong> <code>200</code>: array of <a href="#schema-userbriefdtocontracts">UserBriefDto</a></p>
+<h3 id="get-count-active"><a class="anchor" href="#get-count-active" aria-hidden="true">#</a>Get count active</h3>
+<p><a id="GET--internal-users-count-active"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/users/count-active</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenantId</code></td>
+<td>query</td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code>: <a href="#schema-countdtocontracts">CountDto</a></p>
+<h3 id="look-up-a-user-by-name-or-e-mail"><a class="anchor" href="#look-up-a-user-by-name-or-e-mail" aria-hidden="true">#</a>Look up a user by name or e-mail</h3>
+<p><a id="GET--internal-users-lookup"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/users/lookup</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>login</code></td>
+<td>query</td>
+<td>string</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-user"><a class="anchor" href="#get-user" aria-hidden="true">#</a>Get user</h3>
+<p><a id="GET--internal-users-id"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/users/{id}</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="get-claim-source-data-of-user"><a class="anchor" href="#get-claim-source-data-of-user" aria-hidden="true">#</a>Get claim source data of user</h3>
+<p><a id="GET--internal-users-id-claims-data"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">GET /internal/users/{id}/claims-data</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><code>applicationId</code></td>
+<td>query</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>200</code></p>
+<h3 id="mark-e-mail-as-confirmed"><a class="anchor" href="#mark-e-mail-as-confirmed" aria-hidden="true">#</a>Mark e-mail as confirmed</h3>
+<p><a id="POST--internal-users-id-email-confirmed"></a></p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /internal/users/{id}/email-confirmed</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<tbody>
+<tr class="odd">
+<td>Authorization</td>
+<td>service token (<code>nexid:{service}</code>)</td>
+</tr>
+<tr class="even">
+<td>Service</td>
+<td><code>directory</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Parameters</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>In</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>path</td>
+<td>string (uuid)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Response</strong> <code>204</code></p>
+<h2 id="schemas"><a class="anchor" href="#schemas" aria-hidden="true">#</a>Schemas</h2>
+<h3 id="adminrole"><a class="anchor" href="#adminrole" aria-hidden="true">#</a>AdminRole</h3>
+<p><a id="schema-adminroledomain"></a></p>
+<p>C# type <code>AdminRoleDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>None</code>, <code>Auditor</code>, <code>TenantAdmin</code>.</p>
+<h3 id="apppolicydecision"><a class="anchor" href="#apppolicydecision" aria-hidden="true">#</a>AppPolicyDecision</h3>
+<p><a id="schema-apppolicydecisioncontracts"></a></p>
+<p>C# type <code>AppPolicyDecisionContracts</code>.</p>
+<p>Decision of the policy decision point (App Registry) for one sign-in to one application, plus the claims to release. Every protocol service (OIDC, OAuth, SAML, WS-Federation, RADIUS, LDAP) enforces the same decision.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>outcome</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>reason</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>application</code></td>
+<td><a href="#schema-applicationinfodtocontracts">ApplicationInfoDto</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>user</code></td>
+<td><a href="#schema-userdtocontracts">UserDto</a>, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>claims</code></td>
+<td>array of <a href="#schema-resolvedclaimcontracts">ResolvedClaim</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>roles</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groups</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="apppolicyrequest"><a class="anchor" href="#apppolicyrequest" aria-hidden="true">#</a>AppPolicyRequest</h3>
+<p><a id="schema-apppolicyrequestcontracts"></a></p>
+<p>C# type <code>AppPolicyRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>amr</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>Authentication methods of the current session (RFC 8176).</td>
+</tr>
+<tr class="odd">
+<td><code>scopes</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td>Requested OAuth scopes / SAML attribute profile; drives which claims are released.</td>
+</tr>
+<tr class="even">
+<td><code>mfaRequestedByClient</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>acr_values / RequestedAuthnContext asked for multi-factor authentication.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="appprotocol"><a class="anchor" href="#appprotocol" aria-hidden="true">#</a>AppProtocol</h3>
+<p><a id="schema-appprotocoldomain"></a></p>
+<p>C# type <code>AppProtocolDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>Oidc</code>, <code>OAuth</code>, <code>Saml</code>, <code>WsFederation</code>, <code>Radius</code>, <code>Ldap</code>.</p>
+<h3 id="applicationinfodto"><a class="anchor" href="#applicationinfodto" aria-hidden="true">#</a>ApplicationInfoDto</h3>
+<p><a id="schema-applicationinfodtocontracts"></a></p>
+<p>C# type <code>ApplicationInfoDtoContracts</code>.</p>
+<p>Protocol-neutral view of a registered application (App Registry service).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>tenantId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>logoUrl</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>protocol</code></td>
+<td><a href="#schema-appprotocoldomain">AppProtocol</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>protocolKey</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>allowedLoginMethods</code></td>
+<td><a href="#schema-loginmethodsdomain">LoginMethods</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>mfaPolicy</code></td>
+<td><a href="#schema-mfapolicymodedomain">MfaPolicyMode</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>requireAssignment</code></td>
+<td>boolean</td>
+<td>no</td>
+<td>Default <code>false</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="applicationkind"><a class="anchor" href="#applicationkind" aria-hidden="true">#</a>ApplicationKind</h3>
+<p><a id="schema-applicationkinddomain"></a></p>
+<p>C# type <code>ApplicationKindDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>Web</code>, <code>SinglePage</code>, <code>Native</code>, <code>Machine</code>.</p>
+<h3 id="assignmentsource"><a class="anchor" href="#assignmentsource" aria-hidden="true">#</a>AssignmentSource</h3>
+<p><a id="schema-assignmentsourcedomain"></a></p>
+<p>C# type <code>AssignmentSourceDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>Direct</code>, <code>AccessRequest</code>, <code>Directory</code>.</p>
+<h3 id="auditcountsdto"><a class="anchor" href="#auditcountsdto" aria-hidden="true">#</a>AuditCountsDto</h3>
+<p><a id="schema-auditcountsdtocontracts"></a></p>
+<p>C# type <code>AuditCountsDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>failedWebhookDeliveries</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>failedLogins24h</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="booldto"><a class="anchor" href="#booldto" aria-hidden="true">#</a>BoolDto</h3>
+<p><a id="schema-booldtocontracts"></a></p>
+<p>C# type <code>BoolDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>value</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="countdto"><a class="anchor" href="#countdto" aria-hidden="true">#</a>CountDto</h3>
+<p><a id="schema-countdtocontracts"></a></p>
+<p>C# type <code>CountDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>value</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="createreferenceapprequest"><a class="anchor" href="#createreferenceapprequest" aria-hidden="true">#</a>CreateReferenceAppRequest</h3>
+<p><a id="schema-createreferenceapprequestcontracts"></a></p>
+<p>C# type <code>CreateReferenceAppRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenantId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>tenantSlug</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="createuserrequest"><a class="anchor" href="#createuserrequest" aria-hidden="true">#</a>CreateUserRequest</h3>
+<p><a id="schema-createuserrequestcontracts"></a></p>
+<p>C# type <code>CreateUserRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>source</code></td>
+<td><a href="#schema-identitysourcedomain">IdentitySource</a> (enum)</td>
+<td>no</td>
+<td>Default <code>local</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>sourceConnectorId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>emailConfirmed</code></td>
+<td>boolean</td>
+<td>no</td>
+<td>Default <code>false</code>.</td>
+</tr>
+<tr class="even">
+<td><code>adminRole</code></td>
+<td><a href="#schema-adminroledomain">AdminRole</a> (enum)</td>
+<td>no</td>
+<td>Default <code>none</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>termsAccepted</code></td>
+<td>boolean</td>
+<td>no</td>
+<td>Default <code>false</code>.</td>
+</tr>
+<tr class="even">
+<td><code>privacyPolicyVersion</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaultGroupId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="credentialcheckrequest"><a class="anchor" href="#credentialcheckrequest" aria-hidden="true">#</a>CredentialCheckRequest</h3>
+<p><a id="schema-credentialcheckrequestcontracts"></a></p>
+<p>C# type <code>CredentialCheckRequestContracts</code>.</p>
+<p>Server-side password check for protocols without a browser (RADIUS, LDAP simple bind).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>login</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="credentialcheckresult"><a class="anchor" href="#credentialcheckresult" aria-hidden="true">#</a>CredentialCheckResult</h3>
+<p><a id="schema-credentialcheckresultcontracts"></a></p>
+<p>C# type <code>CredentialCheckResultContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>outcome</code></td>
+<td>string</td>
+<td>yes</td>
+<td>ok | invalid | locked | inactive</td>
+</tr>
+<tr class="even">
+<td><code>userId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>amr</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directorysyncbatch"><a class="anchor" href="#directorysyncbatch" aria-hidden="true">#</a>DirectorySyncBatch</h3>
+<p><a id="schema-directorysyncbatchcontracts"></a></p>
+<p>C# type <code>DirectorySyncBatchContracts</code>.</p>
+<p>Pushed by the LDAP service. <code>FullSync</code> means the batch contains every identity of the connector, allowing leavers to be detected when <code>DeprovisionMissing</code> is set.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>connectorId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>connectorName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>records</code></td>
+<td>array of <a href="#schema-directorysyncrecordcontracts">DirectorySyncRecord</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>fullSync</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>deprovisionMissing</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>syncGroups</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>allowCreate</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directorysyncrecord"><a class="anchor" href="#directorysyncrecord" aria-hidden="true">#</a>DirectorySyncRecord</h3>
+<p><a id="schema-directorysyncrecordcontracts"></a></p>
+<p>C# type <code>DirectorySyncRecordContracts</code>.</p>
+<p>One identity read from an external directory (LDAP/AD).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>uniqueId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>username</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groupDns</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>disabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directorysyncresult"><a class="anchor" href="#directorysyncresult" aria-hidden="true">#</a>DirectorySyncResult</h3>
+<p><a id="schema-directorysyncresultcontracts"></a></p>
+<p>C# type <code>DirectorySyncResultContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>seen</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>created</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>updated</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>disabled</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>deprovisioned</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>skipped</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>warnings</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userIdsByUniqueId</code></td>
+<td>map of string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directoryview"><a class="anchor" href="#directoryview" aria-hidden="true">#</a>DirectoryView</h3>
+<p><a id="schema-directoryviewcontracts"></a></p>
+<p>C# type <code>DirectoryViewContracts</code>.</p>
+<p>Snapshot of a tenant's directory for one application (only assigned users when the app requires assignment).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>users</code></td>
+<td>array of <a href="#schema-directoryviewusercontracts">DirectoryViewUser</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>groups</code></td>
+<td>array of <a href="#schema-directoryviewgroupcontracts">DirectoryViewGroup</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>generatedAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directoryviewgroup"><a class="anchor" href="#directoryviewgroup" aria-hidden="true">#</a>DirectoryViewGroup</h3>
+<p><a id="schema-directoryviewgroupcontracts"></a></p>
+<p>C# type <code>DirectoryViewGroupContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>description</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="directoryviewuser"><a class="anchor" href="#directoryviewuser" aria-hidden="true">#</a>DirectoryViewUser</h3>
+<p><a id="schema-directoryviewusercontracts"></a></p>
+<p>C# type <code>DirectoryViewUserContracts</code>.</p>
+<p>An active user as projected to directory-style protocols (LDAP server, SCIM reads). Roles are for the requested application.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>phoneNumber</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>groupIds</code></td>
+<td>array of string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>roles</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="dsarcountsdto"><a class="anchor" href="#dsarcountsdto" aria-hidden="true">#</a>DsarCountsDto</h3>
+<p><a id="schema-dsarcountsdtocontracts"></a></p>
+<p>C# type <code>DsarCountsDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>open</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>overdue</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="entitlementreportrow"><a class="anchor" href="#entitlementreportrow" aria-hidden="true">#</a>EntitlementReportRow</h3>
+<p><a id="schema-entitlementreportrowcontracts"></a></p>
+<p>C# type <code>EntitlementReportRowContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>application</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>role</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>grantedVia</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>source</code></td>
+<td><a href="#schema-assignmentsourcedomain">AssignmentSource</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>grantedAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>expiresAt</code></td>
+<td>string (date-time), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>privileged</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="grantentitlementrequest"><a class="anchor" href="#grantentitlementrequest" aria-hidden="true">#</a>GrantEntitlementRequest</h3>
+<p><a id="schema-grantentitlementrequestcontracts"></a></p>
+<p>C# type <code>GrantEntitlementRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>appRoleId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groupId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>expiresAt</code></td>
+<td>string (date-time), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>source</code></td>
+<td><a href="#schema-assignmentsourcedomain">AssignmentSource</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>accessRequestId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>grantedBy</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="groupidsrequest"><a class="anchor" href="#groupidsrequest" aria-hidden="true">#</a>GroupIdsRequest</h3>
+<p><a id="schema-groupidsrequestcontracts"></a></p>
+<p>C# type <code>GroupIdsRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>groupIds</code></td>
+<td>array of string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="groupmemberschange"><a class="anchor" href="#groupmemberschange" aria-hidden="true">#</a>GroupMembersChange</h3>
+<p><a id="schema-groupmemberschangecontracts"></a></p>
+<p>C# type <code>GroupMembersChangeContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>add</code></td>
+<td>array of string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>remove</code></td>
+<td>array of string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="identitysource"><a class="anchor" href="#identitysource" aria-hidden="true">#</a>IdentitySource</h3>
+<p><a id="schema-identitysourcedomain"></a></p>
+<p>C# type <code>IdentitySourceDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>Local</code>, <code>Ldap</code>, <code>External</code>, <code>Scim</code>.</p>
+<h3 id="kerberosloginoptions"><a class="anchor" href="#kerberosloginoptions" aria-hidden="true">#</a>KerberosLoginOptions</h3>
+<p><a id="schema-kerberosloginoptionscontracts"></a></p>
+<p>C# type <code>KerberosLoginOptionsContracts</code>.</p>
+<p>Consumed by the Tenant service's auth context (login page button).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ldapauthenticaterequest"><a class="anchor" href="#ldapauthenticaterequest" aria-hidden="true">#</a>LdapAuthenticateRequest</h3>
+<p><a id="schema-ldapauthenticaterequestcontracts"></a></p>
+<p>C# type <code>LdapAuthenticateRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>login</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="loginmethods"><a class="anchor" href="#loginmethods" aria-hidden="true">#</a>LoginMethods</h3>
+<p><a id="schema-loginmethodsdomain"></a></p>
+<p>C# type <code>LoginMethodsDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>None</code>, <code>Password</code>, <code>Passkey</code>, <code>Social</code>, <code>Ldap</code>, <code>Federation</code>, <code>Kerberos</code>, <code>All</code>.</p>
+<h3 id="mfapolicymode"><a class="anchor" href="#mfapolicymode" aria-hidden="true">#</a>MfaPolicyMode</h3>
+<p><a id="schema-mfapolicymodedomain"></a></p>
+<p>C# type <code>MfaPolicyModeDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>Optional</code>, <code>Required</code>, <code>RequiredForGroups</code>.</p>
+<h3 id="oauthclientregistered"><a class="anchor" href="#oauthclientregistered" aria-hidden="true">#</a>OAuthClientRegistered</h3>
+<p><a id="schema-oauthclientregisteredcontracts"></a></p>
+<p>C# type <code>OAuthClientRegisteredContracts</code>.</p>
+<p>The secret is returned once; the OAuth service stores only its hash.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>clientId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>clientSecret</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="passwordpolicy"><a class="anchor" href="#passwordpolicy" aria-hidden="true">#</a>PasswordPolicy</h3>
+<p><a id="schema-passwordpolicydomain"></a></p>
+<p>C# type <code>PasswordPolicyDomain</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>minLength</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>requireUppercase</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>requireLowercase</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>requireDigit</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>requireSymbol</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>hibpEnabled</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td>Reject passwords found in the Have I Been Pwned corpus.</td>
+</tr>
+<tr class="odd">
+<td><code>hibpMinBreachCount</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>maxFailedAttempts</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>lockoutMinutes</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisiongrouprequest"><a class="anchor" href="#provisiongrouprequest" aria-hidden="true">#</a>ProvisionGroupRequest</h3>
+<p><a id="schema-provisiongrouprequestcontracts"></a></p>
+<p>C# type <code>ProvisionGroupRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>memberIds</code></td>
+<td>array of string (uuid), nullable</td>
+<td>no</td>
+<td>Full member set; null leaves membership unchanged.</td>
+</tr>
+<tr class="even">
+<td><code>connectorId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisionuserrequest"><a class="anchor" href="#provisionuserrequest" aria-hidden="true">#</a>ProvisionUserRequest</h3>
+<p><a id="schema-provisionuserrequestcontracts"></a></p>
+<p>C# type <code>ProvisionUserRequestContracts</code>.</p>
+<p>Full user state as asserted by the provisioning client (create or replace).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>phoneNumber</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>active</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>connectorId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisionedgroup"><a class="anchor" href="#provisionedgroup" aria-hidden="true">#</a>ProvisionedGroup</h3>
+<p><a id="schema-provisionedgroupcontracts"></a></p>
+<p>C# type <code>ProvisionedGroupContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>members</code></td>
+<td>array of <a href="#schema-provisionedrefcontracts">ProvisionedRef</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>createdAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisionedgrouppage"><a class="anchor" href="#provisionedgrouppage" aria-hidden="true">#</a>ProvisionedGroupPage</h3>
+<p><a id="schema-provisionedgrouppagecontracts"></a></p>
+<p>C# type <code>ProvisionedGroupPageContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>total</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>items</code></td>
+<td>array of <a href="#schema-provisionedgroupcontracts">ProvisionedGroup</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisionedref"><a class="anchor" href="#provisionedref" aria-hidden="true">#</a>ProvisionedRef</h3>
+<p><a id="schema-provisionedrefcontracts"></a></p>
+<p>C# type <code>ProvisionedRefContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>display</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisioneduser"><a class="anchor" href="#provisioneduser" aria-hidden="true">#</a>ProvisionedUser</h3>
+<p><a id="schema-provisionedusercontracts"></a></p>
+<p>C# type <code>ProvisionedUserContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>phoneNumber</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>active</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>createdAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>lastModified</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groups</code></td>
+<td>array of <a href="#schema-provisionedrefcontracts">ProvisionedRef</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisioneduserpage"><a class="anchor" href="#provisioneduserpage" aria-hidden="true">#</a>ProvisionedUserPage</h3>
+<p><a id="schema-provisioneduserpagecontracts"></a></p>
+<p>C# type <code>ProvisionedUserPageContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>total</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>items</code></td>
+<td>array of <a href="#schema-provisionedusercontracts">ProvisionedUser</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisioningcondition"><a class="anchor" href="#provisioningcondition" aria-hidden="true">#</a>ProvisioningCondition</h3>
+<p><a id="schema-provisioningconditioncontracts"></a></p>
+<p>C# type <code>ProvisioningConditionContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>field</code></td>
+<td><a href="#schema-provisioningfieldcontracts">ProvisioningField</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>operator</code></td>
+<td><a href="#schema-provisioningoperatorcontracts">ProvisioningOperator</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>value</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="provisioningfield"><a class="anchor" href="#provisioningfield" aria-hidden="true">#</a>ProvisioningField</h3>
+<p><a id="schema-provisioningfieldcontracts"></a></p>
+<p>C# type <code>ProvisioningFieldContracts</code>.</p>
+<p>Enumeration, serialised as a string: <code>Id</code>, <code>UserName</code>, <code>ExternalId</code>, <code>Email</code>, <code>DisplayName</code>, <code>GivenName</code>, <code>FamilyName</code>, <code>Active</code>.</p>
+<h3 id="provisioningoperator"><a class="anchor" href="#provisioningoperator" aria-hidden="true">#</a>ProvisioningOperator</h3>
+<p><a id="schema-provisioningoperatorcontracts"></a></p>
+<p>C# type <code>ProvisioningOperatorContracts</code>.</p>
+<p>Enumeration, serialised as a string: <code>Eq</code>, <code>Ne</code>, <code>Co</code>, <code>Sw</code>, <code>Ew</code>, <code>Pr</code>.</p>
+<h3 id="provisioningquery"><a class="anchor" href="#provisioningquery" aria-hidden="true">#</a>ProvisioningQuery</h3>
+<p><a id="schema-provisioningquerycontracts"></a></p>
+<p>C# type <code>ProvisioningQueryContracts</code>.</p>
+<p>Conjunction of conditions with 1-based paging (SCIM startIndex/count).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>conditions</code></td>
+<td>array of <a href="#schema-provisioningconditioncontracts">ProvisioningCondition</a></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>startIndex</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>count</code></td>
+<td>integer</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="publicproviderdto"><a class="anchor" href="#publicproviderdto" aria-hidden="true">#</a>PublicProviderDto</h3>
+<p><a id="schema-publicproviderdtocontracts"></a></p>
+<p>C# type <code>PublicProviderDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>kind</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>isFederation</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="referenceappdto"><a class="anchor" href="#referenceappdto" aria-hidden="true">#</a>ReferenceAppDto</h3>
+<p><a id="schema-referenceappdtocontracts"></a></p>
+<p>C# type <code>ReferenceAppDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>clientId</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="registeroauthclientrequest"><a class="anchor" href="#registeroauthclientrequest" aria-hidden="true">#</a>RegisterOAuthClientRequest</h3>
+<p><a id="schema-registeroauthclientrequestcontracts"></a></p>
+<p>C# type <code>RegisterOAuthClientRequestContracts</code>.</p>
+<p>Creates the OAuth 2.0 / OpenID Connect client registration of an application (OAuth service).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>applicationId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>tenantSlug</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>kind</code></td>
+<td><a href="#schema-applicationkinddomain">ApplicationKind</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>redirectUris</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>postLogoutRedirectUris</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>allowRefreshTokens</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>clientId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="resolvedclaim"><a class="anchor" href="#resolvedclaim" aria-hidden="true">#</a>ResolvedClaim</h3>
+<p><a id="schema-resolvedclaimcontracts"></a></p>
+<p>C# type <code>ResolvedClaimContracts</code>.</p>
+<p>A released claim/attribute. <code>IdToken</code> and <code>AccessToken</code> are destinations for OIDC/OAuth; assertion protocols (SAML, WS-Federation) release every claim marked <code>IdToken</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>type</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>values</code></td>
+<td>array of string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>idToken</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>accessToken</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="reviewsourceitem"><a class="anchor" href="#reviewsourceitem" aria-hidden="true">#</a>ReviewSourceItem</h3>
+<p><a id="schema-reviewsourceitemcontracts"></a></p>
+<p>C# type <code>ReviewSourceItemContracts</code>.</p>
+<p>Entitlement that will be certified in an access review.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>roleAssignmentId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groupId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>label</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="revokeentitlementrequest"><a class="anchor" href="#revokeentitlementrequest" aria-hidden="true">#</a>RevokeEntitlementRequest</h3>
+<p><a id="schema-revokeentitlementrequestcontracts"></a></p>
+<p>C# type <code>RevokeEntitlementRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>roleAssignmentId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>groupId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="setpasswordrequest"><a class="anchor" href="#setpasswordrequest" aria-hidden="true">#</a>SetPasswordRequest</h3>
+<p><a id="schema-setpasswordrequestcontracts"></a></p>
+<p>C# type <code>SetPasswordRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="setprotocolkeyrequest"><a class="anchor" href="#setprotocolkeyrequest" aria-hidden="true">#</a>SetProtocolKeyRequest</h3>
+<p><a id="schema-setprotocolkeyrequestcontracts"></a></p>
+<p>C# type <code>SetProtocolKeyRequestContracts</code>.</p>
+<p>Links an application to its protocol registration (client_id, SAML entity id, WS-Fed realm, RADIUS client name…).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>protocol</code></td>
+<td><a href="#schema-appprotocoldomain">AppProtocol</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>protocolKey</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tenantchilddto"><a class="anchor" href="#tenantchilddto" aria-hidden="true">#</a>TenantChildDto</h3>
+<p><a id="schema-tenantchilddtocontracts"></a></p>
+<p>C# type <code>TenantChildDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>slug</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tokenrequest"><a class="anchor" href="#tokenrequest" aria-hidden="true">#</a>TokenRequest</h3>
+<p><a id="schema-tokenrequestcontracts"></a></p>
+<p>C# type <code>TokenRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>token</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="totpcheckrequest"><a class="anchor" href="#totpcheckrequest" aria-hidden="true">#</a>TotpCheckRequest</h3>
+<p><a id="schema-totpcheckrequestcontracts"></a></p>
+<p>C# type <code>TotpCheckRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>code</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="userbriefdto"><a class="anchor" href="#userbriefdto" aria-hidden="true">#</a>UserBriefDto</h3>
+<p><a id="schema-userbriefdtocontracts"></a></p>
+<p>C# type <code>UserBriefDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>status</code></td>
+<td><a href="#schema-userstatusdomain">UserStatus</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>lastLoginAt</code></td>
+<td>string (date-time), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="userdto"><a class="anchor" href="#userdto" aria-hidden="true">#</a>UserDto</h3>
+<p><a id="schema-userdtocontracts"></a></p>
+<p>C# type <code>UserDtoContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>tenantId</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>emailConfirmed</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>phoneNumber</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>givenName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>familyName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>department</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>jobTitle</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>locale</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td><a href="#schema-userstatusdomain">UserStatus</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>source</code></td>
+<td><a href="#schema-identitysourcedomain">IdentitySource</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>sourceConnectorId</code></td>
+<td>string (uuid), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>externalId</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>adminRole</code></td>
+<td><a href="#schema-adminroledomain">AdminRole</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>createdAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>lastLoginAt</code></td>
+<td>string (date-time), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>pseudonymized</code></td>
+<td>boolean</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="useridsrequest"><a class="anchor" href="#useridsrequest" aria-hidden="true">#</a>UserIdsRequest</h3>
+<p><a id="schema-useridsrequestcontracts"></a></p>
+<p>C# type <code>UserIdsRequestContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>userIds</code></td>
+<td>array of string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="userreportrow"><a class="anchor" href="#userreportrow" aria-hidden="true">#</a>UserReportRow</h3>
+<p><a id="schema-userreportrowcontracts"></a></p>
+<p>C# type <code>UserReportRowContracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>string (uuid)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>displayName</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td><a href="#schema-userstatusdomain">UserStatus</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>source</code></td>
+<td><a href="#schema-identitysourcedomain">IdentitySource</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>adminRole</code></td>
+<td><a href="#schema-adminroledomain">AdminRole</a> (enum)</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>lastLoginAt</code></td>
+<td>string (date-time), nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>createdAt</code></td>
+<td>string (date-time)</td>
+<td>yes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="userstatus"><a class="anchor" href="#userstatus" aria-hidden="true">#</a>UserStatus</h3>
+<p><a id="schema-userstatusdomain"></a></p>
+<p>C# type <code>UserStatusDomain</code>.</p>
+<p>Enumeration, serialised as a string: <code>Active</code>, <code>Suspended</code>, <code>Deprovisioned</code>, <code>PendingVerification</code>.</p>
+<h3 id="validatepasswordrequest"><a class="anchor" href="#validatepasswordrequest" aria-hidden="true">#</a>ValidatePasswordRequest</h3>
+<p><a id="schema-validatepasswordrequestcontracts"></a></p>
+<p>C# type <code>ValidatePasswordRequestContracts</code>.</p>
+<p>Pre-flight password check (e.g. before a tenant exists). Without a policy the current tenant's policy is used.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>password</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>userName</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email</code></td>
+<td>string, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>policy</code></td>
+<td><a href="#schema-passwordpolicydomain">PasswordPolicy</a>, nullable</td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../reference/internal-api.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

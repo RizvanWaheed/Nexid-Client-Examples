@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed in code - Nexid 1.5.0</title>
+<meta name="description" content="Lifetimes, intervals and limits compiled into the .NET services: no setting changes them.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide kind-config" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="index.html" class="active">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Configuration"><div class="side-cat">Default configuration</div><ul><li><a href="index.html">Overview</a></li><li><a href="server.html">Server settings</a></li><li><a href="fixed-in-code.html" class="current" aria-current="page">Fixed in code</a><div class="side-toc"><ul class="toc-list"><li><a href="#openid-connect-and-oauth-tokens">OpenID Connect and OAuth tokens</a></li><li><a href="#nexidauthapplication-identity-services">Nexid.Auth.Application (identity services)</a></li><li><a href="#nexidauthinfrastructure-identity-services">Nexid.Auth.Infrastructure (identity services)</a></li><li><a href="#nexidauthzapplication-authorization-services">Nexid.Authz.Application (authorization services)</a></li><li><a href="#nexidauthzexpressions-authorization-services">Nexid.Authz.Expressions (authorization services)</a></li><li><a href="#nexidauthzinfrastructure-authorization-services">Nexid.Authz.Infrastructure (authorization services)</a></li><li><a href="#nexidauthzsharedkernel-authorization-services">Nexid.Authz.SharedKernel (authorization services)</a></li><li><a href="#nexidcommonapplication-all-services">Nexid.Common.Application (all services)</a></li><li><a href="#nexidcommoncaching-all-services">Nexid.Common.Caching (all services)</a></li><li><a href="#nexidcommoninfrastructure-all-services">Nexid.Common.Infrastructure (all services)</a></li><li><a href="#audit">audit</a></li><li><a href="#authz-abac">authz-abac</a></li><li><a href="#authz-decision">authz-decision</a></li><li><a href="#authz-groups">authz-groups</a></li><li><a href="#authz-rebac">authz-rebac</a></li><li><a href="#directory">directory</a></li><li><a href="#gateway">gateway</a></li><li><a href="#ldap">ldap</a></li><li><a href="#ldapserver">ldapserver</a></li><li><a href="#oidc-oauth">oidc, oauth</a></li><li><a href="#privacy">privacy</a></li><li><a href="#radius">radius</a></li><li><a href="#saml">saml</a></li><li><a href="#scim">scim</a></li><li><a href="#session">session</a></li><li><a href="#tenant">tenant</a></li><li><a href="#totp">totp</a></li></ul></div></li><li><a href="web-console.html">Web console</a></li><li><a href="kubernetes.html">Kubernetes</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Configuration</a><span class="sep">›</span><span>Fixed in code</span></nav>
+    <header class="guide-head"><h1>Fixed in code</h1><p class="lead">Lifetimes, intervals and limits compiled into the .NET services: no setting changes them.</p></header>
+    <article class="content"><p>These values are constants in the source code. They are not configuration: changing one means changing the code and building new images. Values that you can change are on <a href="server.html">Server settings</a>.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>Generated by <code>docs/tools/gen_configuration.py</code> from <code>static readonly TimeSpan</code> and numeric <code>const</code> fields of <code>src/</code> whose name marks a lifetime, interval or limit. Run <code>python3 docs/tools/build_site.py</code> after changing a default; do not edit this page by hand.</p>
+</div></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#openid-connect-and-oauth-tokens">OpenID Connect and OAuth tokens</a></td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td><a href="#nexidauthapplication-identity-services">Nexid.Auth.Application (identity services)</a></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><a href="#nexidauthinfrastructure-identity-services">Nexid.Auth.Infrastructure (identity services)</a></td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td><a href="#nexidauthzapplication-authorization-services">Nexid.Authz.Application (authorization services)</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#nexidauthzexpressions-authorization-services">Nexid.Authz.Expressions (authorization services)</a></td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><a href="#nexidauthzinfrastructure-authorization-services">Nexid.Authz.Infrastructure (authorization services)</a></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><a href="#nexidauthzsharedkernel-authorization-services">Nexid.Authz.SharedKernel (authorization services)</a></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><a href="#nexidcommonapplication-all-services">Nexid.Common.Application (all services)</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#nexidcommoncaching-all-services">Nexid.Common.Caching (all services)</a></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><a href="#nexidcommoninfrastructure-all-services">Nexid.Common.Infrastructure (all services)</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#audit">audit</a></td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td><a href="#authz-abac">authz-abac</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#authz-decision">authz-decision</a></td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td><a href="#authz-groups">authz-groups</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#authz-rebac">authz-rebac</a></td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td><a href="#directory">directory</a></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><a href="#gateway">gateway</a></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><a href="#ldap">ldap</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#ldapserver">ldapserver</a></td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td><a href="#oidc-oauth">oidc, oauth</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#privacy">privacy</a></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#radius">radius</a></td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><a href="#saml">saml</a></td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><a href="#scim">scim</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#session">session</a></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><a href="#tenant">tenant</a></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><a href="#totp">totp</a></td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="openid-connect-and-oauth-tokens"><a class="anchor" href="#openid-connect-and-oauth-tokens" aria-hidden="true">#</a>OpenID Connect and OAuth tokens</h2>
+<p>In <code>src/Services/Protocol.Shared/Nexid.Protocols.OpenIddict</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SetAccessTokenLifetime</code></td>
+<td>15 min</td>
+<td>Lifetime of OAuth / OIDC access tokens. Clients renew them with the refresh token.</td>
+<td><code>OpenIddictServerSetup.cs:48</code></td>
+</tr>
+<tr class="even">
+<td><code>SetAuthorizationCodeLifetime</code></td>
+<td>2 min</td>
+<td>Lifetime of an OAuth authorization code (between the redirect and the token request).</td>
+<td><code>OpenIddictServerSetup.cs:47</code></td>
+</tr>
+<tr class="odd">
+<td><code>SetDeviceCodeLifetime</code></td>
+<td>10 min</td>
+<td>Lifetime of a device code (RFC 8628).</td>
+<td><code>OpenIddictServerSetup.cs:51</code></td>
+</tr>
+<tr class="even">
+<td><code>SetIdentityTokenLifetime</code></td>
+<td>15 min</td>
+<td>Lifetime of OIDC ID tokens.</td>
+<td><code>OpenIddictServerSetup.cs:49</code></td>
+</tr>
+<tr class="odd">
+<td><code>SetRefreshTokenLifetime</code></td>
+<td>14 days</td>
+<td>Lifetime of a refresh token. Each refresh returns a new one, which gets a new lifetime. A refresh is also refused once the user's Nexid session has ended.</td>
+<td><code>OpenIddictServerSetup.cs:50</code></td>
+</tr>
+<tr class="even">
+<td><code>SetUserCodeLifetime</code></td>
+<td>10 min</td>
+<td>Lifetime of the user code shown by a device.</td>
+<td><code>OpenIddictServerSetup.cs:52</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthapplication-identity-services"><a class="anchor" href="#nexidauthapplication-identity-services" aria-hidden="true">#</a>Nexid.Auth.Application (identity services)</h2>
+<p>In <code>src/SideCar/Authentication/Nexid.Auth.Application/Security</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TokenIssuersSecurity.AssertionLifetime</code></td>
+<td>2 min</td>
+<td>Lifetime of the assertion a sign-in method hands to the session service.</td>
+<td><code>TokenIssuersSecurity.cs:8</code></td>
+</tr>
+<tr class="even">
+<td><code>TokenIssuersSecurity.PendingLifetime</code></td>
+<td>5 min</td>
+<td>Lifetime of a pending sign-in (between the first factor and MFA).</td>
+<td><code>TokenIssuersSecurity.cs:9</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthinfrastructure-identity-services"><a class="anchor" href="#nexidauthinfrastructure-identity-services" aria-hidden="true">#</a>Nexid.Auth.Infrastructure (identity services)</h2>
+<p>In <code>src/SideCar/Authentication/Nexid.Auth.Infrastructure/Clients</code>, <code>src/SideCar/Authentication/Nexid.Auth.Infrastructure/Messaging</code>, <code>src/SideCar/Authentication/Nexid.Auth.Infrastructure/Security</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AssertionIssuerSecurity.Lifetime</code></td>
+<td>2 min</td>
+<td>Lifetime of a signed sign-in assertion.</td>
+<td><code>AssertionIssuerSecurity.cs:10</code></td>
+</tr>
+<tr class="even">
+<td><code>EventConsumerWorkerMessaging.BatchSize</code></td>
+<td>100</td>
+<td>Events read per poll by an event consumer.</td>
+<td><code>EventConsumerWorkerMessaging.cs:28</code></td>
+</tr>
+<tr class="odd">
+<td><code>EventConsumerWorkerMessaging.LeaseTtl</code></td>
+<td>60 s</td>
+<td>How long a consumer holds the lease on its event stream.</td>
+<td><code>EventConsumerWorkerMessaging.cs:29</code></td>
+</tr>
+<tr class="even">
+<td><code>EventConsumerWorkerMessaging.MaxAttempts</code></td>
+<td>8</td>
+<td>Attempts to handle one event before it is parked.</td>
+<td><code>EventConsumerWorkerMessaging.cs:27</code></td>
+</tr>
+<tr class="odd">
+<td><code>EventSequencerMessaging.BatchSize</code></td>
+<td>500</td>
+<td>Outbox events numbered per pass.</td>
+<td><code>EventSequencerMessaging.cs:16</code></td>
+</tr>
+<tr class="even">
+<td><code>PendingTokenServiceSecurity.Lifetime</code></td>
+<td>5 min</td>
+<td>Lifetime of a pending sign-in token.</td>
+<td><code>PendingTokenServiceSecurity.cs:10</code></td>
+</tr>
+<tr class="odd">
+<td><code>TenantClient.Ttl</code></td>
+<td>60 s</td>
+<td>How long tenant details are cached by each service.</td>
+<td><code>TenantClient.cs:11</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthzapplication-authorization-services"><a class="anchor" href="#nexidauthzapplication-authorization-services" aria-hidden="true">#</a>Nexid.Authz.Application (authorization services)</h2>
+<p>In <code>src/SideCar/Authorization/Nexid.Authz.Application/Contracts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>EngineRequestsContracts.MaxBatch</code></td>
+<td>200</td>
+<td>Most checks in one batch request to an engine.</td>
+<td><code>EngineRequestsContracts.cs:9</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthzexpressions-authorization-services"><a class="anchor" href="#nexidauthzexpressions-authorization-services" aria-hidden="true">#</a>Nexid.Authz.Expressions (authorization services)</h2>
+<p>In <code>src/SideCar/Authorization/Nexid.Authz.Expressions</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Evaluator.RegexTimeout</code></td>
+<td>50 ms</td>
+<td>Time limit of one regular-expression match in an ABAC expression.</td>
+<td><code>Evaluator.cs:21</code></td>
+</tr>
+<tr class="even">
+<td><code>ExpressionCompiler.MaxLength</code></td>
+<td>8,192</td>
+<td>Longest ABAC expression, in characters.</td>
+<td><code>CompiledExpression.cs:41</code></td>
+</tr>
+<tr class="odd">
+<td><code>Parser.MaxDepth</code></td>
+<td>64</td>
+<td>Deepest nesting of an ABAC expression.</td>
+<td><code>Parser.cs:9</code></td>
+</tr>
+<tr class="even">
+<td><code>Parser.MaxNodes</code></td>
+<td>1,000</td>
+<td>Most nodes in a parsed ABAC expression.</td>
+<td><code>Parser.cs:10</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthzinfrastructure-authorization-services"><a class="anchor" href="#nexidauthzinfrastructure-authorization-services" aria-hidden="true">#</a>Nexid.Authz.Infrastructure (authorization services)</h2>
+<p>In <code>src/SideCar/Authorization/Nexid.Authz.Infrastructure/Clients</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TenantProfileClient.Fresh</code></td>
+<td>30 s</td>
+<td>A tenant's access profile is used from the cache without checking for this long.</td>
+<td><code>TenantProfileClient.cs:15</code></td>
+</tr>
+<tr class="even">
+<td><code>TenantProfileClient.Stale</code></td>
+<td>15 min</td>
+<td>A cached access profile is still used for this long when the tenant service is unreachable.</td>
+<td><code>TenantProfileClient.cs:16</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthzsharedkernel-authorization-services"><a class="anchor" href="#nexidauthzsharedkernel-authorization-services" aria-hidden="true">#</a>Nexid.Authz.SharedKernel (authorization services)</h2>
+<p>In <code>src/SideCar/Authorization/Nexid.Authz.SharedKernel</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Identifiers.MaxIdLength</code></td>
+<td>256</td>
+<td>Longest subject or resource id.</td>
+<td><code>SubjectKey.cs:41</code></td>
+</tr>
+<tr class="even">
+<td><code>Identifiers.MaxTypeLength</code></td>
+<td>64</td>
+<td>Longest subject or resource type name.</td>
+<td><code>SubjectKey.cs:40</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidcommonapplication-all-services"><a class="anchor" href="#nexidcommonapplication-all-services" aria-hidden="true">#</a>Nexid.Common.Application (all services)</h2>
+<p>In <code>src/SideCar/Common/Nexid.Common.Application/Cqrs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LoggingBehaviorCqrs.SlowThreshold</code></td>
+<td>1 s</td>
+<td>A command or query that takes longer is logged as slow.</td>
+<td><code>LoggingBehaviorCqrs.cs:10</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidcommoncaching-all-services"><a class="anchor" href="#nexidcommoncaching-all-services" aria-hidden="true">#</a>Nexid.Common.Caching (all services)</h2>
+<p>In <code>src/SideCar/Common/Nexid.Common.Caching/Memcached</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MemcachedDistributedCacheMemcached.MaxRelativeSeconds</code></td>
+<td>2,592,000</td>
+<td>beyond 30 days Memcached reads the number as a Unix time</td>
+<td><code>MemcachedDistributedCacheMemcached.cs:16</code></td>
+</tr>
+<tr class="even">
+<td><code>MemcachedKeyMemcached.MaxLength</code></td>
+<td>250</td>
+<td>Longest Memcached key in bytes; longer keys are replaced by a SHA-256 hash.</td>
+<td><code>MemcachedKeyMemcached.cs:12</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidcommoninfrastructure-all-services"><a class="anchor" href="#nexidcommoninfrastructure-all-services" aria-hidden="true">#</a>Nexid.Common.Infrastructure (all services)</h2>
+<p>In <code>src/SideCar/Common/Nexid.Common.Infrastructure/Persistence</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PortableModelPersistence.MySqlMaxKeyBytes</code></td>
+<td>3,072</td>
+<td>Largest MySQL index key in bytes; string key columns are sized to fit it.</td>
+<td><code>PortableModelPersistence.cs:23</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="audit"><a class="anchor" href="#audit" aria-hidden="true">#</a>audit</h2>
+<p>In <code>src/Services/Audit/Nexid.Audit.Application/Services</code>, <code>src/Services/Audit/Nexid.Audit.Infrastructure/Workers</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AuditWriterServices.MaxAttempts</code></td>
+<td>8</td>
+<td>Attempts to append an audit record before the write fails.</td>
+<td><code>AuditWriterServices.cs:39</code></td>
+</tr>
+<tr class="even">
+<td><code>WebhookDispatcherWorkers.BatchSize</code></td>
+<td>50</td>
+<td>Webhook deliveries claimed per pass.</td>
+<td><code>WebhookDispatcherWorkers.cs:27</code></td>
+</tr>
+<tr class="odd">
+<td><code>WebhookDispatcherWorkers.ClaimLease</code></td>
+<td>2 min</td>
+<td>How long a replica owns the deliveries it claimed.</td>
+<td><code>WebhookDispatcherWorkers.cs:29</code></td>
+</tr>
+<tr class="even">
+<td><code>WebhookDispatcherWorkers.MaxAttempts</code></td>
+<td>12</td>
+<td>Delivery attempts before a webhook delivery is marked failed.</td>
+<td><code>WebhookDispatcherWorkers.cs:26</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authz-abac"><a class="anchor" href="#authz-abac" aria-hidden="true">#</a>authz-abac</h2>
+<p>In <code>src/Services/Authz.Abac/Nexid.Authz.Abac.Application/Features/Attributes</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AttributeKeysAttributes.MaxJsonLength</code></td>
+<td>65,536</td>
+<td>Largest attribute document, in characters.</td>
+<td><code>AttributeFeatures.cs:42</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authz-decision"><a class="anchor" href="#authz-decision" aria-hidden="true">#</a>authz-decision</h2>
+<p>In <code>src/Services/Authz.Decision/Nexid.Authz.Decision.Application/Features/Evaluation</code>, <code>src/Services/Authz.Decision/Nexid.Authz.Decision.Application/Features/Settings</code>, <code>src/Services/Authz.Decision/Nexid.Authz.Decision.Domain</code>, <code>src/Services/Authz.Decision/Nexid.Authz.Decision.Infrastructure/Logging</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>AccessProfileRules.MaxCacheSeconds</code></td>
+<td>86,400</td>
+<td>Longest entitlements cache time an access profile may set, in seconds.</td>
+<td><code>AccessProfileRules.cs:16</code></td>
+</tr>
+<tr class="even">
+<td><code>AccessProfileRules.MaxTokenBytesLimit</code></td>
+<td>16,384</td>
+<td>Highest token-size limit an access profile may set, in bytes.</td>
+<td><code>AccessProfileRules.cs:14</code></td>
+</tr>
+<tr class="odd">
+<td><code>AccessProfileRules.MinCacheSeconds</code></td>
+<td>60</td>
+<td>Shortest entitlements cache time an access profile may set, in seconds.</td>
+<td><code>AccessProfileRules.cs:15</code></td>
+</tr>
+<tr class="even">
+<td><code>AccessProfileRules.MinTokenBytes</code></td>
+<td>256</td>
+<td>Lowest token-size limit an access profile may set, in bytes.</td>
+<td><code>AccessProfileRules.cs:13</code></td>
+</tr>
+<tr class="odd">
+<td><code>DecisionLogQueueLogging.Capacity</code></td>
+<td>10,000</td>
+<td>Decisions queued in memory for the decision log; beyond it new entries are dropped.</td>
+<td><code>DecisionLogQueueLogging.cs:21</code></td>
+</tr>
+<tr class="even">
+<td><code>DecisionLogWriterLogging.BatchSize</code></td>
+<td>500</td>
+<td>Decision log entries written per database round trip.</td>
+<td><code>DecisionLogQueueLogging.cs:43</code></td>
+</tr>
+<tr class="odd">
+<td><code>EvaluationsEvaluation.MaxEvaluations</code></td>
+<td>200</td>
+<td>Most evaluations in one AuthZEN batch request.</td>
+<td><code>EvaluationFeatures.cs:25</code></td>
+</tr>
+<tr class="even">
+<td><code>UpdateDecisionSettingsCommandHandlerSettings.MaxCacheSeconds</code></td>
+<td>300</td>
+<td>Longest decision cache time a tenant may set, in seconds.</td>
+<td><code>SettingsFeatures.cs:29</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authz-groups"><a class="anchor" href="#authz-groups" aria-hidden="true">#</a>authz-groups</h2>
+<p>In <code>src/Services/Authz.Groups/Nexid.Authz.Groups.Domain</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GroupGraph.MaxDepth</code></td>
+<td>32</td>
+<td>Deepest group nesting followed when expanding memberships.</td>
+<td><code>GroupGraph.cs:18</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authz-rebac"><a class="anchor" href="#authz-rebac" aria-hidden="true">#</a>authz-rebac</h2>
+<p>In <code>src/Services/Authz.Rebac/Nexid.Authz.Rebac.Application/Features/Tuples</code>, <code>src/Services/Authz.Rebac/Nexid.Authz.Rebac.Application/Services</code>, <code>src/Services/Authz.Rebac/Nexid.Authz.Rebac.Domain</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DeleteTuplesCommandHandlerTuples.MaxDelete</code></td>
+<td>100,000</td>
+<td>Most relationship tuples removed by one delete-by-filter request.</td>
+<td><code>TupleFeatures.cs:133</code></td>
+</tr>
+<tr class="even">
+<td><code>RebacEngineServices.MaxContextualTuples</code></td>
+<td>100</td>
+<td>Most contextual tuples sent with one check.</td>
+<td><code>RebacEngineServices.cs:19</code></td>
+</tr>
+<tr class="odd">
+<td><code>SchemaParser.MaxMembersPerType</code></td>
+<td>200</td>
+<td>Most relations and permissions in one ReBAC type.</td>
+<td><code>SchemaParser.cs:30</code></td>
+</tr>
+<tr class="even">
+<td><code>SchemaParser.MaxSourceLength</code></td>
+<td>262,144</td>
+<td>Largest ReBAC schema, in characters.</td>
+<td><code>SchemaParser.cs:28</code></td>
+</tr>
+<tr class="odd">
+<td><code>SchemaParser.MaxTypes</code></td>
+<td>500</td>
+<td>Most types in a ReBAC schema.</td>
+<td><code>SchemaParser.cs:29</code></td>
+</tr>
+<tr class="even">
+<td><code>TupleKey.MaxIdLength</code></td>
+<td>200</td>
+<td>Object and subject ids of tuples are limited to 200 characters (index size on every engine).</td>
+<td><code>RelationTuple.cs:70</code></td>
+</tr>
+<tr class="odd">
+<td><code>TupleSupportTuples.MaxWrites</code></td>
+<td>1,000</td>
+<td>Most tuple writes and deletes in one request.</td>
+<td><code>TupleFeatures.cs:29</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="directory"><a class="anchor" href="#directory" aria-hidden="true">#</a>directory</h2>
+<p>In <code>src/Services/Directory/Nexid.Directory.Application/Services</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DirectoryViewService.MaxUsers</code></td>
+<td>100,000</td>
+<td>Most users the LDAP and RADIUS directory view holds per tenant.</td>
+<td><code>DirectoryViewService.cs:11</code></td>
+</tr>
+<tr class="even">
+<td><code>ProvisioningService.MaxPageSize</code></td>
+<td>500</td>
+<td>Largest page size of the provisioning (SCIM) queries.</td>
+<td><code>ProvisioningService.cs:17</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gateway"><a class="anchor" href="#gateway" aria-hidden="true">#</a>gateway</h2>
+<p>In <code>src/Gateway/Nexid.Gateway/Context</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ContextTokenFactoryContext.Lifetime</code></td>
+<td>2 min</td>
+<td>Lifetime of the context token the gateway adds to each request.</td>
+<td><code>ContextTokenFactoryContext.cs:11</code></td>
+</tr>
+<tr class="even">
+<td><code>SessionResolverContext.PositiveTtl</code></td>
+<td>5 s</td>
+<td>How long the gateway caches a valid session lookup.</td>
+<td><code>SessionResolverContext.cs:17</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ldap"><a class="anchor" href="#ldap" aria-hidden="true">#</a>ldap</h2>
+<p>In <code>src/Services/Auth.Ldap/Nexid.Auth.Ldap.Infrastructure/Workers</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LdapSyncWorker.LeaseTtl</code></td>
+<td>15 min</td>
+<td>How long one replica owns an LDAP synchronisation run.</td>
+<td><code>LdapSyncWorker.cs:16</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ldapserver"><a class="anchor" href="#ldapserver" aria-hidden="true">#</a>ldapserver</h2>
+<p>In <code>src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Infrastructure/Protocol</code>, <code>src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Infrastructure/Security</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LdapCodecProtocol.MaxFilterDepth</code></td>
+<td>32</td>
+<td>Deepest nesting of an LDAP search filter.</td>
+<td><code>LdapCodecProtocol.cs:12</code></td>
+</tr>
+<tr class="even">
+<td><code>Pbkdf2SecretHasherSecurity.Iterations</code></td>
+<td>20,000</td>
+<td>PBKDF2 iterations for LDAP bind secrets.</td>
+<td><code>Pbkdf2SecretHasherSecurity.cs:14</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="oidc-oauth"><a class="anchor" href="#oidc-oauth" aria-hidden="true">#</a>oidc, oauth</h2>
+<p>In <code>src/Services/Protocol.Shared/Nexid.Protocols.Saml.Core</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SamlXml.MaxMessageChars</code></td>
+<td>524,288</td>
+<td>Largest SAML message accepted, in characters.</td>
+<td><code>SamlXml.cs:9</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="privacy"><a class="anchor" href="#privacy" aria-hidden="true">#</a>privacy</h2>
+<p>In <code>src/Services/Privacy/Nexid.Privacy.Domain</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DataSubjectRequest.StatutoryResponseDays</code></td>
+<td>15</td>
+<td>LGPD art. 19 II: full statement within 15 days of the request.</td>
+<td><code>DataSubjectRequest.cs:10</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="radius"><a class="anchor" href="#radius" aria-hidden="true">#</a>radius</h2>
+<p>In <code>src/Services/Protocol.Radius/Nexid.Protocol.Radius.Application/Services</code>, <code>src/Services/Protocol.Radius/Nexid.Protocol.Radius.Infrastructure/Hosting</code>, <code>src/Services/Protocol.Radius/Nexid.Protocol.Radius.Infrastructure/Protocol</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>RadiusAuthenticatorServices.ChallengeLifetime</code></td>
+<td>2 min</td>
+<td>How long a RADIUS Access-Challenge (MFA code prompt) stays valid.</td>
+<td><code>RadiusAuthenticatorServices.cs:23</code></td>
+</tr>
+<tr class="even">
+<td><code>RadiusAuthenticatorServices.MaxCodeAttempts</code></td>
+<td>3</td>
+<td>Wrong codes allowed in one RADIUS challenge.</td>
+<td><code>RadiusAuthenticatorServices.cs:24</code></td>
+</tr>
+<tr class="odd">
+<td><code>RadiusClientRegistryServices.RefreshInterval</code></td>
+<td>30 s</td>
+<td>How often the RADIUS listener reloads its client list.</td>
+<td><code>RadiusClientRegistryServices.cs:17</code></td>
+</tr>
+<tr class="even">
+<td><code>RadiusListenerHosting.DuplicateWindow</code></td>
+<td>30 s</td>
+<td>A retransmitted RADIUS request within this window gets the cached answer.</td>
+<td><code>RadiusListenerHosting.cs:22</code></td>
+</tr>
+<tr class="odd">
+<td><code>RadiusPacketProtocol.MaxLength</code></td>
+<td>4,096</td>
+<td>Largest RADIUS packet, in bytes (RFC 2865).</td>
+<td><code>RadiusPacketProtocol.cs:11</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="saml"><a class="anchor" href="#saml" aria-hidden="true">#</a>saml</h2>
+<p>In <code>src/Services/Protocol.Saml/Nexid.Protocol.Saml.Application/Services</code>, <code>src/Services/Protocol.Saml/Nexid.Protocol.Saml.Infrastructure/Adapters</code>, <code>src/Services/Protocol.Saml/Nexid.Protocol.Saml.Infrastructure/Workers</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MetadataFetcherAdapters.MaxBytes</code></td>
+<td>2,097,152</td>
+<td>Largest SAML metadata document downloaded, in bytes.</td>
+<td><code>MetadataFetcherAdapters.cs:11</code></td>
+</tr>
+<tr class="even">
+<td><code>SamlFederationInteractorServices.ChallengeLifetime</code></td>
+<td>10 min</td>
+<td>How long a sign-in at an external SAML identity provider may take.</td>
+<td><code>SamlFederationInteractorServices.cs:17</code></td>
+</tr>
+<tr class="odd">
+<td><code>SamlHousekeepingWorker.ParticipationRetention</code></td>
+<td>31 days</td>
+<td>How long SAML session participation records are kept for single logout.</td>
+<td><code>SamlHousekeepingWorker.cs:12</code></td>
+</tr>
+<tr class="even">
+<td><code>SamlLogoutInteractorServices.ChainLifetime</code></td>
+<td>10 min</td>
+<td>How long a SAML single-logout chain may take.</td>
+<td><code>SamlLogoutInteractorServices.cs:18</code></td>
+</tr>
+<tr class="odd">
+<td><code>SamlSsoInteractorServices.MaxRequestAge</code></td>
+<td>10 min</td>
+<td>Oldest SAML AuthnRequest accepted.</td>
+<td><code>SamlSsoInteractorServices.cs:21</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scim"><a class="anchor" href="#scim" aria-hidden="true">#</a>scim</h2>
+<p>In <code>src/Services/Protocol.Scim/Nexid.Protocol.Scim.Application/Services</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ScimQueryTranslatorServices.DefaultCount</code></td>
+<td>100</td>
+<td>SCIM page size when the client sends no <code>count</code>.</td>
+<td><code>ScimQueryTranslatorServices.cs:9</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="session"><a class="anchor" href="#session" aria-hidden="true">#</a>session</h2>
+<p>In <code>src/Services/Session/Nexid.Session.Application/Services</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SessionManagerServices.TouchInterval</code></td>
+<td>1 min</td>
+<td>A session's last-seen time is written at most this often.</td>
+<td><code>SessionManagerServices.cs:15</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tenant"><a class="anchor" href="#tenant" aria-hidden="true">#</a>tenant</h2>
+<p>In <code>src/Services/Tenant/Nexid.Tenant.Application/Services</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>LocalTenantDirectoryServices.Ttl</code></td>
+<td>30 s</td>
+<td>How long the tenant service caches tenant lookups.</td>
+<td><code>LocalTenantDirectoryServices.cs:11</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="totp"><a class="anchor" href="#totp" aria-hidden="true">#</a>totp</h2>
+<p>In <code>src/Services/Auth.Totp/Nexid.Auth.Totp.Application/Services</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Constant</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>TotpAlgorithmServices.Digits</code></td>
+<td>6</td>
+<td>Digits of a TOTP code.</td>
+<td><code>TotpAlgorithmServices.cs:12</code></td>
+</tr>
+<tr class="even">
+<td><code>TotpAlgorithmServices.Period</code></td>
+<td>30</td>
+<td>TOTP time step, in seconds.</td>
+<td><code>TotpAlgorithmServices.cs:11</code></td>
+</tr>
+<tr class="odd">
+<td><code>TotpService.LockDuration</code></td>
+<td>5 min</td>
+<td>TOTP is locked for this long after too many wrong codes.</td>
+<td><code>TotpService.cs:23</code></td>
+</tr>
+<tr class="even">
+<td><code>TotpService.MaxFailures</code></td>
+<td>5</td>
+<td>Wrong TOTP codes before the lock.</td>
+<td><code>TotpService.cs:22</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <nav class="pager"><a class="prev" href="server.html"><small>Previous</small>Server settings</a><a class="next" href="web-console.html"><small>Next</small>Web console</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../configuration/fixed-in-code.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

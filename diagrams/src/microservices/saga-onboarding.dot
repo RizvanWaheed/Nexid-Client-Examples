@@ -1,0 +1,25 @@
+// Orchestrated saga: tenant onboarding with compensation
+digraph saga_onboarding {
+  rankdir=LR; ranksep=0.45; nodesep=0.35;
+  label=<<b>Tenant onboarding saga (orchestration)</b><br/><font point-size="9" color="#6A6E73">orchestrator: TenantProvisioningService (tenant) · each step is a synchronous internal call · any failure compensates by deleting the tenant row</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" margin="0.14,0.07"];
+
+  start [label="POST /api/onboarding/signup\nor first-start bootstrap" shape=oval fillcolor="#F2F2F2"];
+  v [label=<<b>1 · Validate</b><br/><font point-size="9">slug unique, plan limits,<br/>password policy (password)</font>> color="#00838F" fillcolor="#E6F6F7"];
+  t [label=<<b>2 · Insert tenant row</b><br/><font point-size="9">tenant schema · commit</font>> color="#0066CC" fillcolor="#E7F1FA"];
+  a [label=<<b>3 · Create administrator</b><br/><font point-size="9">directory · AdminRole=TenantAdmin</font>> color="#0066CC" fillcolor="#E7F1FA"];
+  p [label=<<b>4 · Set password</b><br/><font point-size="9">password (optional)</font>> color="#00838F" fillcolor="#E6F6F7"];
+  r [label=<<b>5 · Reference application</b><br/><font point-size="9">appregistry → oauth client<br/>(OAuthRegistrar)</font>> color="#6A3BB8" fillcolor="#F1EAFB"];
+  au [label=<<b>6 · Audit</b><br/><font point-size="9">tenant.created → AuditRecorded</font>> color="#C9190B" fillcolor="#FDEDEC"];
+  m [label=<<b>7 · E-mail</b><br/><font point-size="9">confirmation or invitation<br/>failure tolerated (logged)</font>> color="#8A8D90" style="rounded,filled,dashed"];
+  done [label="tenant active" shape=oval fillcolor="#EEF7EE" color="#3E8635"];
+
+  comp [label=<<b>Compensate</b><br/><font point-size="9">DELETE tenant row<br/>(ExecuteDelete, no cancellation)<br/>rethrow to caller</font>> shape=box style="filled" fillcolor="#FDEDEC" color="#C9190B" fontcolor="#6B0D06"];
+  boot [label=<<b>TenantBootstrapWorker</b><br/><font point-size="9">runs the saga once on an empty<br/>installation (Nexid:Bootstrap)</font>> shape=note fillcolor="#FFF4E5" color="#E07A00"];
+
+  start -> v -> t -> a -> p -> r -> au -> m -> done;
+  boot -> v [style=dotted];
+  edge [color="#C9190B" style=dashed fontcolor="#C9190B" constraint=false];
+  a -> comp [label=" failure"]; p -> comp; r -> comp; au -> comp;
+  { rank=same; a; comp; }
+}

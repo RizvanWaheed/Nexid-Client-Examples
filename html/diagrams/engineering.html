@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering - Nexid 1.5.0</title>
+<meta name="description" content="Capability map, recommended branching and release flow, and the RADIUS packet layout.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-diagram" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="index.html" class="active">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Diagrams"><div class="side-cat">Diagrams</div><ul><li><a href="index.html">Overview and catalogue<span class="count">94</span></a></li><li><a href="architecture.html">Architecture<span class="count">9</span></a></li><li><a href="microservices.html">Microservices<span class="count">9</span></a></li><li><a href="infrastructure.html">Infrastructure<span class="count">7</span></a></li><li><a href="database.html">Database and ERD<span class="count">27</span></a></li><li><a href="flows.html">Flows and processes<span class="count">10</span></a></li><li><a href="behaviour.html">Behaviour<span class="count">9</span></a></li><li><a href="security.html">Security<span class="count">4</span></a></li><li><a href="engineering.html" class="current" aria-current="page">Engineering<span class="count">3</span></a></li><li><a href="authorization.html">Authorization<span class="count">16</span></a></li></ul></aside>
+  <main id="main" class="guide-main diagrams-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Diagrams</a><span class="sep">›</span><span>Engineering</span></nav>
+    <header class="guide-head"><h1>Engineering</h1><p class="lead">Capability map, recommended branching and release flow, and the RADIUS packet layout.</p></header>
+    <article class="content"><h2 id="capability-map"><a class="anchor" href="#capability-map" aria-hidden="true">#</a>Capability map</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">mindmap
+  root((Nexid))
+    Single sign-on
+      OpenID Connect
+      OAuth 2.0
+        client credentials
+        device flow
+      SAML 2.0 IdP and SP
+      WS-Federation
+    Authentication
+      Password policy and HIBP
+      Authenticator app
+      Passkeys
+      Social and enterprise IdPs
+      LDAP and Active Directory
+      Kerberos
+    Legacy and network
+      LDAPv3 directory
+      RADIUS with MFA
+    Lifecycle
+      SCIM 2.0
+      LDAP synchronisation
+      Just-in-time accounts
+    Governance
+      Access requests
+      Access reviews
+      Compliance reports
+    Compliance
+      Hash-chained audit
+      SIEM webhooks
+      LGPD requests
+    Platform
+      Multi-tenant
+      Child tenants
+      Plans and licences
+</pre></div><figcaption><span class="fig-n">Figure 1.</span> Capability map<span class="fig-meta"> · Mind map</span></figcaption></figure>
+<h2 id="branching-and-release-flow"><a class="anchor" href="#branching-and-release-flow" aria-hidden="true">#</a>Branching and release flow</h2>
+<p>This is the recommended workflow: trunk-based development with short-lived feature branches, a release branch for each minor version, and patch releases cherry-picked from <code>main</code>.</p>
+<figure class="figure" id="dgm-2"><div class="diagram"><pre class="mermaid">gitGraph
+    commit id: &quot;init&quot;
+    branch feature/saml-slo
+    commit id: &quot;SLO chain&quot;
+    commit id: &quot;tests&quot;
+    checkout main
+    merge feature/saml-slo
+    commit id: &quot;baseline migrations&quot;
+    branch release/1.0
+    commit id: &quot;1.0.0&quot; tag: &quot;v1.0.0&quot;
+    checkout main
+    branch feature/radius-eap
+    commit id: &quot;spike&quot;
+    checkout main
+    commit id: &quot;fix: lockout&quot; type: HIGHLIGHT
+    checkout release/1.0
+    cherry-pick id: &quot;fix: lockout&quot;
+    commit id: &quot;1.0.1&quot; tag: &quot;v1.0.1&quot;
+    checkout main
+    merge feature/radius-eap
+    branch release/1.1
+    commit id: &quot;1.1.0&quot; tag: &quot;v1.1.0&quot;
+</pre></div><figcaption><span class="fig-n">Figure 2.</span> Branching and release flow<span class="fig-meta"> · Git flow</span></figcaption></figure>
+<h2 id="radius-packet-layout"><a class="anchor" href="#radius-packet-layout" aria-hidden="true">#</a>RADIUS packet layout</h2>
+<p>The layout from RFC 2865, as parsed by the <code>radius</code> service.</p>
+<figure class="figure" id="dgm-3"><div class="diagram"><pre class="mermaid">packet-beta
+  0-7: &quot;Code&quot;
+  8-15: &quot;Identifier&quot;
+  16-31: &quot;Length&quot;
+  32-159: &quot;Request / Response Authenticator (16 bytes)&quot;
+  160-167: &quot;Attr Type&quot;
+  168-175: &quot;Attr Length&quot;
+  176-255: &quot;Attribute value … (repeated; Message-Authenticator = type 80)&quot;
+</pre></div><figcaption><span class="fig-n">Figure 3.</span> RADIUS packet layout<span class="fig-meta"> · Packet</span></figcaption></figure>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../diagrams/engineering.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#capability-map">Capability map</a></li><li><a href="#branching-and-release-flow">Branching and release flow</a></li><li><a href="#radius-packet-layout">RADIUS packet layout</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

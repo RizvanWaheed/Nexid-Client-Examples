@@ -1,0 +1,28 @@
+// What the decision point does with one AuthZEN request
+digraph authz_decision_pipeline {
+  rankdir=LR; ranksep=0.35; nodesep=0.3;
+  label=<<b>Decision pipeline</b><br/><font point-size="9" color="#6A6E73">POST /access/v1/evaluation · fail closed at every step</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#2E7D32" fontsize=9.5 margin="0.12,0.06"];
+  edge [color="#2E7D32" fontsize=8.5];
+
+  req [label=<<b>AuthZEN request</b><br/><font point-size="8.5">subject · action · resource · context</font>> shape=note fillcolor="#FFF4E5" color="#E07A00"];
+  cfg [label=<<b>Configuration</b><br/><font point-size="8.5">bindings · settings · access profile<br/>at the config revision</font>>];
+  bind [label=<<b>Binding</b><br/><font point-size="8.5">type+action → type → action → default</font>>];
+  gate [label=<<b>Model gate</b><br/><font point-size="8.5">drop models the tenant<br/>has not enabled</font>> fillcolor="#FFFDE7" color="#C9A800"];
+  cache [label=<<b>Decision cache?</b><br/><font point-size="8.5">cacheSeconds &gt; 0 · not explain ·<br/>no consistency demand</font>> shape=diamond fillcolor="#F2F2F2" color="#4F5255"];
+  facts [label=<<b>Facts</b><br/><font point-size="8.5">groups once (rbac / abac bound)</font>>];
+  engines [label=<<b>Engines in parallel</b><br/><font point-size="8.5">/internal/v1/check · 1.5 s · 1 retry<br/>failure → Indeterminate</font>>];
+  comb [label=<<b>Combine</b><br/><font point-size="8.5">deny_overrides · permit_overrides ·<br/>first_applicable · unanimous · …</font>>];
+  final [label=<<b>Permit?</b>> shape=diamond fillcolor="#F2F2F2" color="#4F5255"];
+  yes [label=<<b>decision: true</b><br/><font point-size="8.5">+ obligations of permitting engines</font>> fillcolor="#2E7D32" fontcolor="#FFFFFF" color="#1B4D1F"];
+  no [label=<<b>decision: false</b><br/><font point-size="8.5">Deny · NotApplicable · Indeterminate</font>> fillcolor="#C9190B" fontcolor="#FFFFFF" color="#6B0D06"];
+  log [label=<<b>Decision log</b><br/><font point-size="8.5">async, bounded queue · off / denies / all</font>> shape=cylinder fillcolor="#F2F2F2" color="#4F5255"];
+  redis [label=<<b>Redis</b><br/><font point-size="8.5">Permit / Deny only</font>> shape=cylinder fillcolor="#F2F2F2" color="#4F5255"];
+
+  req -> cfg -> bind -> gate -> cache;
+  cache -> redis [label=" hit" style=dashed]; redis -> final [style=dashed];
+  cache -> facts [label=" miss"]; facts -> engines -> comb -> final;
+  final -> yes [label=" yes"]; final -> no [label=" no"];
+  yes -> log [style=dotted]; no -> log [style=dotted];
+  comb -> redis [label=" store" style=dotted constraint=false];
+}

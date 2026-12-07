@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All configuration - Nexid 1.5.0</title>
+<meta name="description" content="Every configuration key, its default and the services that read it.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-reference" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="admin-rest-api.html" class="active">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">All configuration</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#deployed-modules">Deployed modules</a></li><li><a href="#connection-strings-and-service-addresses">Connection strings and service addresses</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#authzauthentication">Authz:Authentication</a></li><li><a href="#authzdecision">Authz:Decision</a></li><li><a href="#authzengine">Authz:Engine</a></li><li><a href="#authzgroups">Authz:Groups</a></li><li><a href="#authzinternal">Authz:Internal</a></li><li><a href="#authzrebac">Authz:Rebac</a></li><li><a href="#cache">Cache</a></li><li><a href="#database">Database</a></li><li><a href="#nexid">Nexid</a></li><li><a href="#nexidauthorization">Nexid:Authorization</a></li><li><a href="#nexidbootstrap">Nexid:Bootstrap</a></li><li><a href="#nexidinternal">Nexid:Internal</a></li><li><a href="#nexidldapserver">Nexid:LdapServer</a></li><li><a href="#nexidradius">Nexid:Radius</a></li><li><a href="#nexidretention">Nexid:Retention</a></li><li><a href="#nexidsigning">Nexid:Signing</a></li><li><a href="#nexidsmtp">Nexid:Smtp</a></li><li><a href="#nexidwebauthn">Nexid:WebAuthn</a></li><li><a href="#nexidauthz">NexidAuthz</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">API documentation</a><span class="sep">›</span><span>All configuration</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>All configuration</h1><p class="lead">Every configuration key, its default and the services that read it.</p></header>
+    <article class="content book"><p>Nexid uses standard ASP.NET Core configuration. Every key can be set in <code>appsettings.json</code>, as an environment variable (replace <code>:</code> with <code>__</code>, for example <code>Nexid__LdapServer__Port</code>), or on the command line. Environment variables override files.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>This reference is generated from the <code>*Options</code> classes by <code>docs/tools/gen_reference.py</code>. The <a href="../configuration/server.html">Configuration</a> tab shows, for each key, its default in code, the values in the appsettings files and what the deployment files set.</p>
+</div></div>
+<h2 id="deployed-modules"><a class="anchor" href="#deployed-modules" aria-hidden="true">#</a>Deployed modules</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Read by</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Modules</code></td>
+<td>empty (every module)</td>
+<td>all services, gateway, AppHost</td>
+<td>The optional modules this installation runs, comma-separated (for example <code>oidc,totp,saml,authz-rbac</code>); <code>*</code> or <code>all</code> for every module. The core (gateway, session, directory, tenant, appregistry, password, audit) always runs, a module brings what it requires (<code>oidc</code> → <code>oauth</code>, <code>authz-*</code> → <code>authz-decision</code>) and <code>authz</code> selects every authorization module. Database profile names are ignored, so <code>COMPOSE_PROFILES</code> can be passed as is; an unknown name stops the service at start-up. Set the same value on every service. On Kubernetes the Helm value <code>modules</code> or a Kustomize overlay sets it (ConfigMap <code>nexid-modules</code>). See <a href="../guides/server/deployment-profiles.html">Deployment profiles</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="connection-strings-and-service-addresses"><a class="anchor" href="#connection-strings-and-service-addresses" aria-hidden="true">#</a>Connection strings and service addresses</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Read by</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ConnectionStrings:Nexid</code></td>
+<td>—</td>
+<td>all services</td>
+<td>Primary database connection string for the engine selected by <code>Database:Provider</code>. In Swarm the password is injected from the <code>nexid_db_password</code> secret (<code>__FROM_FILE__</code> placeholder).</td>
+</tr>
+<tr class="even">
+<td><code>ConnectionStrings:NexidRead</code></td>
+<td>—</td>
+<td>all services</td>
+<td>Optional read replica used by query handlers (CQRS read side), for example an Always On secondary with <code>ApplicationIntent=ReadOnly</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>ConnectionStrings:Redis</code></td>
+<td>—</td>
+<td>all services</td>
+<td>Legacy shortcut for a self-hosted Redis (<code>Cache:Kind=Redis</code>), used only when there is no <code>Cache</code> section. Prefer the <code>Cache</code> section, which also covers AWS, Azure, Google Cloud, Oracle Cloud and Memcached.</td>
+</tr>
+<tr class="even">
+<td><code>Services:{name}</code></td>
+<td><code>http://{name}:8080</code></td>
+<td>callers</td>
+<td>Overrides the address of another service, for example <code>Services:directory</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>ConnectionStrings:Authz</code></td>
+<td>—</td>
+<td>authorization services</td>
+<td>Database of the authorization services (normally Nexid's database; they use their own <code>authz_*</code> schemas).</td>
+</tr>
+<tr class="even">
+<td><code>ConnectionStrings:AuthzRead</code></td>
+<td>—</td>
+<td>authorization services</td>
+<td>Optional read replica for their query handlers and snapshot reads.</td>
+</tr>
+<tr class="odd">
+<td><code>Services:{model}</code> (authorization)</td>
+<td><code>http://authz-{model}:8080</code></td>
+<td>authorization services</td>
+<td>Address of another authorization service, by model name: <code>decision</code>, <code>rbac</code>, <code>groups</code>, <code>abac</code>, <code>rebac</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="environment-variables"><a class="anchor" href="#environment-variables" aria-hidden="true">#</a>Environment variables</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ASPNETCORE_ENVIRONMENT</code></td>
+<td><code>Production</code></td>
+<td><code>Development</code> enables development signing certificates, a development internal key and relaxed checks. Never use it outside a workstation.</td>
+</tr>
+<tr class="even">
+<td><code>NEXID_INTERNAL_KEY_FILE</code></td>
+<td>—</td>
+<td>Path of a file holding the internal token key. <code>scripts/swarm-entrypoint.sh</code> exports it as <code>Nexid__Internal__SigningKey</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>NEXID_DB_PASSWORD_FILE</code></td>
+<td>—</td>
+<td>Path of a file holding the database password, substituted for <code>__FROM_FILE__</code> in <code>ConnectionStrings__Nexid</code>.</td>
+</tr>
+<tr class="even">
+<td><code>AUTHZ_INTERNAL_KEY_FILE</code></td>
+<td>—</td>
+<td>Path of a file holding the authorization services' internal key; exported as <code>Authz__Internal__SigningKey</code> (authorization services, and the <code>oauth</code> and <code>tenant</code> bridge).</td>
+</tr>
+<tr class="odd">
+<td><code>APP_DLL</code></td>
+<td>set by the image</td>
+<td>Entry assembly started by the container entrypoint.</td>
+</tr>
+<tr class="even">
+<td><code>KRB5_KTNAME</code>, <code>KRB5_CONFIG</code></td>
+<td>—</td>
+<td>Keytab and <code>krb5.conf</code> for the <code>kerberos</code> service.</td>
+</tr>
+<tr class="odd">
+<td><code>COMPOSE_PROFILES</code></td>
+<td><code>postgres,all</code> (<code>.env</code>)</td>
+<td>Docker Compose: the database engine and the modules to start; passed to every service as <code>Nexid__Modules</code>.</td>
+</tr>
+<tr class="even">
+<td><code>NEXID_MODULES</code></td>
+<td>—</td>
+<td>Docker Compose and Swarm: overrides the <code>Nexid__Modules</code> value (Compose otherwise uses <code>COMPOSE_PROFILES</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authzauthentication"><a class="anchor" href="#authzauthentication" aria-hidden="true">#</a>Authz:Authentication</h2>
+<p><code>Authz:Authentication</code>: how callers authenticate. Production callers present Nexid access tokens (administrators, or applications with client credentials) for the audience <code>Audience</code>.</p>
+<p>Read by: <code>all authorization services</code>. Defined in <code>src/SideCar/Authorization/Nexid.Authz.Web/Security/AuthzAuthenticationOptionsSecurity.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Authentication:Authority</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Nexid issuer, e.g. <code>https://id.example.com</code> (OpenID configuration is read from it).</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Authentication:Audience</code></td>
+<td><code>nexid-authz</code></td>
+<td>string</td>
+<td>Audience the Nexid tokens must carry (register the Authz API in Nexid with this identifier).</td>
+</tr>
+<tr class="odd">
+<td><code>Authz:Authentication:BackchannelAddress</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Inside Nexid's container network: where to fetch the issuer's discovery document and keys when the public <code>Authority</code> (e.g. <code>http://localhost:8080</code>) is not reachable from the container, e.g. <code>http://gateway:8080</code>. Requests to the authority's host are sent there; tokens are still validated against the public issuer.</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Authentication:RequireHttpsMetadata</code></td>
+<td><code>true</code></td>
+<td>boolean</td>
+<td>Allow http:// authorities (local development only).</td>
+</tr>
+<tr class="odd">
+<td><code>Authz:Authentication:DevelopmentMode</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>Development only (ignored, with an error logged, in other environments): requests without an Authorization header are accepted as an administrator of the tenant named in <code>X-Authz-Tenant</code>. Lets you try the API without Nexid.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authzdecision"><a class="anchor" href="#authzdecision" aria-hidden="true">#</a>Authz:Decision</h2>
+<p><code>Authz:Decision</code>.</p>
+<p>Read by: <code>authz-decision</code>. Defined in <code>src/Services/Authz.Decision/Nexid.Authz.Decision.Infrastructure/DecisionInfrastructure.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Decision:EngineTimeoutMilliseconds</code></td>
+<td><code>1500</code></td>
+<td>integer</td>
+<td>Per-attempt timeout of an engine call in milliseconds (default 1500; three attempts at most).</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Decision:PublicBaseUrl</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Public base URL advertised in <code>/.well-known/authzen-configuration</code> (default: the request's own).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authzengine"><a class="anchor" href="#authzengine" aria-hidden="true">#</a>Authz:Engine</h2>
+<p><code>Authz:Engine</code>: freshness of the in-process caches of compiled configuration.</p>
+<p>Read by: <code>all authorization services</code>. Defined in <code>src/SideCar/Authorization/Nexid.Authz.Application/Persistence/SnapshotCachePersistence.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Engine:RevisionCacheMilliseconds</code></td>
+<td><code>1000</code></td>
+<td>integer</td>
+<td>How long a replica trusts the last revision it read (default 1 s). This bounds how stale a <code>minimize_latency</code> decision can be across replicas; <code>at_least_as_fresh</code> and <code>fully_consistent</code> always re-read it.</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Engine:SnapshotMinutes</code></td>
+<td><code>10</code></td>
+<td>integer</td>
+<td>Sliding lifetime of compiled snapshots (roles graph, policies, schema), keyed by revision.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authzgroups"><a class="anchor" href="#authzgroups" aria-hidden="true">#</a>Authz:Groups</h2>
+<p><code>Authz:Groups</code>.</p>
+<p>Read by: <code>authz-groups</code>. Defined in <code>src/Services/Authz.Groups/Nexid.Authz.Groups.Application/Services/GroupsOptionsServices.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Groups:TrustClaimedGroups</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>Also treat the <code>groups</code> property of the subject (e.g. copied from the Nexid token's <code>groups</code> claim by the enforcement point) as memberships. Only enable when every caller passes verified token claims.</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Groups:MaxMembersPerWrite</code></td>
+<td><code>10_000</code></td>
+<td>integer</td>
+<td>Upper bound of members in one replace or sync call per group.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authzinternal"><a class="anchor" href="#authzinternal" aria-hidden="true">#</a>Authz:Internal</h2>
+<p>Service-to-service trust (<code>Authz:Internal</code>): short-lived HS256 tokens signed with a key shared by the Authz services only. Put the services on a private network as well; the key is the second line of defence.</p>
+<p>Read by: <code>all authorization services</code>. Defined in <code>src/SideCar/Authorization/Nexid.Authz.Infrastructure/Security/InternalTokenOptionsSecurity.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Internal:SigningKey</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>At least 32 bytes (UTF-8). Required outside Development; a fixed development key is used otherwise.</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Internal:Lifetime</code></td>
+<td><code>TimeSpan.FromMinutes(2)</code></td>
+<td>string (duration)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authzrebac"><a class="anchor" href="#authzrebac" aria-hidden="true">#</a>Authz:Rebac</h2>
+<p><code>Authz:Rebac</code>.</p>
+<p>Read by: <code>authz-rebac</code>. Defined in <code>src/Services/Authz.Rebac/Nexid.Authz.Rebac.Infrastructure/TupleHistoryCollector.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Rebac:HistoryRetentionDays</code></td>
+<td><code>7</code></td>
+<td>integer</td>
+<td>How long deleted relationships are kept for snapshot reads and the change feed (default 7 days).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cache"><a class="anchor" href="#cache" aria-hidden="true">#</a>Cache</h2>
+<p>The shared cache of the identity services, the authorization services and the authorization SDK (configuration section <code>Cache</code>). One section describes every supported cache: <code>Cache__Kind=AwsElastiCacheValkey Cache__Endpoints__0=master.nexid.abc123.euw1.cache.amazonaws.com:6379 Cache__Authentication=AwsIam Cache__User=nexid-services Cache__AwsIam__CacheName=nexid Cache__AwsIam__Region=eu-west-1</code> Without a <code>Cache</code> section, <code>ConnectionStrings:Redis</code> still selects a self-hosted Redis (as before 1.5).</p>
+<p>Read by: <code>all authorization services</code>, <code>all services</code>. Defined in <code>src/SideCar/Common/Nexid.Common.Caching/Configuration/CacheOptionsConfiguration.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Cache:Kind</code></td>
+<td><code>Memory</code></td>
+<td>one of <code>Memory</code>, <code>Redis</code>, <code>Memcached</code>, <code>AwsElastiCacheValkey</code>, <code>AwsElastiCacheRedisOss</code>, <code>AwsElastiCacheMemcached</code>, <code>AzureManagedRedis</code>, <code>AzureCacheForRedis</code>, <code>AzureCacheForRedisEnterprise</code>, <code>GoogleMemorystoreValkey</code>, <code>GoogleMemorystoreRedis</code>, <code>GoogleMemorystoreRedisCluster</code>, <code>GoogleMemorystoreMemcached</code>, <code>OracleCacheValkey</code>, <code>OracleCacheRedis</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>Cache:Endpoints</code></td>
+<td>—</td>
+<td>array of string</td>
+<td><code>host:port</code> of each endpoint: the primary or configuration endpoint, the cluster discovery endpoint, or several nodes. The port defaults to the kind's usual port.</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Configuration</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Redis kinds only: a complete StackExchange.Redis configuration string (<code>host:6380,ssl=true,password=…,abortConnect=false</code>), applied before the other settings, which override it.</td>
+</tr>
+<tr class="even">
+<td><code>Cache:UseTls</code></td>
+<td>—</td>
+<td>boolean (optional)</td>
+<td>TLS (in-transit encryption). Empty: the kind's default (on for every managed cache that offers it).</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:CaCertificatePath</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>PEM or DER file of the CA that signed the cache's server certificate, when it is not publicly trusted (Memorystore server CA, a private CA). Empty: the operating system's trust store.</td>
+</tr>
+<tr class="even">
+<td><code>Cache:TlsServerName</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Server name to validate on the certificate, when it differs from the endpoint host.</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Authentication</code></td>
+<td>—</td>
+<td>one of <code>Default</code>, <code>None</code>, <code>Password</code>, <code>AwsIam</code>, <code>EntraId</code>, <code>GoogleIam</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>Cache:User</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>ACL user (Redis 6+ / Valkey), the IAM-enabled ElastiCache user id, or empty for the default user.</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Password</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Password, AUTH string or access key. Keep it in a secret store (environment variable, Key Vault, Secrets Manager, Secret Manager, OCI Vault), not in appsettings.</td>
+</tr>
+<tr class="even">
+<td><code>Cache:AwsIam:CacheName</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>The replication group or serverless cache name, as in <code>aws elasticache describe-…</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:AwsIam:Region</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>The AWS Region of the cache, for example <code>eu-west-1</code>. Empty: <code>AWS_REGION</code>.</td>
+</tr>
+<tr class="even">
+<td><code>Cache:AwsIam:Serverless</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>True for an ElastiCache Serverless cache (the token then names <code>ResourceType=ServerlessCache</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:EntraId:ManagedIdentityClientId</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Client ID of a user-assigned managed identity. Empty: the default credential chain (system-assigned managed identity, workload identity, environment, or the developer's Azure CLI sign-in).</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Memcached:AutoDiscovery</code></td>
+<td>—</td>
+<td>boolean (optional)</td>
+<td>The single endpoint is a configuration (discovery) endpoint: ElastiCache for Memcached and Memorystore for Memcached list their nodes there (<code>config get cluster</code>). Default true for those kinds, false for self-hosted Memcached.</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Memcached:DiscoveryIntervalSeconds</code></td>
+<td><code>60</code></td>
+<td>integer</td>
+<td>How often the node list is read again from the discovery endpoint.</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Memcached:MaxConnectionsPerNode</code></td>
+<td><code>16</code></td>
+<td>integer</td>
+<td>Open connections kept per node.</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Database</code></td>
+<td>—</td>
+<td>integer (optional)</td>
+<td>Logical database (standalone Redis only; clusters and Memcached have none).</td>
+</tr>
+<tr class="even">
+<td><code>Cache:ConnectTimeoutMilliseconds</code></td>
+<td><code>5000</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>Cache:OperationTimeoutMilliseconds</code></td>
+<td><code>5000</code></td>
+<td>integer</td>
+<td>Timeout of one cache operation.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="database"><a class="anchor" href="#database" aria-hidden="true">#</a>Database</h2>
+<p>Configuration section <code>Database</code>. All services of one deployment must use the same provider and the same database (or the same server for PostgreSQL / SQL Server schemas), because they share the platform's tables (event bus, leases).</p>
+<p>Read by: <code>all authorization services</code>, <code>all services</code>. Defined in <code>src/SideCar/Common/Nexid.Common.Infrastructure/Persistence/Providers/DatabaseOptionsProviders.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Database:Provider</code></td>
+<td><code>PostgreSql</code></td>
+<td>one of <code>PostgreSql</code>, <code>SqlServer</code>, <code>Oracle</code>, <code>MySql</code></td>
+<td>PostgreSql (default), SqlServer, Oracle or MySql.</td>
+</tr>
+<tr class="even">
+<td><code>Database:ConnectionStringName</code></td>
+<td><code>"Nexid"</code> (identity), <code>"Authz"</code> (authorization)</td>
+<td>string</td>
+<td>Name under <code>ConnectionStrings</code> of the primary (read-write) database. Default per platform (<code>ConnectionStringName</code>): <code>Nexid</code> for identity, <code>Authz</code> for authorization.</td>
+</tr>
+<tr class="odd">
+<td><code>Database:ReadConnectionStringName</code></td>
+<td><code>"NexidRead"</code> (identity), <code>"AuthzRead"</code> (authorization)</td>
+<td>string</td>
+<td>Optional name under <code>ConnectionStrings</code> of a read replica used by query handlers (<code>[FromKeyedServices(DataSources.Read)]</code>), for example an Always On readable secondary with <code>ApplicationIntent=ReadOnly</code>. When the connection string is absent, queries read the primary. Default per platform: <code>NexidRead</code> for identity, <code>AuthzRead</code> for authorization.</td>
+</tr>
+<tr class="even">
+<td><code>Database:StartupConnectAttempts</code></td>
+<td><code>30</code></td>
+<td>integer</td>
+<td>Connection attempts at start-up, 2 s apart, before the service gives up (default 30, one minute). Raise it when the database starts with the stack, e.g. Oracle Free in a container (the Aspire AppHost sets 150).</td>
+</tr>
+<tr class="odd">
+<td><code>Database:CommandTimeoutSeconds</code></td>
+<td>—</td>
+<td>integer (optional)</td>
+<td>Command timeout in seconds (provider default when null).</td>
+</tr>
+<tr class="even">
+<td><code>Database:EnableRetryOnFailure</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>Retries transient failures (failover, deadlock victim, connection reset). Nexid's own transactions run inside the execution strategy, so this is safe to enable; recommended for SQL Server Always On and managed cloud databases.</td>
+</tr>
+<tr class="odd">
+<td><code>Database:MaxRetryCount</code></td>
+<td><code>6</code></td>
+<td>integer</td>
+<td>Maximum retries of one operation when <code>EnableRetryOnFailure</code> is on.</td>
+</tr>
+<tr class="even">
+<td><code>Database:MaxRetryDelaySeconds</code></td>
+<td><code>30</code></td>
+<td>integer</td>
+<td>Upper bound of the exponential back-off between retries, in seconds.</td>
+</tr>
+<tr class="odd">
+<td><code>Database:MigrationsAssembly</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Assembly holding this service's EF Core migrations for the selected provider, e.g. <code>Nexid.Directory.Migrations.SqlServer</code>. <code>{Service}</code> and <code>{Provider}</code> placeholders are expanded. When no migrations are found, the schema is created from the model on first start.</td>
+</tr>
+<tr class="even">
+<td><code>Database:CreateDatabaseIfMissing</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>Creates the database itself when it does not exist (development; production databases are provisioned by DBAs).</td>
+</tr>
+<tr class="odd">
+<td><code>Database:EnableSensitiveDataLogging</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>Logs SQL parameter values (development only).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexid"><a class="anchor" href="#nexid" aria-hidden="true">#</a>Nexid</h2>
+<p>Platform-wide settings shared by every service (section "Nexid").</p>
+<p>Read by: <code>all services</code>, <code>oidc, oauth</code>. Defined in <code>src/SideCar/Authentication/Nexid.Auth.Application/NexidOptions.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:PublicOrigin</code></td>
+<td><code>https://localhost:8443</code></td>
+<td>string</td>
+<td>Externally visible origin of the gateway, e.g. <a href="https://id.example.com">https://id.example.com</a>.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:ProductName</code></td>
+<td><code>Nexid</code></td>
+<td>string</td>
+<td>Product name shown on the login pages, in e-mails and as the TOTP issuer.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:BaseDomain</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Optional parent domain for subdomain tenant routing.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:AllowPublicSignup</code></td>
+<td><code>true</code></td>
+<td>boolean</td>
+<td>Allows anyone to create a new organisation (tenant) from the sign-up page. Set to <code>false</code> for a private installation.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:HibpFailClosed</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>When the breached-password check (HIBP) cannot be reached, reject the password instead of accepting it.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:AllowInsecureWebhooks</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>Allows <code>http://</code> and private-network webhook URLs. Development only.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:SessionCookieName</code></td>
+<td><code>nexid_session</code></td>
+<td>string</td>
+<td>Name of the session cookie set by the gateway.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthorization"><a class="anchor" href="#nexidauthorization" aria-hidden="true">#</a>Nexid:Authorization</h2>
+<p><code>Nexid:Authorization</code>: how Nexid services call the authorization services (src/Services/Authz.*): the token endpoint for the entitlements delivered with a token, the tenant service for the access profile edited in the console.</p>
+<p>Read by: <code>all services</code>. Defined in <code>src/SideCar/Authentication/Nexid.Auth.Infrastructure/Authorization/AuthorizationPlatformOptionsAuthorization.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Authorization:Enabled</code></td>
+<td><code>true</code></td>
+<td>boolean</td>
+<td>False disconnects Nexid from the authorization services: no authz_* claims in tokens, no access profile in the console.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Authorization:DecisionAddress</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Decision service base URL. Default: Aspire's <code>services:authz-decision:http:0</code>, then <code>http://authz-decision:8080</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Authorization:SigningKey</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>The authorization services' internal signing key (the same value as their <code>Authz:Internal:SigningKey</code>, which is also read when this is empty). Outside Development, without a key the bridge is off (identity-only deployments).</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Authorization:TimeoutMilliseconds</code></td>
+<td><code>1500</code></td>
+<td>integer</td>
+<td>Budget for the call while a token is being issued (default 1500 ms); on timeout the token is issued without entitlements.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidbootstrap"><a class="anchor" href="#nexidbootstrap" aria-hidden="true">#</a>Nexid:Bootstrap</h2>
+<p>First tenant created on an empty installation when an admin password is configured (Nexid:Bootstrap).</p>
+<p>Read by: <code>tenant</code>. Defined in <code>src/Services/Tenant/Nexid.Tenant.Application/Options/BootstrapOptions.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Bootstrap:Slug</code></td>
+<td><code>acme</code></td>
+<td>string</td>
+<td>Slug of the first tenant created on an empty installation.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Bootstrap:Name</code></td>
+<td><code>Acme</code></td>
+<td>string</td>
+<td>Display name of the first tenant.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Bootstrap:AdminEmail</code></td>
+<td><code>admin@acme.test</code></td>
+<td>string</td>
+<td>E-mail (user name) of the first tenant administrator.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Bootstrap:AdminPassword</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Password of the first tenant administrator. Bootstrap runs only when this is set and no tenant exists. Remove it after the first start.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Bootstrap:Plan</code></td>
+<td><code>Enterprise</code></td>
+<td>string</td>
+<td>Plan of the first tenant (<code>Free</code>, <code>Pro</code> or <code>Enterprise</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidinternal"><a class="anchor" href="#nexidinternal" aria-hidden="true">#</a>Nexid:Internal</h2>
+<p>Read by: <code>all services</code>. Defined in <code>src/SideCar/Authentication/Nexid.Auth.Application/Security/InternalTokenOptionsSecurity.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Internal:SigningKey</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Base64 key (≥ 256 bit) shared by the services through the secret store.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Internal:Service</code></td>
+<td><code>unknown</code></td>
+<td>string</td>
+<td>Logical name of the running service; becomes the token issuer "nexid:{Service}".</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidldapserver"><a class="anchor" href="#nexidldapserver" aria-hidden="true">#</a>Nexid:LdapServer</h2>
+<p>Read by: <code>ldapserver</code>. Defined in <code>src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Infrastructure/Hosting/LdapServerOptionsHosting.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:LdapServer:Port</code></td>
+<td><code>3389</code></td>
+<td>integer (optional)</td>
+<td>Plain LDAP (StartTLS-capable) port inside the container; null disables it.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:TlsPort</code></td>
+<td><code>3636</code></td>
+<td>integer (optional)</td>
+<td>LDAPS port inside the container; requires a certificate.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:PublicHost</code></td>
+<td><code>localhost</code></td>
+<td>string</td>
+<td>Published host name and ports shown to administrators (what clients connect to through NGINX/Swarm).</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:PublicPort</code></td>
+<td><code>389</code></td>
+<td>integer (optional)</td>
+<td>Plain LDAP port shown to administrators (what clients connect to).</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:PublicTlsPort</code></td>
+<td><code>636</code></td>
+<td>integer (optional)</td>
+<td>LDAPS port shown to administrators.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:CertificatePath</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>PKCS#12 certificate for LDAPS and StartTLS. Required when <code>RequireSecureBind</code> is <code>true</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:CertificatePassword</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Password of the LDAPS certificate file.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:RequireSecureBind</code></td>
+<td><code>true</code></td>
+<td>boolean</td>
+<td>Refuse simple binds that are not protected by TLS (LDAPS or StartTLS).</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:Suffix</code></td>
+<td><code>dc=nexid</code></td>
+<td>string</td>
+<td>Root of the directory tree. Tenants appear as <code>dc={tenant},{suffix}</code>.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:MaxConnections</code></td>
+<td><code>2000</code></td>
+<td>integer</td>
+<td>Maximum concurrent LDAP connections per replica.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:IdleTimeoutSeconds</code></td>
+<td><code>300</code></td>
+<td>integer</td>
+<td>Idle connections are closed after this many seconds.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:MaxMessageBytes</code></td>
+<td><code>256 * 1024</code></td>
+<td>integer</td>
+<td>Largest accepted LDAP message.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:MaxSizeLimit</code></td>
+<td><code>5000</code></td>
+<td>integer</td>
+<td>Upper bound for the number of entries one search returns.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:LdapServer:CacheSeconds</code></td>
+<td><code>60</code></td>
+<td>integer</td>
+<td>How long a directory view is cached per application.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:LdapServer:MaxFailedBinds</code></td>
+<td><code>5</code></td>
+<td>integer</td>
+<td>Failed binds after which a connection is closed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidradius"><a class="anchor" href="#nexidradius" aria-hidden="true">#</a>Nexid:Radius</h2>
+<p>Read by: <code>radius</code>. Defined in <code>src/Services/Protocol.Radius/Nexid.Protocol.Radius.Infrastructure/Hosting/RadiusServerOptionsHosting.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Radius:Port</code></td>
+<td><code>1812</code></td>
+<td>integer</td>
+<td>UDP port the RADIUS listener binds inside the container.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Radius:PublicHost</code></td>
+<td><code>localhost</code></td>
+<td>string</td>
+<td>Host name shown to administrators for NAS configuration.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Radius:PublicPort</code></td>
+<td><code>1812</code></td>
+<td>integer</td>
+<td>Port shown to administrators for NAS configuration.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Radius:MaxConcurrency</code></td>
+<td><code>256</code></td>
+<td>integer</td>
+<td>Concurrent Access-Requests being processed; excess datagrams are dropped (the NAS retransmits).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidretention"><a class="anchor" href="#nexidretention" aria-hidden="true">#</a>Nexid:Retention</h2>
+<p>Retention of operational data (Nexid:Retention). The audit chain itself is never pruned.</p>
+<p>Read by: <code>audit</code>. Defined in <code>src/Services/Audit/Nexid.Audit.Application/Options/RetentionOptions.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Retention:WebhookDeliveryDays</code></td>
+<td><code>30</code></td>
+<td>integer</td>
+<td>Delivered/abandoned webhook delivery rows.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Retention:BusEventDays</code></td>
+<td><code>14</code></td>
+<td>integer</td>
+<td>bus.events rows. A consumer offline longer than this misses events; size it above your longest outage.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Retention:DeadLetterDays</code></td>
+<td><code>90</code></td>
+<td>integer</td>
+<td>Days to keep events that failed processing (<code>bus.dead_letters</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidsigning"><a class="anchor" href="#nexidsigning" aria-hidden="true">#</a>Nexid:Signing</h2>
+<p>Token signing/encryption certificates (PKCS#12), identical on every OIDC and OAuth replica. Required outside Development.</p>
+<p>Read by: <code>oidc, oauth</code>. Defined in <code>src/Services/Protocol.Shared/Nexid.Protocols.OpenIddict/SigningOptions.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Signing:SigningCertificatePath</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>PKCS#12 file with the RSA key that signs ID and access tokens. Required outside Development; identical on every <code>oidc</code> and <code>oauth</code> replica.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Signing:SigningCertificatePassword</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Password of the signing certificate file.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Signing:EncryptionCertificatePath</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>PKCS#12 file used to encrypt authorization codes and refresh tokens. Defaults to the signing certificate when not set.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Signing:EncryptionCertificatePassword</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Password of the encryption certificate file.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidsmtp"><a class="anchor" href="#nexidsmtp" aria-hidden="true">#</a>Nexid:Smtp</h2>
+<p>Read by: <code>all services</code>. Defined in <code>src/SideCar/Authentication/Nexid.Auth.Infrastructure/Email/SmtpOptionsEmail.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Smtp:Host</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>SMTP relay host. Without it e-mails are written to the log (Development).</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Smtp:Port</code></td>
+<td><code>587</code></td>
+<td>integer</td>
+<td>SMTP port.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Smtp:EnableSsl</code></td>
+<td><code>true</code></td>
+<td>boolean</td>
+<td>Use STARTTLS/TLS to the relay.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Smtp:Username</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>SMTP user name.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Smtp:Password</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>SMTP password.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Smtp:From</code></td>
+<td><code>no-reply@localhost</code></td>
+<td>string</td>
+<td>Sender address of every e-mail.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidwebauthn"><a class="anchor" href="#nexidwebauthn" aria-hidden="true">#</a>Nexid:WebAuthn</h2>
+<p>Read by: <code>passkey</code>. Defined in <code>src/Services/Auth.Passkey/Nexid.Auth.Passkey.Application/Options/WebAuthnSettingsOptions.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:WebAuthn:RelyingPartyId</code></td>
+<td><code>localhost</code></td>
+<td>string</td>
+<td>Registrable domain the passkeys are bound to (e.g. "example.com").</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:WebAuthn:RelyingPartyName</code></td>
+<td><code>Nexid</code></td>
+<td>string</td>
+<td>Name shown by the authenticator during passkey registration.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:WebAuthn:Origins</code></td>
+<td><code>"http://localhost:8080", "http://localhost:4200"</code></td>
+<td>array of string</td>
+<td>Every origin (scheme, host and port) the login pages are served from. Passkey ceremonies from other origins are rejected.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="nexidauthz"><a class="anchor" href="#nexidauthz" aria-hidden="true">#</a>NexidAuthz</h2>
+<p>Configuration section <code>NexidAuthz</code>.</p>
+<p>Read by: <code>authorization services</code>. Defined in <code>src/Sdk/Nexid.Authz.Client/AuthzClientOptions.cs</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NexidAuthz:BaseAddress</code></td>
+<td>—</td>
+<td>string (uri) (optional)</td>
+<td>Gateway or decision service URL, e.g. <code>https://authz.example.com</code>.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:TokenEndpoint</code></td>
+<td>—</td>
+<td>string (uri) (optional)</td>
+<td>Token endpoint of Nexid for the client-credentials grant (scope <code>authz.check</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:ClientId</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:ClientSecret</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Scope</code></td>
+<td><code>authz.check</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Timeout</code></td>
+<td><code>TimeSpan.FromSeconds(2)</code></td>
+<td>string (duration)</td>
+<td>Per-attempt timeout (default 2 s).</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:DecisionCacheDuration</code></td>
+<td><code>TimeSpan.Zero</code></td>
+<td>string (duration)</td>
+<td>Local cache of Permit/Deny answers per identical request (default 0 = off). Keep it short: it delays revocation.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:Kind</code></td>
+<td><code>Memory</code></td>
+<td>one of <code>Memory</code>, <code>Redis</code>, <code>Memcached</code>, <code>AwsElastiCacheValkey</code>, <code>AwsElastiCacheRedisOss</code>, <code>AwsElastiCacheMemcached</code>, <code>AzureManagedRedis</code>, <code>AzureCacheForRedis</code>, <code>AzureCacheForRedisEnterprise</code>, <code>GoogleMemorystoreValkey</code>, <code>GoogleMemorystoreRedis</code>, <code>GoogleMemorystoreRedisCluster</code>, <code>GoogleMemorystoreMemcached</code>, <code>OracleCacheValkey</code>, <code>OracleCacheRedis</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:Endpoints</code></td>
+<td>—</td>
+<td>array of string</td>
+<td><code>host:port</code> of each endpoint: the primary or configuration endpoint, the cluster discovery endpoint, or several nodes. The port defaults to the kind's usual port.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:Configuration</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Redis kinds only: a complete StackExchange.Redis configuration string (<code>host:6380,ssl=true,password=…,abortConnect=false</code>), applied before the other settings, which override it.</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:UseTls</code></td>
+<td>—</td>
+<td>boolean (optional)</td>
+<td>TLS (in-transit encryption). Empty: the kind's default (on for every managed cache that offers it).</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:CaCertificatePath</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>PEM or DER file of the CA that signed the cache's server certificate, when it is not publicly trusted (Memorystore server CA, a private CA). Empty: the operating system's trust store.</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:TlsServerName</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Server name to validate on the certificate, when it differs from the endpoint host.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:Authentication</code></td>
+<td>—</td>
+<td>one of <code>Default</code>, <code>None</code>, <code>Password</code>, <code>AwsIam</code>, <code>EntraId</code>, <code>GoogleIam</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:User</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>ACL user (Redis 6+ / Valkey), the IAM-enabled ElastiCache user id, or empty for the default user.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:Password</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Password, AUTH string or access key. Keep it in a secret store (environment variable, Key Vault, Secrets Manager, Secret Manager, OCI Vault), not in appsettings.</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:AwsIam:CacheName</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>The replication group or serverless cache name, as in <code>aws elasticache describe-…</code>.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:AwsIam:Region</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>The AWS Region of the cache, for example <code>eu-west-1</code>. Empty: <code>AWS_REGION</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:AwsIam:Serverless</code></td>
+<td><code>false</code></td>
+<td>boolean</td>
+<td>True for an ElastiCache Serverless cache (the token then names <code>ResourceType=ServerlessCache</code>).</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:EntraId:ManagedIdentityClientId</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Client ID of a user-assigned managed identity. Empty: the default credential chain (system-assigned managed identity, workload identity, environment, or the developer's Azure CLI sign-in).</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:Memcached:AutoDiscovery</code></td>
+<td>—</td>
+<td>boolean (optional)</td>
+<td>The single endpoint is a configuration (discovery) endpoint: ElastiCache for Memcached and Memorystore for Memcached list their nodes there (<code>config get cluster</code>). Default true for those kinds, false for self-hosted Memcached.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:Memcached:DiscoveryIntervalSeconds</code></td>
+<td><code>60</code></td>
+<td>integer</td>
+<td>How often the node list is read again from the discovery endpoint.</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:Memcached:MaxConnectionsPerNode</code></td>
+<td><code>16</code></td>
+<td>integer</td>
+<td>Open connections kept per node.</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:Database</code></td>
+<td>—</td>
+<td>integer (optional)</td>
+<td>Logical database (standalone Redis only; clusters and Memcached have none).</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Cache:ConnectTimeoutMilliseconds</code></td>
+<td><code>5000</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:Cache:OperationTimeoutMilliseconds</code></td>
+<td><code>5000</code></td>
+<td>integer</td>
+<td>Timeout of one cache operation.</td>
+</tr>
+<tr class="odd">
+<td><code>NexidAuthz:Redis</code></td>
+<td>—</td>
+<td>string (optional)</td>
+<td>Shorthand for a self-hosted Redis: a StackExchange.Redis connection string (used when <code>Cache</code> is not set).</td>
+</tr>
+<tr class="even">
+<td><code>NexidAuthz:RedisInstanceName</code></td>
+<td><code>nexid-authz:</code></td>
+<td>string</td>
+<td>Key prefix of the platform's cache entries (default <code>nexid-authz:</code>).</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../reference/all-configuration.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

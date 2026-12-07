@@ -1,0 +1,293 @@
+<svg width="1587" height="827" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1190.00 619.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 601.5)">
+<title>dfd_level1</title>
+<text text-anchor="start" x="168" y="-571.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Data&#45;flow diagram · Level 1</text>
+<text text-anchor="start" x="8" y="-562.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">processes (circles) · data stores (open rectangles D1…D7) · external entities (squares) · flows named by content</text>
+<g id="edge1" class="edge">
+<title>u&#45;&gt;p1</title>
+<path fill="none" stroke="#4f5255" d="M263.68,-450.78C309.38,-460.86 404.54,-481.86 464.76,-495.14"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="464.56,-497.61 471.92,-496.72 465.62,-492.82 464.56,-497.61"/>
+<text text-anchor="middle" x="354.5" y="-480.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">credentials, factors</text>
+</g>
+<g id="edge7" class="edge">
+<title>app&#45;&gt;p4</title>
+<path fill="none" stroke="#4f5255" d="M268.09,-11.05C299.29,-5.06 348.95,1.39 391,-7 418.18,-12.42 446.82,-23.76 470.05,-34.56"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="469.08,-36.81 476.46,-37.59 471.18,-32.38 469.08,-36.81"/>
+<text text-anchor="middle" x="354.5" y="-9.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">auth request</text>
+</g>
+<g id="edge14" class="edge">
+<title>adm&#45;&gt;p5</title>
+<path fill="none" stroke="#4f5255" d="M75.09,-237C104.8,-237 147.15,-237 180.87,-237"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="180.93,-239.45 187.93,-237 180.93,-234.55 180.93,-239.45"/>
+<text text-anchor="middle" x="131.5" y="-239.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">changes</text>
+</g>
+<g id="edge3" class="edge">
+<title>ext&#45;&gt;p1</title>
+<path fill="none" stroke="#4f5255" d="M67.8,-471.32C146.22,-477.53 361.8,-494.59 463.73,-502.66"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="463.7,-505.12 470.87,-503.23 464.09,-500.23 463.7,-505.12"/>
+<text text-anchor="middle" x="236.5" y="-490.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">external assertion</text>
+</g>
+<g id="edge17" class="edge">
+<title>ext&#45;&gt;p6</title>
+<path fill="none" stroke="#4f5255" d="M67.57,-452.33C99.13,-434.22 150.06,-405.01 187.56,-383.5"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="189.08,-385.45 193.93,-379.84 186.64,-381.2 189.08,-385.45"/>
+<text text-anchor="middle" x="131.5" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">sync / SCIM</text>
+</g>
+<g id="edge4" class="edge">
+<title>p1&#45;&gt;p2</title>
+<path fill="none" stroke="#4f5255" d="M566.61,-495.2C623.39,-480.66 719.64,-456.02 779.58,-440.68"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="780.53,-442.96 786.7,-438.85 779.31,-438.22 780.53,-442.96"/>
+<text text-anchor="middle" x="686" y="-477.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">factor assertion</text>
+</g>
+<g id="edge2" class="edge">
+<title>p1&#45;&gt;ds1</title>
+<path fill="none" stroke="#4f5255" d="M575.41,-508.58C632.67,-510.23 721.86,-512.8 778.84,-514.44"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="575.37,-506.13 568.3,-508.38 575.23,-511.03 575.37,-506.13"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="778.9,-516.89 785.97,-514.65 779.04,-511.99 778.9,-516.89"/>
+<text text-anchor="middle" x="686" y="-515.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">verifiers</text>
+</g>
+<g id="edge6" class="edge">
+<title>p2&#45;&gt;u</title>
+<path fill="none" stroke="#4f5255" d="M785.45,-428.11C709.19,-429.94 554.81,-433.79 424,-438 370.41,-439.73 308.18,-442.15 270.87,-443.64"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="270.65,-441.2 263.75,-443.93 270.84,-446.09 270.65,-441.2"/>
+<text text-anchor="middle" x="519.5" y="-440.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">cookie</text>
+</g>
+<g id="edge5" class="edge">
+<title>p2&#45;&gt;ds2</title>
+<path fill="none" stroke="#4f5255" d="M889.86,-427C938.08,-427 1007.66,-427 1054.4,-427"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="889.56,-424.55 882.56,-427 889.56,-429.45 889.56,-424.55"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1054.42,-429.45 1061.42,-427 1054.42,-424.55 1054.42,-429.45"/>
+<text text-anchor="middle" x="984" y="-429.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">session, amr</text>
+</g>
+<g id="edge11" class="edge">
+<title>p3&#45;&gt;p4</title>
+<path fill="none" stroke="#4f5255" d="M279.53,-93.46C291.64,-87.86 305.08,-82.47 318,-79 366.1,-66.07 422.75,-61.64 463.54,-60.27"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="463.79,-62.71 470.71,-60.05 463.64,-57.81 463.79,-62.71"/>
+<text text-anchor="middle" x="354.5" y="-81.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">decision + claims</text>
+</g>
+<g id="edge10" class="edge">
+<title>p3&#45;&gt;ds3</title>
+<path fill="none" stroke="#4f5255" d="M285.1,-143.02C295.82,-148.83 307.21,-154.78 318,-160 349.73,-175.36 359.15,-175.9 391,-191 423.76,-206.53 460.32,-225.96 485.85,-239.9"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="286.19,-140.83 278.87,-139.63 283.85,-145.13 286.19,-140.83"/>
+<text text-anchor="middle" x="354.5" y="-193.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">status, entitlements</text>
+</g>
+<g id="edge9" class="edge">
+<title>p3&#45;&gt;ds4</title>
+<path fill="none" stroke="#4f5255" d="M291.32,-127.3C333.28,-136.11 392.17,-148.48 439.48,-158.41"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="291.57,-124.85 284.22,-125.81 290.56,-129.65 291.57,-124.85"/>
+<text text-anchor="middle" x="354.5" y="-150.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">policy</text>
+</g>
+<g id="edge13" class="edge">
+<title>p4&#45;&gt;app</title>
+<path fill="none" stroke="#4f5255" d="M471.37,-52.96C416.24,-44.72 326.06,-31.24 275.3,-23.65"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="275.39,-21.19 268.11,-22.57 274.67,-26.03 275.39,-21.19"/>
+<text text-anchor="middle" x="354.5" y="-43.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">token / assertion</text>
+</g>
+<g id="edge8" class="edge">
+<title>p4&#45;&gt;p3</title>
+<path fill="none" stroke="#4f5255" d="M471.95,-70.64C447.84,-76.05 417.88,-82.6 391,-88 358.05,-94.62 320.99,-101.4 291.54,-106.63"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="291.08,-104.22 284.61,-107.86 291.93,-109.05 291.08,-104.22"/>
+<text text-anchor="middle" x="354.5" y="-104.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">user, app, amr</text>
+</g>
+<g id="edge12" class="edge">
+<title>p4&#45;&gt;ds5</title>
+<path fill="none" stroke="#4f5255" d="M575.55,-60C623.74,-60 694.48,-60 749.61,-60"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="575.3,-57.55 568.3,-60 575.3,-62.45 575.3,-57.55"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="749.94,-62.45 756.94,-60 749.94,-57.55 749.94,-62.45"/>
+<text text-anchor="middle" x="686" y="-62.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">codes, tokens, keys</text>
+</g>
+<g id="edge15" class="edge">
+<title>p5&#45;&gt;ds3</title>
+<path fill="none" stroke="#4f5255" d="M285.17,-240.56C321.14,-243.25 371.8,-247.04 416.73,-250.39"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="416.72,-252.85 423.89,-250.93 417.09,-247.96 416.72,-252.85"/>
+<text text-anchor="middle" x="354.5" y="-251.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">identity data</text>
+</g>
+<g id="edge16" class="edge">
+<title>p5&#45;&gt;ds4</title>
+<path fill="none" stroke="#4f5255" d="M284.22,-226.69C324.45,-217.81 383.57,-204.77 432.36,-194.01"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="433.17,-196.34 439.48,-192.44 432.11,-191.55 433.17,-196.34"/>
+<text text-anchor="middle" x="354.5" y="-221.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">app config</text>
+</g>
+<g id="edge19" class="edge">
+<title>p5&#45;&gt;ds6</title>
+<path fill="none" stroke="#4f5255" d="M282.65,-251.94C329.86,-267.57 404.28,-292.2 456.88,-309.61"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="456.41,-312.03 463.83,-311.9 457.95,-307.38 456.41,-312.03"/>
+<text text-anchor="middle" x="354.5" y="-289.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">domain events</text>
+</g>
+<g id="edge18" class="edge">
+<title>p6&#45;&gt;ds3</title>
+<path fill="none" stroke="#4f5255" d="M282.65,-340.25C330.85,-323.44 407.41,-296.74 460.15,-278.35"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="460.98,-280.65 466.79,-276.04 459.37,-276.03 460.98,-280.65"/>
+<text text-anchor="middle" x="354.5" y="-330.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">users, groups</text>
+</g>
+<g id="edge20" class="edge">
+<title>p6&#45;&gt;ds6</title>
+<path fill="none" stroke="#4f5255" d="M284.85,-351.62C331.23,-347.33 402.27,-340.75 453.84,-335.98"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="454.24,-338.41 460.98,-335.32 453.79,-333.53 454.24,-338.41"/>
+</g>
+<g id="edge24" class="edge">
+<title>p7&#45;&gt;siem</title>
+<path fill="none" stroke="#4f5255" d="M882.25,-302.92C936.38,-297.09 1023.71,-287.69 1071.18,-282.59"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1071.47,-285.02 1078.16,-281.83 1070.94,-280.15 1071.47,-285.02"/>
+<text text-anchor="middle" x="984" y="-299.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">signed webhooks</text>
+</g>
+<g id="edge23" class="edge">
+<title>p7&#45;&gt;ds7</title>
+<path fill="none" stroke="#4f5255" d="M882.25,-313.08C929.01,-318.12 1000.54,-325.81 1049.76,-331.11"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1049.63,-333.56 1056.85,-331.87 1050.15,-328.69 1049.63,-333.56"/>
+<text text-anchor="middle" x="984" y="-330.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">hash&#45;chained entries</text>
+</g>
+<g id="edge21" class="edge">
+<title>ds6&#45;&gt;p2</title>
+<path fill="none" stroke="#4f5255" d="M578.18,-347.9C636.02,-365.86 724.32,-393.27 780.32,-410.65"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="779.91,-413.09 787.33,-412.82 781.37,-408.41 779.91,-413.09"/>
+<text text-anchor="middle" x="686" y="-395.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">revocations</text>
+</g>
+<g id="edge22" class="edge">
+<title>ds6&#45;&gt;p7</title>
+<path fill="none" stroke="#4f5255" d="M578.18,-325.94C635.35,-321.91 722.26,-315.8 778.34,-311.85"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="778.56,-314.29 785.37,-311.35 778.21,-309.4 778.56,-314.29"/>
+<text text-anchor="middle" x="686" y="-323.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">AuditRecorded</text>
+</g>
+<g id="node1" class="node">
+<title>u</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" stroke-width="1.3" points="263.5,-463 209.5,-463 209.5,-427 263.5,-427 263.5,-463"/>
+<text text-anchor="middle" x="236.5" y="-442.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">End user</text>
+</g>
+<g id="node2" class="node">
+<title>app</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" stroke-width="1.3" points="268,-36 205,-36 205,0 268,0 268,-36"/>
+<text text-anchor="middle" x="236.5" y="-20.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Relying</text>
+<text text-anchor="middle" x="236.5" y="-10.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">application</text>
+</g>
+<g id="node3" class="node">
+<title>adm</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" stroke-width="1.3" points="75,-255 0,-255 0,-219 75,-219 75,-255"/>
+<text text-anchor="middle" x="37.5" y="-234.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Administrator</text>
+</g>
+<g id="node4" class="node">
+<title>ext</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" stroke-width="1.3" points="67.5,-487 7.5,-487 7.5,-451 67.5,-451 67.5,-487"/>
+<text text-anchor="middle" x="37.5" y="-471.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">IdPs, AD,</text>
+<text text-anchor="middle" x="37.5" y="-461.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">HR / SCIM</text>
+</g>
+<g id="node5" class="node">
+<title>siem</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" stroke-width="1.3" points="1132.5,-297 1078.5,-297 1078.5,-261 1132.5,-261 1132.5,-297"/>
+<text text-anchor="middle" x="1105.5" y="-276.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SIEM</text>
+</g>
+<g id="node6" class="node">
+<title>p1</title>
+<ellipse fill="#e6f6f7" stroke="#00838f" stroke-width="1.5" cx="519.5" cy="-507" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="519.5" y="-514.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">1</text>
+<text text-anchor="middle" x="519.5" y="-504.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authenticate</text>
+<text text-anchor="middle" x="519.5" y="-494.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">user</text>
+</g>
+<g id="node7" class="node">
+<title>p2</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" stroke-width="1.5" cx="834" cy="-427" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="834" y="-434.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">2</text>
+<text text-anchor="middle" x="834" y="-424.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Manage</text>
+<text text-anchor="middle" x="834" y="-414.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">session</text>
+</g>
+<g id="node8" class="node">
+<title>p3</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" stroke-width="1.5" cx="236.5" cy="-116" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="236.5" y="-123.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">3</text>
+<text text-anchor="middle" x="236.5" y="-113.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Decide</text>
+<text text-anchor="middle" x="236.5" y="-103.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">access</text>
+</g>
+<g id="node9" class="node">
+<title>p4</title>
+<ellipse fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.5" cx="519.5" cy="-60" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="519.5" y="-67.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">4</text>
+<text text-anchor="middle" x="519.5" y="-57.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Issue tokens</text>
+<text text-anchor="middle" x="519.5" y="-47.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">/ assertions</text>
+</g>
+<g id="node10" class="node">
+<title>p5</title>
+<ellipse fill="#e7f1fa" stroke="#0066cc" stroke-width="1.5" cx="236.5" cy="-237" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="236.5" y="-244.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">5</text>
+<text text-anchor="middle" x="236.5" y="-234.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Administer</text>
+<text text-anchor="middle" x="236.5" y="-224.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">identities</text>
+</g>
+<g id="node11" class="node">
+<title>p6</title>
+<ellipse fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.5" cx="236.5" cy="-356" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="236.5" y="-363.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">6</text>
+<text text-anchor="middle" x="236.5" y="-353.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Provision</text>
+<text text-anchor="middle" x="236.5" y="-343.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">and sync</text>
+</g>
+<g id="node12" class="node">
+<title>p7</title>
+<ellipse fill="#fdedec" stroke="#c9190b" stroke-width="1.5" cx="834" cy="-308" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="834" y="-315.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">7</text>
+<text text-anchor="middle" x="834" y="-305.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Record</text>
+<text text-anchor="middle" x="834" y="-295.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">audit</text>
+</g>
+<g id="node13" class="node">
+<title>ds1</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="793,-506 793,-526 814,-526 814,-506 793,-506"/>
+<polygon fill="none" stroke="#4f5255" points="793,-506 793,-526 814,-526 814,-506 793,-506"/>
+<text text-anchor="start" x="798" y="-513.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D1</text>
+<polyline fill="none" stroke="#4f5255" points="814,-506 875,-506 "/>
+<polyline fill="none" stroke="#4f5255" points="875,-526 814,-526 "/>
+<text text-anchor="start" x="819" y="-513.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Credentials</text>
+</g>
+<g id="node14" class="node">
+<title>ds2</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="1068.5,-417 1068.5,-437 1091.5,-437 1091.5,-417 1068.5,-417"/>
+<polygon fill="none" stroke="#4f5255" points="1068.5,-417 1068.5,-437 1091.5,-437 1091.5,-417 1068.5,-417"/>
+<text text-anchor="start" x="1073.5" y="-424.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D2</text>
+<polyline fill="none" stroke="#4f5255" points="1091.5,-417 1142.5,-417 "/>
+<polyline fill="none" stroke="#4f5255" points="1142.5,-437 1091.5,-437 "/>
+<text text-anchor="start" x="1096.5" y="-424.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Sessions</text>
+</g>
+<g id="node15" class="node">
+<title>ds3</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="431.5,-248 431.5,-268 454.5,-268 454.5,-248 431.5,-248"/>
+<polygon fill="none" stroke="#4f5255" points="431.5,-248 431.5,-268 454.5,-268 454.5,-248 431.5,-248"/>
+<text text-anchor="start" x="436.5" y="-255.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D3</text>
+<polyline fill="none" stroke="#4f5255" points="454.5,-248 608.5,-248 "/>
+<polyline fill="none" stroke="#4f5255" points="608.5,-268 454.5,-268 "/>
+<text text-anchor="start" x="459.5" y="-255.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Directory (users, groups, roles)</text>
+</g>
+<g id="node16" class="node">
+<title>ds4</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="446.5,-165 446.5,-185 469.5,-185 469.5,-165 446.5,-165"/>
+<polygon fill="none" stroke="#4f5255" points="446.5,-165 446.5,-185 469.5,-185 469.5,-165 446.5,-165"/>
+<text text-anchor="start" x="451.5" y="-172.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D4</text>
+<polyline fill="none" stroke="#4f5255" points="469.5,-165 592.5,-165 "/>
+<polyline fill="none" stroke="#4f5255" points="592.5,-185 469.5,-185 "/>
+<text text-anchor="start" x="474.5" y="-172.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Applications and policies</text>
+</g>
+<g id="node17" class="node">
+<title>ds5</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="764,-50 764,-70 787,-70 787,-50 764,-50"/>
+<polygon fill="none" stroke="#4f5255" points="764,-50 764,-70 787,-70 787,-50 764,-50"/>
+<text text-anchor="start" x="769" y="-57.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D5</text>
+<polyline fill="none" stroke="#4f5255" points="787,-50 904,-50 "/>
+<polyline fill="none" stroke="#4f5255" points="904,-70 787,-70 "/>
+<text text-anchor="start" x="792" y="-57.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Protocol state and keys</text>
+</g>
+<g id="node18" class="node">
+<title>ds6</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="468.5,-320 468.5,-340 491.5,-340 491.5,-320 468.5,-320"/>
+<polygon fill="none" stroke="#4f5255" points="468.5,-320 468.5,-340 491.5,-340 491.5,-320 468.5,-320"/>
+<text text-anchor="start" x="473.5" y="-327.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D6</text>
+<polyline fill="none" stroke="#4f5255" points="491.5,-320 571.5,-320 "/>
+<polyline fill="none" stroke="#4f5255" points="571.5,-340 491.5,-340 "/>
+<text text-anchor="start" x="496.5" y="-327.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Event log (bus)</text>
+</g>
+<g id="node19" class="node">
+<title>ds7</title>
+<polygon fill="#f2f2f2" stroke="transparent" points="1064.5,-327 1064.5,-347 1087.5,-347 1087.5,-327 1064.5,-327"/>
+<polygon fill="none" stroke="#4f5255" points="1064.5,-327 1064.5,-347 1087.5,-347 1087.5,-327 1064.5,-327"/>
+<text text-anchor="start" x="1069.5" y="-334.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">D7</text>
+<polyline fill="none" stroke="#4f5255" points="1087.5,-327 1147.5,-327 "/>
+<polyline fill="none" stroke="#4f5255" points="1147.5,-347 1087.5,-347 "/>
+<text text-anchor="start" x="1092.5" y="-334.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Audit chain</text>
+</g>
+</g>
+</svg>

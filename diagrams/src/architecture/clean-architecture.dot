@@ -1,0 +1,32 @@
+// Clean Architecture: layers of every service and the dependency rule
+digraph clean_architecture {
+  rankdir=LR; ranksep=0.8; nodesep=0.3; compound=true;
+  label=<<b>Clean Architecture of a Nexid service</b><br/><font point-size="9" color="#6A6E73">four projects per service · compile-time dependencies point inwards · enforced by LayerRulesTests</font>>;
+  node [shape=box style="rounded,filled" margin="0.14,0.06"];
+
+  subgraph cluster_api { label=<<b>Api</b>  <font point-size="9">presentation + composition root</font>>; style="rounded,filled"; fillcolor="#FFF4E5"; color="#E07A00"; fontcolor="#6B3A00"; margin=14;
+    ep [label=<<b>Minimal-API endpoints</b><br/><font point-size="9">route groups: Admin, User, Edge, Internal</font>> fillcolor="#FFFFFF" color="#E07A00"];
+    prog [label=<<b>Program.cs</b><br/><font point-size="9">AddNexidServiceDefaults, DI wiring</font>> fillcolor="#FFFFFF" color="#E07A00"];
+    subgraph cluster_inf { label=<<b>Infrastructure</b>  <font point-size="9">adapters</font>>; style="rounded,filled"; fillcolor="#F1EAFB"; color="#6A3BB8"; fontcolor="#3A1F6B"; margin=14;
+      dbc [label=<<b>DbContext</b><br/><font point-size="9">EF Core + Npgsql, tenant filter</font>> fillcolor="#FFFFFF" color="#6A3BB8"];
+      ad [label=<<b>Adapters</b><br/><font point-size="9">codecs, HTTP, LDAP, crypto</font>> fillcolor="#FFFFFF" color="#6A3BB8"];
+      wk [label=<<b>Workers</b><br/><font point-size="9">BackgroundService, leases (bus.leases)</font>> fillcolor="#FFFFFF" color="#6A3BB8"];
+      subgraph cluster_app { label=<<b>Application</b>  <font point-size="9">use cases</font>>; style="rounded,filled"; fillcolor="#E6F6F7"; color="#00838F"; fontcolor="#004D54"; margin=14;
+        uc [label=<<b>Interactors / services</b><br/><font point-size="9">orchestrate one use case</font>> fillcolor="#FFFFFF" color="#00838F"];
+        port [label=<<b>Ports</b><br/><font point-size="9">I…DbContext, I…Codec, I…Client</font>> fillcolor="#FFFFFF" color="#00838F" shape=component];
+        ct [label=<<b>Contracts · Event handlers</b>> fillcolor="#FFFFFF" color="#00838F"];
+        subgraph cluster_dom { label=<<b>Domain</b>  <font point-size="9">no dependencies</font>>; style="rounded,filled"; fillcolor="#E7F1FA"; color="#0066CC"; fontcolor="#003366"; margin=14;
+          ent [label=<<b>Entities · value objects · enums</b><br/><font point-size="9">invariants, ITenantOwnedDomain</font>> fillcolor="#FFFFFF" color="#0066CC"];
+        }
+      }
+    }
+  }
+  sk [label=<<b>Nexid.Auth.SharedKernel</b><br/><font point-size="9">LoginMethods, policies</font>> fillcolor="#F2F2F2" color="#4F5255"];
+  bb [label=<<b>Nexid.Auth.Application · .Infrastructure · .Web</b><br/><font point-size="9">outbox, service tokens, hosting, clients</font>> fillcolor="#F2F2F2" color="#4F5255"];
+  cm [label=<<b>Nexid.Common.*</b><br/><font point-size="9">CQRS, exceptions, tenant-scoped DbContext, 4 engines<br/>(shared with the authorization services)</font>> fillcolor="#F2F2F2" color="#4F5255"];
+
+  ep -> uc [label=" calls"]; uc -> port [label=" depends on"]; uc -> ent; dbc -> port [style=dashed arrowhead=empty label=" implements"];
+  ad -> port [style=dashed arrowhead=empty]; wk -> uc; prog -> dbc [style=dotted label=" registers"];
+  ent -> sk [color="#8A8D90"]; uc -> bb [color="#8A8D90" style=dashed]; dbc -> bb [color="#8A8D90" style=dashed];
+  sk -> cm [color="#8A8D90"]; bb -> cm [color="#8A8D90"];
+}

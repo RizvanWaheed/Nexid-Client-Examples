@@ -1,0 +1,115 @@
+<svg width="1427" height="461" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1069.50 345.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 327.5)">
+<title>database_providers</title>
+<text text-anchor="start" x="210.5" y="-297.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Database providers</text>
+<text text-anchor="start" x="8" y="-288.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">Database:Provider selects the EF Core provider · the same model is adapted per engine by PortableModel and ISqlDialect</text>
+<g id="clust1" class="cluster">
+<title>cluster_engines</title>
+</g>
+<g id="edge1" class="edge">
+<title>cfg&#45;&gt;ctx</title>
+<path fill="none" stroke="#6a6e73" d="M653,-245.2C653,-236.64 653,-226.16 653,-216.8"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="655.45,-216.6 653,-209.6 650.55,-216.6 655.45,-216.6"/>
+</g>
+<g id="edge2" class="edge">
+<title>ctx&#45;&gt;pm</title>
+<path fill="none" stroke="#6a6e73" d="M609.46,-173.38C583.93,-163.34 551.59,-150.62 525.02,-140.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="525.81,-137.85 518.4,-137.57 524.02,-142.41 525.81,-137.85"/>
+</g>
+<g id="edge3" class="edge">
+<title>ctx&#45;&gt;di</title>
+<path fill="none" stroke="#6a6e73" d="M703.86,-173.47C734.08,-163.34 772.51,-150.47 803.91,-139.95"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="805.05,-142.16 810.91,-137.61 803.5,-137.51 805.05,-142.16"/>
+</g>
+<g id="edge5" class="edge">
+<title>pm&#45;&gt;pg</title>
+<path fill="none" stroke="#6a6e73" d="M516.06,-101.47C540.5,-91.33 571.96,-78.27 599.24,-66.96"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="600.19,-69.22 605.71,-64.27 598.31,-64.69 600.19,-69.22"/>
+</g>
+<g id="edge6" class="edge">
+<title>pm&#45;&gt;ss</title>
+<path fill="none" stroke="#6a6e73" d="M475,-101.47C475,-92.94 475,-82.35 475,-72.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="477.45,-72.43 475,-65.43 472.55,-72.43 477.45,-72.43"/>
+</g>
+<g id="edge7" class="edge">
+<title>pm&#45;&gt;ora</title>
+<path fill="none" stroke="#6a6e73" d="M430.61,-101.47C404.29,-91.37 370.44,-78.37 341.03,-67.09"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="341.85,-64.78 334.44,-64.56 340.1,-69.36 341.85,-64.78"/>
+</g>
+<g id="edge8" class="edge">
+<title>pm&#45;&gt;my</title>
+<path fill="none" stroke="#6a6e73" d="M323.5,-101.49C276.48,-94.63 224.74,-85.44 178,-73.5 170.49,-71.58 162.71,-69.26 155.05,-66.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="155.47,-64.31 148.05,-64.4 153.91,-68.95 155.47,-64.31"/>
+</g>
+<g id="edge4" class="edge">
+<title>di&#45;&gt;init</title>
+<path fill="none" stroke="#6a6e73" d="M869.1,-101.47C873.5,-90.91 879.22,-77.19 884.07,-65.56"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="886.37,-66.4 886.81,-59 881.85,-64.52 886.37,-66.4"/>
+</g>
+<g id="node1" class="node">
+<title>cfg</title>
+<path fill="#fffde7" stroke="#c9a800" stroke-width="1.1" d="M809,-281.5C809,-281.5 497,-281.5 497,-281.5 491,-281.5 485,-275.5 485,-269.5 485,-269.5 485,-257.5 485,-257.5 485,-251.5 491,-245.5 497,-245.5 497,-245.5 809,-245.5 809,-245.5 815,-245.5 821,-251.5 821,-257.5 821,-257.5 821,-269.5 821,-269.5 821,-275.5 815,-281.5 809,-281.5"/>
+<text text-anchor="start" x="607" y="-265.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Database:Provider</text>
+<text text-anchor="start" x="495" y="-257.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">ConnectionStrings:Nexid · NexidRead · EnableRetryOnFailure · MigrationsAssembly</text>
+</g>
+<g id="node2" class="node">
+<title>ctx</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M789,-209.5C789,-209.5 517,-209.5 517,-209.5 511,-209.5 505,-203.5 505,-197.5 505,-197.5 505,-185.5 505,-185.5 505,-179.5 511,-173.5 517,-173.5 517,-173.5 789,-173.5 789,-173.5 795,-173.5 801,-179.5 801,-185.5 801,-185.5 801,-197.5 801,-197.5 801,-203.5 795,-209.5 789,-209.5"/>
+<text text-anchor="start" x="571.5" y="-193.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ServiceDbContext</text>
+<text text-anchor="start" x="662.5" y="-193.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> (each service)</text>
+<text text-anchor="start" x="515" y="-185.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">ConfigureModel · OwnsJson · HasUniqueIndexWhere · HasExactlyOneOf</text>
+</g>
+<g id="node3" class="node">
+<title>pm</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M635,-137.5C635,-137.5 315,-137.5 315,-137.5 309,-137.5 303,-131.5 303,-125.5 303,-125.5 303,-113.5 303,-113.5 303,-107.5 309,-101.5 315,-101.5 315,-101.5 635,-101.5 635,-101.5 641,-101.5 647,-107.5 647,-113.5 647,-113.5 647,-125.5 647,-125.5 647,-131.5 641,-137.5 635,-137.5"/>
+<text text-anchor="start" x="423" y="-125.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">PortableModel.Apply</text>
+<text text-anchor="start" x="321.5" y="-117.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">schema or prefix · index&#45;safe string lengths · MySQL 3072&#45;byte keys (ASCII ids)</text>
+<text text-anchor="start" x="313" y="-109.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">JSON converters (MySQL, Oracle lists) · Oracle NCLOB · MySQL UTC DateTimeOffset</text>
+</g>
+<g id="node4" class="node">
+<title>di</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1009,-137.5C1009,-137.5 715,-137.5 715,-137.5 709,-137.5 703,-131.5 703,-125.5 703,-125.5 703,-113.5 703,-113.5 703,-107.5 709,-101.5 715,-101.5 715,-101.5 1009,-101.5 1009,-101.5 1015,-101.5 1021,-107.5 1021,-113.5 1021,-113.5 1021,-125.5 1021,-125.5 1021,-131.5 1015,-137.5 1009,-137.5"/>
+<text text-anchor="start" x="834.5" y="-121.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ISqlDialect</text>
+<text text-anchor="start" x="713" y="-113.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">quoting · table existence · filtered vs functional indexes · append&#45;only triggers</text>
+</g>
+<g id="node5" class="node">
+<title>init</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1021.5,-58.75C1021.5,-58.75 766.5,-58.75 766.5,-58.75 760.5,-58.75 754.5,-52.75 754.5,-46.75 754.5,-46.75 754.5,-34.75 754.5,-34.75 754.5,-28.75 760.5,-22.75 766.5,-22.75 766.5,-22.75 1021.5,-22.75 1021.5,-22.75 1027.5,-22.75 1033.5,-28.75 1033.5,-34.75 1033.5,-34.75 1033.5,-46.75 1033.5,-46.75 1033.5,-52.75 1027.5,-58.75 1021.5,-58.75"/>
+<text text-anchor="start" x="847" y="-42.75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">DatabaseInitializer</text>
+<text text-anchor="start" x="764.5" y="-34.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">bus tables · lease · migrate or create · functional indexes · hardening</text>
+</g>
+<g id="node6" class="node">
+<title>pg</title>
+<path fill="#ffffff" stroke="#2e6295" stroke-width="1.1" d="M729,-60.8C729,-63.26 698.07,-65.25 660,-65.25 621.93,-65.25 591,-63.26 591,-60.8 591,-60.8 591,-20.7 591,-20.7 591,-18.24 621.93,-16.25 660,-16.25 698.07,-16.25 729,-18.24 729,-20.7 729,-20.7 729,-60.8 729,-60.8"/>
+<path fill="none" stroke="#2e6295" stroke-width="1.1" d="M729,-60.8C729,-58.34 698.07,-56.34 660,-56.34 621.93,-56.34 591,-58.34 591,-60.8"/>
+<text text-anchor="start" x="616" y="-46.75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">PostgreSQL 15–17</text>
+<text text-anchor="start" x="605" y="-38.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Npgsql · schema per service</text>
+<text text-anchor="start" x="601" y="-30.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">filtered indexes · jsonb · arrays</text>
+</g>
+<g id="node7" class="node">
+<title>ss</title>
+<path fill="#ffffff" stroke="#c9190b" stroke-width="1.1" d="M565.5,-60.8C565.5,-63.26 524.94,-65.25 475,-65.25 425.06,-65.25 384.5,-63.26 384.5,-60.8 384.5,-60.8 384.5,-20.7 384.5,-20.7 384.5,-18.24 425.06,-16.25 475,-16.25 524.94,-16.25 565.5,-18.24 565.5,-20.7 565.5,-20.7 565.5,-60.8 565.5,-60.8"/>
+<path fill="none" stroke="#c9190b" stroke-width="1.1" d="M565.5,-60.8C565.5,-58.34 524.94,-56.34 475,-56.34 425.06,-56.34 384.5,-58.34 384.5,-60.8"/>
+<text text-anchor="start" x="400.5" y="-46.75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">SQL Server 2019+ / Always On</text>
+<text text-anchor="start" x="404.5" y="-38.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">schema per service · filtered indexes</text>
+<text text-anchor="start" x="394.5" y="-30.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">nvarchar(max) JSON · INSTEAD OF trigger</text>
+</g>
+<g id="node8" class="node">
+<title>ora</title>
+<path fill="#ffffff" stroke="#e07a00" stroke-width="1.1" d="M359,-60.8C359,-63.26 321.35,-65.25 275,-65.25 228.65,-65.25 191,-63.26 191,-60.8 191,-60.8 191,-20.7 191,-20.7 191,-18.24 228.65,-16.25 275,-16.25 321.35,-16.25 359,-18.24 359,-20.7 359,-20.7 359,-60.8 359,-60.8"/>
+<path fill="none" stroke="#e07a00" stroke-width="1.1" d="M359,-60.8C359,-58.34 321.35,-56.34 275,-56.34 228.65,-56.34 191,-58.34 191,-60.8"/>
+<text text-anchor="start" x="245.5" y="-46.75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Oracle 19c+</text>
+<text text-anchor="start" x="201" y="-38.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">table prefix · functional unique indexes</text>
+<text text-anchor="start" x="205.5" y="-30.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">NCLOB for long text · PL/SQL trigger</text>
+</g>
+<g id="node9" class="node">
+<title>my</title>
+<path fill="#ffffff" stroke="#00838f" stroke-width="1.1" d="M166,-60.8C166,-63.26 132.38,-65.25 91,-65.25 49.62,-65.25 16,-63.26 16,-60.8 16,-60.8 16,-20.7 16,-20.7 16,-18.24 49.62,-16.25 91,-16.25 132.38,-16.25 166,-18.24 166,-20.7 166,-20.7 166,-60.8 166,-60.8"/>
+<path fill="none" stroke="#00838f" stroke-width="1.1" d="M166,-60.8C166,-58.34 132.38,-56.34 91,-56.34 49.62,-56.34 16,-58.34 16,-60.8"/>
+<text text-anchor="start" x="53.5" y="-46.75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">MySQL 8.0.16+</text>
+<text text-anchor="start" x="28" y="-38.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">table prefix · functional key parts</text>
+<text text-anchor="start" x="26" y="-30.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">JSON as longtext · SIGNAL trigger</text>
+</g>
+</g>
+</svg>

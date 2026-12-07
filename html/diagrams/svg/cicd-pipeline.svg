@@ -1,0 +1,157 @@
+<svg width="2444" height="208" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1832.95 156.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 138)">
+<title>cicd_pipeline</title>
+<text text-anchor="start" x="183.5" y="-108.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">CI/CD pipeline</text>
+<text text-anchor="start" x="8" y="-98.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">every stage is a gate · failure stops the pipeline · production deploys are rolling with automatic rollback</text>
+<g id="clust1" class="cluster">
+<title>cluster_ci</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M120.6,-8C120.6,-8 544.6,-8 544.6,-8 550.6,-8 556.6,-14 556.6,-20 556.6,-20 556.6,-72 556.6,-72 556.6,-78 550.6,-84 544.6,-84 544.6,-84 120.6,-84 120.6,-84 114.6,-84 108.6,-78 108.6,-72 108.6,-72 108.6,-20 108.6,-20 108.6,-14 114.6,-8 120.6,-8"/>
+<text text-anchor="start" x="116.6" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Continuous integration</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_pkg</title>
+<path fill="#f1eafb" fill-opacity="0.333333" stroke="#6a3bb8" d="M585.6,-8C585.6,-8 998.6,-8 998.6,-8 1004.6,-8 1010.6,-14 1010.6,-20 1010.6,-20 1010.6,-72 1010.6,-72 1010.6,-78 1004.6,-84 998.6,-84 998.6,-84 585.6,-84 585.6,-84 579.6,-84 573.6,-78 573.6,-72 573.6,-72 573.6,-20 573.6,-20 573.6,-14 579.6,-8 585.6,-8"/>
+<text text-anchor="start" x="581.6" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Package</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_cd</title>
+<path fill="#eef7ee" fill-opacity="0.333333" stroke="#3e8635" d="M1039.6,-8C1039.6,-8 1598.95,-8 1598.95,-8 1604.95,-8 1610.95,-14 1610.95,-20 1610.95,-20 1610.95,-72 1610.95,-72 1610.95,-78 1604.95,-84 1598.95,-84 1598.95,-84 1039.6,-84 1039.6,-84 1033.6,-84 1027.6,-78 1027.6,-72 1027.6,-72 1027.6,-20 1027.6,-20 1027.6,-14 1033.6,-8 1039.6,-8"/>
+<text text-anchor="start" x="1035.6" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Continuous delivery</text>
+</g>
+<g id="edge1" class="edge">
+<title>commit&#45;&gt;build</title>
+<path fill="none" stroke="#6a6e73" d="M86.77,-36C94.69,-36 103.13,-36 111.53,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="111.57,-38.45 118.57,-36 111.57,-33.55 111.57,-38.45"/>
+</g>
+<g id="edge2" class="edge">
+<title>build&#45;&gt;test</title>
+<path fill="none" stroke="#6a6e73" d="M233.77,-36C240.22,-36 246.84,-36 253.43,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="253.54,-38.45 260.54,-36 253.54,-33.55 253.54,-38.45"/>
+</g>
+<g id="edge3" class="edge">
+<title>test&#45;&gt;docs</title>
+<path fill="none" stroke="#6a6e73" d="M387,-36C393.39,-36 399.93,-36 406.43,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="406.45,-38.45 413.45,-36 406.45,-33.55 406.45,-38.45"/>
+</g>
+<g id="edge4" class="edge">
+<title>docs&#45;&gt;img</title>
+<path fill="none" stroke="#6a6e73" d="M546.85,-36C556.39,-36 566.32,-36 576.16,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="576.31,-38.45 583.31,-36 576.31,-33.55 576.31,-38.45"/>
+</g>
+<g id="edge5" class="edge">
+<title>img&#45;&gt;scan</title>
+<path fill="none" stroke="#6a6e73" d="M740.71,-36C747.22,-36 753.74,-36 760.1,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="760.47,-38.45 767.47,-36 760.47,-33.55 760.47,-38.45"/>
+</g>
+<g id="edge6" class="edge">
+<title>scan&#45;&gt;push</title>
+<path fill="none" stroke="#6a6e73" d="M876.64,-36C883.18,-36 889.87,-36 896.43,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="896.48,-38.45 903.48,-36 896.48,-33.55 896.48,-38.45"/>
+</g>
+<g id="edge7" class="edge">
+<title>push&#45;&gt;stg</title>
+<path fill="none" stroke="#6a6e73" d="M1000.83,-36C1010.16,-36 1020.2,-36 1030.32,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1030.33,-38.45 1037.33,-36 1030.33,-33.55 1030.33,-38.45"/>
+</g>
+<g id="edge8" class="edge">
+<title>stg&#45;&gt;appr</title>
+<path fill="none" stroke="#6a6e73" d="M1194.72,-36C1201.21,-36 1207.69,-36 1213.96,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1214.21,-38.45 1221.21,-36 1214.21,-33.55 1214.21,-38.45"/>
+</g>
+<g id="edge9" class="edge">
+<title>appr&#45;&gt;prod</title>
+<path fill="none" stroke="#6a6e73" d="M1318.1,-36C1324.5,-36 1331.14,-36 1337.71,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1337.8,-38.45 1344.8,-36 1337.8,-33.55 1337.8,-38.45"/>
+</g>
+<g id="edge10" class="edge">
+<title>prod&#45;&gt;mon</title>
+<path fill="none" stroke="#6a6e73" d="M1449.1,-36C1455.5,-36 1462.12,-36 1468.73,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1468.88,-38.45 1475.88,-36 1468.88,-33.55 1468.88,-38.45"/>
+</g>
+<g id="edge11" class="edge">
+<title>mon&#45;&gt;rb</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M1600.99,-36C1621.59,-36 1644.67,-36 1665.74,-36"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="1665.81,-38.45 1672.81,-36 1665.81,-33.55 1665.81,-38.45"/>
+<text text-anchor="start" x="1618.95" y="-38.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">regression</text>
+</g>
+<g id="node1" class="node">
+<title>commit</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="43.3" cy="-36" rx="43.1" ry="18"/>
+<text text-anchor="middle" x="43.3" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Commit / PR</text>
+</g>
+<g id="node2" class="node">
+<title>build</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M221.6,-54C221.6,-54 130.6,-54 130.6,-54 124.6,-54 118.6,-48 118.6,-42 118.6,-42 118.6,-30 118.6,-30 118.6,-24 124.6,-18 130.6,-18 130.6,-18 221.6,-18 221.6,-18 227.6,-18 233.6,-24 233.6,-30 233.6,-30 233.6,-42 233.6,-42 233.6,-48 227.6,-54 221.6,-54"/>
+<text text-anchor="start" x="164.6" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Build</text>
+<text text-anchor="start" x="127.6" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">dotnet build &#45;warnaserror</text>
+<text text-anchor="start" x="144.1" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">npm ci · ng build</text>
+</g>
+<g id="node3" class="node">
+<title>test</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M374.6,-54C374.6,-54 272.6,-54 272.6,-54 266.6,-54 260.6,-48 260.6,-42 260.6,-42 260.6,-30 260.6,-30 260.6,-24 266.6,-18 272.6,-18 272.6,-18 374.6,-18 374.6,-18 380.6,-18 386.6,-24 386.6,-30 386.6,-30 386.6,-42 386.6,-42 386.6,-48 380.6,-54 374.6,-54"/>
+<text text-anchor="start" x="313.1" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Test</text>
+<text text-anchor="start" x="269.6" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">dotnet test · LayerRulesTests</text>
+<text text-anchor="start" x="279.6" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">protocol and unit suites</text>
+</g>
+<g id="node4" class="node">
+<title>docs</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M534.6,-54C534.6,-54 425.6,-54 425.6,-54 419.6,-54 413.6,-48 413.6,-42 413.6,-42 413.6,-30 413.6,-30 413.6,-24 419.6,-18 425.6,-18 425.6,-18 534.6,-18 534.6,-18 540.6,-18 546.6,-24 546.6,-30 546.6,-30 546.6,-42 546.6,-42 546.6,-48 540.6,-54 534.6,-54"/>
+<text text-anchor="start" x="468.1" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Docs</text>
+<text text-anchor="start" x="422.6" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">gen_reference · gen_diagrams</text>
+<text text-anchor="start" x="438.1" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">build_site (link check)</text>
+</g>
+<g id="node5" class="node">
+<title>img</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M728.6,-54C728.6,-54 595.6,-54 595.6,-54 589.6,-54 583.6,-48 583.6,-42 583.6,-42 583.6,-30 583.6,-30 583.6,-24 589.6,-18 595.6,-18 595.6,-18 728.6,-18 728.6,-18 734.6,-18 740.6,-24 740.6,-30 740.6,-30 740.6,-42 740.6,-42 740.6,-48 734.6,-54 728.6,-54"/>
+<text text-anchor="start" x="644.6" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Images</text>
+<text text-anchor="start" x="624.1" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">build&#45;image.sh × 21</text>
+<text text-anchor="start" x="592.6" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">targets service / gateway / kerberos</text>
+</g>
+<g id="node6" class="node">
+<title>scan</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M864.6,-54C864.6,-54 779.6,-54 779.6,-54 773.6,-54 767.6,-48 767.6,-42 767.6,-42 767.6,-30 767.6,-30 767.6,-24 773.6,-18 779.6,-18 779.6,-18 864.6,-18 864.6,-18 870.6,-18 876.6,-24 876.6,-30 876.6,-30 876.6,-42 876.6,-42 876.6,-48 870.6,-54 864.6,-54"/>
+<text text-anchor="start" x="790.1" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Scan + SBOM</text>
+<text text-anchor="start" x="776.6" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">CVE gate, licence check</text>
+</g>
+<g id="node7" class="node">
+<title>push</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1000.6,-54 907.6,-54 903.6,-50 903.6,-18 996.6,-18 1000.6,-22 1000.6,-54"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="996.6,-50 903.6,-50 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="996.6,-50 996.6,-18 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="996.6,-50 1000.6,-54 "/>
+<text text-anchor="start" x="940.1" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Push</text>
+<text text-anchor="start" x="912.6" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">registry/nexid&#45;*:TAG</text>
+</g>
+<g id="node8" class="node">
+<title>stg</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1182.6,-54C1182.6,-54 1049.6,-54 1049.6,-54 1043.6,-54 1037.6,-48 1037.6,-42 1037.6,-42 1037.6,-30 1037.6,-30 1037.6,-24 1043.6,-18 1049.6,-18 1049.6,-18 1182.6,-18 1182.6,-18 1188.6,-18 1194.6,-24 1194.6,-30 1194.6,-30 1194.6,-42 1194.6,-42 1194.6,-48 1188.6,-54 1182.6,-54"/>
+<text text-anchor="start" x="1098.1" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Staging</text>
+<text text-anchor="start" x="1053.1" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">stack deploy · smoke: discovery,</text>
+<text text-anchor="start" x="1046.6" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">SAML metadata, ldapsearch, radtest</text>
+</g>
+<g id="node9" class="node">
+<title>appr</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1269.78,-54 1221.43,-36 1269.78,-18 1318.12,-36 1269.78,-54"/>
+<text text-anchor="middle" x="1269.78" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approval</text>
+</g>
+<g id="node10" class="node">
+<title>prod</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M1436.95,-54C1436.95,-54 1356.95,-54 1356.95,-54 1350.95,-54 1344.95,-48 1344.95,-42 1344.95,-42 1344.95,-30 1344.95,-30 1344.95,-24 1350.95,-18 1356.95,-18 1356.95,-18 1436.95,-18 1436.95,-18 1442.95,-18 1448.95,-24 1448.95,-30 1448.95,-30 1448.95,-42 1448.95,-42 1448.95,-48 1442.95,-54 1436.95,-54"/>
+<text text-anchor="start" x="1370.95" y="-42.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Production</text>
+<text text-anchor="start" x="1364.45" y="-33.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">rolling, start&#45;first</text>
+<text text-anchor="start" x="1353.95" y="-25.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">failure_action: rollback</text>
+</g>
+<g id="node11" class="node">
+<title>mon</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1588.95,-54C1588.95,-54 1487.95,-54 1487.95,-54 1481.95,-54 1475.95,-48 1475.95,-42 1475.95,-42 1475.95,-30 1475.95,-30 1475.95,-24 1481.95,-18 1487.95,-18 1487.95,-18 1588.95,-18 1588.95,-18 1594.95,-18 1600.95,-24 1600.95,-30 1600.95,-30 1600.95,-42 1600.95,-42 1600.95,-48 1594.95,-54 1588.95,-54"/>
+<text text-anchor="start" x="1500.95" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Observe 30 min</text>
+<text text-anchor="start" x="1484.95" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">5xx · event lag · dead letters</text>
+</g>
+<g id="node12" class="node">
+<title>rb</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" stroke-dasharray="5,2" d="M1784.95,-54C1784.95,-54 1684.95,-54 1684.95,-54 1678.95,-54 1672.95,-48 1672.95,-42 1672.95,-42 1672.95,-30 1672.95,-30 1672.95,-24 1678.95,-18 1684.95,-18 1684.95,-18 1784.95,-18 1784.95,-18 1790.95,-18 1796.95,-24 1796.95,-30 1796.95,-30 1796.95,-42 1796.95,-42 1796.95,-48 1790.95,-54 1784.95,-54"/>
+<text text-anchor="middle" x="1734.95" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">docker service rollback</text>
+</g>
+</g>
+</svg>

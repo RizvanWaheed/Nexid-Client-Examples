@@ -1,0 +1,147 @@
+<svg width="2152" height="317" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1613.71 237.79" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 219.79)">
+<title>saga_onboarding</title>
+<text text-anchor="start" x="201.5" y="-189.99" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tenant onboarding saga (orchestration)</text>
+<text text-anchor="start" x="8" y="-180.59" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">orchestrator: TenantProvisioningService (tenant) · each step is a synchronous internal call · any failure compensates by deleting the tenant row</text>
+<g id="edge1" class="edge">
+<title>start&#45;&gt;v</title>
+<path fill="none" stroke="#6a6e73" d="M213.53,-135.18C230.13,-132.6 247.22,-129.95 263.22,-127.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="263.96,-129.83 270.5,-126.33 263.2,-124.99 263.96,-129.83"/>
+</g>
+<g id="edge2" class="edge">
+<title>v&#45;&gt;t</title>
+<path fill="none" stroke="#6a6e73" d="M408.61,-115.75C417.16,-115.75 425.91,-115.75 434.46,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="434.58,-118.2 441.58,-115.75 434.58,-113.3 434.58,-118.2"/>
+</g>
+<g id="edge3" class="edge">
+<title>t&#45;&gt;a</title>
+<path fill="none" stroke="#6a6e73" d="M564.69,-115.75C573.01,-115.75 581.71,-115.75 590.45,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="590.45,-118.2 597.45,-115.75 590.45,-113.3 590.45,-118.2"/>
+</g>
+<g id="edge4" class="edge">
+<title>a&#45;&gt;p</title>
+<path fill="none" stroke="#6a6e73" d="M771.08,-115.75C779.53,-115.75 787.97,-115.75 796.06,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="796.38,-118.2 803.38,-115.75 796.38,-113.3 796.38,-118.2"/>
+</g>
+<g id="edge10" class="edge">
+<title>a&#45;&gt;comp</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M684.09,-97.66C684.09,-85.43 684.09,-68.96 684.09,-54.68"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="686.54,-54.44 684.09,-47.44 681.64,-54.44 686.54,-54.44"/>
+<text text-anchor="middle" x="676.09" y="-70.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#c9190b"> failure</text>
+</g>
+<g id="edge5" class="edge">
+<title>p&#45;&gt;r</title>
+<path fill="none" stroke="#6a6e73" d="M908.93,-115.75C917.09,-115.75 925.7,-115.75 934.32,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="934.55,-118.2 941.55,-115.75 934.55,-113.3 934.55,-118.2"/>
+</g>
+<g id="edge11" class="edge">
+<title>p&#45;&gt;comp</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M821.66,-97.66C796.98,-84.3 762.99,-65.91 735.09,-50.81"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="736.19,-48.62 728.87,-47.44 733.86,-52.93 736.19,-48.62"/>
+</g>
+<g id="edge6" class="edge">
+<title>r&#45;&gt;au</title>
+<path fill="none" stroke="#6a6e73" d="M1088.68,-115.75C1097.1,-115.75 1105.74,-115.75 1114.3,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1114.47,-118.2 1121.47,-115.75 1114.47,-113.3 1114.47,-118.2"/>
+</g>
+<g id="edge12" class="edge">
+<title>r&#45;&gt;comp</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M947.42,-96.72C934.54,-93.06 921.15,-89.28 908.59,-85.75 862.68,-72.86 811.43,-58.63 769.59,-47.05"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="770.1,-44.65 762.7,-45.15 768.79,-49.37 770.1,-44.65"/>
+</g>
+<g id="edge7" class="edge">
+<title>au&#45;&gt;m</title>
+<path fill="none" stroke="#6a6e73" d="M1278.73,-115.75C1287.29,-115.75 1295.97,-115.75 1304.43,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1304.47,-118.2 1311.47,-115.75 1304.47,-113.3 1304.47,-118.2"/>
+</g>
+<g id="edge13" class="edge">
+<title>au&#45;&gt;comp</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M1140.88,-97.71C1124.1,-92.83 1105.69,-87.78 1088.59,-83.75 980.02,-58.15 852.32,-41.34 770.11,-32.19"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="770.02,-29.72 762.8,-31.38 769.49,-34.59 770.02,-29.72"/>
+</g>
+<g id="edge8" class="edge">
+<title>m&#45;&gt;done</title>
+<path fill="none" stroke="#6a6e73" d="M1438.67,-115.75C1447.05,-115.75 1455.63,-115.75 1463.96,-115.75"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1464.21,-118.2 1471.21,-115.75 1464.21,-113.3 1464.21,-118.2"/>
+</g>
+<g id="edge9" class="edge">
+<title>boot&#45;&gt;v</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M196.93,-93.74C218.49,-97.09 241.88,-100.72 263.32,-104.05"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="263.22,-106.52 270.51,-105.17 263.97,-101.68 263.22,-106.52"/>
+</g>
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="118.79" cy="-149.75" rx="118.59" ry="24.08"/>
+<text text-anchor="middle" x="118.79" y="-153.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">POST /api/onboarding/signup</text>
+<text text-anchor="middle" x="118.79" y="-141.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">or first&#45;start bootstrap</text>
+</g>
+<g id="node2" class="node">
+<title>v</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M396.59,-134.75C396.59,-134.75 282.59,-134.75 282.59,-134.75 276.59,-134.75 270.59,-128.75 270.59,-122.75 270.59,-122.75 270.59,-108.75 270.59,-108.75 270.59,-102.75 276.59,-96.75 282.59,-96.75 282.59,-96.75 396.59,-96.75 396.59,-96.75 402.59,-96.75 408.59,-102.75 408.59,-108.75 408.59,-108.75 408.59,-122.75 408.59,-122.75 408.59,-128.75 402.59,-134.75 396.59,-134.75"/>
+<text text-anchor="start" x="312.09" y="-122.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">1 · Validate</text>
+<text text-anchor="start" x="290.59" y="-113.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">slug unique, plan limits,</text>
+<text text-anchor="start" x="280.59" y="-104.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">password policy (password)</text>
+</g>
+<g id="node3" class="node">
+<title>t</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M552.59,-133.75C552.59,-133.75 453.59,-133.75 453.59,-133.75 447.59,-133.75 441.59,-127.75 441.59,-121.75 441.59,-121.75 441.59,-109.75 441.59,-109.75 441.59,-103.75 447.59,-97.75 453.59,-97.75 453.59,-97.75 552.59,-97.75 552.59,-97.75 558.59,-97.75 564.59,-103.75 564.59,-109.75 564.59,-109.75 564.59,-121.75 564.59,-121.75 564.59,-127.75 558.59,-133.75 552.59,-133.75"/>
+<text text-anchor="start" x="452.09" y="-118.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">2 · Insert tenant row</text>
+<text text-anchor="start" x="451.59" y="-108.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">tenant schema · commit</text>
+</g>
+<g id="node4" class="node">
+<title>a</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M758.59,-133.75C758.59,-133.75 609.59,-133.75 609.59,-133.75 603.59,-133.75 597.59,-127.75 597.59,-121.75 597.59,-121.75 597.59,-109.75 597.59,-109.75 597.59,-103.75 603.59,-97.75 609.59,-97.75 609.59,-97.75 758.59,-97.75 758.59,-97.75 764.59,-97.75 770.59,-103.75 770.59,-109.75 770.59,-109.75 770.59,-121.75 770.59,-121.75 770.59,-127.75 764.59,-133.75 758.59,-133.75"/>
+<text text-anchor="start" x="623.59" y="-118.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">3 · Create administrator</text>
+<text text-anchor="start" x="607.59" y="-108.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">directory · AdminRole=TenantAdmin</text>
+</g>
+<g id="node5" class="node">
+<title>p</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M896.59,-133.75C896.59,-133.75 815.59,-133.75 815.59,-133.75 809.59,-133.75 803.59,-127.75 803.59,-121.75 803.59,-121.75 803.59,-109.75 803.59,-109.75 803.59,-103.75 809.59,-97.75 815.59,-97.75 815.59,-97.75 896.59,-97.75 896.59,-97.75 902.59,-97.75 908.59,-103.75 908.59,-109.75 908.59,-109.75 908.59,-121.75 908.59,-121.75 908.59,-127.75 902.59,-133.75 896.59,-133.75"/>
+<text text-anchor="start" x="813.59" y="-118.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">4 · Set password</text>
+<text text-anchor="start" x="814.59" y="-108.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">password (optional)</text>
+</g>
+<g id="node6" class="node">
+<title>r</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M1076.59,-134.75C1076.59,-134.75 953.59,-134.75 953.59,-134.75 947.59,-134.75 941.59,-128.75 941.59,-122.75 941.59,-122.75 941.59,-108.75 941.59,-108.75 941.59,-102.75 947.59,-96.75 953.59,-96.75 953.59,-96.75 1076.59,-96.75 1076.59,-96.75 1082.59,-96.75 1088.59,-102.75 1088.59,-108.75 1088.59,-108.75 1088.59,-122.75 1088.59,-122.75 1088.59,-128.75 1082.59,-134.75 1076.59,-134.75"/>
+<text text-anchor="start" x="951.59" y="-122.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">5 · Reference application</text>
+<text text-anchor="start" x="959.59" y="-113.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">appregistry → oauth client</text>
+<text text-anchor="start" x="979.09" y="-104.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(OAuthRegistrar)</text>
+</g>
+<g id="node7" class="node">
+<title>au</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M1266.59,-133.75C1266.59,-133.75 1133.59,-133.75 1133.59,-133.75 1127.59,-133.75 1121.59,-127.75 1121.59,-121.75 1121.59,-121.75 1121.59,-109.75 1121.59,-109.75 1121.59,-103.75 1127.59,-97.75 1133.59,-97.75 1133.59,-97.75 1266.59,-97.75 1266.59,-97.75 1272.59,-97.75 1278.59,-103.75 1278.59,-109.75 1278.59,-109.75 1278.59,-121.75 1278.59,-121.75 1278.59,-127.75 1272.59,-133.75 1266.59,-133.75"/>
+<text text-anchor="start" x="1178.59" y="-118.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">6 · Audit</text>
+<text text-anchor="start" x="1131.59" y="-108.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">tenant.created → AuditRecorded</text>
+</g>
+<g id="node8" class="node">
+<title>m</title>
+<path fill="#ffffff" stroke="#8a8d90" stroke-width="1.1" stroke-dasharray="5,2" d="M1426.59,-134.75C1426.59,-134.75 1323.59,-134.75 1323.59,-134.75 1317.59,-134.75 1311.59,-128.75 1311.59,-122.75 1311.59,-122.75 1311.59,-108.75 1311.59,-108.75 1311.59,-102.75 1317.59,-96.75 1323.59,-96.75 1323.59,-96.75 1426.59,-96.75 1426.59,-96.75 1432.59,-96.75 1438.59,-102.75 1438.59,-108.75 1438.59,-108.75 1438.59,-122.75 1438.59,-122.75 1438.59,-128.75 1432.59,-134.75 1426.59,-134.75"/>
+<text text-anchor="start" x="1350.59" y="-122.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">7 · E&#45;mail</text>
+<text text-anchor="start" x="1321.59" y="-113.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">confirmation or invitation</text>
+<text text-anchor="start" x="1323.09" y="-104.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">failure tolerated (logged)</text>
+</g>
+<g id="node9" class="node">
+<title>done</title>
+<ellipse fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" cx="1524.65" cy="-115.75" rx="53.12" ry="18"/>
+<text text-anchor="middle" x="1524.65" y="-113.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">tenant active</text>
+</g>
+<g id="node10" class="node">
+<title>comp</title>
+<polygon fill="#fdedec" stroke="#c9190b" stroke-width="1.1" points="762.59,-47.25 605.59,-47.25 605.59,-0.25 762.59,-0.25 762.59,-47.25"/>
+<text text-anchor="start" x="651.09" y="-35.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">Compensate</text>
+<text text-anchor="start" x="643.09" y="-25.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6b0d06">DELETE tenant row</text>
+<text text-anchor="start" x="615.59" y="-16.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6b0d06">(ExecuteDelete, no cancellation)</text>
+<text text-anchor="start" x="649.09" y="-7.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6b0d06">rethrow to caller</text>
+</g>
+<g id="node11" class="node">
+<title>boot</title>
+<polygon fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" points="190.79,-100.75 40.79,-100.75 40.79,-62.75 196.79,-62.75 196.79,-94.75 190.79,-100.75"/>
+<polyline fill="none" stroke="#e07a00" stroke-width="1.1" points="190.79,-100.75 190.79,-94.75 "/>
+<polyline fill="none" stroke="#e07a00" stroke-width="1.1" points="196.79,-94.75 190.79,-94.75 "/>
+<text text-anchor="start" x="56.79" y="-88.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">TenantBootstrapWorker</text>
+<text text-anchor="start" x="50.79" y="-79.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">runs the saga once on an empty</text>
+<text text-anchor="start" x="57.29" y="-70.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">installation (Nexid:Bootstrap)</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,174 @@
+<svg width="1875" height="811" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1405.50 608.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 590)">
+<title>clean_architecture</title>
+<text text-anchor="start" x="116" y="-560.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Clean Architecture of a Nexid service</text>
+<text text-anchor="start" x="8" y="-550.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">four projects per service · compile&#45;time dependencies point inwards · enforced by LayerRulesTests</text>
+<g id="clust1" class="cluster">
+<title>cluster_api</title>
+<path fill="#fff4e5" stroke="#e07a00" d="M20,-50C20,-50 845,-50 845,-50 851,-50 857,-56 857,-62 857,-62 857,-524 857,-524 857,-530 851,-536 845,-536 845,-536 20,-536 20,-536 14,-536 8,-530 8,-524 8,-524 8,-62 8,-62 8,-56 14,-50 20,-50"/>
+<text text-anchor="start" x="16" y="-524.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b3a00">Api</text>
+<text text-anchor="start" x="35" y="-524.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#6b3a00"> &#160;</text>
+<text text-anchor="start" x="42" y="-524.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6b3a00">presentation + composition root</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_inf</title>
+<path fill="#f1eafb" stroke="#6a3bb8" d="M34,-114C34,-114 831,-114 831,-114 837,-114 843,-120 843,-126 843,-126 843,-440 843,-440 843,-446 837,-452 831,-452 831,-452 34,-452 34,-452 28,-452 22,-446 22,-440 22,-440 22,-126 22,-126 22,-120 28,-114 34,-114"/>
+<text text-anchor="start" x="30" y="-440.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#3a1f6b">Infrastructure</text>
+<text text-anchor="start" x="106" y="-440.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#3a1f6b"> &#160;</text>
+<text text-anchor="start" x="113" y="-440.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3a1f6b">adapters</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_app</title>
+<path fill="#e6f6f7" stroke="#00838f" d="M49.5,-236C49.5,-236 817,-236 817,-236 823,-236 829,-242 829,-248 829,-248 829,-406 829,-406 829,-412 823,-418 817,-418 817,-418 49.5,-418 49.5,-418 43.5,-418 37.5,-412 37.5,-406 37.5,-406 37.5,-248 37.5,-248 37.5,-242 43.5,-236 49.5,-236"/>
+<text text-anchor="start" x="45.5" y="-406.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#004d54">Application</text>
+<text text-anchor="start" x="107.5" y="-406.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#004d54"> &#160;</text>
+<text text-anchor="start" x="114.5" y="-406.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#004d54">use cases</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_dom</title>
+<path fill="#e7f1fa" stroke="#0066cc" d="M619,-300C619,-300 803,-300 803,-300 809,-300 815,-306 815,-312 815,-312 815,-372 815,-372 815,-378 809,-384 803,-384 803,-384 619,-384 619,-384 613,-384 607,-378 607,-372 607,-372 607,-312 607,-312 607,-306 613,-300 619,-300"/>
+<text text-anchor="start" x="615" y="-372.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">Domain</text>
+<text text-anchor="start" x="657" y="-372.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#003366"> &#160;</text>
+<text text-anchor="start" x="664" y="-372.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#003366">no dependencies</text>
+</g>
+<g id="edge1" class="edge">
+<title>ep&#45;&gt;uc</title>
+<path fill="none" stroke="#6a6e73" d="M169.25,-465.99C203.88,-448.68 255.32,-420.43 294.5,-388 328.09,-360.2 360.04,-320.79 378.83,-295.82"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="380.87,-297.18 383.09,-290.11 376.94,-294.25 380.87,-297.18"/>
+<text text-anchor="middle" x="274.5" y="-417.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> calls</text>
+</g>
+<g id="edge7" class="edge">
+<title>prog&#45;&gt;dbc</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M205.88,-100.08C240.31,-108.4 281.2,-118.27 316.22,-126.73"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="315.76,-129.14 323.14,-128.4 316.91,-124.38 315.76,-129.14"/>
+<text text-anchor="middle" x="274.5" y="-121.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> registers</text>
+</g>
+<g id="edge4" class="edge">
+<title>dbc&#45;&gt;port</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M444.04,-164C500.84,-186.21 597.21,-223.9 657.03,-247.29"/>
+<polygon fill="none" stroke="#6a6e73" points="656.36,-249.66 663.77,-249.92 658.15,-245.09 656.36,-249.66"/>
+<text text-anchor="middle" x="525.5" y="-205.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> implements</text>
+</g>
+<g id="edge10" class="edge">
+<title>dbc&#45;&gt;bb</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M442.04,-127.93C499.22,-104.48 598.8,-63.62 659.14,-38.87"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="660.39,-41 665.93,-36.08 658.53,-36.47 660.39,-41"/>
+</g>
+<g id="edge5" class="edge">
+<title>ad&#45;&gt;port</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M466.86,-218.12C513.56,-227.7 575.61,-240.43 625.33,-250.63"/>
+<polygon fill="none" stroke="#6a6e73" points="624.92,-253.05 632.27,-252.05 625.9,-248.25 624.92,-253.05"/>
+</g>
+<g id="edge6" class="edge">
+<title>wk&#45;&gt;uc</title>
+<path fill="none" stroke="#6a6e73" d="M208.22,-222.08C242.11,-230.08 277.92,-238.66 294.5,-243 305.22,-245.81 316.53,-248.91 327.57,-252"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="326.99,-254.39 334.39,-253.93 328.32,-249.67 326.99,-254.39"/>
+</g>
+<g id="edge2" class="edge">
+<title>uc&#45;&gt;port</title>
+<path fill="none" stroke="#6a6e73" d="M461.51,-271.19C508.74,-270.58 573.65,-269.75 625.29,-269.09"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="625.52,-271.53 632.49,-268.99 625.46,-266.63 625.52,-271.53"/>
+<text text-anchor="middle" x="525.5" y="-272.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> depends on</text>
+</g>
+<g id="edge3" class="edge">
+<title>uc&#45;&gt;ent</title>
+<path fill="none" stroke="#6a6e73" d="M461.65,-285.86C496.66,-293.33 540.91,-302.52 580.5,-310 591.26,-312.03 602.55,-314.08 613.77,-316.06"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="613.44,-318.49 620.75,-317.28 614.28,-313.66 613.44,-318.49"/>
+</g>
+<g id="edge9" class="edge">
+<title>uc&#45;&gt;bb</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M461.68,-257.27C464.88,-255.16 467.86,-252.75 470.5,-250 505.84,-213.25 468.55,-179.52 499.5,-139 502.46,-135.12 611.36,-73.5 671.33,-39.73"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="672.79,-41.72 677.69,-36.15 670.38,-37.45 672.79,-41.72"/>
+</g>
+<g id="edge8" class="edge">
+<title>ent&#45;&gt;sk</title>
+<path fill="none" stroke="#8a8d90" d="M801.15,-321.4C819.74,-318.37 839.12,-314.61 857,-310 880.48,-303.95 905.77,-294.96 926.98,-286.69"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="928.1,-288.88 933.71,-284.03 926.3,-284.32 928.1,-288.88"/>
+</g>
+<g id="edge11" class="edge">
+<title>sk&#45;&gt;cm</title>
+<path fill="none" stroke="#8a8d90" d="M1023.94,-247.94C1069.63,-229.98 1139.65,-202.45 1187.51,-183.63"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1188.5,-185.88 1194.12,-181.04 1186.7,-181.32 1188.5,-185.88"/>
+</g>
+<g id="edge12" class="edge">
+<title>bb&#45;&gt;cm</title>
+<path fill="none" stroke="#8a8d90" d="M777.8,-36.07C876.98,-63.31 1064.1,-114.69 1167.22,-143.01"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1166.8,-145.44 1174.2,-144.93 1168.1,-140.71 1166.8,-145.44"/>
+</g>
+<g id="node1" class="node">
+<title>ep</title>
+<path fill="#ffffff" stroke="#e07a00" stroke-width="1.1" d="M213.5,-502C213.5,-502 46.5,-502 46.5,-502 40.5,-502 34.5,-496 34.5,-490 34.5,-490 34.5,-478 34.5,-478 34.5,-472 40.5,-466 46.5,-466 46.5,-466 213.5,-466 213.5,-466 219.5,-466 225.5,-472 225.5,-478 225.5,-478 225.5,-490 225.5,-490 225.5,-496 219.5,-502 213.5,-502"/>
+<text text-anchor="start" x="71" y="-486.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Minimal&#45;API endpoints</text>
+<text text-anchor="start" x="44.5" y="-477.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">route groups: Admin, User, Edge, Internal</text>
+</g>
+<g id="node2" class="node">
+<title>prog</title>
+<path fill="#ffffff" stroke="#e07a00" stroke-width="1.1" d="M204,-100C204,-100 56,-100 56,-100 50,-100 44,-94 44,-88 44,-88 44,-76 44,-76 44,-70 50,-64 56,-64 56,-64 204,-64 204,-64 210,-64 216,-70 216,-76 216,-76 216,-88 216,-88 216,-94 210,-100 204,-100"/>
+<text text-anchor="start" x="99.5" y="-84.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Program.cs</text>
+<text text-anchor="start" x="54" y="-75.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">AddNexidServiceDefaults, DI wiring</text>
+</g>
+<g id="node3" class="node">
+<title>dbc</title>
+<path fill="#ffffff" stroke="#6a3bb8" stroke-width="1.1" d="M458.5,-164C458.5,-164 335.5,-164 335.5,-164 329.5,-164 323.5,-158 323.5,-152 323.5,-152 323.5,-140 323.5,-140 323.5,-134 329.5,-128 335.5,-128 335.5,-128 458.5,-128 458.5,-128 464.5,-128 470.5,-134 470.5,-140 470.5,-140 470.5,-152 470.5,-152 470.5,-158 464.5,-164 458.5,-164"/>
+<text text-anchor="start" x="369.5" y="-148.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">DbContext</text>
+<text text-anchor="start" x="333.5" y="-139.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">EF Core + Npgsql, tenant filter</text>
+</g>
+<g id="node4" class="node">
+<title>ad</title>
+<path fill="#ffffff" stroke="#6a3bb8" stroke-width="1.1" d="M454.5,-222C454.5,-222 339.5,-222 339.5,-222 333.5,-222 327.5,-216 327.5,-210 327.5,-210 327.5,-198 327.5,-198 327.5,-192 333.5,-186 339.5,-186 339.5,-186 454.5,-186 454.5,-186 460.5,-186 466.5,-192 466.5,-198 466.5,-198 466.5,-210 466.5,-210 466.5,-216 460.5,-222 454.5,-222"/>
+<text text-anchor="start" x="373" y="-206.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Adapters</text>
+<text text-anchor="start" x="337.5" y="-197.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">codecs, HTTP, LDAP, crypto</text>
+</g>
+<g id="node5" class="node">
+<title>wk</title>
+<path fill="#ffffff" stroke="#6a3bb8" stroke-width="1.1" d="M212,-222C212,-222 48,-222 48,-222 42,-222 36,-216 36,-210 36,-210 36,-198 36,-198 36,-192 42,-186 48,-186 48,-186 212,-186 212,-186 218,-186 224,-192 224,-198 224,-198 224,-210 224,-210 224,-216 218,-222 212,-222"/>
+<text text-anchor="start" x="107.5" y="-206.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Workers</text>
+<text text-anchor="start" x="46" y="-197.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">BackgroundService, leases (bus.leases)</text>
+</g>
+<g id="node6" class="node">
+<title>uc</title>
+<path fill="#ffffff" stroke="#00838f" stroke-width="1.1" d="M449.5,-290C449.5,-290 344.5,-290 344.5,-290 338.5,-290 332.5,-284 332.5,-278 332.5,-278 332.5,-266 332.5,-266 332.5,-260 338.5,-254 344.5,-254 344.5,-254 449.5,-254 449.5,-254 455.5,-254 461.5,-260 461.5,-266 461.5,-266 461.5,-278 461.5,-278 461.5,-284 455.5,-290 449.5,-290"/>
+<text text-anchor="start" x="342.5" y="-274.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Interactors / services</text>
+<text text-anchor="start" x="343.5" y="-265.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">orchestrate one use case</text>
+</g>
+<g id="node7" class="node">
+<title>port</title>
+<polygon fill="#ffffff" stroke="#00838f" stroke-width="1.1" points="789.5,-286 632.5,-286 632.5,-282 628.5,-282 628.5,-278 632.5,-278 632.5,-258 628.5,-258 628.5,-254 632.5,-254 632.5,-250 789.5,-250 789.5,-286"/>
+<polyline fill="none" stroke="#00838f" stroke-width="1.1" points="632.5,-282 636.5,-282 636.5,-278 632.5,-278 "/>
+<polyline fill="none" stroke="#00838f" stroke-width="1.1" points="632.5,-258 636.5,-258 636.5,-254 632.5,-254 "/>
+<text text-anchor="start" x="697" y="-270.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Ports</text>
+<text text-anchor="start" x="642.5" y="-261.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">I…DbContext, I…Codec, I…Client</text>
+</g>
+<g id="node8" class="node">
+<title>ct</title>
+<path fill="#ffffff" stroke="#00838f" stroke-width="1.1" d="M196.5,-335C196.5,-335 63.5,-335 63.5,-335 57.5,-335 51.5,-329 51.5,-323 51.5,-323 51.5,-311 51.5,-311 51.5,-305 57.5,-299 63.5,-299 63.5,-299 196.5,-299 196.5,-299 202.5,-299 208.5,-305 208.5,-311 208.5,-311 208.5,-323 208.5,-323 208.5,-329 202.5,-335 196.5,-335"/>
+<text text-anchor="start" x="61.5" y="-315.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Contracts · Event handlers</text>
+</g>
+<g id="node9" class="node">
+<title>ent</title>
+<path fill="#ffffff" stroke="#0066cc" stroke-width="1.1" d="M789,-350C789,-350 633,-350 633,-350 627,-350 621,-344 621,-338 621,-338 621,-326 621,-326 621,-320 627,-314 633,-314 633,-314 789,-314 789,-314 795,-314 801,-320 801,-326 801,-326 801,-338 801,-338 801,-344 795,-350 789,-350"/>
+<text text-anchor="start" x="631" y="-334.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Entities · value objects · enums</text>
+<text text-anchor="start" x="640" y="-325.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">invariants, ITenantOwnedDomain</text>
+</g>
+<g id="node10" class="node">
+<title>sk</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M1041.5,-284C1041.5,-284 912.5,-284 912.5,-284 906.5,-284 900.5,-278 900.5,-272 900.5,-272 900.5,-260 900.5,-260 900.5,-254 906.5,-248 912.5,-248 912.5,-248 1041.5,-248 1041.5,-248 1047.5,-248 1053.5,-254 1053.5,-260 1053.5,-260 1053.5,-272 1053.5,-272 1053.5,-278 1047.5,-284 1041.5,-284"/>
+<text text-anchor="start" x="910.5" y="-268.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Nexid.Auth.SharedKernel</text>
+<text text-anchor="start" x="928.5" y="-259.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">LoginMethods, policies</text>
+</g>
+<g id="node11" class="node">
+<title>bb</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M829.5,-36C829.5,-36 592.5,-36 592.5,-36 586.5,-36 580.5,-30 580.5,-24 580.5,-24 580.5,-12 580.5,-12 580.5,-6 586.5,0 592.5,0 592.5,0 829.5,0 829.5,0 835.5,0 841.5,-6 841.5,-12 841.5,-12 841.5,-24 841.5,-24 841.5,-30 835.5,-36 829.5,-36"/>
+<text text-anchor="start" x="590.5" y="-20.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Nexid.Auth.Application · .Infrastructure · .Web</text>
+<text text-anchor="start" x="629.5" y="-11.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">outbox, service tokens, hosting, clients</text>
+</g>
+<g id="node12" class="node">
+<title>cm</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M1357.5,-181C1357.5,-181 1124.5,-181 1124.5,-181 1118.5,-181 1112.5,-175 1112.5,-169 1112.5,-169 1112.5,-157 1112.5,-157 1112.5,-151 1118.5,-145 1124.5,-145 1124.5,-145 1357.5,-145 1357.5,-145 1363.5,-145 1369.5,-151 1369.5,-157 1369.5,-157 1369.5,-169 1369.5,-169 1369.5,-175 1363.5,-181 1357.5,-181"/>
+<text text-anchor="start" x="1195.5" y="-169.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">Nexid.Common.*</text>
+<text text-anchor="start" x="1122.5" y="-160.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">CQRS, exceptions, tenant&#45;scoped DbContext, 4 engines</text>
+<text text-anchor="start" x="1157" y="-151.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(shared with the authorization services)</text>
+</g>
+</g>
+</svg>

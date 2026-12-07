@@ -1,0 +1,155 @@
+<svg width="639" height="1072" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 478.50 804.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 786)">
+<title>authz_rebac_check</title>
+<text text-anchor="start" x="125" y="-756.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">ReBAC check · evaluation tree</text>
+<text text-anchor="start" x="8" y="-746.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">document:q3#view @ user:bob · view = (viewer + edit + parent&#45;&gt;view) − banned · at revision r</text>
+<g id="edge1" class="edge">
+<title>root&#45;&gt;minus</title>
+<path fill="none" stroke="#2e7d32" d="M207.5,-703.75C207.5,-696.9 207.5,-688.71 207.5,-680.57"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="209.95,-680.14 207.5,-673.14 205.05,-680.14 209.95,-680.14"/>
+</g>
+<g id="edge2" class="edge">
+<title>minus&#45;&gt;union</title>
+<path fill="none" stroke="#2e7d32" d="M193.72,-610.82C188.03,-598.97 181.38,-585.13 175.4,-572.69"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="177.59,-571.57 172.35,-566.32 173.17,-573.69 177.59,-571.57"/>
+<text text-anchor="middle" x="195.5" y="-586.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> base</text>
+</g>
+<g id="edge3" class="edge">
+<title>minus&#45;&gt;banned</title>
+<path fill="none" stroke="#2e7d32" d="M229.74,-616.35C245.97,-599.46 267.86,-576.67 283.94,-559.94"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="286.07,-561.26 289.15,-554.52 282.54,-557.87 286.07,-561.26"/>
+<text text-anchor="middle" x="276.5" y="-586.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> subtract</text>
+</g>
+<g id="edge4" class="edge">
+<title>union&#45;&gt;viewer</title>
+<path fill="none" stroke="#2e7d32" d="M131.26,-518.45C111.75,-506.24 85.39,-489.73 64.66,-476.76"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="65.93,-474.66 58.7,-473.03 63.33,-478.82 65.93,-474.66"/>
+</g>
+<g id="edge5" class="edge">
+<title>union&#45;&gt;edit</title>
+<path fill="none" stroke="#2e7d32" d="M148.91,-504.99C146.33,-496.81 143.59,-488.08 141.14,-480.28"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="143.42,-479.38 138.98,-473.43 138.75,-480.85 143.42,-479.38"/>
+</g>
+<g id="edge6" class="edge">
+<title>union&#45;&gt;arrow</title>
+<path fill="none" stroke="#2e7d32" d="M183.2,-514.61C196.62,-503.26 213.2,-489.24 226.78,-477.75"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="228.63,-479.39 232.4,-473 225.47,-475.65 228.63,-479.39"/>
+</g>
+<g id="edge11" class="edge">
+<title>banned&#45;&gt;notb</title>
+<path fill="none" stroke="#2e7d32" d="M308.9,-518.44C313.45,-495.58 321.56,-454.89 326.73,-428.96"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="329.14,-429.41 328.1,-422.06 324.33,-428.45 329.14,-429.41"/>
+</g>
+<g id="edge7" class="edge">
+<title>arrow&#45;&gt;fview</title>
+<path fill="none" stroke="#2e7d32" d="M252.15,-436.58C251.83,-420.52 251.35,-396.52 250.99,-378.52"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="253.43,-378.17 250.84,-371.22 248.53,-378.27 253.43,-378.17"/>
+</g>
+<g id="edge8" class="edge">
+<title>fview&#45;&gt;froot</title>
+<path fill="none" stroke="#2e7d32" d="M248.4,-334.92C247.5,-327.66 246.45,-319.07 245.48,-311.18"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="247.9,-310.84 244.62,-304.19 243.04,-311.44 247.9,-310.84"/>
+</g>
+<g id="edge9" class="edge">
+<title>froot&#45;&gt;staff</title>
+<path fill="none" stroke="#2e7d32" d="M241.71,-267.92C241.38,-260.81 241,-252.42 240.64,-244.66"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="243.06,-244.07 240.29,-237.19 238.17,-244.3 243.06,-244.07"/>
+</g>
+<g id="edge10" class="edge">
+<title>staff&#45;&gt;team</title>
+<path fill="none" stroke="#2e7d32" d="M237.4,-200.92C236.5,-193.66 235.45,-185.07 234.48,-177.18"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="236.9,-176.84 233.62,-170.19 232.04,-177.44 236.9,-176.84"/>
+</g>
+<g id="edge12" class="edge">
+<title>team&#45;&gt;ok</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M244.64,-133.92C250.56,-126.22 257.64,-117.01 264.01,-108.74"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="265.95,-110.23 268.28,-103.19 262.07,-107.24 265.95,-110.23"/>
+</g>
+<g id="edge13" class="edge">
+<title>notb&#45;&gt;ok</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M331.83,-385.83C332.12,-369.05 332.5,-342.77 332.5,-320 332.5,-320 332.5,-320 332.5,-151 332.5,-134.33 321.99,-119.4 310.52,-108.07"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="312,-106.1 305.21,-103.12 308.66,-109.69 312,-106.1"/>
+</g>
+<g id="node1" class="node">
+<title>root</title>
+<path fill="#2e7d32" stroke="#2e7d32" stroke-width="1.1" d="M245,-740C245,-740 170,-740 170,-740 164,-740 158,-734 158,-728 158,-728 158,-716 158,-716 158,-710 164,-704 170,-704 170,-704 245,-704 245,-704 251,-704 257,-710 257,-716 257,-716 257,-728 257,-728 257,-734 251,-740 245,-740"/>
+<text text-anchor="start" x="165" y="-720.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#ffffff">document:q3#view</text>
+</g>
+<g id="node2" class="node">
+<title>minus</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="207.5" cy="-640.5" rx="32.5" ry="32.5"/>
+<text text-anchor="start" x="182.5" y="-639.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">−</text>
+<text text-anchor="start" x="189.5" y="-639.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515"> exclusion</text>
+</g>
+<g id="node3" class="node">
+<title>union</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="158.5" cy="-536.5" rx="32.5" ry="32.5"/>
+<text text-anchor="start" x="142" y="-535.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">+</text>
+<text text-anchor="start" x="149" y="-535.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515"> union</text>
+</g>
+<g id="node4" class="node">
+<title>banned</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M343,-554.5C343,-554.5 268,-554.5 268,-554.5 262,-554.5 256,-548.5 256,-542.5 256,-542.5 256,-530.5 256,-530.5 256,-524.5 262,-518.5 268,-518.5 268,-518.5 343,-518.5 343,-518.5 349,-518.5 355,-524.5 355,-530.5 355,-530.5 355,-542.5 355,-542.5 355,-548.5 349,-554.5 343,-554.5"/>
+<text text-anchor="start" x="288.5" y="-538.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">banned</text>
+<text text-anchor="start" x="263" y="-530.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">tuples of document:q3</text>
+</g>
+<g id="node5" class="node">
+<title>viewer</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M51,-473C51,-473 12,-473 12,-473 6,-473 0,-467 0,-461 0,-461 0,-449 0,-449 0,-443 6,-437 12,-437 12,-437 51,-437 51,-437 57,-437 63,-443 63,-449 63,-449 63,-461 63,-461 63,-467 57,-473 51,-473"/>
+<text text-anchor="start" x="16.5" y="-457.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">viewer</text>
+<text text-anchor="start" x="7" y="-449.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">none for bob</text>
+</g>
+<g id="node6" class="node">
+<title>edit</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M174,-473C174,-473 93,-473 93,-473 87,-473 81,-467 81,-461 81,-461 81,-449 81,-449 81,-443 87,-437 93,-437 93,-437 174,-437 174,-437 180,-437 186,-443 186,-449 186,-449 186,-461 186,-461 186,-467 180,-473 174,-473"/>
+<text text-anchor="start" x="88" y="-457.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">edit = owner + editor</text>
+<text text-anchor="start" x="101" y="-449.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">owner: user:alice</text>
+</g>
+<g id="node7" class="node">
+<title>arrow</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M288.5,-473C288.5,-473 216.5,-473 216.5,-473 210.5,-473 204.5,-467 204.5,-461 204.5,-461 204.5,-449 204.5,-449 204.5,-443 210.5,-437 216.5,-437 216.5,-437 288.5,-437 288.5,-437 294.5,-437 300.5,-443 300.5,-449 300.5,-449 300.5,-461 300.5,-461 300.5,-467 294.5,-473 288.5,-473"/>
+<text text-anchor="start" x="221.5" y="-457.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">parent → view</text>
+<text text-anchor="start" x="211.5" y="-449.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">parent: folder:finance</text>
+</g>
+<g id="node8" class="node">
+<title>fview</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M290.5,-371C290.5,-371 210.5,-371 210.5,-371 204.5,-371 198.5,-365 198.5,-359 198.5,-359 198.5,-347 198.5,-347 198.5,-341 204.5,-335 210.5,-335 210.5,-335 290.5,-335 290.5,-335 296.5,-335 302.5,-341 302.5,-347 302.5,-347 302.5,-359 302.5,-359 302.5,-365 296.5,-371 290.5,-371"/>
+<text text-anchor="start" x="206.5" y="-355.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">folder:finance#view</text>
+<text text-anchor="start" x="205.5" y="-347.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">viewer + parent → view</text>
+</g>
+<g id="node9" class="node">
+<title>froot</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M292,-304C292,-304 193,-304 193,-304 187,-304 181,-298 181,-292 181,-292 181,-280 181,-280 181,-274 187,-268 193,-268 193,-268 292,-268 292,-268 298,-268 304,-274 304,-280 304,-280 304,-292 304,-292 304,-298 298,-304 292,-304"/>
+<text text-anchor="start" x="206" y="-288.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">folder:root#view</text>
+<text text-anchor="start" x="188" y="-280.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">viewer: group:staff#member</text>
+</g>
+<g id="node10" class="node">
+<title>staff</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M290,-237C290,-237 189,-237 189,-237 183,-237 177,-231 177,-225 177,-225 177,-213 177,-213 177,-207 183,-201 189,-201 189,-201 290,-201 290,-201 296,-201 302,-207 302,-213 302,-213 302,-225 302,-225 302,-231 296,-237 290,-237"/>
+<text text-anchor="start" x="193" y="-221.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">group:staff#member</text>
+<text text-anchor="start" x="184" y="-213.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">group:finance_team#member</text>
+</g>
+<g id="node11" class="node">
+<title>team</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M292,-170C292,-170 171,-170 171,-170 165,-170 159,-164 159,-158 159,-158 159,-146 159,-146 159,-140 165,-134 171,-134 171,-134 292,-134 292,-134 298,-134 304,-140 304,-146 304,-146 304,-158 304,-158 304,-164 298,-170 292,-170"/>
+<text text-anchor="start" x="166" y="-154.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">group:finance_team#member</text>
+<text text-anchor="start" x="210" y="-146.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">user:bob ✓</text>
+</g>
+<g id="node12" class="node">
+<title>ok</title>
+<path fill="#2e7d32" stroke="#2e7d32" stroke-width="1.1" d="M341.5,-103C341.5,-103 221.5,-103 221.5,-103 215.5,-103 209.5,-97 209.5,-91 209.5,-91 209.5,-79 209.5,-79 209.5,-73 215.5,-67 221.5,-67 221.5,-67 341.5,-67 341.5,-67 347.5,-67 353.5,-73 353.5,-79 353.5,-79 353.5,-91 353.5,-91 353.5,-97 347.5,-103 341.5,-103"/>
+<text text-anchor="start" x="264.5" y="-87.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#ffffff">allowed</text>
+<text text-anchor="start" x="216.5" y="-79.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">path recorded when explain = true</text>
+</g>
+<g id="node13" class="node">
+<title>notb</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M361,-422C361,-422 302,-422 302,-422 296,-422 290,-416 290,-410 290,-410 290,-398 290,-398 290,-392 296,-386 302,-386 302,-386 361,-386 361,-386 367,-386 373,-392 373,-398 373,-398 373,-410 373,-410 373,-416 367,-422 361,-422"/>
+<text text-anchor="start" x="297" y="-402.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.00" fill="#151515">bob not banned</text>
+</g>
+<g id="node14" class="node">
+<title>lim</title>
+<text text-anchor="start" x="127.5" y="-16.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">memoised per check · cycles cut · depth ≤ 50 · lookups ≤ 10 000 → Indeterminate</text>
+</g>
+</g>
+</svg>

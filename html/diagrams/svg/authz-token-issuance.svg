@@ -1,0 +1,221 @@
+<svg width="2983" height="555" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 2237.00 416.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 398)">
+<title>authz_token_issuance</title>
+<text text-anchor="start" x="41" y="-368.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Token issuance with entitlements</text>
+<text text-anchor="start" x="8" y="-358.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">swimlanes · issuance never fails because of authorization</text>
+<g id="clust1" class="cluster">
+<title>cluster_oauth</title>
+<polygon fill="#f1eafb" fill-opacity="0.333333" stroke="#6a3bb8" points="8,-8 8,-100 2193,-100 2193,-8 8,-8"/>
+<text text-anchor="start" x="16" y="-88.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">oauth (token endpoint)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_dec</title>
+<polygon fill="#eaf6ec" fill-opacity="0.333333" stroke="#2e7d32" points="332,-218 332,-344 1948,-344 1948,-218 332,-218"/>
+<text text-anchor="start" x="340" y="-332.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">authz&#45;decision</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_eng</title>
+<polygon fill="#eaf6ec" fill-opacity="0.200000" stroke="#2e7d32" points="1136,-131 1136,-210 1508,-210 1508,-131 1136,-131"/>
+<text text-anchor="start" x="1144" y="-198.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">engines</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_redis</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" points="1965,-252 1965,-326 2106,-326 2106,-252 1965,-252"/>
+<text text-anchor="start" x="1973" y="-314.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Redis</text>
+</g>
+<g id="edge1" class="edge">
+<title>o1&#45;&gt;o2</title>
+<path fill="none" stroke="#6a6e73" d="M94.04,-44C100.16,-44 106.68,-44 113.32,-44"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="113.56,-46.45 120.56,-44 113.56,-41.55 113.56,-46.45"/>
+</g>
+<g id="edge18" class="edge">
+<title>o2&#45;&gt;o4</title>
+<path fill="none" stroke="#c9190b" d="M256.37,-42.58C315.74,-41.31 401.67,-39.48 458.65,-38.26"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="458.85,-40.71 465.79,-38.11 458.74,-35.81 458.85,-40.71"/>
+<text text-anchor="middle" x="296.5" y="-45.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b"> timeout / error</text>
+</g>
+<g id="edge2" class="edge">
+<title>o2&#45;&gt;d1</title>
+<path fill="none" stroke="#6a6e73" d="M207.78,-62.19C245.27,-99.5 330.8,-184.61 372.2,-225.81"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="370.57,-227.65 377.26,-230.85 374.03,-224.17 370.57,-227.65"/>
+</g>
+<g id="edge17" class="edge">
+<title>o3&#45;&gt;o5</title>
+<path fill="none" stroke="#6a6e73" d="M2083.53,-54C2096.01,-54 2109.26,-54 2120.94,-54"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="2120.99,-56.45 2127.99,-54 2120.99,-51.55 2120.99,-56.45"/>
+</g>
+<g id="edge19" class="edge">
+<title>o4&#45;&gt;o5</title>
+<path fill="none" stroke="#6a6e73" d="M572.3,-32.68C648.19,-26.81 793.3,-17 917,-17 917,-17 917,-17 2036.5,-17 2067.71,-17 2076.39,-17.15 2106,-27 2111.16,-28.72 2116.41,-30.96 2121.47,-33.42"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="2120.41,-35.63 2127.76,-36.63 2122.64,-31.26 2120.41,-35.63"/>
+</g>
+<g id="edge3" class="edge">
+<title>d1&#45;&gt;d2</title>
+<path fill="none" stroke="#6a6e73" d="M453.29,-249.81C490.42,-250.36 541.1,-251.1 589.53,-251.8"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="589.62,-254.25 596.66,-251.91 589.69,-249.36 589.62,-254.25"/>
+</g>
+<g id="edge4" class="edge">
+<title>d2&#45;&gt;d3</title>
+<path fill="none" stroke="#6a6e73" d="M837.78,-264.66C907.85,-272.45 999.44,-282.65 1051.53,-288.44"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1051.39,-290.89 1058.61,-289.23 1051.93,-286.02 1051.39,-290.89"/>
+<text text-anchor="middle" x="918" y="-276.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> yes</text>
+</g>
+<g id="edge5" class="edge">
+<title>d2&#45;&gt;d4</title>
+<path fill="none" stroke="#6a6e73" d="M868.94,-248.91C890.83,-248.04 912.62,-247.16 931.63,-246.4"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="931.87,-248.84 938.77,-246.11 931.68,-243.95 931.87,-248.84"/>
+<text text-anchor="middle" x="918" y="-249.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> no</text>
+</g>
+<g id="edge14" class="edge">
+<title>d3&#45;&gt;o5</title>
+<path fill="none" stroke="#6a6e73" d="M1110.06,-311.33C1117.19,-318.44 1126.23,-325.85 1136,-330 1212.51,-362.49 1239.38,-344 1322.5,-344 1322.5,-344 1322.5,-344 2036.5,-344 2068.01,-344 2083.96,-352.52 2106,-330 2140.69,-294.57 2151.51,-140.75 2154.49,-79.4"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="2156.94,-79.5 2154.81,-72.39 2152.04,-79.27 2156.94,-79.5"/>
+</g>
+<g id="edge6" class="edge">
+<title>d4&#45;&gt;e1</title>
+<path fill="none" stroke="#6a6e73" d="M1041.12,-225.95C1073.48,-213.68 1116.36,-197.42 1150.08,-184.63"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1151.02,-186.9 1156.69,-182.13 1149.28,-182.32 1151.02,-186.9"/>
+</g>
+<g id="edge8" class="edge">
+<title>d4&#45;&gt;e3</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M1008.7,-225.97C1032.51,-199.44 1081.58,-151.45 1136,-137 1192.27,-122.06 1209.65,-126.98 1267,-137 1268.99,-137.35 1271,-137.76 1273.01,-138.22"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1272.48,-140.62 1279.87,-139.99 1273.71,-135.87 1272.48,-140.62"/>
+<text text-anchor="middle" x="1093.5" y="-179.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> parallel</text>
+</g>
+<g id="edge11" class="edge">
+<title>d5&#45;&gt;d6</title>
+<path fill="none" stroke="#6a6e73" d="M1742.3,-250.08C1780.71,-248.53 1822.7,-246.83 1852.58,-245.63"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1853.01,-248.06 1859.91,-245.33 1852.81,-243.17 1853.01,-248.06"/>
+<text text-anchor="middle" x="1803" y="-250.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> token, fits</text>
+</g>
+<g id="edge12" class="edge">
+<title>d5&#45;&gt;d7</title>
+<path fill="none" stroke="#6a6e73" d="M1710.81,-265.68C1751.47,-272.89 1802.93,-282.02 1840.78,-288.74"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1840.36,-291.15 1847.68,-289.96 1841.22,-286.32 1840.36,-291.15"/>
+<text text-anchor="middle" x="1803" y="-289.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42"> cache / overage</text>
+</g>
+<g id="edge15" class="edge">
+<title>d6&#45;&gt;o3</title>
+<path fill="none" stroke="#6a6e73" d="M1908.38,-225.78C1933.69,-191.31 1988.58,-116.55 2016.86,-78.02"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="2019,-79.26 2021.16,-72.16 2015.05,-76.36 2019,-79.26"/>
+</g>
+<g id="edge16" class="edge">
+<title>d7&#45;&gt;o3</title>
+<path fill="none" stroke="#6a6e73" d="M1937.8,-279.84C1941.53,-277.22 1945.01,-274.28 1948,-271 1974.83,-241.58 2011.39,-129.64 2026.97,-79.07"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="2029.4,-79.48 2029.11,-72.07 2024.72,-78.04 2029.4,-79.48"/>
+</g>
+<g id="edge13" class="edge">
+<title>d7&#45;&gt;r1</title>
+<path fill="none" stroke="#6a6e73" d="M1940.29,-291.83C1948.52,-290.71 1957.26,-289.52 1965.98,-288.33"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1966.35,-290.76 1972.95,-287.38 1965.68,-285.9 1966.35,-290.76"/>
+</g>
+<g id="edge7" class="edge">
+<title>e1&#45;&gt;e2</title>
+<path fill="none" stroke="#6a6e73" d="M1267.37,-174.72C1271.63,-175.23 1275.88,-175.67 1280,-176 1318.54,-179.13 1328.47,-179.19 1367,-176 1368.82,-175.85 1370.67,-175.68 1372.53,-175.49"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1373.09,-177.89 1379.77,-174.67 1372.54,-173.02 1373.09,-177.89"/>
+</g>
+<g id="edge9" class="edge">
+<title>e2&#45;&gt;d5</title>
+<path fill="none" stroke="#6a6e73" d="M1481.88,-182.21C1514.84,-196.9 1561.24,-217.57 1595.78,-232.96"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1595.14,-235.36 1602.53,-235.97 1597.13,-230.88 1595.14,-235.36"/>
+</g>
+<g id="edge10" class="edge">
+<title>e3&#45;&gt;d5</title>
+<path fill="none" stroke="#6a6e73" d="M1367.13,-139.99C1371.42,-138.78 1375.76,-137.74 1380,-137 1436.04,-127.21 1454.7,-117.12 1508,-137 1554.86,-154.48 1596.25,-196.36 1620.47,-224.97"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1618.71,-226.69 1625.08,-230.5 1622.48,-223.55 1618.71,-226.69"/>
+</g>
+<g id="node1" class="node">
+<title>o1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M82,-62C82,-62 28,-62 28,-62 22,-62 16,-56 16,-50 16,-50 16,-38 16,-38 16,-32 22,-26 28,-26 28,-26 82,-26 82,-26 88,-26 94,-32 94,-38 94,-38 94,-50 94,-50 94,-56 88,-62 82,-62"/>
+<text text-anchor="middle" x="55" y="-46.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">grant validated</text>
+<text text-anchor="middle" x="55" y="-36.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">principal built</text>
+</g>
+<g id="node2" class="node">
+<title>o2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M244,-62C244,-62 133,-62 133,-62 127,-62 121,-56 121,-50 121,-50 121,-38 121,-38 121,-32 127,-26 133,-26 133,-26 244,-26 244,-26 250,-26 256,-32 256,-38 256,-38 256,-50 256,-50 256,-56 250,-62 244,-62"/>
+<text text-anchor="middle" x="188.5" y="-46.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">POST token&#45;entitlements</text>
+<text text-anchor="middle" x="188.5" y="-36.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(≤ 1.5 s, authz service token)</text>
+</g>
+<g id="node3" class="node">
+<title>o3</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M2071.5,-72C2071.5,-72 1999.5,-72 1999.5,-72 1993.5,-72 1987.5,-66 1987.5,-60 1987.5,-60 1987.5,-48 1987.5,-48 1987.5,-42 1993.5,-36 1999.5,-36 1999.5,-36 2071.5,-36 2071.5,-36 2077.5,-36 2083.5,-42 2083.5,-48 2083.5,-48 2083.5,-60 2083.5,-60 2083.5,-66 2077.5,-72 2071.5,-72"/>
+<text text-anchor="middle" x="2035.5" y="-56.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">add authz_* claims</text>
+<text text-anchor="middle" x="2035.5" y="-46.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">access (+ ID) token</text>
+</g>
+<g id="node4" class="node">
+<title>o4</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M560,-55C560,-55 478,-55 478,-55 472,-55 466,-49 466,-43 466,-43 466,-31 466,-31 466,-25 472,-19 478,-19 478,-19 560,-19 560,-19 566,-19 572,-25 572,-31 572,-31 572,-43 572,-43 572,-49 566,-55 560,-55"/>
+<text text-anchor="middle" x="519" y="-39.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">no answer:</text>
+<text text-anchor="middle" x="519" y="-29.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">authz_mode=api only</text>
+</g>
+<g id="node5" class="node">
+<title>o5</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M2173,-72C2173,-72 2140,-72 2140,-72 2134,-72 2128,-66 2128,-60 2128,-60 2128,-48 2128,-48 2128,-42 2134,-36 2140,-36 2140,-36 2173,-36 2173,-36 2179,-36 2185,-42 2185,-48 2185,-48 2185,-60 2185,-60 2185,-66 2179,-72 2173,-72"/>
+<text text-anchor="middle" x="2156.5" y="-51.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">sign token</text>
+</g>
+<g id="node6" class="node">
+<title>d1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M441,-267C441,-267 352,-267 352,-267 346,-267 340,-261 340,-255 340,-255 340,-243 340,-243 340,-237 346,-231 352,-231 352,-231 441,-231 441,-231 447,-231 453,-237 453,-243 453,-243 453,-255 453,-255 453,-261 447,-267 441,-267"/>
+<text text-anchor="middle" x="396.5" y="-246.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">profile (fully consistent)</text>
+</g>
+<g id="node7" class="node">
+<title>d2</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M729.19,-279.88C729.19,-279.88 596.81,-256.12 596.81,-256.12 590.91,-255.06 590.91,-252.94 596.81,-251.88 596.81,-251.88 729.19,-228.12 729.19,-228.12 735.09,-227.06 746.91,-227.06 752.81,-228.12 752.81,-228.12 885.19,-251.88 885.19,-251.88 891.09,-252.94 891.09,-255.06 885.19,-256.12 885.19,-256.12 752.81,-279.88 752.81,-279.88 746.91,-280.94 735.09,-280.94 729.19,-279.88"/>
+<text text-anchor="middle" x="741" y="-256.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">delivery = api, or</text>
+<text text-anchor="middle" x="741" y="-246.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">scope authz.entitlements absent?</text>
+</g>
+<g id="node8" class="node">
+<title>d3</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1116,-311C1116,-311 1071,-311 1071,-311 1065,-311 1059,-305 1059,-299 1059,-299 1059,-287 1059,-287 1059,-281 1065,-275 1071,-275 1071,-275 1116,-275 1116,-275 1122,-275 1128,-281 1128,-287 1128,-287 1128,-299 1128,-299 1128,-305 1122,-311 1116,-311"/>
+<text text-anchor="middle" x="1093.5" y="-290.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">apply = false</text>
+</g>
+<g id="node9" class="node">
+<title>d4</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1034,-262C1034,-262 951,-262 951,-262 945,-262 939,-256 939,-250 939,-250 939,-238 939,-238 939,-232 945,-226 951,-226 951,-226 1034,-226 1034,-226 1040,-226 1046,-232 1046,-238 1046,-238 1046,-250 1046,-250 1046,-256 1040,-262 1034,-262"/>
+<text text-anchor="middle" x="992.5" y="-241.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">compute entitlements</text>
+</g>
+<g id="node10" class="node">
+<title>d5</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M1632.35,-279.14C1632.35,-279.14 1541.65,-256.86 1541.65,-256.86 1535.83,-255.43 1535.83,-252.57 1541.65,-251.14 1541.65,-251.14 1632.35,-228.86 1632.35,-228.86 1638.17,-227.43 1649.83,-227.43 1655.65,-228.86 1655.65,-228.86 1746.35,-251.14 1746.35,-251.14 1752.17,-252.57 1752.17,-255.43 1746.35,-256.86 1746.35,-256.86 1655.65,-279.14 1655.65,-279.14 1649.83,-280.57 1638.17,-280.57 1632.35,-279.14"/>
+<text text-anchor="middle" x="1644" y="-256.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">build claims</text>
+<text text-anchor="middle" x="1644" y="-246.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">size ≤ maxTokenBytes?</text>
+</g>
+<g id="node11" class="node">
+<title>d6</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1916,-262C1916,-262 1872,-262 1872,-262 1866,-262 1860,-256 1860,-250 1860,-250 1860,-238 1860,-238 1860,-232 1866,-226 1872,-226 1872,-226 1916,-226 1916,-226 1922,-226 1928,-232 1928,-238 1928,-238 1928,-250 1928,-250 1928,-256 1922,-262 1916,-262"/>
+<text text-anchor="middle" x="1894" y="-241.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">token claims</text>
+</g>
+<g id="node12" class="node">
+<title>d7</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1928,-316C1928,-316 1860,-316 1860,-316 1854,-316 1848,-310 1848,-304 1848,-304 1848,-292 1848,-292 1848,-286 1854,-280 1860,-280 1860,-280 1928,-280 1928,-280 1934,-280 1940,-286 1940,-292 1940,-292 1940,-304 1940,-304 1940,-310 1934,-316 1928,-316"/>
+<text text-anchor="middle" x="1894" y="-300.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">cache reference</text>
+<text text-anchor="middle" x="1894" y="-290.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(+ authz_overage)</text>
+</g>
+<g id="node13" class="node">
+<title>e1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1255,-182C1255,-182 1156,-182 1156,-182 1150,-182 1144,-176 1144,-170 1144,-170 1144,-158 1144,-158 1144,-152 1150,-146 1156,-146 1156,-146 1255,-146 1255,-146 1261,-146 1267,-152 1267,-158 1267,-158 1267,-170 1267,-170 1267,-176 1261,-182 1255,-182"/>
+<text text-anchor="middle" x="1205.5" y="-166.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">authz&#45;groups</text>
+<text text-anchor="middle" x="1205.5" y="-156.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">groups, grant permissions</text>
+</g>
+<g id="node14" class="node">
+<title>e2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1488,-182C1488,-182 1392,-182 1392,-182 1386,-182 1380,-176 1380,-170 1380,-170 1380,-158 1380,-158 1380,-152 1386,-146 1392,-146 1392,-146 1488,-146 1488,-146 1494,-146 1500,-152 1500,-158 1500,-158 1500,-170 1500,-170 1500,-176 1494,-182 1488,-182"/>
+<text text-anchor="middle" x="1440" y="-166.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">authz&#45;rbac (with groups)</text>
+<text text-anchor="middle" x="1440" y="-156.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">roles, permissions</text>
+</g>
+<g id="node15" class="node">
+<title>e3</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1355,-175C1355,-175 1292,-175 1292,-175 1286,-175 1280,-169 1280,-163 1280,-163 1280,-151 1280,-151 1280,-145 1286,-139 1292,-139 1292,-139 1355,-139 1355,-139 1361,-139 1367,-145 1367,-151 1367,-151 1367,-163 1367,-163 1367,-169 1361,-175 1355,-175"/>
+<text text-anchor="middle" x="1323.5" y="-159.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">authz&#45;abac</text>
+<text text-anchor="middle" x="1323.5" y="-149.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">named attributes</text>
+</g>
+<g id="node16" class="node">
+<title>r1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M2098,-294.55C2098,-296.45 2069.99,-298 2035.5,-298 2001.01,-298 1973,-296.45 1973,-294.55 1973,-294.55 1973,-263.45 1973,-263.45 1973,-261.55 2001.01,-260 2035.5,-260 2069.99,-260 2098,-261.55 2098,-263.45 2098,-263.45 2098,-294.55 2098,-294.55"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M2098,-294.55C2098,-292.64 2069.99,-291.09 2035.5,-291.09 2001.01,-291.09 1973,-292.64 1973,-294.55"/>
+<text text-anchor="middle" x="2035.5" y="-281.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">SET ent:{tenant}:{subject}</text>
+<text text-anchor="middle" x="2035.5" y="-271.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">TTL cacheSeconds</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+// Keys and tokens: what signs or protects what
+digraph key_hierarchy {
+  rankdir=LR; ranksep=0.8; nodesep=0.22;
+  label=<<b>Key and token hierarchy</b><br/><font point-size="9" color="#6A6E73">operator-provided secrets (left) · platform-managed keys (middle) · what they protect (right)</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" fontsize=9.5 margin="0.12,0.06"];
+
+  subgraph cluster_op { label=<<b>Docker secrets</b>  <font point-size="9">operator, vault</font>>; style="rounded,filled"; fillcolor="#FFFDE7"; color="#C9A800"; margin=10;
+    ik [label=<<b>nexid_internal_key</b><br/><font point-size="8">≥ 256-bit HMAC</font>>]; os [label=<<b>nexid_oidc_signing</b><br/><font point-size="8">RSA PKCS#12</font>>];
+    lc [label=<<b>nexid_ldaps_cert</b>>]; kt [label=<<b>nexid_krb5_keytab</b>>]; dbp [label=<<b>nexid_db_password</b>>];
+    ak [label=<<b>nexid_authz_internal_key</b><br/><font point-size="8">≥ 256-bit HMAC · authorization services + oauth, tenant</font>> color="#2E7D32"]; }
+  subgraph cluster_pf { label=<<b>Platform-managed</b>  <font point-size="9">stored in PostgreSQL</font>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; margin=10;
+    dp [label=<<b>Data Protection key rings</b><br/><font point-size="8">one per service · rotate 90 days</font>>];
+    sk [label=<<b>Tenant SAML / WS-Fed keys</b><br/><font point-size="8">RSA · auto-rotate 30 days before expiry</font>>];
+    hs [label=<<b>Hashed secrets</b><br/><font point-size="8">client secrets · SCIM tokens · LDAP service accounts</font>>]; }
+  subgraph cluster_use { label=<<b>Protects</b>>; style="rounded,filled"; fillcolor="#F2F2F2"; color="#4F5255"; margin=10;
+    ctx [label="Gateway context token (HS256, 2 min)"]; svt [label="Service tokens nexid:{service}"];
+    tok [label="ID / access tokens · JWKS"]; code [label="Authorization codes · refresh tokens"];
+    tls [label="LDAPS / StartTLS"]; spn [label="SPNEGO ticket validation"]; conn [label="Database connections"];
+    ck [label="Cookies · protocol state · encrypted columns\n(IdP secrets, RADIUS secrets, bind password)"];
+    as [label="SAML assertions · WS-Fed tokens · metadata"]; auth [label="Client and token authentication"];
+    azt [label="Authorization service tokens nexid-authz-internal\n(engines ↔ decision · token entitlements · access profile)" color="#2E7D32"]; }
+
+  ik -> ctx; ik -> svt; os -> tok; os -> code [label=" encrypt"]; lc -> tls; kt -> spn; dbp -> conn;
+  ak -> azt [color="#2E7D32"]; os -> azt [style=invis];
+  dp -> ck; dp -> sk [label=" encrypts private key"]; sk -> as; hs -> auth;
+}

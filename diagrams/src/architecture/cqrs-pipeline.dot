@@ -1,0 +1,29 @@
+// CQRS request pipeline inside a service
+digraph cqrs_pipeline {
+  rankdir=LR; ranksep=0.55; nodesep=0.3;
+  label=<<b>CQRS inside a service</b><br/><font point-size="9" color="#6A6E73">thin endpoints · one command or query per endpoint · one handler per request · behaviours around every handler · queries on the read side</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" margin="0.14,0.07" fontsize=10];
+
+  subgraph cluster_api { label=<<b>Api</b>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; margin=10;
+    ep [label=<<b>Endpoint</b><br/><font point-size="8.5">Endpoints/Admin/Users/Create.cs<br/>bind route · query · body</font>> color="#0066CC"];
+    map [label=<<b>ToHttpResult()</b><br/><font point-size="8.5">Outcome → 201 / 204 / 404 / problem</font>> color="#0066CC"];
+  }
+  subgraph cluster_bb { label=<<b>Nexid.Common.Application · Cqrs</b>>; style="rounded,filled"; fillcolor="#F2F2F2"; color="#4F5255"; margin=10;
+    d [label=<<b>IDispatcher</b><br/><font point-size="8.5">SendAsync · QueryAsync</font>>];
+    lb [label=<<b>LoggingBehavior</b><br/><font point-size="8.5">span Nexid.Cqrs · timing</font>>];
+    vb [label=<<b>ValidationBehavior</b><br/><font point-size="8.5">IRequestValidator&lt;T&gt; → 400</font>>];
+  }
+  subgraph cluster_app { label=<<b>Application · Features/&lt;Surface&gt;/&lt;Resource&gt;</b>>; style="rounded,filled"; fillcolor="#EEF7EE55"; color="#3E8635"; margin=10;
+    cmd [label=<<b>CreateCommand</b><br/><font point-size="8.5">ICommand&lt;Outcome&gt;</font>> color="#3E8635"];
+    ch [label=<<b>CreateCommandHandler</b><br/><font point-size="8.5">ICommandHandler&lt;CreateCommand, Outcome&gt;</font>> color="#3E8635"];
+    qry [label=<<b>ListQuery</b><br/><font point-size="8.5">IQuery&lt;Paged&lt;UserListItem&gt;&gt;</font>> color="#3E8635"];
+    qh [label=<<b>ListQueryHandler</b><br/><font point-size="8.5">[FromKeyedServices(DataSources.Read)]</font>> color="#3E8635"];
+  }
+  subgraph cluster_data { label=<<b>Persistence</b>>; style="rounded,filled"; fillcolor="#FFF4E555"; color="#E07A00"; margin=10;
+    w [label="Primary\n(read-write, tracking)" shape=cylinder color="#E07A00"];
+    r [label="NexidRead\n(no tracking; replica or primary)" shape=cylinder color="#E07A00"];
+  }
+  ep -> cmd [label=" new"]; ep -> d; d -> lb -> vb; vb -> ch [label=" command"]; vb -> qh [label=" query" style=dashed];
+  ch -> w; qh -> r; cmd -> ch [style=dotted arrowhead=none]; qry -> qh [style=dotted arrowhead=none];
+  ch -> map [label=" Outcome" constraint=false];
+}

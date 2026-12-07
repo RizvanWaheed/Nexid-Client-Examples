@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes - Nexid 1.5.0</title>
+<meta name="description" content="Every value of the Helm chart with its default, the settings each service receives, and the defaults of the Kustomize base.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide kind-config" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="index.html" class="active">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Configuration"><div class="side-cat">Default configuration</div><ul><li><a href="index.html">Overview</a></li><li><a href="server.html">Server settings</a></li><li><a href="fixed-in-code.html">Fixed in code</a></li><li><a href="web-console.html">Web console</a></li><li><a href="kubernetes.html" class="current" aria-current="page">Kubernetes</a><div class="side-toc"><ul class="toc-list"><li><a href="#helm-values">Helm values</a></li><li><a href="#secrets">Secrets</a></li><li><a href="#settings-of-single-services">Settings of single services</a></li><li><a href="#kustomize-base-defaults">Kustomize base defaults</a></li><li><a href="#related-pages">Related pages</a></li></ul></div></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Configuration</a><span class="sep">›</span><span>Kubernetes</span></nav>
+    <header class="guide-head"><h1>Kubernetes</h1><p class="lead">Every value of the Helm chart with its default, the settings each service receives, and the defaults of the Kustomize base.</p></header>
+    <article class="content"><p>Nexid deploys on Kubernetes with the Helm chart (<code>deploy/helm/nexid</code>) or Kustomize (<code>deploy/k8s</code>). Both give each service the same environment: the ConfigMaps <code>nexid-config</code> (identity services and gateway), <code>nexid-authz-config</code> (authorization services) and <code>nexid-modules</code> (<code>Nexid__Modules</code>), the secret keys below, and the service's own settings. See <a href="../guides/getting-started/kubernetes.html">Get started on Kubernetes</a>.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>Generated by <code>docs/tools/gen_configuration.py</code> from <code>deploy/helm/nexid/values.yaml</code>, <code>deploy/helm/nexid/files/services.yaml</code> and <code>deploy/k8s/base/kustomization.yaml</code>. Run <code>python3 docs/tools/build_site.py</code> after changing a default; do not edit this page by hand.</p>
+</div></div>
+<h2 id="helm-values"><a class="anchor" href="#helm-values" aria-hidden="true">#</a>Helm values</h2>
+<p>Override them with <code>-f my-values.yaml</code> or <code>--set</code>. Per-service overrides use the keys of <code>defaults</code> under <code>services.&lt;name&gt;</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Value</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>modules</code></td>
+<td><code>["*"]</code></td>
+<td>Optional modules to deploy (Nexid:Modules): a list or a comma-separated string. "<em>" = every module, "core" = none. The core (gateway, session, directory, tenant, appregistry, password, audit) always runs; a module brings what it requires (oidc → oauth, authz-</em> → authz-decision); "authz" = every authorization module. An unknown name fails the render.</td>
+</tr>
+<tr class="even">
+<td><code>image.registry</code></td>
+<td><code>registry.example.com</code></td>
+<td>Registry and repository prefix: images are <code>registry/nexid-service:tag</code> (Dockerfile header).</td>
+</tr>
+<tr class="odd">
+<td><code>image.tag</code></td>
+<td>empty</td>
+<td>Defaults to the chart's appVersion.</td>
+</tr>
+<tr class="even">
+<td><code>image.pullPolicy</code></td>
+<td><code>IfNotPresent</code></td>
+<td>Image pull policy of every Nexid container.</td>
+</tr>
+<tr class="odd">
+<td><code>imagePullSecrets</code></td>
+<td><code>[]</code></td>
+<td>Pull secrets for a private registry, for example [{ name: regcred }].</td>
+</tr>
+<tr class="even">
+<td><code>publicOrigin</code></td>
+<td><code>https://id.example.com</code></td>
+<td>Externally visible origin of the gateway (token issuer, metadata, e-mail links). Must match what browsers use.</td>
+</tr>
+<tr class="odd">
+<td><code>baseDomain</code></td>
+<td><code>id.example.com</code></td>
+<td>Parent domain for subdomain tenants (acme.id.example.com); also the passkey relying party. Empty: no subdomains.</td>
+</tr>
+<tr class="even">
+<td><code>allowPublicSignup</code></td>
+<td><code>false</code></td>
+<td>Lets anyone create an organisation (tenant) from the sign-up page (Nexid:AllowPublicSignup, tenant service).</td>
+</tr>
+<tr class="odd">
+<td><code>smtp.host</code></td>
+<td>empty</td>
+<td>SMTP relay for invitations and password resets (Nexid:Smtp:Host). More SMTP settings: extraConfig.</td>
+</tr>
+<tr class="even">
+<td><code>database.provider</code></td>
+<td><code>PostgreSql</code></td>
+<td>PostgreSql, SqlServer, Oracle or MySql. The database runs outside the cluster; its connection string is in the secret.</td>
+</tr>
+<tr class="odd">
+<td><code>database.enableRetryOnFailure</code></td>
+<td><code>true</code></td>
+<td>Retries transient database errors (Database:EnableRetryOnFailure).</td>
+</tr>
+<tr class="even">
+<td><code>secrets.existingSecret</code></td>
+<td><code>nexid-secrets</code></td>
+<td>Secret with keys internal-key, authz-internal-key, db-connection and optionally db-read-connection (Always On / replica with ApplicationIntent=ReadOnly). Create it before installing (see the guide).</td>
+</tr>
+<tr class="odd">
+<td><code>secrets.create</code></td>
+<td><code>false</code></td>
+<td>Evaluation only: let the chart create existingSecret from the values below (they end up in the release history).</td>
+</tr>
+<tr class="even">
+<td><code>secrets.internalKey</code></td>
+<td>empty</td>
+<td>With create: internal-key (openssl rand -base64 48).</td>
+</tr>
+<tr class="odd">
+<td><code>secrets.authzInternalKey</code></td>
+<td>empty</td>
+<td>With create: authz-internal-key (openssl rand -base64 48).</td>
+</tr>
+<tr class="even">
+<td><code>secrets.dbConnection</code></td>
+<td>empty</td>
+<td>With create: db-connection, the full connection string with its password.</td>
+</tr>
+<tr class="odd">
+<td><code>secrets.dbReadConnection</code></td>
+<td>empty</td>
+<td>With create: db-read-connection (optional read replica).</td>
+</tr>
+<tr class="even">
+<td><code>oidcSigning</code></td>
+<td></td>
+<td>OIDC / OAuth 2.0 token signing certificate: secret with signing.pfx and optionally password (oauth, oidc).</td>
+</tr>
+<tr class="odd">
+<td><code>oidcSigning.secretName</code></td>
+<td><code>nexid-oidc-signing</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ldapServer.publicHost</code></td>
+<td><code>ldap.example.com</code></td>
+<td>Host name applications use for the LDAP server (shown in the console).</td>
+</tr>
+<tr class="odd">
+<td><code>ldapServer.certificateSecret</code></td>
+<td><code>nexid-ldaps-cert</code></td>
+<td>Secret with tls.pfx (LDAPS / StartTLS) and optionally password.</td>
+</tr>
+<tr class="even">
+<td><code>ldapServer.service</code></td>
+<td></td>
+<td>LDAP clients are identified by address: keep externalTrafficPolicy Local (no SNAT).</td>
+</tr>
+<tr class="odd">
+<td><code>ldapServer.service.type</code></td>
+<td><code>LoadBalancer</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ldapServer.service.externalTrafficPolicy</code></td>
+<td><code>Local</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>ldapServer.service.loadBalancerIP</code></td>
+<td>empty</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>ldapServer.service.annotations</code></td>
+<td><code>{}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>radius.publicHost</code></td>
+<td><code>radius.example.com</code></td>
+<td>Host name network devices use for RADIUS (shown in the console).</td>
+</tr>
+<tr class="even">
+<td><code>radius.service</code></td>
+<td></td>
+<td>NAS clients are identified by source address: keep externalTrafficPolicy Local (no SNAT).</td>
+</tr>
+<tr class="odd">
+<td><code>radius.service.type</code></td>
+<td><code>LoadBalancer</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>radius.service.externalTrafficPolicy</code></td>
+<td><code>Local</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>radius.service.loadBalancerIP</code></td>
+<td>empty</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>radius.service.annotations</code></td>
+<td><code>{}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>kerberos.secretName</code></td>
+<td><code>nexid-kerberos</code></td>
+<td>Secret with http.keytab (HTTP/&lt;host&gt;@REALM) and krb5.conf.</td>
+</tr>
+<tr class="even">
+<td><code>cache.redis.enabled</code></td>
+<td><code>true</code></td>
+<td>A single in-cluster Redis without persistence, for evaluation. Production: false, and set cache.settings.</td>
+</tr>
+<tr class="odd">
+<td><code>cache.redis.image</code></td>
+<td><code>redis:7-alpine</code></td>
+<td>Redis image of the in-cluster cache.</td>
+</tr>
+<tr class="even">
+<td><code>cache.redis.resources.requests</code></td>
+<td><code>{"cpu": "50m", "memory": "64Mi"}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>cache.redis.resources.limits</code></td>
+<td><code>{"memory": "256Mi"}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>cache.settings</code></td>
+<td><code>{}</code></td>
+<td>Cache__* settings when cache.redis.enabled is false (docs/guides/server/caching.md), for example { Kind: Redis, Endpoints__0: "my-redis.example.internal:6380", UseTls: "true" }</td>
+</tr>
+<tr class="odd">
+<td><code>extraConfig</code></td>
+<td><code>{}</code></td>
+<td>Extra environment for every identity service and the gateway, as Section__Key: value.</td>
+</tr>
+<tr class="even">
+<td><code>authzExtraConfig</code></td>
+<td><code>{}</code></td>
+<td>Extra environment for every authorization service, as Section__Key: value.</td>
+</tr>
+<tr class="odd">
+<td><code>ingress.enabled</code></td>
+<td><code>true</code></td>
+<td>Ingress for the gateway (console, sign-in, protocols, authorization APIs).</td>
+</tr>
+<tr class="even">
+<td><code>ingress.className</code></td>
+<td><code>nginx</code></td>
+<td>Ingress class; the annotations below are for ingress-nginx.</td>
+</tr>
+<tr class="odd">
+<td><code>ingress.annotations</code></td>
+<td><code>{"nginx.ingress.kubernetes.io/proxy-body-size": "8m", "nginx.ingress.kubernetes.io/proxy-buffer-size": "16k"}</code></td>
+<td>Ingress annotations.</td>
+</tr>
+<tr class="even">
+<td><code>ingress.wildcard</code></td>
+<td><code>true</code></td>
+<td>Host of publicOrigin, plus *.baseDomain for subdomain tenants when baseDomain is set.</td>
+</tr>
+<tr class="odd">
+<td><code>ingress.tls.enabled</code></td>
+<td><code>true</code></td>
+<td>Terminate TLS at the ingress.</td>
+</tr>
+<tr class="even">
+<td><code>ingress.tls.secretName</code></td>
+<td><code>nexid-tls</code></td>
+<td>Certificate for the host (and the wildcard).</td>
+</tr>
+<tr class="odd">
+<td><code>networkPolicy.enabled</code></td>
+<td><code>true</code></td>
+<td>Deny inbound traffic to Nexid pods except between them, from the ingress controller and to the listeners.</td>
+</tr>
+<tr class="even">
+<td><code>networkPolicy.ingressControllerNamespaceSelector</code></td>
+<td><code>{"kubernetes.io/metadata.name": "ingress-nginx"}</code></td>
+<td>Namespace of the ingress controller (allowed to reach the gateway).</td>
+</tr>
+<tr class="odd">
+<td><code>networkPolicy.listenerSources</code></td>
+<td><code>["0.0.0.0/0"]</code></td>
+<td>Who may reach the LDAP server and RADIUS listeners through their LoadBalancer services.</td>
+</tr>
+<tr class="even">
+<td><code>defaults</code></td>
+<td></td>
+<td>Applied to every Nexid service; override per service under services.&lt;name&gt;.</td>
+</tr>
+<tr class="odd">
+<td><code>defaults.replicas</code></td>
+<td><code>2</code></td>
+<td>Replicas when the autoscaler is off.</td>
+</tr>
+<tr class="even">
+<td><code>defaults.resources</code></td>
+<td></td>
+<td>Container resources (the autoscaler needs CPU requests).</td>
+</tr>
+<tr class="odd">
+<td><code>defaults.resources.requests</code></td>
+<td><code>{"cpu": "100m", "memory": "192Mi"}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>defaults.resources.limits</code></td>
+<td><code>{"memory": "512Mi"}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaults.hpa.enabled</code></td>
+<td><code>true</code></td>
+<td>HorizontalPodAutoscaler on CPU (needs the metrics server).</td>
+</tr>
+<tr class="even">
+<td><code>defaults.hpa.minReplicas</code></td>
+<td><code>2</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaults.hpa.maxReplicas</code></td>
+<td><code>6</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>defaults.hpa.targetCPUUtilizationPercentage</code></td>
+<td><code>70</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaults.pdb.enabled</code></td>
+<td><code>true</code></td>
+<td>PodDisruptionBudget: keep minAvailable replicas during node drains.</td>
+</tr>
+<tr class="even">
+<td><code>defaults.pdb.minAvailable</code></td>
+<td><code>1</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaults.podAnnotations</code></td>
+<td><code>{}</code></td>
+<td>Pod annotations (for example for a service mesh).</td>
+</tr>
+<tr class="even">
+<td><code>defaults.nodeSelector</code></td>
+<td><code>{}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaults.tolerations</code></td>
+<td><code>[]</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>defaults.affinity</code></td>
+<td><code>{}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>defaults.extraEnv</code></td>
+<td><code>[]</code></td>
+<td>Extra container environment, as a list of name/value (or valueFrom) entries.</td>
+</tr>
+<tr class="even">
+<td><code>services</code></td>
+<td><code>{}</code></td>
+<td>Per-service overrides of defaults, by service name (same keys as defaults, plus image for a full image reference).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="secrets"><a class="anchor" href="#secrets" aria-hidden="true">#</a>Secrets</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Secret</th>
+<th>Key</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nexid-secrets</code> (<code>secrets.existingSecret</code>)</td>
+<td><code>internal-key</code></td>
+<td><code>Nexid__Internal__SigningKey</code> (identity services)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>authz-internal-key</code></td>
+<td><code>Authz__Internal__SigningKey</code> (authorization services, <code>oauth</code>, <code>tenant</code>)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><code>db-connection</code></td>
+<td><code>ConnectionStrings__Nexid</code> / <code>ConnectionStrings__Authz</code>, password included</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>db-read-connection</code> (optional)</td>
+<td><code>ConnectionStrings__NexidRead</code> / <code>ConnectionStrings__AuthzRead</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-oidc-signing</code> (<code>oidcSigning.secretName</code>)</td>
+<td><code>signing.pfx</code>, <code>password</code></td>
+<td><code>oauth</code>, <code>oidc</code> token signing</td>
+</tr>
+<tr class="even">
+<td><code>nexid-ldaps-cert</code> (<code>ldapServer.certificateSecret</code>)</td>
+<td><code>tls.pfx</code>, <code>password</code></td>
+<td><code>ldapserver</code> LDAPS / StartTLS</td>
+</tr>
+<tr class="odd">
+<td><code>nexid-kerberos</code> (<code>kerberos.secretName</code>)</td>
+<td><code>http.keytab</code>, <code>krb5.conf</code></td>
+<td><code>kerberos</code> SPNEGO</td>
+</tr>
+<tr class="even">
+<td><code>nexid-tls</code> (<code>ingress.tls.secretName</code>)</td>
+<td><code>tls.crt</code>, <code>tls.key</code></td>
+<td>Ingress certificate</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="settings-of-single-services"><a class="anchor" href="#settings-of-single-services" aria-hidden="true">#</a>Settings of single services</h2>
+<p>Beyond the shared ConfigMaps and the main secret. Helm renders the <code>{{ … }}</code> forms from the values; Kustomize puts the same keys in <code>nexid-config</code> with example values that an overlay replaces.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Settings</th>
+<th>From secrets</th>
+<th>Files mounted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tenant</code></td>
+<td><code>Nexid__AllowPublicSignup</code> = <code>{{ .Values.allowPublicSignup }}</code></td>
+<td><code>Authz__Internal__SigningKey</code> ← <code>main</code>/<code>authz-internal-key</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>passkey</code></td>
+<td><code>Nexid__WebAuthn__RelyingPartyId</code> = <code>{{ .Values.baseDomain }}</code>, <code>Nexid__WebAuthn__Origins__0</code> = <code>{{ .Values.publicOrigin }}</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>kerberos</code></td>
+<td><code>KRB5_KTNAME</code> = <code>/run/secrets/kerberos/http.keytab</code>, <code>KRB5_CONFIG</code> = <code>/run/secrets/kerberos/krb5.conf</code></td>
+<td>—</td>
+<td><code>/run/secrets/kerberos</code></td>
+</tr>
+<tr class="even">
+<td><code>oauth</code></td>
+<td><code>Nexid__Signing__SigningCertificatePath</code> = <code>/run/secrets/oidc/signing.pfx</code></td>
+<td><code>Nexid__Signing__SigningCertificatePassword</code> ← <code>oidcSigning</code>/<code>password</code>, <code>Authz__Internal__SigningKey</code> ← <code>main</code>/<code>authz-internal-key</code></td>
+<td><code>/run/secrets/oidc</code></td>
+</tr>
+<tr class="odd">
+<td><code>oidc</code></td>
+<td><code>Nexid__Signing__SigningCertificatePath</code> = <code>/run/secrets/oidc/signing.pfx</code></td>
+<td><code>Nexid__Signing__SigningCertificatePassword</code> ← <code>oidcSigning</code>/<code>password</code></td>
+<td><code>/run/secrets/oidc</code></td>
+</tr>
+<tr class="even">
+<td><code>ldapserver</code></td>
+<td><code>Nexid__LdapServer__CertificatePath</code> = <code>/run/secrets/ldaps/tls.pfx</code>, <code>Nexid__LdapServer__PublicHost</code> = <code>{{ .Values.ldapServer.publicHost }}</code></td>
+<td><code>Nexid__LdapServer__CertificatePassword</code> ← <code>ldapsCert</code>/<code>password</code></td>
+<td><code>/run/secrets/ldaps</code></td>
+</tr>
+<tr class="odd">
+<td><code>radius</code></td>
+<td><code>Nexid__Radius__PublicHost</code> = <code>{{ .Values.radius.publicHost }}</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="kustomize-base-defaults"><a class="anchor" href="#kustomize-base-defaults" aria-hidden="true">#</a>Kustomize base defaults</h2>
+<p><code>deploy/k8s/base/kustomization.yaml</code> generates these ConfigMaps; an overlay changes them with <code>configMapGenerator</code> and <code>behavior: merge</code> (or <code>replace</code> for <code>nexid-modules</code>). <code>scripts/select-modules.py --kustomize</code> writes such an overlay.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>ConfigMap</th>
+<th>Key</th>
+<th>Value in base</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>ASPNETCORE_ENVIRONMENT</code></td>
+<td><code>Production</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Database__Provider</code></td>
+<td><code>PostgreSql</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Database__EnableRetryOnFailure</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Cache__Kind</code></td>
+<td><code>Redis</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Cache__Endpoints__0</code></td>
+<td><code>redis:6379</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__PublicOrigin</code></td>
+<td><code>https://id.example.com</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__BaseDomain</code></td>
+<td><code>id.example.com</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__Smtp__Host</code></td>
+<td>empty</td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__AllowPublicSignup</code></td>
+<td><code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__WebAuthn__RelyingPartyId</code></td>
+<td><code>id.example.com</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__WebAuthn__Origins__0</code></td>
+<td><code>https://id.example.com</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>KRB5_KTNAME</code></td>
+<td><code>/run/secrets/kerberos/http.keytab</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>KRB5_CONFIG</code></td>
+<td><code>/run/secrets/kerberos/krb5.conf</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__Signing__SigningCertificatePath</code></td>
+<td><code>/run/secrets/oidc/signing.pfx</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__Signing__SigningCertificatePath</code></td>
+<td><code>/run/secrets/oidc/signing.pfx</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__LdapServer__CertificatePath</code></td>
+<td><code>/run/secrets/ldaps/tls.pfx</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__LdapServer__PublicHost</code></td>
+<td><code>ldap.example.com</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-config</code></td>
+<td><code>Nexid__Radius__PublicHost</code></td>
+<td><code>radius.example.com</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-authz-config</code></td>
+<td><code>ASPNETCORE_ENVIRONMENT</code></td>
+<td><code>Production</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-authz-config</code></td>
+<td><code>Database__Provider</code></td>
+<td><code>PostgreSql</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-authz-config</code></td>
+<td><code>Database__EnableRetryOnFailure</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-authz-config</code></td>
+<td><code>Cache__Kind</code></td>
+<td><code>Redis</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-authz-config</code></td>
+<td><code>Cache__Endpoints__0</code></td>
+<td><code>redis:6379</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-authz-config</code></td>
+<td><code>Authz__Authentication__Authority</code></td>
+<td><code>https://id.example.com</code></td>
+</tr>
+<tr class="odd">
+<td><code>nexid-authz-config</code></td>
+<td><code>Authz__Authentication__BackchannelAddress</code></td>
+<td><code>http://gateway:8080</code></td>
+</tr>
+<tr class="even">
+<td><code>nexid-modules</code></td>
+<td><code>Nexid__Modules</code></td>
+<td><code>core</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="related-pages"><a class="anchor" href="#related-pages" aria-hidden="true">#</a>Related pages</h2>
+<ul>
+<li><a href="../guides/getting-started/kubernetes.html">Get started on Kubernetes</a></li>
+<li><a href="../guides/server/deployment-profiles.html">Deploying only the modules you need</a></li>
+<li><a href="server.html">Server settings</a>: every key the services read.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="web-console.html"><small>Previous</small>Web console</a><span></span></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../configuration/kubernetes.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

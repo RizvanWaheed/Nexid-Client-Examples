@@ -1,0 +1,465 @@
+<svg width="1145" height="1108" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 859.00 831.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 813)">
+<title>event_topology</title>
+<text text-anchor="start" x="268" y="-783.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Event topology</text>
+<text text-anchor="start" x="8" y="-773.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">transactional outbox bus.events · publishers → integration events → consumers · generated from Enqueue/PublishAsync and EventHandler&lt;T&gt;</text>
+<g id="clust1" class="cluster">
+<title>cluster_pub</title>
+<path fill="transparent" stroke="#c7c7c7" stroke-dasharray="5,2" d="M20,-8C20,-8 105,-8 105,-8 111,-8 117,-14 117,-20 117,-20 117,-456 117,-456 117,-462 111,-468 105,-468 105,-468 20,-468 20,-468 14,-468 8,-462 8,-456 8,-456 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="start" x="16" y="-456.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Publishers</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_bus</title>
+<path fill="#f7f7f8" stroke="#4f5255" d="M222,-12C222,-12 609,-12 609,-12 615,-12 621,-18 621,-24 621,-24 621,-572 621,-572 621,-578 615,-584 609,-584 609,-584 222,-584 222,-584 216,-584 210,-578 210,-572 210,-572 210,-24 210,-24 210,-18 216,-12 222,-12"/>
+<text text-anchor="start" x="218" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">bus.events</text>
+<text text-anchor="start" x="278" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="285" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">transactional outbox, numbered by the sequencer, consumed in commit order</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_sub</title>
+<path fill="transparent" stroke="#c7c7c7" stroke-dasharray="5,2" d="M726,-11C726,-11 803,-11 803,-11 809,-11 815,-17 815,-23 815,-23 815,-747 815,-747 815,-753 809,-759 803,-759 803,-759 726,-759 726,-759 720,-759 714,-753 714,-747 714,-747 714,-23 714,-23 714,-17 720,-11 726,-11"/>
+<text text-anchor="start" x="722" y="-747.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Consumers</text>
+</g>
+<g id="edge1" class="edge">
+<title>p_appregistry&#45;&gt;e_ApplicationChangedEvents</title>
+<path fill="none" stroke="#0066cc" d="M102.55,-339.23C107.59,-341.84 112.55,-344.78 117,-348 166.69,-383.97 155.02,-422.78 210,-450 249.29,-469.46 298.07,-474.34 338.08,-474.19"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="338.47,-476.63 345.44,-474.1 338.41,-471.73 338.47,-476.63"/>
+</g>
+<g id="edge3" class="edge">
+<title>p_appregistry&#45;&gt;e_ApplicationDeletedEvents</title>
+<path fill="none" stroke="#0066cc" d="M102.52,-340.43C107.47,-342.82 112.4,-345.37 117,-348 161,-373.16 162.43,-396.5 210,-414 251.62,-429.32 301.11,-433.98 340.93,-434.74"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="341.21,-437.19 348.24,-434.83 341.28,-432.29 341.21,-437.19"/>
+</g>
+<g id="edge18" class="edge">
+<title>p_directory&#45;&gt;e_MfaResetRequestedEvents</title>
+<path fill="none" stroke="#0066cc" d="M96.19,-283.81C125.75,-290.6 170.57,-300.24 210,-306 252.56,-312.21 300.45,-316.58 339.13,-319.45"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="339.08,-321.9 346.24,-319.97 339.44,-317.01 339.08,-321.9"/>
+</g>
+<g id="edge24" class="edge">
+<title>p_directory&#45;&gt;e_SessionsRevocationRequestedEvents</title>
+<path fill="none" stroke="#0066cc" d="M96.16,-273.76C145.55,-270.38 241.28,-263.83 314.82,-258.79"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="315.05,-261.23 321.87,-258.31 314.72,-256.34 315.05,-261.23"/>
+</g>
+<g id="edge28" class="edge">
+<title>p_directory&#45;&gt;e_UserAdminRoleChangedEvents</title>
+<path fill="none" stroke="#0066cc" d="M96.16,-277.12C148.84,-278.92 254.25,-282.53 329.22,-285.1"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="329.3,-287.55 336.38,-285.34 329.46,-282.65 329.3,-287.55"/>
+</g>
+<g id="edge30" class="edge">
+<title>p_directory&#45;&gt;e_UserErasedEvents</title>
+<path fill="none" stroke="#0066cc" d="M96.21,-288.95C103.26,-292.21 110.53,-295.95 117,-300 162.71,-328.65 160.17,-357.34 210,-378 256.88,-397.43 314.91,-400.79 357.07,-399.96"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="357.29,-402.4 364.23,-399.77 357.17,-397.51 357.29,-402.4"/>
+</g>
+<g id="edge43" class="edge">
+<title>p_directory&#45;&gt;e_UserRegisteredEvents</title>
+<path fill="none" stroke="#0066cc" d="M96.23,-264.66C125.64,-254.95 170.2,-241.39 210,-234 255.74,-225.51 308.02,-220.99 348.21,-218.61"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="348.72,-221.03 355.56,-218.19 348.44,-216.14 348.72,-221.03"/>
+</g>
+<g id="edge46" class="edge">
+<title>p_directory&#45;&gt;e_UserStatusChangedEvents</title>
+<path fill="none" stroke="#0066cc" d="M96.04,-290.58C102.96,-293.69 110.22,-296.95 117,-300 158.36,-318.61 166.13,-330.51 210,-342 251.93,-352.98 300.19,-357.58 339.24,-359.4"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="339.32,-361.85 346.42,-359.7 339.53,-356.96 339.32,-361.85"/>
+</g>
+<g id="edge10" class="edge">
+<title>p_every service&#45;&gt;e_AuditRecordedEvents</title>
+<path fill="none" stroke="#4f5255" d="M107.18,-82.5C168.3,-80.41 279.74,-76.6 350.16,-74.19"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="350.36,-76.63 357.27,-73.94 350.19,-71.73 350.36,-76.63"/>
+</g>
+<g id="edge12" class="edge">
+<title>p_passkey&#45;&gt;e_FactorEnrolledEvents</title>
+<path fill="none" stroke="#00838f" d="M94.3,-180C151.42,-180 274.86,-180 350.54,-180"/>
+<polygon fill="#00838f" stroke="#00838f" points="350.71,-182.45 357.71,-180 350.71,-177.55 350.71,-182.45"/>
+</g>
+<g id="edge15" class="edge">
+<title>p_passkey&#45;&gt;e_FactorRemovedEvents</title>
+<path fill="none" stroke="#00838f" d="M94.05,-175.94C123.66,-172.07 169.86,-166.24 210,-162 256.27,-157.12 308.54,-152.52 348.58,-149.2"/>
+<polygon fill="#00838f" stroke="#00838f" points="349.14,-151.61 355.91,-148.59 348.74,-146.73 349.14,-151.61"/>
+</g>
+<g id="edge22" class="edge">
+<title>p_password&#45;&gt;e_PasswordChangedEvents</title>
+<path fill="none" stroke="#00838f" d="M98.71,-129.59C155.13,-125.73 266.97,-118.07 341.14,-112.99"/>
+<polygon fill="#00838f" stroke="#00838f" points="341.38,-115.43 348.19,-112.51 341.04,-110.54 341.38,-115.43"/>
+</g>
+<g id="edge41" class="edge">
+<title>p_privacy&#45;&gt;e_UserErasureRequestedEvents</title>
+<path fill="none" stroke="#c9190b" d="M92.24,-382.71C100.55,-386.37 109.41,-390.86 117,-396 164.62,-428.26 157.68,-462.1 210,-486 247.75,-503.25 293.49,-508.51 332.09,-509.13"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="332.18,-511.58 339.21,-509.19 332.23,-506.68 332.18,-511.58"/>
+</g>
+<g id="edge44" class="edge">
+<title>p_session&#45;&gt;e_UserSignedInEvents</title>
+<path fill="none" stroke="#0066cc" d="M82.46,-438.21C108.71,-462.16 158.73,-503.39 210,-522 256.29,-538.8 312.19,-542.69 353.77,-542.72"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="353.84,-545.17 360.83,-542.69 353.82,-540.27 353.84,-545.17"/>
+</g>
+<g id="edge26" class="edge">
+<title>p_tenant&#45;&gt;e_TenantChangedEvents</title>
+<path fill="none" stroke="#0066cc" d="M89.56,-36C143.81,-36 270.33,-36 348.37,-36"/>
+<polygon fill="#0066cc" stroke="#0066cc" points="348.77,-38.45 355.77,-36 348.77,-33.55 348.77,-38.45"/>
+</g>
+<g id="edge13" class="edge">
+<title>p_totp&#45;&gt;e_FactorEnrolledEvents</title>
+<path fill="none" stroke="#00838f" d="M89.54,-221.73C118.71,-214.93 167.48,-204.21 210,-198 256.96,-191.14 310.41,-186.54 350.82,-183.71"/>
+<polygon fill="#00838f" stroke="#00838f" points="351.14,-186.14 357.95,-183.22 350.8,-181.26 351.14,-186.14"/>
+</g>
+<g id="edge16" class="edge">
+<title>p_totp&#45;&gt;e_FactorRemovedEvents</title>
+<path fill="none" stroke="#00838f" d="M89.63,-216.29C98.34,-212.39 108.09,-208.01 117,-204 158.36,-185.39 166.13,-173.49 210,-162 255.43,-150.11 308.28,-145.69 348.8,-144.21"/>
+<polygon fill="#00838f" stroke="#00838f" points="349.05,-146.65 355.96,-143.97 348.88,-141.75 349.05,-146.65"/>
+</g>
+<g id="edge2" class="edge">
+<title>e_ApplicationChangedEvents&#45;&gt;c_directory</title>
+<path fill="none" stroke="#8a8d90" d="M484.61,-457.61C527.5,-454.83 581.83,-458.48 621,-486 701.54,-542.59 645.03,-616.77 714,-687 717.12,-690.17 720.74,-692.99 724.58,-695.47"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="723.48,-697.66 730.75,-699.09 725.96,-693.44 723.48,-697.66"/>
+</g>
+<g id="edge4" class="edge">
+<title>e_ApplicationDeletedEvents&#45;&gt;c_directory</title>
+<path fill="none" stroke="#8a8d90" d="M481.82,-421.09C525.44,-417.57 581.66,-420.58 621,-450 711.61,-517.78 637.15,-603.95 714,-687 717.06,-690.31 720.68,-693.22 724.55,-695.76"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="723.51,-697.99 730.78,-699.45 726.01,-693.77 723.51,-697.99"/>
+</g>
+<g id="edge5" class="edge">
+<title>e_ApplicationDeletedEvents&#45;&gt;c_ldapserver</title>
+<path fill="none" stroke="#8a8d90" d="M481.86,-423.73C524.42,-421.62 579.42,-425.21 621,-450 685.48,-488.44 657.54,-541.52 714,-591 715.98,-592.74 718.12,-594.38 720.34,-595.93"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="719.19,-598.1 726.41,-599.8 721.83,-593.97 719.19,-598.1"/>
+</g>
+<g id="edge6" class="edge">
+<title>e_ApplicationDeletedEvents&#45;&gt;c_oauth</title>
+<path fill="none" stroke="#8a8d90" d="M481.77,-430.3C555.78,-428.38 673.08,-425.34 730.14,-423.86"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.52,-426.31 737.45,-423.67 730.39,-421.41 730.52,-426.31"/>
+</g>
+<g id="edge7" class="edge">
+<title>e_ApplicationDeletedEvents&#45;&gt;c_radius</title>
+<path fill="none" stroke="#8a8d90" d="M481.53,-422.12C524.75,-419.13 580.62,-422.34 621,-450 698.24,-502.9 647.61,-572.99 714,-639 718.77,-643.75 724.67,-647.7 730.72,-650.94"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="729.92,-653.27 737.28,-654.17 732.08,-648.88 729.92,-653.27"/>
+</g>
+<g id="edge8" class="edge">
+<title>e_ApplicationDeletedEvents&#45;&gt;c_saml</title>
+<path fill="none" stroke="#8a8d90" d="M481.7,-431.75C522.46,-433.06 575.54,-437.45 621,-450 621.37,-450.1 689.01,-482.88 730.95,-503.22"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.08,-505.52 737.45,-506.37 732.22,-501.11 730.08,-505.52"/>
+</g>
+<g id="edge9" class="edge">
+<title>e_ApplicationDeletedEvents&#45;&gt;c_wsfed</title>
+<path fill="none" stroke="#8a8d90" d="M481.74,-426.58C523.48,-425.78 577.61,-429.76 621,-450 673.97,-474.71 666.37,-509.11 714,-543 719.26,-546.74 725.19,-550.18 731.07,-553.21"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.04,-555.44 737.4,-556.34 732.21,-551.04 730.04,-555.44"/>
+</g>
+<g id="edge11" class="edge">
+<title>e_AuditRecordedEvents&#45;&gt;c_audit</title>
+<path fill="none" stroke="#8a8d90" d="M472.61,-74.44C545.64,-77.6 670.37,-82.98 729.92,-85.55"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.1,-88.01 737.2,-85.86 730.31,-83.11 730.1,-88.01"/>
+</g>
+<g id="edge14" class="edge">
+<title>e_FactorEnrolledEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M472.29,-176.57C513.57,-173.69 570.92,-168.93 621,-162 657.22,-156.99 698.19,-148.98 726.87,-142.98"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="727.55,-145.34 733.89,-141.5 726.54,-140.55 727.55,-145.34"/>
+</g>
+<g id="edge17" class="edge">
+<title>e_FactorRemovedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M474.16,-142.49C546.2,-140.63 666.75,-137.51 726.96,-135.95"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="727.06,-138.39 734,-135.76 726.94,-133.5 727.06,-138.39"/>
+</g>
+<g id="edge19" class="edge">
+<title>e_MfaResetRequestedEvents&#45;&gt;c_passkey</title>
+<path fill="none" stroke="#8a8d90" d="M483.8,-325.01C524.39,-323.92 576.56,-319.49 621,-306 666.11,-292.31 672.11,-276.62 714,-255 717.95,-252.96 722.11,-250.87 726.26,-248.81"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="727.55,-250.9 732.75,-245.61 725.39,-246.51 727.55,-250.9"/>
+</g>
+<g id="edge20" class="edge">
+<title>e_MfaResetRequestedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M483.92,-332.63C526.27,-334.64 580.27,-330.81 621,-306 687.02,-265.78 656.34,-210.5 714,-159 718.06,-155.38 722.76,-152.18 727.62,-149.39"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="728.79,-151.54 733.82,-146.09 726.49,-147.22 728.79,-151.54"/>
+</g>
+<g id="edge21" class="edge">
+<title>e_MfaResetRequestedEvents&#45;&gt;c_totp</title>
+<path fill="none" stroke="#8a8d90" d="M483.84,-329.92C525.4,-330.74 578.58,-326.6 621,-306 675.3,-279.63 665.36,-242.76 714,-207 719.2,-203.18 725.1,-199.7 730.97,-196.65"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="732.11,-198.82 737.3,-193.52 729.94,-194.43 732.11,-198.82"/>
+</g>
+<g id="edge23" class="edge">
+<title>e_PasswordChangedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M481.77,-113.11C554.23,-118.74 668.2,-127.6 726.48,-132.12"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="726.48,-134.58 733.65,-132.68 726.86,-129.7 726.48,-134.58"/>
+</g>
+<g id="edge25" class="edge">
+<title>e_SessionsRevocationRequestedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M508.23,-255.29C544.5,-253.7 585.79,-248.19 621,-234 670.25,-214.15 669.15,-187.43 714,-159 718.27,-156.29 722.89,-153.68 727.53,-151.24"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="728.73,-153.38 733.85,-148.02 726.5,-149.01 728.73,-153.38"/>
+</g>
+<g id="edge27" class="edge">
+<title>e_TenantChangedEvents&#45;&gt;c_tenant</title>
+<path fill="none" stroke="#8a8d90" d="M474.16,-36.5C547.54,-37.14 671.24,-38.2 730.25,-38.71"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.44,-41.16 737.46,-38.78 730.48,-36.26 730.44,-41.16"/>
+</g>
+<g id="edge29" class="edge">
+<title>e_UserAdminRoleChangedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M493.93,-294.93C533.98,-295.18 582.35,-290.15 621,-270 678.07,-240.25 663.25,-198.58 714,-159 718.09,-155.81 722.67,-152.89 727.35,-150.28"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="728.71,-152.33 733.76,-146.9 726.43,-148 728.71,-152.33"/>
+</g>
+<g id="edge31" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_federation</title>
+<path fill="none" stroke="#8a8d90" d="M465.83,-395.18C507.68,-393.65 568.82,-389.43 621,-378 655.46,-370.45 692.96,-356.8 720.84,-345.52"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="721.8,-347.77 727.35,-342.85 719.95,-343.23 721.8,-347.77"/>
+</g>
+<g id="edge32" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_governance</title>
+<path fill="none" stroke="#8a8d90" d="M465.92,-399.58C508.63,-400.81 570.96,-398.17 621,-378 670.25,-358.15 669.15,-331.43 714,-303 715.31,-302.17 716.65,-301.35 718.02,-300.54"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="719.27,-302.65 724.14,-297.06 716.84,-298.39 719.27,-302.65"/>
+</g>
+<g id="edge33" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_oauth</title>
+<path fill="none" stroke="#8a8d90" d="M465.79,-399.87C537.74,-405.46 668.88,-415.65 730.21,-420.41"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.17,-422.87 737.34,-420.97 730.55,-417.98 730.17,-422.87"/>
+</g>
+<g id="edge34" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_passkey</title>
+<path fill="none" stroke="#8a8d90" d="M465.63,-402.46C509.29,-405.73 573.17,-404.47 621,-378 680.96,-344.81 661.03,-298.49 714,-255 717.77,-251.91 722,-249.09 726.37,-246.57"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="727.83,-248.56 732.82,-243.08 725.5,-244.25 727.83,-248.56"/>
+</g>
+<g id="edge35" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_password</title>
+<path fill="none" stroke="#8a8d90" d="M465.79,-392.99C534.28,-388.85 656.38,-381.47 720.87,-377.58"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="721.23,-380.01 728.07,-377.14 720.93,-375.12 721.23,-380.01"/>
+</g>
+<g id="edge36" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_privacy</title>
+<path fill="none" stroke="#8a8d90" d="M465.52,-396.31C507.45,-397.53 568.87,-401.57 621,-414 658.91,-423.04 700.02,-440.36 728.3,-453.54"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="727.47,-455.86 734.84,-456.63 729.56,-451.43 727.47,-455.86"/>
+</g>
+<g id="edge37" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_saml</title>
+<path fill="none" stroke="#8a8d90" d="M465.69,-391.96C508.54,-390.4 571.19,-392.82 621,-414 671.44,-435.45 668.27,-464.78 714,-495 719.21,-498.44 724.99,-501.7 730.71,-504.63"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="729.99,-507.01 737.35,-507.91 732.17,-502.61 729.99,-507.01"/>
+</g>
+<g id="edge38" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M465.63,-405.01C510.5,-410.29 576.2,-410.55 621,-378 706.55,-315.84 641.11,-235.61 714,-159 717.89,-154.91 722.62,-151.43 727.59,-148.5"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="728.97,-150.54 733.98,-145.07 726.65,-146.22 728.97,-150.54"/>
+</g>
+<g id="edge39" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_totp</title>
+<path fill="none" stroke="#8a8d90" d="M465.78,-404.07C510.14,-408.55 574.98,-408.16 621,-378 693.36,-330.58 651.42,-266.73 714,-207 718.87,-202.35 724.81,-198.44 730.87,-195.22"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="732.24,-197.28 737.43,-191.99 730.07,-192.88 732.24,-197.28"/>
+</g>
+<g id="edge40" class="edge">
+<title>e_UserErasedEvents&#45;&gt;c_wsfed</title>
+<path fill="none" stroke="#8a8d90" d="M465.77,-389.28C509.54,-385.83 573.48,-386.99 621,-414 682.45,-448.93 659.89,-497.53 714,-543 719.05,-547.24 724.97,-550.94 730.93,-554.08"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.02,-556.36 737.38,-557.27 732.19,-551.97 730.02,-556.36"/>
+</g>
+<g id="edge42" class="edge">
+<title>e_UserErasureRequestedEvents&#45;&gt;c_directory</title>
+<path fill="none" stroke="#8a8d90" d="M490.65,-494.38C532.11,-492.8 582.86,-497.42 621,-522 691.75,-567.61 652.67,-629.34 714,-687 717.2,-690 720.84,-692.7 724.67,-695.11"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="723.51,-697.27 730.79,-698.65 725.96,-693.03 723.51,-697.27"/>
+</g>
+<g id="edge45" class="edge">
+<title>e_UserSignedInEvents&#45;&gt;c_directory</title>
+<path fill="none" stroke="#8a8d90" d="M440.31,-552.06C491.09,-577.24 612.17,-637.2 714,-687 717.38,-688.65 720.89,-690.36 724.41,-692.08"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="723.37,-694.3 730.73,-695.15 725.51,-689.89 723.37,-694.3"/>
+</g>
+<g id="edge47" class="edge">
+<title>e_UserStatusChangedEvents&#45;&gt;c_governance</title>
+<path fill="none" stroke="#8a8d90" d="M483.88,-359.61C524.26,-358 576.19,-353.53 621,-342 640.46,-336.99 685.34,-316.57 719.57,-300.32"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="721,-302.35 726.27,-297.13 718.9,-297.93 721,-302.35"/>
+</g>
+<g id="edge48" class="edge">
+<title>e_UserStatusChangedEvents&#45;&gt;c_oauth</title>
+<path fill="none" stroke="#8a8d90" d="M483.93,-362.24C524.1,-364.49 575.8,-368.99 621,-378 659.51,-385.68 702.3,-400.01 730.84,-410.44"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="730.01,-412.74 737.42,-412.87 731.71,-408.15 730.01,-412.74"/>
+</g>
+<g id="edge49" class="edge">
+<title>e_UserStatusChangedEvents&#45;&gt;c_session</title>
+<path fill="none" stroke="#8a8d90" d="M483.79,-369.86C526.62,-372.5 581.18,-368.9 621,-342 696.6,-290.93 648.89,-222.9 714,-159 717.98,-155.1 722.71,-151.72 727.66,-148.85"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="728.97,-150.92 733.99,-145.46 726.66,-146.6 728.97,-150.92"/>
+</g>
+<g id="node1" class="node">
+<title>p_appregistry</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M90.5,-342C90.5,-342 34.5,-342 34.5,-342 28.5,-342 22.5,-336 22.5,-330 22.5,-330 22.5,-318 22.5,-318 22.5,-312 28.5,-306 34.5,-306 34.5,-306 90.5,-306 90.5,-306 96.5,-306 102.5,-312 102.5,-318 102.5,-318 102.5,-330 102.5,-330 102.5,-336 96.5,-342 90.5,-342"/>
+<text text-anchor="start" x="32.5" y="-322.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">appregistry</text>
+</g>
+<g id="node2" class="node">
+<title>p_directory</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M84,-294C84,-294 41,-294 41,-294 35,-294 29,-288 29,-282 29,-282 29,-270 29,-270 29,-264 35,-258 41,-258 41,-258 84,-258 84,-258 90,-258 96,-264 96,-270 96,-270 96,-282 96,-282 96,-288 90,-294 84,-294"/>
+<text text-anchor="start" x="39" y="-274.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">directory</text>
+</g>
+<g id="node3" class="node">
+<title>p_every service</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" stroke-dasharray="5,2" d="M95,-102C95,-102 30,-102 30,-102 24,-102 18,-96 18,-90 18,-90 18,-78 18,-78 18,-72 24,-66 30,-66 30,-66 95,-66 95,-66 101,-66 107,-72 107,-78 107,-78 107,-90 107,-90 107,-96 101,-102 95,-102"/>
+<text text-anchor="start" x="28" y="-82.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">every service</text>
+</g>
+<g id="node4" class="node">
+<title>p_passkey</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M82,-198C82,-198 43,-198 43,-198 37,-198 31,-192 31,-186 31,-186 31,-174 31,-174 31,-168 37,-162 43,-162 43,-162 82,-162 82,-162 88,-162 94,-168 94,-174 94,-174 94,-186 94,-186 94,-192 88,-198 82,-198"/>
+<text text-anchor="start" x="41" y="-178.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">passkey</text>
+</g>
+<g id="node5" class="node">
+<title>p_password</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M86.5,-150C86.5,-150 38.5,-150 38.5,-150 32.5,-150 26.5,-144 26.5,-138 26.5,-138 26.5,-126 26.5,-126 26.5,-120 32.5,-114 38.5,-114 38.5,-114 86.5,-114 86.5,-114 92.5,-114 98.5,-120 98.5,-126 98.5,-126 98.5,-138 98.5,-138 98.5,-144 92.5,-150 86.5,-150"/>
+<text text-anchor="start" x="36.5" y="-130.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">password</text>
+</g>
+<g id="node6" class="node">
+<title>p_privacy</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M80,-390C80,-390 45,-390 45,-390 39,-390 33,-384 33,-378 33,-378 33,-366 33,-366 33,-360 39,-354 45,-354 45,-354 80,-354 80,-354 86,-354 92,-360 92,-366 92,-366 92,-378 92,-378 92,-384 86,-390 80,-390"/>
+<text text-anchor="start" x="43" y="-370.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">privacy</text>
+</g>
+<g id="node7" class="node">
+<title>p_session</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M81,-438C81,-438 44,-438 44,-438 38,-438 32,-432 32,-426 32,-426 32,-414 32,-414 32,-408 38,-402 44,-402 44,-402 81,-402 81,-402 87,-402 93,-408 93,-414 93,-414 93,-426 93,-426 93,-432 87,-438 81,-438"/>
+<text text-anchor="start" x="42" y="-418.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">session</text>
+</g>
+<g id="node8" class="node">
+<title>p_tenant</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M77.5,-54C77.5,-54 47.5,-54 47.5,-54 41.5,-54 35.5,-48 35.5,-42 35.5,-42 35.5,-30 35.5,-30 35.5,-24 41.5,-18 47.5,-18 47.5,-18 77.5,-18 77.5,-18 83.5,-18 89.5,-24 89.5,-30 89.5,-30 89.5,-42 89.5,-42 89.5,-48 83.5,-54 77.5,-54"/>
+<text text-anchor="start" x="45.5" y="-34.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">tenant</text>
+</g>
+<g id="node9" class="node">
+<title>p_totp</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M77.5,-246C77.5,-246 47.5,-246 47.5,-246 41.5,-246 35.5,-240 35.5,-234 35.5,-234 35.5,-222 35.5,-222 35.5,-216 41.5,-210 47.5,-210 47.5,-210 77.5,-210 77.5,-210 83.5,-210 89.5,-216 89.5,-222 89.5,-222 89.5,-234 89.5,-234 89.5,-240 83.5,-246 77.5,-246"/>
+<text text-anchor="start" x="51.5" y="-226.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">totp</text>
+</g>
+<g id="node10" class="node">
+<title>e_ApplicationChangedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="476.5,-476 345.5,-476 345.5,-460 476.5,-460 484.5,-468 476.5,-476"/>
+<text text-anchor="start" x="354.5" y="-465.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ApplicationChangedEvents</text>
+</g>
+<g id="node11" class="node">
+<title>e_ApplicationDeletedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="473.5,-440 348.5,-440 348.5,-424 473.5,-424 481.5,-432 473.5,-440"/>
+<text text-anchor="start" x="357.5" y="-429.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ApplicationDeletedEvents</text>
+</g>
+<g id="node12" class="node">
+<title>e_AuditRecordedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="464.5,-80 357.5,-80 357.5,-64 464.5,-64 472.5,-72 464.5,-80"/>
+<text text-anchor="start" x="366.5" y="-69.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">AuditRecordedEvents</text>
+</g>
+<g id="node13" class="node">
+<title>e_FactorEnrolledEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="464,-188 358,-188 358,-172 464,-172 472,-180 464,-188"/>
+<text text-anchor="start" x="367" y="-177.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">FactorEnrolledEvents</text>
+</g>
+<g id="node14" class="node">
+<title>e_FactorRemovedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="466,-152 356,-152 356,-136 466,-136 474,-144 466,-152"/>
+<text text-anchor="start" x="365" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">FactorRemovedEvents</text>
+</g>
+<g id="node15" class="node">
+<title>e_MfaResetRequestedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="475.5,-332 346.5,-332 346.5,-316 475.5,-316 483.5,-324 475.5,-332"/>
+<text text-anchor="start" x="355.5" y="-321.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">MfaResetRequestedEvents</text>
+</g>
+<g id="node16" class="node">
+<title>e_PasswordChangedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="473.5,-116 348.5,-116 348.5,-100 473.5,-100 481.5,-108 473.5,-116"/>
+<text text-anchor="start" x="357.5" y="-105.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">PasswordChangedEvents</text>
+</g>
+<g id="node17" class="node">
+<title>e_SessionsRevocationRequestedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="500,-260 322,-260 322,-244 500,-244 508,-252 500,-260"/>
+<text text-anchor="start" x="331" y="-249.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SessionsRevocationRequestedEvents</text>
+</g>
+<g id="node18" class="node">
+<title>e_TenantChangedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="466,-44 356,-44 356,-28 466,-28 474,-36 466,-44"/>
+<text text-anchor="start" x="365" y="-33.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">TenantChangedEvents</text>
+</g>
+<g id="node19" class="node">
+<title>e_UserAdminRoleChangedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="485.5,-296 336.5,-296 336.5,-280 485.5,-280 493.5,-288 485.5,-296"/>
+<text text-anchor="start" x="345.5" y="-285.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserAdminRoleChangedEvents</text>
+</g>
+<g id="node20" class="node">
+<title>e_UserErasedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="457.5,-404 364.5,-404 364.5,-388 457.5,-388 465.5,-396 457.5,-404"/>
+<text text-anchor="start" x="373.5" y="-393.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserErasedEvents</text>
+</g>
+<g id="node21" class="node">
+<title>e_UserErasureRequestedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="482.5,-512 339.5,-512 339.5,-496 482.5,-496 490.5,-504 482.5,-512"/>
+<text text-anchor="start" x="348.5" y="-501.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserErasureRequestedEvents</text>
+</g>
+<g id="node22" class="node">
+<title>e_UserRegisteredEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="466,-224 356,-224 356,-208 466,-208 474,-216 466,-224"/>
+<text text-anchor="start" x="365" y="-213.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserRegisteredEvents</text>
+</g>
+<g id="node23" class="node">
+<title>e_UserSignedInEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="461,-548 361,-548 361,-532 461,-532 469,-540 461,-548"/>
+<text text-anchor="start" x="370" y="-537.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserSignedInEvents</text>
+</g>
+<g id="node24" class="node">
+<title>e_UserStatusChangedEvents</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="475.5,-368 346.5,-368 346.5,-352 475.5,-352 483.5,-360 475.5,-368"/>
+<text text-anchor="start" x="355.5" y="-357.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserStatusChangedEvents</text>
+</g>
+<g id="node25" class="node">
+<title>c_audit</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M779.5,-105C779.5,-105 749.5,-105 749.5,-105 743.5,-105 737.5,-99 737.5,-93 737.5,-93 737.5,-81 737.5,-81 737.5,-75 743.5,-69 749.5,-69 749.5,-69 779.5,-69 779.5,-69 785.5,-69 791.5,-75 791.5,-81 791.5,-81 791.5,-93 791.5,-93 791.5,-99 785.5,-105 779.5,-105"/>
+<text text-anchor="start" x="751" y="-85.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">audit</text>
+</g>
+<g id="node26" class="node">
+<title>c_directory</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M786,-729C786,-729 743,-729 743,-729 737,-729 731,-723 731,-717 731,-717 731,-705 731,-705 731,-699 737,-693 743,-693 743,-693 786,-693 786,-693 792,-693 798,-699 798,-705 798,-705 798,-717 798,-717 798,-723 792,-729 786,-729"/>
+<text text-anchor="start" x="741" y="-709.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">directory</text>
+</g>
+<g id="node27" class="node">
+<title>c_federation</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M789.5,-345C789.5,-345 739.5,-345 739.5,-345 733.5,-345 727.5,-339 727.5,-333 727.5,-333 727.5,-321 727.5,-321 727.5,-315 733.5,-309 739.5,-309 739.5,-309 789.5,-309 789.5,-309 795.5,-309 801.5,-315 801.5,-321 801.5,-321 801.5,-333 801.5,-333 801.5,-339 795.5,-345 789.5,-345"/>
+<text text-anchor="start" x="737.5" y="-325.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">federation</text>
+</g>
+<g id="node28" class="node">
+<title>c_governance</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M793,-297C793,-297 736,-297 736,-297 730,-297 724,-291 724,-285 724,-285 724,-273 724,-273 724,-267 730,-261 736,-261 736,-261 793,-261 793,-261 799,-261 805,-267 805,-273 805,-273 805,-285 805,-285 805,-291 799,-297 793,-297"/>
+<text text-anchor="start" x="734" y="-277.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">governance</text>
+</g>
+<g id="node29" class="node">
+<title>c_ldapserver</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M790.5,-633C790.5,-633 738.5,-633 738.5,-633 732.5,-633 726.5,-627 726.5,-621 726.5,-621 726.5,-609 726.5,-609 726.5,-603 732.5,-597 738.5,-597 738.5,-597 790.5,-597 790.5,-597 796.5,-597 802.5,-603 802.5,-609 802.5,-609 802.5,-621 802.5,-621 802.5,-627 796.5,-633 790.5,-633"/>
+<text text-anchor="start" x="736.5" y="-613.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">ldapserver</text>
+</g>
+<g id="node30" class="node">
+<title>c_oauth</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M779.5,-441C779.5,-441 749.5,-441 749.5,-441 743.5,-441 737.5,-435 737.5,-429 737.5,-429 737.5,-417 737.5,-417 737.5,-411 743.5,-405 749.5,-405 749.5,-405 779.5,-405 779.5,-405 785.5,-405 791.5,-411 791.5,-417 791.5,-417 791.5,-429 791.5,-429 791.5,-435 785.5,-441 779.5,-441"/>
+<text text-anchor="start" x="749" y="-421.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">oauth</text>
+</g>
+<g id="node31" class="node">
+<title>c_passkey</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M784,-249C784,-249 745,-249 745,-249 739,-249 733,-243 733,-237 733,-237 733,-225 733,-225 733,-219 739,-213 745,-213 745,-213 784,-213 784,-213 790,-213 796,-219 796,-225 796,-225 796,-237 796,-237 796,-243 790,-249 784,-249"/>
+<text text-anchor="start" x="743" y="-229.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">passkey</text>
+</g>
+<g id="node32" class="node">
+<title>c_password</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M788.5,-393C788.5,-393 740.5,-393 740.5,-393 734.5,-393 728.5,-387 728.5,-381 728.5,-381 728.5,-369 728.5,-369 728.5,-363 734.5,-357 740.5,-357 740.5,-357 788.5,-357 788.5,-357 794.5,-357 800.5,-363 800.5,-369 800.5,-369 800.5,-381 800.5,-381 800.5,-387 794.5,-393 788.5,-393"/>
+<text text-anchor="start" x="738.5" y="-373.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">password</text>
+</g>
+<g id="node33" class="node">
+<title>c_privacy</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M782,-489C782,-489 747,-489 747,-489 741,-489 735,-483 735,-477 735,-477 735,-465 735,-465 735,-459 741,-453 747,-453 747,-453 782,-453 782,-453 788,-453 794,-459 794,-465 794,-465 794,-477 794,-477 794,-483 788,-489 782,-489"/>
+<text text-anchor="start" x="745" y="-469.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">privacy</text>
+</g>
+<g id="node34" class="node">
+<title>c_radius</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M779.5,-681C779.5,-681 749.5,-681 749.5,-681 743.5,-681 737.5,-675 737.5,-669 737.5,-669 737.5,-657 737.5,-657 737.5,-651 743.5,-645 749.5,-645 749.5,-645 779.5,-645 779.5,-645 785.5,-645 791.5,-651 791.5,-657 791.5,-657 791.5,-669 791.5,-669 791.5,-675 785.5,-681 779.5,-681"/>
+<text text-anchor="start" x="747.5" y="-661.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">radius</text>
+</g>
+<g id="node35" class="node">
+<title>c_saml</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M779.5,-537C779.5,-537 749.5,-537 749.5,-537 743.5,-537 737.5,-531 737.5,-525 737.5,-525 737.5,-513 737.5,-513 737.5,-507 743.5,-501 749.5,-501 749.5,-501 779.5,-501 779.5,-501 785.5,-501 791.5,-507 791.5,-513 791.5,-513 791.5,-525 791.5,-525 791.5,-531 785.5,-537 779.5,-537"/>
+<text text-anchor="start" x="752" y="-517.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">saml</text>
+</g>
+<g id="node36" class="node">
+<title>c_session</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M783,-153C783,-153 746,-153 746,-153 740,-153 734,-147 734,-141 734,-141 734,-129 734,-129 734,-123 740,-117 746,-117 746,-117 783,-117 783,-117 789,-117 795,-123 795,-129 795,-129 795,-141 795,-141 795,-147 789,-153 783,-153"/>
+<text text-anchor="start" x="744" y="-133.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">session</text>
+</g>
+<g id="node37" class="node">
+<title>c_tenant</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M779.5,-57C779.5,-57 749.5,-57 749.5,-57 743.5,-57 737.5,-51 737.5,-45 737.5,-45 737.5,-33 737.5,-33 737.5,-27 743.5,-21 749.5,-21 749.5,-21 779.5,-21 779.5,-21 785.5,-21 791.5,-27 791.5,-33 791.5,-33 791.5,-45 791.5,-45 791.5,-51 785.5,-57 779.5,-57"/>
+<text text-anchor="start" x="747.5" y="-37.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">tenant</text>
+</g>
+<g id="node38" class="node">
+<title>c_totp</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M779.5,-201C779.5,-201 749.5,-201 749.5,-201 743.5,-201 737.5,-195 737.5,-189 737.5,-189 737.5,-177 737.5,-177 737.5,-171 743.5,-165 749.5,-165 749.5,-165 779.5,-165 779.5,-165 785.5,-165 791.5,-171 791.5,-177 791.5,-177 791.5,-189 791.5,-189 791.5,-195 785.5,-201 779.5,-201"/>
+<text text-anchor="start" x="753.5" y="-181.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#004d54">totp</text>
+</g>
+<g id="node39" class="node">
+<title>c_wsfed</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M779.5,-585C779.5,-585 749.5,-585 749.5,-585 743.5,-585 737.5,-579 737.5,-573 737.5,-573 737.5,-561 737.5,-561 737.5,-555 743.5,-549 749.5,-549 749.5,-549 779.5,-549 779.5,-549 785.5,-549 791.5,-555 791.5,-561 791.5,-561 791.5,-573 791.5,-573 791.5,-579 785.5,-585 779.5,-585"/>
+<text text-anchor="start" x="748.5" y="-565.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">wsfed</text>
+</g>
+</g>
+</svg>

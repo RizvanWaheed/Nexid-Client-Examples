@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring caching - Nexid 1.5.0</title>
+<meta name="description" content="Learn what Nexid caches, and how to run the shared cache on Redis OSS, Valkey or Memcached — self-hosted, or managed on AWS, Azure, Google Cloud or Oracle Cloud.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html" class="current" aria-current="page">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring caching</h1><p class="lead">Learn what Nexid caches, and how to run the shared cache on Redis OSS, Valkey or Memcached — self-hosted, or managed on AWS, Azure, Google Cloud or Oracle Cloud.</p></header>
+    <article class="content"><p>Nexid uses two kinds of cache. The <strong>shared cache</strong> (a distributed cache) holds the short-lived state of multi-step flows that may continue on a different replica, and the authorization platform's model revisions and entitlement entries. A <strong>local memory cache</strong> in each replica holds read-mostly data for a few seconds. Neither cache stores anything that must survive a restart.</p>
+<p>The identity services, the authorization services and the .NET authorization SDK use the same configuration for the shared cache: the <code>Cache</code> section. It can be a self-hosted Redis OSS, Valkey or Memcached, or a managed cache on AWS, Azure, Google Cloud or Oracle Cloud.</p>
+<h2 id="what-is-cached"><a class="anchor" href="#what-is-cached" aria-hidden="true">#</a>What is cached</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Cache</th>
+<th>Lifetime</th>
+<th>Owner</th>
+<th>Effect of losing it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Passkey (WebAuthn) ceremony state</td>
+<td>shared</td>
+<td>5 min</td>
+<td>passkey</td>
+<td>The user restarts the passkey prompt</td>
+</tr>
+<tr class="even">
+<td>RADIUS Access-Challenge state</td>
+<td>shared</td>
+<td>2 min</td>
+<td>radius</td>
+<td>The VPN client asks for the password again</td>
+</tr>
+<tr class="odd">
+<td>Authorization model revisions (<code>nexid-authz:rev:*</code>)</td>
+<td>shared</td>
+<td>30 days</td>
+<td>authz-*</td>
+<td>Republished on the next write; consistency tokens fall back to the database</td>
+</tr>
+<tr class="even">
+<td>Entitlement entries (<code>nexid-authz:ent:*</code>)</td>
+<td>shared</td>
+<td>the profile's <code>cacheSeconds</code></td>
+<td>authz-decision</td>
+<td>Recomputed on the next request</td>
+</tr>
+<tr class="odd">
+<td>Session introspection result</td>
+<td>memory</td>
+<td>5 s</td>
+<td>gateway</td>
+<td>One extra call to <code>session</code></td>
+</tr>
+<tr class="even">
+<td>Session activity</td>
+<td>memory</td>
+<td>1 min</td>
+<td>session</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Tenant records and settings</td>
+<td>memory</td>
+<td>30–60 s</td>
+<td>all</td>
+<td>None. Changes also invalidate it through the event bus</td>
+</tr>
+<tr class="even">
+<td>LDAP directory view per application</td>
+<td>memory</td>
+<td><code>Nexid:LdapServer:CacheSeconds</code> (60 s)</td>
+<td>ldapserver</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>RADIUS duplicate-request detection</td>
+<td>memory</td>
+<td>30 s</td>
+<td>radius</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Identity provider discovery documents</td>
+<td>memory</td>
+<td>1 h</td>
+<td>federation</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>Changes to users, groups and policies take effect on the next request, because the policy decision itself is never cached. The exceptions are the LDAP directory view, which can lag by up to <code>CacheSeconds</code>, and the 5-second session introspection cache in the gateway.</p>
+</div></div>
+<h2 id="supported-caches"><a class="anchor" href="#supported-caches" aria-hidden="true">#</a>Supported caches</h2>
+<p>Set <code>Cache:Kind</code> to one of these values on every service. The kind selects the protocol, the default port, whether TLS is on by default, and the sign-in methods you can use.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Cloud</th>
+<th><code>Cache:Kind</code></th>
+<th>Protocol</th>
+<th>Default port</th>
+<th>TLS by default</th>
+<th><code>Cache:Authentication</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>—</td>
+<td><code>Memory</code> (default)</td>
+<td>in-process</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Self-hosted</td>
+<td><code>Redis</code> (Redis OSS or Valkey; standalone, Sentinel or cluster)</td>
+<td>Redis</td>
+<td>6379</td>
+<td>no</td>
+<td><code>None</code>, <code>Password</code></td>
+</tr>
+<tr class="odd">
+<td>Self-hosted</td>
+<td><code>Memcached</code></td>
+<td>Memcached</td>
+<td>11211</td>
+<td>no</td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td>AWS</td>
+<td><code>AwsElastiCacheValkey</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>yes</td>
+<td><code>None</code>, <code>Password</code>, <code>AwsIam</code></td>
+</tr>
+<tr class="odd">
+<td>AWS</td>
+<td><code>AwsElastiCacheRedisOss</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>yes</td>
+<td><code>None</code>, <code>Password</code>, <code>AwsIam</code></td>
+</tr>
+<tr class="even">
+<td>AWS</td>
+<td><code>AwsElastiCacheMemcached</code></td>
+<td>Memcached</td>
+<td>11211</td>
+<td>yes</td>
+<td><code>None</code></td>
+</tr>
+<tr class="odd">
+<td>Azure</td>
+<td><code>AzureManagedRedis</code></td>
+<td>Redis</td>
+<td>10000</td>
+<td>yes</td>
+<td><code>Password</code> (access key), <code>EntraId</code></td>
+</tr>
+<tr class="even">
+<td>Azure</td>
+<td><code>AzureCacheForRedis</code> (Basic, Standard, Premium)</td>
+<td>Redis</td>
+<td>6380</td>
+<td>yes</td>
+<td><code>Password</code> (access key), <code>EntraId</code></td>
+</tr>
+<tr class="odd">
+<td>Azure</td>
+<td><code>AzureCacheForRedisEnterprise</code> (Enterprise, Enterprise Flash)</td>
+<td>Redis</td>
+<td>10000</td>
+<td>yes</td>
+<td><code>Password</code> (access key)</td>
+</tr>
+<tr class="even">
+<td>Google Cloud</td>
+<td><code>GoogleMemorystoreValkey</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>no</td>
+<td><code>None</code>, <code>GoogleIam</code></td>
+</tr>
+<tr class="odd">
+<td>Google Cloud</td>
+<td><code>GoogleMemorystoreRedis</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>no</td>
+<td><code>None</code>, <code>Password</code> (AUTH string)</td>
+</tr>
+<tr class="even">
+<td>Google Cloud</td>
+<td><code>GoogleMemorystoreRedisCluster</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>no</td>
+<td><code>None</code>, <code>GoogleIam</code></td>
+</tr>
+<tr class="odd">
+<td>Google Cloud</td>
+<td><code>GoogleMemorystoreMemcached</code></td>
+<td>Memcached</td>
+<td>11211</td>
+<td>not available</td>
+<td><code>None</code></td>
+</tr>
+<tr class="even">
+<td>Oracle Cloud</td>
+<td><code>OracleCacheValkey</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>yes</td>
+<td><code>None</code>, <code>Password</code> (ACL user)</td>
+</tr>
+<tr class="odd">
+<td>Oracle Cloud</td>
+<td><code>OracleCacheRedis</code></td>
+<td>Redis</td>
+<td>6379</td>
+<td>yes</td>
+<td><code>None</code>, <code>Password</code> (ACL user)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cluster mode is detected by the client from the endpoint. This covers ElastiCache cluster mode, the Azure OSS cluster policy, Azure Premium clustering and Memorystore for Redis Cluster. For Memcached, Nexid spreads keys over the nodes with consistent hashing (Ketama). ElastiCache for Memcached and Memorystore for Memcached publish their nodes on a configuration endpoint, and Nexid reads the node list there (<code>config get cluster</code>) every 60 seconds.</p>
+<p>The services check the settings at start-up. An invalid combination, such as <code>AwsIam</code> on an Azure cache, TLS on Memorystore for Memcached, or a password on Memorystore for Valkey, stops the service with a message that names the setting.</p>
+<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true">#</a>Settings</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Cache:Kind</code></td>
+<td><code>Memory</code></td>
+<td>Where the cache runs (table above)</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Endpoints:0..n</code></td>
+<td>—</td>
+<td><code>host:port</code> of the primary, configuration or discovery endpoint. The port defaults to the kind's port</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:UseTls</code></td>
+<td>the kind's default</td>
+<td>In-transit encryption (TLS 1.2 or 1.3)</td>
+</tr>
+<tr class="even">
+<td><code>Cache:CaCertificatePath</code></td>
+<td>—</td>
+<td>PEM or DER file of the CA that signed the server certificate, when it is not publicly trusted (Memorystore server CA, a private CA)</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:TlsServerName</code></td>
+<td>the endpoint host</td>
+<td>The name to validate on the server certificate</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Authentication</code></td>
+<td><code>Password</code> when <code>Cache:Password</code> is set, otherwise <code>None</code></td>
+<td><code>None</code>, <code>Password</code>, <code>AwsIam</code>, <code>EntraId</code> or <code>GoogleIam</code></td>
+</tr>
+<tr class="odd">
+<td><code>Cache:User</code></td>
+<td>—</td>
+<td>ACL user (Redis 6+, Valkey, OCI Cache), or the IAM-enabled ElastiCache user ID</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Password</code></td>
+<td>—</td>
+<td>Password, AUTH string or access key. Keep it in a secret store, not in <code>appsettings.json</code></td>
+</tr>
+<tr class="odd">
+<td><code>Cache:AwsIam:CacheName</code>, <code>Region</code>, <code>Serverless</code></td>
+<td>—, <code>AWS_REGION</code>, <code>false</code></td>
+<td>The ElastiCache replication group or serverless cache name, its Region, and whether it is serverless</td>
+</tr>
+<tr class="even">
+<td><code>Cache:EntraId:ManagedIdentityClientId</code></td>
+<td>—</td>
+<td>Client ID of a user-assigned managed identity; empty uses the default Azure credential chain</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Memcached:AutoDiscovery</code></td>
+<td><code>true</code> for ElastiCache and Memorystore</td>
+<td>Treat the single endpoint as a configuration endpoint</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Memcached:DiscoveryIntervalSeconds</code></td>
+<td><code>60</code></td>
+<td>How often the node list is read again</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Memcached:MaxConnectionsPerNode</code></td>
+<td><code>16</code></td>
+<td>Pooled connections per node</td>
+</tr>
+<tr class="even">
+<td><code>Cache:Database</code></td>
+<td>—</td>
+<td>Logical database (standalone Redis only)</td>
+</tr>
+<tr class="odd">
+<td><code>Cache:Configuration</code></td>
+<td>—</td>
+<td>Redis kinds only: a full StackExchange.Redis configuration string, applied first, which the other settings override</td>
+</tr>
+<tr class="even">
+<td><code>Cache:ConnectTimeoutMilliseconds</code>, <code>Cache:OperationTimeoutMilliseconds</code></td>
+<td><code>5000</code></td>
+<td>Timeouts</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without a <code>Cache</code> section, <code>ConnectionStrings:Redis</code> still selects a self-hosted Redis, as in earlier versions. The Aspire AppHost uses this to pass its Redis container to the services.</p>
+<h2 id="examples"><a class="anchor" href="#examples" aria-hidden="true">#</a>Examples</h2>
+<p><strong>Self-hosted Redis or Valkey</strong> (Docker Compose and Swarm use this):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>Redis
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>redis:6379
+<span class="c1"># with ACLs and TLS:</span>
+<span class="nv">Cache__User</span><span class="o">=</span>nexid
+<span class="nv">Cache__Password</span><span class="o">=</span>__FROM_SECRET__
+<span class="nv">Cache__UseTls</span><span class="o">=</span><span class="nb">true</span>
+<span class="nv">Cache__CaCertificatePath</span><span class="o">=</span>/run/secrets/redis_ca.pem
+</code></pre></div>
+<p><strong>Amazon ElastiCache for Valkey with IAM.</strong> Create an ElastiCache user with <code>--authentication-mode Type=iam</code>, add it to the cache's user group, and allow <code>elasticache:Connect</code> on the cache and the user for the services' IAM role. Use the same role for ECS tasks, EKS Pod Identity or IRSA, or an EC2 instance profile. Nexid signs a token (SigV4, valid 15 minutes) for each new connection and renews it every 10 minutes.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>AwsElastiCacheValkey
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>master.nexid.abc123.euw1.cache.amazonaws.com:6379
+<span class="nv">Cache__Authentication</span><span class="o">=</span>AwsIam
+<span class="nv">Cache__User</span><span class="o">=</span>nexid-services
+<span class="nv">Cache__AwsIam__CacheName</span><span class="o">=</span>nexid
+<span class="nv">Cache__AwsIam__Region</span><span class="o">=</span>eu-west-1
+<span class="c1"># Serverless: Cache__AwsIam__Serverless=true and the serverless endpoint</span>
+</code></pre></div>
+<p><strong>Amazon ElastiCache for Memcached</strong> (configuration endpoint, TLS):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>AwsElastiCacheMemcached
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>nexid.abc123.cfg.euw1.cache.amazonaws.com:11211
+</code></pre></div>
+<p><strong>Azure Managed Redis with Microsoft Entra ID.</strong> Add the services' managed identity as a Redis user (the cache's <strong>Authentication → Microsoft Entra Authentication</strong> page). The token is renewed and the open connections are re-authenticated automatically.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>AzureManagedRedis
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>nexid.westeurope.redis.azure.net:10000
+<span class="nv">Cache__Authentication</span><span class="o">=</span>EntraId
+<span class="nv">Cache__EntraId__ManagedIdentityClientId</span><span class="o">=</span><span class="m">00000000</span>-0000-0000-0000-000000000000<span class="w">   </span><span class="c1"># user-assigned identity only</span>
+</code></pre></div>
+<p><strong>Azure Cache for Redis with an access key:</strong></p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>AzureCacheForRedis
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>nexid.redis.cache.windows.net:6380
+<span class="nv">Cache__Password</span><span class="o">=</span>__FROM_KEY_VAULT__
+</code></pre></div>
+<p><strong>Memorystore for Valkey or Redis Cluster with IAM authentication and in-transit encryption.</strong> Grant the services' service account <code>roles/memorystore.dbConnectionUser</code> (Valkey) or <code>roles/redis.dbConnectionUser</code> (Redis Cluster). Download the instance's server CA, and point at the discovery endpoint.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>GoogleMemorystoreValkey
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span><span class="m">10</span>.10.0.3:6379
+<span class="nv">Cache__Authentication</span><span class="o">=</span>GoogleIam
+<span class="nv">Cache__UseTls</span><span class="o">=</span><span class="nb">true</span>
+<span class="nv">Cache__CaCertificatePath</span><span class="o">=</span>/var/run/secrets/memorystore/server-ca.pem
+</code></pre></div>
+<p><strong>Memorystore for Redis with an AUTH string</strong>, and <strong>Memorystore for Memcached</strong> (discovery endpoint, no TLS):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>GoogleMemorystoreRedis
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span><span class="m">10</span>.10.0.4:6379
+<span class="nv">Cache__Password</span><span class="o">=</span>__FROM_SECRET_MANAGER__
+
+<span class="nv">Cache__Kind</span><span class="o">=</span>GoogleMemorystoreMemcached
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span><span class="m">10</span>.10.0.5:11211
+</code></pre></div>
+<p><strong>OCI Cache (Valkey or Redis)</strong> with an ACL user:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Cache__Kind</span><span class="o">=</span>OracleCacheValkey
+<span class="nv">Cache__Endpoints__0</span><span class="o">=</span>amaaaaaa….redis.eu-frankfurt-1.oci.oraclecloud.com:6379
+<span class="nv">Cache__User</span><span class="o">=</span>nexid
+<span class="nv">Cache__Password</span><span class="o">=</span>__FROM_OCI_VAULT__
+</code></pre></div>
+<h2 id="authorization-sdk"><a class="anchor" href="#authorization-sdk" aria-hidden="true">#</a>Authorization SDK</h2>
+<p>Applications that use <code>Nexid.Authz.Client</code> read entitlement entries straight from the shared cache when the tenant delivers entitlements by cache (<code>authz_mode=cache</code>). Give the SDK the same settings under <code>NexidAuthz:Cache</code> (for example <code>NexidAuthz__Cache__Kind=AzureManagedRedis</code>), with a read-only identity where the cache supports one. Without it, the SDK uses the entitlements API. <code>NexidAuthz:Redis</code> (a connection string) remains a shorthand for a self-hosted Redis.</p>
+<p>On a Redis-protocol cache, entries are hashes whose <code>data</code> field holds the JSON, under <code>nexid-authz:</code> (the format of <code>Microsoft.Extensions.Caching.StackExchangeRedis</code>). On Memcached the JSON is stored as the item itself, under the same key. Keys that Memcached refuses (longer than 250 bytes, or with spaces) become <code>{prefix}#sha256:{hex}</code>.</p>
+<h2 id="recommendations"><a class="anchor" href="#recommendations" aria-hidden="true">#</a>Recommendations</h2>
+<ul>
+<li>Run the cache without persistence (Redis <code>--save "" --appendonly no</code>). The data is ephemeral.</li>
+<li>One primary is enough. With a replica and automatic failover (ElastiCache Multi-AZ, Azure Standard or higher, Memorystore Standard tier, OCI Cache clusters, or Redis Sentinel), a failover only interrupts in-flight ceremonies.</li>
+<li>Keep the cache on a private network (the encrypted <code>backend</code> overlay, a VPC, a VNet with Private Link, Private Service Access, or a private subnet). Never publish its port.</li>
+<li>Prefer cloud identities (<code>AwsIam</code>, <code>EntraId</code>, <code>GoogleIam</code>) to passwords where the cache supports them. They leave no secret to rotate.</li>
+<li>A cache outage makes <code>/health/ready</code> report the <code>cache</code> check as Degraded, not Unhealthy. The services keep serving, and only the flows that need the cache fail.</li>
+</ul>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li>
+<li><a href="authorization.html">Authorization services</a></li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="database.html"><small>Previous</small>Configuring the database</a><a class="next" href="keys-and-secrets.html"><small>Next</small>Managing keys and secrets</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/caching.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#what-is-cached">What is cached</a></li><li><a href="#supported-caches">Supported caches</a></li><li><a href="#settings">Settings</a></li><li><a href="#examples">Examples</a></li><li><a href="#authorization-sdk">Authorization SDK</a></li><li><a href="#recommendations">Recommendations</a></li><li><a href="#additional-resources">Additional resources</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

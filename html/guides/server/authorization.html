@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring authorization - Nexid 1.5.0</title>
+<meta name="description" content="Run the authorization services, connect them to Nexid, choose access-control models and entitlement delivery per organisation.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="authorization.html" class="current" aria-current="page">Configuring authorization</a></li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring authorization</h1><p class="lead">Run the authorization services, connect them to Nexid, choose access-control models and entitlement delivery per organisation.</p></header>
+    <article class="content"><p>Nexid ships five authorization microservices in <code>src/Services/Authz.*</code>: a decision point (<code>authz-decision</code>) and one service per access-control model (<code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code>, <code>authz-rebac</code>). They run next to the identity services, share the database (schemas <code>authz_*</code>) and Redis, accept Nexid access tokens, and are reached through the gateway. This guide covers the server side; the <a href="../../books/authorization.html">Authorization Guide</a> describes the models and APIs.</p>
+<figure class="figure" id="fig-c4-container"><div class="diagram static" data-title="Containers" data-name="c4-container"><svg width="1515" height="1439" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1136.00 1078.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="c4-container-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 1060.5)">
+<title>c4_container</title>
+<text text-anchor="start" x="168" y="-1030.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">C4 Level 2 · Container diagram</text>
+<text text-anchor="start" x="8" y="-1021.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">26 deployable containers (21 identity + 5 authorization), one database (schema or prefix per service), Redis, NGINX</text>
+<g id="c4-container-clust1" class="cluster">
+<title>cluster_nexid</title>
+<path fill="transparent" stroke="#1168bd" stroke-width="1.4" stroke-dasharray="5,2" d="M20,-8C20,-8 931,-8 931,-8 937,-8 943,-14 943,-20 943,-20 943,-835 943,-835 943,-841 937,-847 931,-847 931,-847 20,-847 20,-847 14,-847 8,-841 8,-835 8,-835 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="start" x="16" y="-835.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#0b4884">Nexid</text>
+<text text-anchor="start" x="47" y="-835.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#0b4884"> </text>
+<text text-anchor="start" x="51" y="-835.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#0b4884">[Software system · Docker Swarm stack]</text>
+</g>
+<g id="c4-container-clust2" class="cluster">
+<title>cluster_edge</title>
+<path fill="#fff4e5" fill-opacity="0.333333" stroke="#e07a00" stroke-width="1.4" d="M34,-720.5C34,-720.5 390,-720.5 390,-720.5 396,-720.5 402,-726.5 402,-732.5 402,-732.5 402,-801 402,-801 402,-807 396,-813 390,-813 390,-813 34,-813 34,-813 28,-813 22,-807 22,-801 22,-801 22,-732.5 22,-732.5 22,-726.5 28,-720.5 34,-720.5"/>
+<text text-anchor="start" x="30" y="-801.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b3a00">Edge</text>
+</g>
+<g id="c4-container-clust3" class="cluster">
+<title>cluster_protocol</title>
+<path fill="#f1eafb" fill-opacity="0.333333" stroke="#6a3bb8" stroke-width="1.4" d="M50,-611.5C50,-611.5 901,-611.5 901,-611.5 907,-611.5 913,-617.5 913,-623.5 913,-623.5 913,-683.5 913,-683.5 913,-689.5 907,-695.5 901,-695.5 901,-695.5 50,-695.5 50,-695.5 44,-695.5 38,-689.5 38,-683.5 38,-683.5 38,-623.5 38,-623.5 38,-617.5 44,-611.5 50,-611.5"/>
+<text text-anchor="start" x="46" y="-683.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#3a1f6b">Protocol services</text>
+</g>
+<g id="c4-container-clust4" class="cluster">
+<title>cluster_auth</title>
+<path fill="#e6f6f7" fill-opacity="0.333333" stroke="#00838f" stroke-width="1.4" d="M152,-502.5C152,-502.5 819,-502.5 819,-502.5 825,-502.5 831,-508.5 831,-514.5 831,-514.5 831,-574.5 831,-574.5 831,-580.5 825,-586.5 819,-586.5 819,-586.5 152,-586.5 152,-586.5 146,-586.5 140,-580.5 140,-574.5 140,-574.5 140,-514.5 140,-514.5 140,-508.5 146,-502.5 152,-502.5"/>
+<text text-anchor="start" x="148" y="-574.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#004d54">Authentication methods</text>
+</g>
+<g id="c4-container-clust5" class="cluster">
+<title>cluster_core</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" stroke-width="1.4" d="M199,-393.5C199,-393.5 741,-393.5 741,-393.5 747,-393.5 753,-399.5 753,-405.5 753,-405.5 753,-465.5 753,-465.5 753,-471.5 747,-477.5 741,-477.5 741,-477.5 199,-477.5 199,-477.5 193,-477.5 187,-471.5 187,-465.5 187,-465.5 187,-405.5 187,-405.5 187,-399.5 193,-393.5 199,-393.5"/>
+<text text-anchor="start" x="195" y="-465.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#003366">Identity core</text>
+</g>
+<g id="c4-container-clust6" class="cluster">
+<title>cluster_gov</title>
+<path fill="#fdedec" fill-opacity="0.333333" stroke="#c9190b" stroke-width="1.4" d="M353,-284.5C353,-284.5 755,-284.5 755,-284.5 761,-284.5 767,-290.5 767,-296.5 767,-296.5 767,-356.5 767,-356.5 767,-362.5 761,-368.5 755,-368.5 755,-368.5 353,-368.5 353,-368.5 347,-368.5 341,-362.5 341,-356.5 341,-356.5 341,-296.5 341,-296.5 341,-290.5 347,-284.5 353,-284.5"/>
+<text text-anchor="start" x="349" y="-356.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b0d06">Governance and compliance</text>
+</g>
+<g id="c4-container-clust7" class="cluster">
+<title>cluster_authz</title>
+<path fill="#eaf6ec" fill-opacity="0.333333" stroke="#2e7d32" stroke-width="1.4" d="M66,-167C66,-167 840,-167 840,-167 846,-167 852,-173 852,-179 852,-179 852,-247.5 852,-247.5 852,-253.5 846,-259.5 840,-259.5 840,-259.5 66,-259.5 66,-259.5 60,-259.5 54,-253.5 54,-247.5 54,-247.5 54,-179 54,-179 54,-173 60,-167 66,-167"/>
+<text text-anchor="start" x="62" y="-247.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#1b4d1f">Authorization</text>
+<text text-anchor="start" x="135" y="-247.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#1b4d1f"> </text>
+<text text-anchor="start" x="139" y="-247.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#1b4d1f">src/Services/Authz.* · own building blocks and service key</text>
+</g>
+<g id="c4-container-clust8" class="cluster">
+<title>cluster_data</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.4" d="M491,-22C491,-22 917,-22 917,-22 923,-22 929,-28 929,-34 929,-34 929,-130 929,-130 929,-136 923,-142 917,-142 917,-142 491,-142 491,-142 485,-142 479,-136 479,-130 479,-130 479,-34 479,-34 479,-28 485,-22 491,-22"/>
+<text text-anchor="start" x="487" y="-130.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#222222">Data</text>
+</g>
+<g id="c4-container-edge8" class="edge">
+<title>user&#45;&gt;nginx</title>
+<path fill="none" stroke="#707070" d="M244.4,-977.66C256.26,-965.12 272.51,-947.94 285.99,-933.69"/>
+<polygon fill="#707070" stroke="#707070" points="287.79,-935.35 290.82,-928.58 284.23,-931.99 287.79,-935.35"/>
+<text text-anchor="middle" x="295" y="-950.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;HTTPS 443</text>
+</g>
+<g id="c4-container-edge9" class="edge">
+<title>clients&#45;&gt;nginx</title>
+<path fill="none" stroke="#707070" d="M378,-977.24C366.15,-964.86 350.13,-948.12 336.72,-934.12"/>
+<polygon fill="#707070" stroke="#707070" points="338.15,-932.06 331.54,-928.7 334.61,-935.45 338.15,-932.06"/>
+<text text-anchor="middle" x="408.5" y="-950.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;HTTPS, LDAPS, RADIUS</text>
+</g>
+<g id="c4-container-edge10" class="edge">
+<title>nginx&#45;&gt;gateway</title>
+<path fill="none" stroke="#707070" d="M316.55,-883.98C317.97,-877.6 319.29,-870.56 320,-864 322.83,-837.71 319.7,-807.67 316.38,-786.26"/>
+<polygon fill="#707070" stroke="#707070" points="318.8,-785.86 315.26,-779.35 313.96,-786.65 318.8,-785.86"/>
+<text text-anchor="middle" x="346" y="-857.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;HTTP 8080</text>
+</g>
+<g id="c4-container-edge11" class="edge">
+<title>nginx&#45;&gt;ldapserver</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M351.24,-883.94C368.61,-873.85 388.64,-860.96 405,-847 471.43,-790.31 534.64,-707.71 563.56,-667.8"/>
+<polygon fill="#707070" stroke="#707070" points="565.8,-668.89 567.9,-661.78 561.82,-666.03 565.8,-668.89"/>
+<text text-anchor="middle" x="551" y="-754.45" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;TCP 389/636</text>
+</g>
+<g id="c4-container-edge12" class="edge">
+<title>nginx&#45;&gt;radius</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M386.77,-897.24C442.76,-889.39 519.89,-874.45 583,-847 686.83,-801.84 787.75,-709.48 830.99,-666.91"/>
+<polygon fill="#707070" stroke="#707070" points="832.97,-668.39 836.22,-661.72 829.52,-664.91 832.97,-668.39"/>
+<text text-anchor="middle" x="790.5" y="-754.45" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;UDP 1812</text>
+</g>
+<g id="c4-container-edge13" class="edge">
+<title>gateway&#45;&gt;oidc</title>
+<path fill="none" stroke="#707070" d="M318.71,-734.3C322.04,-725.03 326.12,-713.7 330.24,-702.24"/>
+<polygon fill="#707070" stroke="#707070" points="332.6,-702.91 332.66,-695.5 327.99,-701.26 332.6,-702.91"/>
+<text text-anchor="middle" x="392" y="-705.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;/connect, /saml, /wsfed, /scim</text>
+</g>
+<g id="c4-container-edge14" class="edge">
+<title>gateway&#45;&gt;session</title>
+<path fill="none" stroke="#707070" d="M266.44,-734.45C253.92,-729.18 240.13,-724.04 227,-720.5 185.46,-709.3 63.39,-727.83 35,-695.5 10.36,-667.45 21.29,-646.22 35,-611.5 59.37,-549.79 77.71,-532.27 137,-502.5 225.73,-457.94 267.12,-515.13 359,-477.5 375.11,-470.9 390.56,-459.09 402.35,-448.5"/>
+<polygon fill="#707070" stroke="#707070" points="404.03,-450.29 407.5,-443.74 400.7,-446.69 404.03,-450.29"/>
+<text text-anchor="middle" x="80" y="-596.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;introspect cookie</text>
+</g>
+<g id="c4-container-edge20" class="edge">
+<title>gateway&#45;&gt;azdecision</title>
+<path fill="none" stroke="#2e7d32" d="M357.35,-734.5C371.41,-728.96 387.08,-723.66 402,-720.5 457.93,-708.63 876.56,-736.9 916,-695.5 976.04,-632.47 852.64,-382.88 789.33,-265.66"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="791.48,-264.49 785.99,-259.5 787.17,-266.82 791.48,-264.49"/>
+<text text-anchor="middle" x="998" y="-487.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#1b4d1f"> &#160;/access/v1, /v1/{decision,rbac,groups,abac,rebac}</text>
+</g>
+<g id="c4-container-edge21" class="edge">
+<title>oauth&#45;&gt;azdecision</title>
+<path fill="none" stroke="#2e7d32" d="M678.3,-625.48C664.09,-619.9 647.59,-614.39 632,-611.5 615.72,-608.48 47.9,-615.02 36,-603.5 5.3,-573.77 5.69,-344.39 35,-284.5 40.28,-273.71 44.71,-271.58 56,-267.5 87.77,-256.02 631.53,-268.82 664,-259.5 685.04,-253.46 706.1,-241.18 722.64,-229.73"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="724.23,-231.61 728.53,-225.56 721.4,-227.61 724.23,-231.61"/>
+<text text-anchor="middle" x="75.5" y="-423.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#1b4d1f"> &#160;token entitlements (authz_*)</text>
+</g>
+<g id="c4-container-edge15" class="edge">
+<title>saml&#45;&gt;password</title>
+<path fill="none" stroke="#707070" d="M267,-611.5C312.19,-599.14 632.79,-604.36 698.95,-588.64"/>
+<polygon fill="#707070" stroke="#707070" points="700.01,-590.87 706,-586.5 698.59,-586.18 700.01,-590.87"/>
+<text text-anchor="middle" x="698" y="-596.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;pending sign&#45;in, factors</text>
+</g>
+<g id="c4-container-edge16" class="edge">
+<title>passkey&#45;&gt;redis</title>
+<path fill="none" stroke="#707070" stroke-dasharray="5,2" d="M507.8,-516.22C501.8,-510.9 494.6,-505.62 487,-502.5 424.51,-476.82 240.49,-514.56 184,-477.5 148.59,-454.27 161.3,-429.51 139,-393.5 101.49,-332.92 61.16,-330.02 51,-259.5 45.14,-218.81 22.45,-196.58 51,-167 77.98,-139.04 713.58,-155.54 750,-142 767.11,-135.64 783.4,-124.45 797.11,-112.9"/>
+<polygon fill="#707070" stroke="#707070" points="798.74,-114.73 802.43,-108.3 795.54,-111.03 798.74,-114.73"/>
+<text text-anchor="middle" x="156" y="-314.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;ceremony state</text>
+</g>
+<g id="c4-container-edge17" class="edge">
+<title>federation&#45;&gt;appregistry</title>
+<path fill="none" stroke="#707070" d="M476.68,-502.5C480.22,-499.85 483.69,-497.17 487,-494.5 491.86,-490.58 496.79,-486.42 501.69,-482.15"/>
+<polygon fill="#707070" stroke="#707070" points="503.34,-483.96 506.98,-477.5 500.11,-480.28 503.34,-483.96"/>
+<text text-anchor="middle" x="541.5" y="-487.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;users, sessions, PDP</text>
+</g>
+<g id="c4-container-edge19" class="edge">
+<title>appregistry&#45;&gt;pg</title>
+<path fill="none" stroke="#707070" d="M488,-393.5C423.16,-374.44 403.16,-386.45 338,-368.5 239.09,-341.25 219.25,-320 123,-284.5 91.22,-272.78 70.64,-287.1 51,-259.5 27.17,-226 24.41,-198.36 51,-167 103.97,-104.53 322.19,-83.52 471.92,-76.49"/>
+<polygon fill="#707070" stroke="#707070" points="472.12,-78.94 479,-76.17 471.9,-74.04 472.12,-78.94"/>
+<text text-anchor="middle" x="177.5" y="-269.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;EF Core · schema per service · bus.events outbox</text>
+</g>
+<g id="c4-container-edge18" class="edge">
+<title>governance&#45;&gt;directory</title>
+<path fill="none" stroke="#707070" d="M689,-368.5C689,-374.43 689,-380.4 689,-386.12"/>
+<polygon fill="#707070" stroke="#707070" points="686.55,-386.5 689,-393.5 691.45,-386.5 686.55,-386.5"/>
+<text text-anchor="middle" x="719.5" y="-378.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;grant / revoke</text>
+</g>
+<g id="c4-container-edge22" class="edge">
+<title>azdecision&#45;&gt;redis</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M768.38,-180.91C779.71,-162.82 796.29,-136.36 810.2,-114.17"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="812.41,-115.26 814.05,-108.03 808.25,-112.66 812.41,-115.26"/>
+<text text-anchor="middle" x="828" y="-152.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> &#160;entitlements, cache</text>
+</g>
+<g id="c4-container-node1" class="node">
+<title>user</title>
+<path fill="#08427b" stroke="#052e56" stroke-width="1.1" d="M276.5,-1014C276.5,-1014 179.5,-1014 179.5,-1014 173.5,-1014 167.5,-1008 167.5,-1002 167.5,-1002 167.5,-990 167.5,-990 167.5,-984 173.5,-978 179.5,-978 179.5,-978 276.5,-978 276.5,-978 282.5,-978 288.5,-984 288.5,-990 288.5,-990 288.5,-1002 288.5,-1002 288.5,-1008 282.5,-1014 276.5,-1014"/>
+<text text-anchor="start" x="176.5" y="-997.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">User / administrator</text>
+<text text-anchor="start" x="211.5" y="-989.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Person]</text>
+</g>
+<g id="c4-container-node2" class="node">
+<title>clients</title>
+<path fill="#8c8c8c" stroke="#6b6b6b" stroke-width="1.1" d="M475.5,-1014.5C475.5,-1014.5 314.5,-1014.5 314.5,-1014.5 308.5,-1014.5 302.5,-1008.5 302.5,-1002.5 302.5,-1002.5 302.5,-989.5 302.5,-989.5 302.5,-983.5 308.5,-977.5 314.5,-977.5 314.5,-977.5 475.5,-977.5 475.5,-977.5 481.5,-977.5 487.5,-983.5 487.5,-989.5 487.5,-989.5 487.5,-1002.5 487.5,-1002.5 487.5,-1008.5 481.5,-1014.5 475.5,-1014.5"/>
+<text text-anchor="start" x="311.5" y="-1003.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Applications, NAS, LDAP clients,</text>
+<text text-anchor="start" x="328.5" y="-992.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">SCIM clients, partner IdPs</text>
+<text text-anchor="start" x="360" y="-984.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[External systems]</text>
+</g>
+<g id="c4-container-node3" class="node">
+<title>nginx</title>
+<path fill="#999999" stroke="#6b6b6b" stroke-width="1.1" d="M374.5,-928.75C374.5,-928.75 247.5,-928.75 247.5,-928.75 241.5,-928.75 235.5,-922.75 235.5,-916.75 235.5,-916.75 235.5,-895.75 235.5,-895.75 235.5,-889.75 241.5,-883.75 247.5,-883.75 247.5,-883.75 374.5,-883.75 374.5,-883.75 380.5,-883.75 386.5,-889.75 386.5,-895.75 386.5,-895.75 386.5,-916.75 386.5,-916.75 386.5,-922.75 380.5,-928.75 374.5,-928.75"/>
+<text text-anchor="start" x="258.5" y="-917.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">NGINX + Keepalived</text>
+<text text-anchor="start" x="263.5" y="-908.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Load balancer pair, VIP]</text>
+<text text-anchor="start" x="253.5" y="-899.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">TLS 1.2+, /internal blocked,</text>
+<text text-anchor="start" x="244.5" y="-890.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">stream proxy for LDAP/RADIUS</text>
+</g>
+<g id="c4-container-node4" class="node">
+<title>gateway</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M376,-779.25C376,-779.25 246,-779.25 246,-779.25 240,-779.25 234,-773.25 234,-767.25 234,-767.25 234,-746.25 234,-746.25 234,-740.25 240,-734.25 246,-734.25 246,-734.25 376,-734.25 376,-734.25 382,-734.25 388,-740.25 388,-746.25 388,-746.25 388,-767.25 388,-767.25 388,-773.25 382,-779.25 376,-779.25"/>
+<text text-anchor="start" x="288" y="-767.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Gateway</text>
+<text text-anchor="start" x="243" y="-759.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container: ASP.NET Core 10, YARP]</text>
+<text text-anchor="start" x="247" y="-750.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Routing, session introspection,</text>
+<text text-anchor="start" x="244.5" y="-741.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">context token, CSRF, rate limits</text>
+</g>
+<g id="c4-container-node5" class="node">
+<title>spa</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M208,-774.75C208,-774.75 48,-774.75 48,-774.75 42,-774.75 36,-768.75 36,-762.75 36,-762.75 36,-750.75 36,-750.75 36,-744.75 42,-738.75 48,-738.75 48,-738.75 208,-738.75 208,-738.75 214,-738.75 220,-744.75 220,-750.75 220,-750.75 220,-762.75 220,-762.75 220,-768.75 214,-774.75 208,-774.75"/>
+<text text-anchor="start" x="95" y="-763.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Console SPA</text>
+<text text-anchor="start" x="45" y="-754.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container: Angular 22, served by gateway]</text>
+<text text-anchor="start" x="53.5" y="-745.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Login, account and admin consoles</text>
+</g>
+<g id="c4-container-node6" class="node">
+<title>oidc</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M416,-661.5C416,-661.5 286,-661.5 286,-661.5 280,-661.5 274,-655.5 274,-649.5 274,-649.5 274,-637.5 274,-637.5 274,-631.5 280,-625.5 286,-625.5 286,-625.5 416,-625.5 416,-625.5 422,-625.5 428,-631.5 428,-637.5 428,-637.5 428,-649.5 428,-649.5 428,-655.5 422,-661.5 416,-661.5"/>
+<text text-anchor="start" x="339.5" y="-649.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">oidc</text>
+<text text-anchor="start" x="326.5" y="-641.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[OpenIddict]</text>
+<text text-anchor="start" x="283" y="-632.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">authorize, userinfo, end&#45;session</text>
+</g>
+<g id="c4-container-node7" class="node">
+<title>oauth</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M781,-661.5C781,-661.5 651,-661.5 651,-661.5 645,-661.5 639,-655.5 639,-649.5 639,-649.5 639,-637.5 639,-637.5 639,-631.5 645,-625.5 651,-625.5 651,-625.5 781,-625.5 781,-625.5 787,-625.5 793,-631.5 793,-637.5 793,-637.5 793,-649.5 793,-649.5 793,-655.5 787,-661.5 781,-661.5"/>
+<text text-anchor="start" x="700.5" y="-649.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">oauth</text>
+<text text-anchor="start" x="691.5" y="-641.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[OpenIddict]</text>
+<text text-anchor="start" x="648" y="-632.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">token, device, introspect, revoke</text>
+</g>
+<g id="c4-container-node8" class="node">
+<title>saml</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M248,-661.5C248,-661.5 166,-661.5 166,-661.5 160,-661.5 154,-655.5 154,-649.5 154,-649.5 154,-637.5 154,-637.5 154,-631.5 160,-625.5 166,-625.5 166,-625.5 248,-625.5 248,-625.5 254,-625.5 260,-631.5 260,-637.5 260,-637.5 260,-649.5 260,-649.5 260,-655.5 254,-661.5 248,-661.5"/>
+<text text-anchor="start" x="194.5" y="-645.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">saml</text>
+<text text-anchor="start" x="163" y="-636.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">IdP + SP, SLO chains</text>
+</g>
+<g id="c4-container-node9" class="node">
+<title>wsfed</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M509.5,-661.5C509.5,-661.5 454.5,-661.5 454.5,-661.5 448.5,-661.5 442.5,-655.5 442.5,-649.5 442.5,-649.5 442.5,-637.5 442.5,-637.5 442.5,-631.5 448.5,-625.5 454.5,-625.5 454.5,-625.5 509.5,-625.5 509.5,-625.5 515.5,-625.5 521.5,-631.5 521.5,-637.5 521.5,-637.5 521.5,-649.5 521.5,-649.5 521.5,-655.5 515.5,-661.5 509.5,-661.5"/>
+<text text-anchor="start" x="466" y="-645.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">wsfed</text>
+<text text-anchor="start" x="451.5" y="-636.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">passive profile</text>
+</g>
+<g id="c4-container-node10" class="node">
+<title>ldapserver</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M612.5,-661.5C612.5,-661.5 547.5,-661.5 547.5,-661.5 541.5,-661.5 535.5,-655.5 535.5,-649.5 535.5,-649.5 535.5,-637.5 535.5,-637.5 535.5,-631.5 541.5,-625.5 547.5,-625.5 547.5,-625.5 612.5,-625.5 612.5,-625.5 618.5,-625.5 624.5,-631.5 624.5,-637.5 624.5,-637.5 624.5,-649.5 624.5,-649.5 624.5,-655.5 618.5,-661.5 612.5,-661.5"/>
+<text text-anchor="start" x="552" y="-645.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">ldapserver</text>
+<text text-anchor="start" x="544.5" y="-636.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">LDAPv3 389/636</text>
+</g>
+<g id="c4-container-node11" class="node">
+<title>radius</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M886.5,-661.5C886.5,-661.5 819.5,-661.5 819.5,-661.5 813.5,-661.5 807.5,-655.5 807.5,-649.5 807.5,-649.5 807.5,-637.5 807.5,-637.5 807.5,-631.5 813.5,-625.5 819.5,-625.5 819.5,-625.5 886.5,-625.5 886.5,-625.5 892.5,-625.5 898.5,-631.5 898.5,-637.5 898.5,-637.5 898.5,-649.5 898.5,-649.5 898.5,-655.5 892.5,-661.5 886.5,-661.5"/>
+<text text-anchor="start" x="836" y="-645.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">radius</text>
+<text text-anchor="start" x="816.5" y="-636.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">RADIUS 1812/udp</text>
+</g>
+<g id="c4-container-node12" class="node">
+<title>scim</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M128,-661.5C128,-661.5 64,-661.5 64,-661.5 58,-661.5 52,-655.5 52,-649.5 52,-649.5 52,-637.5 52,-637.5 52,-631.5 58,-625.5 64,-625.5 64,-625.5 128,-625.5 128,-625.5 134,-625.5 140,-631.5 140,-637.5 140,-637.5 140,-649.5 140,-649.5 140,-655.5 134,-661.5 128,-661.5"/>
+<text text-anchor="start" x="83.5" y="-645.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">scim</text>
+<text text-anchor="start" x="61" y="-636.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">SCIM 2.0 server</text>
+</g>
+<g id="c4-container-node13" class="node">
+<title>password</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M804.5,-552.5C804.5,-552.5 725.5,-552.5 725.5,-552.5 719.5,-552.5 713.5,-546.5 713.5,-540.5 713.5,-540.5 713.5,-528.5 713.5,-528.5 713.5,-522.5 719.5,-516.5 725.5,-516.5 725.5,-516.5 804.5,-516.5 804.5,-516.5 810.5,-516.5 816.5,-522.5 816.5,-528.5 816.5,-528.5 816.5,-540.5 816.5,-540.5 816.5,-546.5 810.5,-552.5 804.5,-552.5"/>
+<text text-anchor="start" x="739" y="-536.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">password</text>
+<text text-anchor="start" x="722.5" y="-527.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">policy, HIBP, lockout</text>
+</g>
+<g id="c4-container-node14" class="node">
+<title>totp</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M687,-552.5C687,-552.5 581,-552.5 581,-552.5 575,-552.5 569,-546.5 569,-540.5 569,-540.5 569,-528.5 569,-528.5 569,-522.5 575,-516.5 581,-516.5 581,-516.5 687,-516.5 687,-516.5 693,-516.5 699,-522.5 699,-528.5 699,-528.5 699,-540.5 699,-540.5 699,-546.5 693,-552.5 687,-552.5"/>
+<text text-anchor="start" x="623" y="-536.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">totp</text>
+<text text-anchor="start" x="578" y="-527.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">RFC 6238, recovery codes</text>
+</g>
+<g id="c4-container-node15" class="node">
+<title>passkey</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M543,-552.5C543,-552.5 505,-552.5 505,-552.5 499,-552.5 493,-546.5 493,-540.5 493,-540.5 493,-528.5 493,-528.5 493,-522.5 499,-516.5 505,-516.5 505,-516.5 543,-516.5 543,-516.5 549,-516.5 555,-522.5 555,-528.5 555,-528.5 555,-540.5 555,-540.5 555,-546.5 549,-552.5 543,-552.5"/>
+<text text-anchor="start" x="502.5" y="-536.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">passkey</text>
+<text text-anchor="start" x="502" y="-527.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">WebAuthn</text>
+</g>
+<g id="c4-container-node16" class="node">
+<title>federation</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M467.5,-552.5C467.5,-552.5 394.5,-552.5 394.5,-552.5 388.5,-552.5 382.5,-546.5 382.5,-540.5 382.5,-540.5 382.5,-528.5 382.5,-528.5 382.5,-522.5 388.5,-516.5 394.5,-516.5 394.5,-516.5 467.5,-516.5 467.5,-516.5 473.5,-516.5 479.5,-522.5 479.5,-528.5 479.5,-528.5 479.5,-540.5 479.5,-540.5 479.5,-546.5 473.5,-552.5 467.5,-552.5"/>
+<text text-anchor="start" x="404" y="-536.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">federation</text>
+<text text-anchor="start" x="391.5" y="-527.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">social + OIDC IdPs</text>
+</g>
+<g id="c4-container-node17" class="node">
+<title>ldap</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M356,-552.5C356,-552.5 274,-552.5 274,-552.5 268,-552.5 262,-546.5 262,-540.5 262,-540.5 262,-528.5 262,-528.5 262,-522.5 268,-516.5 274,-516.5 274,-516.5 356,-516.5 356,-516.5 362,-516.5 368,-522.5 368,-528.5 368,-528.5 368,-540.5 368,-540.5 368,-546.5 362,-552.5 356,-552.5"/>
+<text text-anchor="start" x="303.5" y="-536.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">ldap</text>
+<text text-anchor="start" x="271" y="-527.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">AD connectors, sync</text>
+</g>
+<g id="c4-container-node18" class="node">
+<title>kerberos</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M236,-552.5C236,-552.5 166,-552.5 166,-552.5 160,-552.5 154,-546.5 154,-540.5 154,-540.5 154,-528.5 154,-528.5 154,-522.5 160,-516.5 166,-516.5 166,-516.5 236,-516.5 236,-516.5 242,-516.5 248,-522.5 248,-528.5 248,-528.5 248,-540.5 248,-540.5 248,-546.5 242,-552.5 236,-552.5"/>
+<text text-anchor="start" x="178" y="-536.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">kerberos</text>
+<text text-anchor="start" x="163" y="-527.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">SPNEGO, GSSAPI</text>
+</g>
+<g id="c4-container-node19" class="node">
+<title>session</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M469,-443.5C469,-443.5 379,-443.5 379,-443.5 373,-443.5 367,-437.5 367,-431.5 367,-431.5 367,-419.5 367,-419.5 367,-413.5 373,-407.5 379,-407.5 379,-407.5 469,-407.5 469,-407.5 475,-407.5 481,-413.5 481,-419.5 481,-419.5 481,-431.5 481,-431.5 481,-437.5 475,-443.5 469,-443.5"/>
+<text text-anchor="start" x="403.5" y="-427.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">session</text>
+<text text-anchor="start" x="376" y="-418.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">sessions, step&#45;up, amr</text>
+</g>
+<g id="c4-container-node20" class="node">
+<title>appregistry</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M613,-443.5C613,-443.5 507,-443.5 507,-443.5 501,-443.5 495,-437.5 495,-431.5 495,-431.5 495,-419.5 495,-419.5 495,-413.5 501,-407.5 507,-407.5 507,-407.5 613,-407.5 613,-407.5 619,-407.5 625,-413.5 625,-419.5 625,-419.5 625,-431.5 625,-431.5 625,-437.5 619,-443.5 613,-443.5"/>
+<text text-anchor="start" x="530" y="-427.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">appregistry</text>
+<text text-anchor="start" x="504" y="-418.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">apps, policy decision point</text>
+</g>
+<g id="c4-container-node21" class="node">
+<title>directory</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M727,-443.5C727,-443.5 651,-443.5 651,-443.5 645,-443.5 639,-437.5 639,-431.5 639,-431.5 639,-419.5 639,-419.5 639,-413.5 645,-407.5 651,-407.5 651,-407.5 727,-407.5 727,-407.5 733,-407.5 739,-413.5 739,-419.5 739,-419.5 739,-431.5 739,-431.5 739,-437.5 733,-443.5 727,-443.5"/>
+<text text-anchor="start" x="665.5" y="-427.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">directory</text>
+<text text-anchor="start" x="648" y="-418.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">users, groups, roles</text>
+</g>
+<g id="c4-container-node22" class="node">
+<title>tenant</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M340.5,-443.5C340.5,-443.5 213.5,-443.5 213.5,-443.5 207.5,-443.5 201.5,-437.5 201.5,-431.5 201.5,-431.5 201.5,-419.5 201.5,-419.5 201.5,-413.5 207.5,-407.5 213.5,-407.5 213.5,-407.5 340.5,-407.5 340.5,-407.5 346.5,-407.5 352.5,-413.5 352.5,-419.5 352.5,-419.5 352.5,-431.5 352.5,-431.5 352.5,-437.5 346.5,-443.5 340.5,-443.5"/>
+<text text-anchor="start" x="260" y="-427.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">tenant</text>
+<text text-anchor="start" x="210.5" y="-418.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">tenants, plans, onboarding saga</text>
+</g>
+<g id="c4-container-node23" class="node">
+<title>governance</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M740.5,-334.5C740.5,-334.5 637.5,-334.5 637.5,-334.5 631.5,-334.5 625.5,-328.5 625.5,-322.5 625.5,-322.5 625.5,-310.5 625.5,-310.5 625.5,-304.5 631.5,-298.5 637.5,-298.5 637.5,-298.5 740.5,-298.5 740.5,-298.5 746.5,-298.5 752.5,-304.5 752.5,-310.5 752.5,-310.5 752.5,-322.5 752.5,-322.5 752.5,-328.5 746.5,-334.5 740.5,-334.5"/>
+<text text-anchor="start" x="658.5" y="-318.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">governance</text>
+<text text-anchor="start" x="634.5" y="-309.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">requests, reviews, reports</text>
+</g>
+<g id="c4-container-node24" class="node">
+<title>audit</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M599,-334.5C599,-334.5 487,-334.5 487,-334.5 481,-334.5 475,-328.5 475,-322.5 475,-322.5 475,-310.5 475,-310.5 475,-304.5 481,-298.5 487,-298.5 487,-298.5 599,-298.5 599,-298.5 605,-298.5 611,-304.5 611,-310.5 611,-310.5 611,-322.5 611,-322.5 611,-328.5 605,-334.5 599,-334.5"/>
+<text text-anchor="start" x="529.5" y="-318.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">audit</text>
+<text text-anchor="start" x="484" y="-309.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">hash chain, SIEM webhooks</text>
+</g>
+<g id="c4-container-node25" class="node">
+<title>privacy</title>
+<path fill="#438dd5" stroke="#2e6295" stroke-width="1.1" d="M449,-334.5C449,-334.5 367,-334.5 367,-334.5 361,-334.5 355,-328.5 355,-322.5 355,-322.5 355,-310.5 355,-310.5 355,-304.5 361,-298.5 367,-298.5 367,-298.5 449,-298.5 449,-298.5 455,-298.5 461,-304.5 461,-310.5 461,-310.5 461,-322.5 461,-322.5 461,-328.5 455,-334.5 449,-334.5"/>
+<text text-anchor="start" x="388.5" y="-318.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">privacy</text>
+<text text-anchor="start" x="364" y="-309.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">LGPD DSAR, erasure</text>
+</g>
+<g id="c4-container-node26" class="node">
+<title>azdecision</title>
+<path fill="#2e7d32" stroke="#1b4d1f" stroke-width="1.1" d="M826.5,-225.75C826.5,-225.75 683.5,-225.75 683.5,-225.75 677.5,-225.75 671.5,-219.75 671.5,-213.75 671.5,-213.75 671.5,-192.75 671.5,-192.75 671.5,-186.75 677.5,-180.75 683.5,-180.75 683.5,-180.75 826.5,-180.75 826.5,-180.75 832.5,-180.75 838.5,-186.75 838.5,-192.75 838.5,-192.75 838.5,-213.75 838.5,-213.75 838.5,-219.75 832.5,-225.75 826.5,-225.75"/>
+<text text-anchor="start" x="715.5" y="-214.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">authz&#45;decision</text>
+<text text-anchor="start" x="699" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container: ASP.NET Core 10]</text>
+<text text-anchor="start" x="680.5" y="-196.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">AuthZEN PDP, bindings, combining,</text>
+<text text-anchor="start" x="697" y="-187.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">access profile, entitlements</text>
+</g>
+<g id="c4-container-node27" class="node">
+<title>azrbac</title>
+<path fill="#43a047" stroke="#1b4d1f" stroke-width="1.1" d="M645,-221.25C645,-221.25 517,-221.25 517,-221.25 511,-221.25 505,-215.25 505,-209.25 505,-209.25 505,-197.25 505,-197.25 505,-191.25 511,-185.25 517,-185.25 517,-185.25 645,-185.25 645,-185.25 651,-185.25 657,-191.25 657,-197.25 657,-197.25 657,-209.25 657,-209.25 657,-215.25 651,-221.25 645,-221.25"/>
+<text text-anchor="start" x="552" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">authz&#45;rbac</text>
+<text text-anchor="start" x="514" y="-196.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">roles, scoped assignments, SoD</text>
+</g>
+<g id="c4-container-node28" class="node">
+<title>azgroups</title>
+<path fill="#43a047" stroke="#1b4d1f" stroke-width="1.1" d="M479,-221.25C479,-221.25 359,-221.25 359,-221.25 353,-221.25 347,-215.25 347,-209.25 347,-209.25 347,-197.25 347,-197.25 347,-191.25 353,-185.25 359,-185.25 359,-185.25 479,-185.25 479,-185.25 485,-185.25 491,-191.25 491,-197.25 491,-197.25 491,-209.25 491,-209.25 491,-215.25 485,-221.25 479,-221.25"/>
+<text text-anchor="start" x="383" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">authz&#45;groups</text>
+<text text-anchor="start" x="356" y="-196.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">static/dynamic groups, grants</text>
+</g>
+<g id="c4-container-node29" class="node">
+<title>azabac</title>
+<path fill="#43a047" stroke="#1b4d1f" stroke-width="1.1" d="M320.5,-221.25C320.5,-221.25 217.5,-221.25 217.5,-221.25 211.5,-221.25 205.5,-215.25 205.5,-209.25 205.5,-209.25 205.5,-197.25 205.5,-197.25 205.5,-191.25 211.5,-185.25 217.5,-185.25 217.5,-185.25 320.5,-185.25 320.5,-185.25 326.5,-185.25 332.5,-191.25 332.5,-197.25 332.5,-197.25 332.5,-209.25 332.5,-209.25 332.5,-215.25 326.5,-221.25 320.5,-221.25"/>
+<text text-anchor="start" x="239" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">authz&#45;abac</text>
+<text text-anchor="start" x="214.5" y="-196.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">NAEL policies, obligations</text>
+</g>
+<g id="c4-container-node30" class="node">
+<title>azrebac</title>
+<path fill="#43a047" stroke="#1b4d1f" stroke-width="1.1" d="M179.5,-221.25C179.5,-221.25 80.5,-221.25 80.5,-221.25 74.5,-221.25 68.5,-215.25 68.5,-209.25 68.5,-209.25 68.5,-197.25 68.5,-197.25 68.5,-191.25 74.5,-185.25 80.5,-185.25 80.5,-185.25 179.5,-185.25 179.5,-185.25 185.5,-185.25 191.5,-191.25 191.5,-197.25 191.5,-197.25 191.5,-209.25 191.5,-209.25 191.5,-215.25 185.5,-221.25 179.5,-221.25"/>
+<text text-anchor="start" x="98" y="-205.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">authz&#45;rebac</text>
+<text text-anchor="start" x="77.5" y="-196.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">Zanzibar schema, tuples</text>
+</g>
+<g id="c4-container-node31" class="node">
+<title>pg</title>
+<path fill="#2e6295" stroke="#1d3f60" stroke-width="1.1" d="M743,-101.45C743,-105.07 686.97,-108 618,-108 549.03,-108 493,-105.07 493,-101.45 493,-101.45 493,-42.55 493,-42.55 493,-38.93 549.03,-36 618,-36 686.97,-36 743,-38.93 743,-42.55 743,-42.55 743,-101.45 743,-101.45"/>
+<path fill="none" stroke="#1d3f60" stroke-width="1.1" d="M743,-101.45C743,-97.84 686.97,-94.91 618,-94.91 549.03,-94.91 493,-97.84 493,-101.45"/>
+<text text-anchor="start" x="593.5" y="-78.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Database</text>
+<text text-anchor="start" x="514" y="-69.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container: PostgreSQL · SQL Server · Oracle · MySQL]</text>
+<text text-anchor="start" x="502" y="-61.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">19 identity schemas + 5 authz_* schemas + bus outbox</text>
+</g>
+<g id="c4-container-node32" class="node">
+<title>redis</title>
+<path fill="#2e6295" stroke="#1d3f60" stroke-width="1.1" d="M915,-101.45C915,-105.07 879.59,-108 836,-108 792.41,-108 757,-105.07 757,-101.45 757,-101.45 757,-42.55 757,-42.55 757,-38.93 792.41,-36 836,-36 879.59,-36 915,-38.93 915,-42.55 915,-42.55 915,-101.45 915,-101.45"/>
+<path fill="none" stroke="#1d3f60" stroke-width="1.1" d="M915,-101.45C915,-97.84 879.59,-94.91 836,-94.91 792.41,-94.91 757,-97.84 757,-101.45"/>
+<text text-anchor="start" x="821.5" y="-82.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#ffffff">Redis</text>
+<text text-anchor="start" x="801" y="-74.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#ffffff">[Container: cache]</text>
+<text text-anchor="start" x="766" y="-65.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">challenge state · decision cache ·</text>
+<text text-anchor="start" x="774" y="-56.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">entitlements, model revisions</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 1.</span> Containers<span class="fig-meta"></span></figcaption></figure>
+<h2 id="running-them"><a class="anchor" href="#running-them" aria-hidden="true">#</a>Running them</h2>
+<p>You deploy only the models you use. <code>authz-decision</code> is needed by every model. <code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code> and <code>authz-rebac</code> are independent of one another. You select them with <code>Nexid:Modules</code>, like every other optional module. The name <code>authz</code> selects all five. See <a href="deployment-profiles.html">Deploying only the modules you need</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Deployment</th>
+<th>Only some models</th>
+<th>No authorization at all</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aspire</td>
+<td><code>--Nexid:Modules=…,authz-rbac</code></td>
+<td>leave every <code>authz-*</code> out of <code>Nexid:Modules</code>, or <code>--Nexid:Authorization=false</code></td>
+</tr>
+<tr class="even">
+<td>Docker Compose</td>
+<td><code>COMPOSE_PROFILES=postgres,…,authz-rbac</code></td>
+<td>leave every <code>authz-*</code> profile out</td>
+</tr>
+<tr class="odd">
+<td>Docker Swarm</td>
+<td><code>python3 scripts/select-modules.py …,authz-rbac</code></td>
+<td>leave every <code>authz-*</code> out of the list</td>
+</tr>
+<tr class="even">
+<td>Kubernetes (Helm)</td>
+<td><code>modules: [ …, authz-rbac ]</code></td>
+<td>leave every <code>authz-*</code> out of <code>modules</code></td>
+</tr>
+<tr class="odd">
+<td>Kubernetes (Kustomize)</td>
+<td><code>select-modules.py …,authz-rbac --kustomize &lt;overlay&gt;</code></td>
+<td>no <code>authz-*</code> component</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without <code>authz-decision</code>, the identity services turn their bridge off by themselves (<code>Nexid:Authorization:Enabled</code> is treated as <code>false</code>). Tokens then carry no entitlements, and <strong>Settings → Access control</strong> is hidden.</p>
+<p>A tenant's <strong>effective</strong> models are the models it has enabled that are also deployed:</p>
+<ul>
+<li>The settings API refuses to enable a model that is not deployed.</li>
+<li>It warns about a model that is enabled but not deployed.</li>
+<li>The decision point never asks a model that is missing.</li>
+</ul>
+<p><strong>Groups are optional.</strong> Without <code>authz-groups</code>, subjects have no groups and the other models evaluate direct assignments only. This causes no error and no delay; each service logs a line at start-up. Without <code>authz-rbac</code>, subjects have no roles.</p>
+<p>Each service applies its own schema at start-up under a database lease, like the identity services. Health endpoints are <code>/health/live</code> and <code>/health/ready</code>; OpenTelemetry service names are <code>authz-decision</code>, <code>authz-rbac</code>, ….</p>
+<h2 id="keys"><a class="anchor" href="#keys" aria-hidden="true">#</a>Keys</h2>
+<p>Two keys are involved and they are <strong>not</strong> interchangeable:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Who holds it</th>
+<th>Signs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nexid_internal_key</code> → <code>Nexid:Internal:SigningKey</code></td>
+<td>identity services</td>
+<td>Nexid service tokens and the gateway context token</td>
+</tr>
+<tr class="even">
+<td><code>nexid_authz_internal_key</code> → <code>Authz:Internal:SigningKey</code></td>
+<td>the five authorization services, plus <code>oauth</code> and <code>tenant</code></td>
+<td>authorization service tokens: engines ↔︎ decision, token entitlements, access profile</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>docker<span class="w"> </span>secret<span class="w"> </span>create<span class="w"> </span>nexid_authz_internal_key<span class="w"> </span>-
+</code></pre></div>
+<p>The Swarm entrypoint exports the secret file (<code>AUTHZ_INTERNAL_KEY_FILE</code>) as <code>Authz__Internal__SigningKey</code>. In Development both sides fall back to the same development key. Outside Development, <code>oauth</code> and <code>tenant</code> without the key simply do not connect to the authorization services (no <code>authz_*</code> claims, no <strong>Access control</strong> tab data); the authorization services refuse to start without it.</p>
+<h2 id="tokens"><a class="anchor" href="#tokens" aria-hidden="true">#</a>Tokens</h2>
+<p>The authorization services accept Nexid access tokens with the audience <code>nexid-authz</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Authz:Authentication:Authority</code></td>
+<td>Nexid's public origin (<code>Nexid:PublicOrigin</code>)</td>
+</tr>
+<tr class="even">
+<td><code>Authz:Authentication:BackchannelAddress</code></td>
+<td><code>http://gateway:8080</code> in containers: discovery and JWKS are fetched there while tokens are still validated against the public issuer</td>
+</tr>
+<tr class="odd">
+<td><code>Authz:Authentication:DevelopmentMode</code></td>
+<td>Development only: no token, tenant from <code>X-Authz-Tenant</code> (<code>--Nexid:AuthzDevelopmentAuthentication=true</code> in Aspire, <code>AUTHZ_DEV_AUTH=true</code> in Compose)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The OAuth service registers the scopes <code>authz.check</code>, <code>authz.read</code>, <code>authz.admin</code> with the resource <code>nexid-authz</code> at start-up, and <code>authz.entitlements</code> (no audience). Clients get them only when an administrator ticks them under <strong>Applications → (application) → OpenID Connect / OAuth 2.0 → Authorization APIs</strong>.</p>
+<h2 id="access-profile-per-organisation"><a class="anchor" href="#access-profile-per-organisation" aria-hidden="true">#</a>Access profile per organisation</h2>
+<p><strong>Settings → Access control</strong> in the admin console (or <code>PUT /api/admin/tenant/authorization</code>, which forwards to the decision point) sets, for the organisation:</p>
+<ul>
+<li>the <strong>models</strong> in use — disabled models are never asked for decisions and their APIs answer <code>403 model_disabled</code>;</li>
+<li>the <strong>delivery</strong> of entitlements after authentication — <code>token</code> (claims), <code>cache</code> (Redis entry named by <code>authz_ctx</code>) or <code>api</code> (separate call, the default);</li>
+<li>the <strong>content</strong> — roles, groups, permissions, named attributes — and token options (every token or only clients asking for <code>authz.entitlements</code>, ID token, size limit, cache lifetime).</li>
+</ul>
+<figure class="figure" id="fig-authz-entitlement-delivery"><div class="diagram static" data-title="Entitlement delivery" data-name="authz-entitlement-delivery"><svg width="2500" height="528" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1875.00 395.57" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="authz-entitlement-delivery-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 377.57)">
+<title>authz_entitlement_delivery</title>
+<text text-anchor="start" x="104.5" y="-347.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Entitlement delivery per organisation</text>
+<text text-anchor="start" x="8" y="-338.37" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">access profile · delivery = token | cache | api · content = roles, groups, permissions, attributes</text>
+<g id="authz-entitlement-delivery-clust1" class="cluster">
+<title>cluster_token</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M926,-37.57C926,-37.57 1085,-37.57 1085,-37.57 1091,-37.57 1097,-43.57 1097,-49.57 1097,-49.57 1097,-109.57 1097,-109.57 1097,-115.57 1091,-121.57 1085,-121.57 1085,-121.57 926,-121.57 926,-121.57 920,-121.57 914,-115.57 914,-109.57 914,-109.57 914,-49.57 914,-49.57 914,-43.57 920,-37.57 926,-37.57"/>
+<text text-anchor="start" x="922" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">token</text>
+<text text-anchor="start" x="953" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="960" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">claims</text>
+</g>
+<g id="authz-entitlement-delivery-clust2" class="cluster">
+<title>cluster_cache</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M738,-129.57C738,-129.57 1282,-129.57 1282,-129.57 1288,-129.57 1294,-135.57 1294,-141.57 1294,-141.57 1294,-203.57 1294,-203.57 1294,-209.57 1288,-215.57 1282,-215.57 1282,-215.57 738,-215.57 738,-215.57 732,-215.57 726,-209.57 726,-203.57 726,-203.57 726,-141.57 726,-141.57 726,-135.57 732,-129.57 738,-129.57"/>
+<text text-anchor="start" x="734" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">cache</text>
+<text text-anchor="start" x="768" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="775" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Redis + reference</text>
+</g>
+<g id="authz-entitlement-delivery-clust3" class="cluster">
+<title>cluster_api</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M951,-247.57C951,-247.57 1607,-247.57 1607,-247.57 1613,-247.57 1619,-253.57 1619,-259.57 1619,-259.57 1619,-311.57 1619,-311.57 1619,-317.57 1613,-323.57 1607,-323.57 1607,-323.57 951,-323.57 951,-323.57 945,-323.57 939,-317.57 939,-311.57 939,-311.57 939,-259.57 939,-259.57 939,-253.57 945,-247.57 951,-247.57"/>
+<text text-anchor="start" x="947" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">api</text>
+<text text-anchor="start" x="964" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="971" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">separate call after authentication</text>
+</g>
+<g id="authz-entitlement-delivery-edge1" class="edge">
+<title>prof&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M180.43,-53.58C194.87,-57.66 209.98,-62.11 224,-66.57 293.89,-88.77 373.29,-117.7 424.66,-136.92"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="423.99,-139.28 431.4,-139.45 425.71,-134.7 423.99,-139.28"/>
+<text text-anchor="middle" x="314" y="-120.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> read</text>
+</g>
+<g id="authz-entitlement-delivery-edge2" class="edge">
+<title>token&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" d="M200.2,-157.57C259.83,-157.57 338.37,-157.57 396.88,-157.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="396.92,-160.02 403.92,-157.57 396.92,-155.12 396.92,-160.02"/>
+<text text-anchor="middle" x="314" y="-159.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> /internal/v1/token&#45;entitlements</text>
+</g>
+<g id="authz-entitlement-delivery-edge3" class="edge">
+<title>dec&#45;&gt;t1</title>
+<path fill="none" stroke="#6a6e73" d="M556,-144.96C648.37,-129.43 805.48,-103.02 907.09,-85.94"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="907.51,-88.36 914,-84.78 906.69,-83.52 907.51,-88.36"/>
+<text text-anchor="middle" x="646" y="-141.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> fits maxTokenBytes</text>
+</g>
+<g id="authz-entitlement-delivery-edge4" class="edge">
+<title>dec&#45;&gt;t2</title>
+<path fill="none" stroke="#6a6e73" d="M556.29,-157.57C604.28,-157.57 666.95,-157.57 718.76,-157.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="719,-160.02 726,-157.57 719,-155.12 719,-160.02"/>
+<text text-anchor="middle" x="646" y="-159.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> cache, or overage</text>
+</g>
+<g id="authz-entitlement-delivery-edge5" class="edge">
+<title>dec&#45;&gt;r</title>
+<path fill="none" stroke="#2e7d32" d="M556.04,-169.15C564.45,-170.35 572.91,-171.51 581,-172.57 808.42,-202.16 868.75,-197.87 1097,-175.57 1099.59,-175.31 1102.22,-175.05 1104.87,-174.77"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1105.24,-177.19 1111.94,-174 1104.71,-172.32 1105.24,-177.19"/>
+<text text-anchor="middle" x="817.5" y="-194.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> SET (cacheSeconds)</text>
+</g>
+<g id="authz-entitlement-delivery-edge6" class="edge">
+<title>dec&#45;&gt;t3</title>
+<path fill="none" stroke="#6a6e73" d="M495.36,-175.7C513.02,-196.49 545.1,-229.62 581,-244.57 696.44,-292.63 844.82,-290.61 931.81,-283.78"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="932.22,-286.2 939,-283.19 931.82,-281.32 932.22,-286.2"/>
+<text text-anchor="middle" x="646" y="-279.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> api</text>
+</g>
+<g id="authz-entitlement-delivery-edge7" class="edge">
+<title>t1&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1087.32,-79.7C1225.09,-96.96 1504.82,-132.02 1652.38,-150.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1652.49,-153 1659.74,-151.44 1653.1,-148.14 1652.49,-153"/>
+<text text-anchor="middle" x="1342.5" y="-117.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> claims</text>
+</g>
+<g id="authz-entitlement-delivery-edge8" class="edge">
+<title>t2&#45;&gt;r</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M899.23,-158.63C959.44,-159.43 1041.78,-160.52 1104.62,-161.35"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1104.76,-163.8 1111.79,-161.44 1104.82,-158.9 1104.76,-163.8"/>
+<text text-anchor="middle" x="1005.5" y="-162.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> names</text>
+</g>
+<g id="authz-entitlement-delivery-edge10" class="edge">
+<title>r&#45;&gt;api</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M1259.62,-185.03C1314.6,-205.4 1394.98,-235.17 1448.35,-254.95"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1447.63,-257.3 1455.05,-257.43 1449.34,-252.7 1447.63,-257.3"/>
+<text text-anchor="middle" x="1342.5" y="-227.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> stale or missing</text>
+</g>
+<g id="authz-entitlement-delivery-edge9" class="edge">
+<title>r&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1284.26,-162.57C1384.01,-162.57 1548.73,-162.57 1652.78,-162.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1652.85,-165.02 1659.85,-162.57 1652.85,-160.12 1652.85,-165.02"/>
+<text text-anchor="middle" x="1505" y="-164.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> fresh entry</text>
+</g>
+<g id="authz-entitlement-delivery-edge11" class="edge">
+<title>t3&#45;&gt;api</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M1062.12,-275.57C1142.06,-275.57 1291.08,-275.57 1393.81,-275.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1393.82,-278.02 1400.82,-275.57 1393.82,-273.12 1393.82,-278.02"/>
+</g>
+<g id="authz-entitlement-delivery-edge12" class="edge">
+<title>api&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1544.69,-257.54C1587.77,-237.46 1657.33,-205.05 1702.99,-183.78"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1704.23,-185.9 1709.54,-180.72 1702.16,-181.46 1704.23,-185.9"/>
+</g>
+<g id="authz-entitlement-delivery-edge13" class="edge">
+<title>writes&#45;&gt;r</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M179.21,-83.69C372.95,-47.34 935.3,48.43 1097,-31.57 1139.5,-52.59 1168.88,-101.29 1184.32,-133.02"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1182.19,-134.25 1187.4,-139.52 1186.61,-132.15 1182.19,-134.25"/>
+<text text-anchor="middle" x="646" y="-23.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> publish revision → entries stale</text>
+</g>
+<g id="authz-entitlement-delivery-node1" class="node">
+<title>prof</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="218,-53.57 0,-53.57 0,-17.57 224,-17.57 224,-47.57 218,-53.57"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="218,-53.57 218,-47.57 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="224,-47.57 218,-47.57 "/>
+<text text-anchor="start" x="78.5" y="-41.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Access profile</text>
+<text text-anchor="start" x="43.5" y="-33.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">enabled models · delivery · content ·</text>
+<text text-anchor="start" x="9" y="-25.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">attributes · allTokens · maxTokenBytes · cacheSeconds</text>
+</g>
+<g id="authz-entitlement-delivery-node2" class="node">
+<title>token</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M188,-175.57C188,-175.57 36,-175.57 36,-175.57 30,-175.57 24,-169.57 24,-163.57 24,-163.57 24,-151.57 24,-151.57 24,-145.57 30,-139.57 36,-139.57 36,-139.57 188,-139.57 188,-139.57 194,-139.57 200,-145.57 200,-151.57 200,-151.57 200,-163.57 200,-163.57 200,-169.57 194,-175.57 188,-175.57"/>
+<text text-anchor="start" x="58" y="-159.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Token endpoint</text>
+<text text-anchor="start" x="131" y="-159.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> (oauth)</text>
+<text text-anchor="start" x="33" y="-151.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">code · refresh · device · client_credentials</text>
+</g>
+<g id="authz-entitlement-delivery-node3" class="node">
+<title>dec</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M544,-175.57C544,-175.57 416,-175.57 416,-175.57 410,-175.57 404,-169.57 404,-163.57 404,-163.57 404,-151.57 404,-151.57 404,-145.57 410,-139.57 416,-139.57 416,-139.57 544,-139.57 544,-139.57 550,-139.57 556,-145.57 556,-151.57 556,-151.57 556,-163.57 556,-163.57 556,-169.57 550,-175.57 544,-175.57"/>
+<text text-anchor="start" x="445" y="-163.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authz&#45;decision</text>
+<text text-anchor="start" x="413" y="-155.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">merge groups → rbac, abac shares</text>
+<text text-anchor="start" x="448" y="-147.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">no partial results</text>
+</g>
+<g id="authz-entitlement-delivery-node4" class="node">
+<title>t1</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1081,-91.57 924,-91.57 924,-47.57 1087,-47.57 1087,-85.57 1081,-91.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1081,-91.57 1081,-85.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1087,-85.57 1081,-85.57 "/>
+<text text-anchor="start" x="969" y="-81.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_mode=token</text>
+<text text-anchor="start" x="946.5" y="-72.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_roles · authz_groups</text>
+<text text-anchor="start" x="933" y="-63.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_permissions · authz_denied</text>
+<text text-anchor="start" x="942" y="-54.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_attributes · authz_rev</text>
+</g>
+<g id="authz-entitlement-delivery-node5" class="node">
+<title>t2</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="893,-175.57 736,-175.57 736,-139.57 899,-139.57 899,-169.57 893,-175.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="893,-175.57 893,-169.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="899,-169.57 893,-169.57 "/>
+<text text-anchor="start" x="781" y="-164.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_mode=cache</text>
+<text text-anchor="start" x="745" y="-155.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_ctx=ent:{tenant}:{subject}</text>
+<text text-anchor="start" x="797" y="-146.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_rev</text>
+</g>
+<g id="authz-entitlement-delivery-node6" class="node">
+<title>r</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M1284,-181.44C1284,-183.75 1245.45,-185.63 1198,-185.63 1150.55,-185.63 1112,-183.75 1112,-181.44 1112,-181.44 1112,-143.7 1112,-143.7 1112,-141.38 1150.55,-139.5 1198,-139.5 1245.45,-139.5 1284,-141.38 1284,-143.7 1284,-143.7 1284,-181.44 1284,-181.44"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1284,-181.44C1284,-179.12 1245.45,-177.24 1198,-177.24 1150.55,-177.24 1112,-179.12 1112,-181.44"/>
+<text text-anchor="start" x="1185" y="-168.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Redis</text>
+<text text-anchor="start" x="1121" y="-160.42" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">nexid&#45;authz:ent:{tenant}:{subject}</text>
+<text text-anchor="start" x="1125.5" y="-152.42" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">nexid&#45;authz:rev:{tenant}:{model}</text>
+</g>
+<g id="authz-entitlement-delivery-node7" class="node">
+<title>t3</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1056,-293.57 949,-293.57 949,-257.57 1062,-257.57 1062,-287.57 1056,-293.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1056,-293.57 1056,-287.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1062,-287.57 1056,-287.57 "/>
+<text text-anchor="start" x="958" y="-273.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">no entitlement claims</text>
+</g>
+<g id="authz-entitlement-delivery-node8" class="node">
+<title>api</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1597,-293.57C1597,-293.57 1413,-293.57 1413,-293.57 1407,-293.57 1401,-287.57 1401,-281.57 1401,-281.57 1401,-269.57 1401,-269.57 1401,-263.57 1407,-257.57 1413,-257.57 1413,-257.57 1597,-257.57 1597,-257.57 1603,-257.57 1609,-263.57 1609,-269.57 1609,-269.57 1609,-281.57 1609,-281.57 1609,-287.57 1603,-293.57 1597,-293.57"/>
+<text text-anchor="start" x="1410" y="-278.47" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">GET /v1/decision/entitlements/{subject}</text>
+<text text-anchor="start" x="1440.5" y="-268.97" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">POST /access/v1/evaluation</text>
+</g>
+<g id="authz-entitlement-delivery-node9" class="node">
+<title>app</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M1827,-180.57C1827,-180.57 1672,-180.57 1672,-180.57 1666,-180.57 1660,-174.57 1660,-168.57 1660,-168.57 1660,-156.57 1660,-156.57 1660,-150.57 1666,-144.57 1672,-144.57 1672,-144.57 1827,-144.57 1827,-144.57 1833,-144.57 1839,-150.57 1839,-156.57 1839,-156.57 1839,-168.57 1839,-168.57 1839,-174.57 1833,-180.57 1827,-180.57"/>
+<text text-anchor="start" x="1723" y="-168.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Application</text>
+<text text-anchor="start" x="1669" y="-160.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Nexid.Authz.Client · IEntitlementsProvider ·</text>
+<text text-anchor="start" x="1681.5" y="-152.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RequirePermission · RequireAccess</text>
+</g>
+<g id="authz-entitlement-delivery-node10" class="node">
+<title>writes</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M167,-114.57C167,-114.57 57,-114.57 57,-114.57 51,-114.57 45,-108.57 45,-102.57 45,-102.57 45,-90.57 45,-90.57 45,-84.57 51,-78.57 57,-78.57 57,-78.57 167,-78.57 167,-78.57 173,-78.57 179,-84.57 179,-90.57 179,-90.57 179,-102.57 179,-102.57 179,-108.57 173,-114.57 167,-114.57"/>
+<text text-anchor="start" x="81.5" y="-98.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Model writes</text>
+<text text-anchor="start" x="54" y="-90.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">rbac · groups · abac · decision</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 2.</span> Entitlement delivery<span class="fig-meta"></span></figcaption></figure>
+<p>The engines read the profile from the decision point and cache it for 30 seconds (15 minutes of the last copy if the decision point is unreachable, then <code>503 profile_unavailable</code>).</p>
+<h2 id="shared-cache"><a class="anchor" href="#shared-cache" aria-hidden="true">#</a>Shared cache</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key (instance prefix <code>nexid-authz:</code>)</th>
+<th>Written by</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>rev:{tenant}:{model}</code></td>
+<td>every model service after each committed write</td>
+<td>30 days</td>
+</tr>
+<tr class="even">
+<td><code>ent:{tenant}:{subject}</code></td>
+<td>the decision point (cache delivery, overage, API reads)</td>
+<td>the profile's <code>cacheSeconds</code></td>
+</tr>
+<tr class="odd">
+<td><code>authz:dec:{tenant}:…</code></td>
+<td>the decision point's decision cache (when <code>cacheSeconds</code> in decision settings &gt; 0)</td>
+<td>up to 300 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>The keys live in the shared cache configured by the <code>Cache</code> section: Redis OSS, Valkey or Memcached, self-hosted or managed on AWS, Azure, Google Cloud or Oracle Cloud (see <a href="caching.html">Configuring caching</a>). Losing the cache loses nothing durable: entitlements are recomputed and revisions republished on the next write. Applications reading the cache directly need read access to it (<code>NexidAuthz:Cache</code>, the same settings); otherwise they use the API.</p>
+<h2 id="token-endpoint-budget"><a class="anchor" href="#token-endpoint-budget" aria-hidden="true">#</a>Token endpoint budget</h2>
+<p><code>Nexid:Authorization:TimeoutMilliseconds</code> (1 500) bounds the call the token endpoint makes to the decision point. On timeout or error the token is issued with <code>authz_mode=api</code> and no entitlements — sign-in never fails because of authorization, and a missing claim grants nothing.</p>
+<h2 id="reference"><a class="anchor" href="#reference" aria-hidden="true">#</a>Reference</h2>
+<ul>
+<li><a href="../../reference/all-configuration.html">All configuration</a>: <code>Authz:*</code>, <code>Nexid:Authorization:*</code>, <code>ConnectionStrings:Authz</code>.</li>
+<li><a href="../../reference/authorization-rest-api.html">Authorization REST API</a>.</li>
+<li><a href="../operations/runbooks.html#authorization-services">Runbooks</a>.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="keys-and-secrets.html"><small>Previous</small>Managing keys and secrets</a><a class="next" href="ldap-listener.html"><small>Next</small>Configuring the LDAP listener</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/authorization.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#running-them">Running them</a></li><li><a href="#keys">Keys</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#access-profile-per-organisation">Access profile per organisation</a></li><li><a href="#shared-cache">Shared cache</a></li><li><a href="#token-endpoint-budget">Token endpoint budget</a></li><li><a href="#reference">Reference</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

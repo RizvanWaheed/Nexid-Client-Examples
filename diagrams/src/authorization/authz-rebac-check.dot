@@ -1,0 +1,28 @@
+// Evaluation tree of one ReBAC check
+digraph authz_rebac_check {
+  rankdir=TB; ranksep=0.4; nodesep=0.25;
+  label=<<b>ReBAC check · evaluation tree</b><br/><font point-size="9" color="#6A6E73">document:q3#view @ user:bob · view = (viewer + edit + parent-&gt;view) − banned · at revision r</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#2E7D32" fontsize=9 margin="0.1,0.05"];
+  edge [color="#2E7D32" fontsize=8];
+
+  root [label=<<b>document:q3#view</b>> fillcolor="#2E7D32" fontcolor="#FFFFFF"];
+  minus [label=<<b>−</b> exclusion> shape=circle fixedsize=true width=0.9 fillcolor="#F2F2F2" color="#4F5255"];
+  union [label=<<b>+</b> union> shape=circle fixedsize=true width=0.9 fillcolor="#F2F2F2" color="#4F5255"];
+  banned [label=<<b>banned</b><br/><font point-size="8">tuples of document:q3</font>>];
+  viewer [label=<<b>viewer</b><br/><font point-size="8">none for bob</font>>];
+  edit [label=<<b>edit = owner + editor</b><br/><font point-size="8">owner: user:alice</font>>];
+  arrow [label=<<b>parent → view</b><br/><font point-size="8">parent: folder:finance</font>>];
+  fview [label=<<b>folder:finance#view</b><br/><font point-size="8">viewer + parent → view</font>>];
+  froot [label=<<b>folder:root#view</b><br/><font point-size="8">viewer: group:staff#member</font>>];
+  staff [label=<<b>group:staff#member</b><br/><font point-size="8">group:finance_team#member</font>>];
+  team [label=<<b>group:finance_team#member</b><br/><font point-size="8">user:bob ✓</font>> fillcolor="#EAF6EC"];
+  ok [label=<<b>allowed</b><br/><font point-size="8">path recorded when explain = true</font>> fillcolor="#2E7D32" fontcolor="#FFFFFF"];
+  notb [label=<<b>bob not banned</b>> fillcolor="#EAF6EC"];
+
+  root -> minus; minus -> union [label=" base"]; minus -> banned [label=" subtract"];
+  union -> viewer; union -> edit; union -> arrow;
+  arrow -> fview -> froot -> staff -> team;
+  banned -> notb; team -> ok [style=dashed]; notb -> ok [style=dashed];
+  lim [label=<<font point-size="8.5">memoised per check · cycles cut · depth ≤ 50 · lookups ≤ 10 000 → Indeterminate</font>> shape=plaintext style=""];
+  ok -> lim [style=invis];
+}

@@ -1,0 +1,192 @@
+<svg width="2309" height="661" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1732.01 496.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 478)">
+<title>swimlane_access_request</title>
+<text text-anchor="start" x="111.5" y="-448.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Access request · cross&#45;functional flow (swimlanes)</text>
+<text text-anchor="start" x="8" y="-438.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">one lane per actor or service · events and calls cross lanes · end state: role granted with optional expiry, or rejected</text>
+<g id="clust1" class="cluster">
+<title>cluster_l1</title>
+<polygon fill="#fff4e5" stroke="#e07a00" points="13.63,-348 13.63,-424 1688.01,-424 1688.01,-348 13.63,-348"/>
+<text text-anchor="start" x="21.63" y="-412.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Requester</text>
+<text text-anchor="start" x="76.63" y="-412.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="83.63" y="-412.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">account console</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_l2</title>
+<polygon fill="#fdedec" stroke="#c9190b" points="13.63,-184 13.63,-258 1688.01,-258 1688.01,-184 13.63,-184"/>
+<text text-anchor="start" x="21.63" y="-246.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">governance</text>
+<text text-anchor="start" x="87.63" y="-246.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="94.63" y="-246.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">service</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_l3</title>
+<polygon fill="#e7f1fa" stroke="#0066cc" points="13.63,-104 13.63,-176 1688.01,-176 1688.01,-104 13.63,-104"/>
+<text text-anchor="start" x="21.63" y="-164.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Approver</text>
+<text text-anchor="start" x="73.63" y="-164.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="80.63" y="-164.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">admin console or Account → Access</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_l4</title>
+<polygon fill="#e6f6f7" stroke="#00838f" points="13.63,-266 13.63,-340 1688.01,-340 1688.01,-266 13.63,-266"/>
+<text text-anchor="start" x="21.63" y="-328.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">directory</text>
+<text text-anchor="start" x="71.63" y="-328.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="78.63" y="-328.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">service</text>
+</g>
+<g id="clust5" class="cluster">
+<title>cluster_l5</title>
+<polygon fill="#f2f2f2" stroke="#4f5255" points="13.63,-22 13.63,-96 1688.01,-96 1688.01,-22 13.63,-22"/>
+<text text-anchor="start" x="21.63" y="-84.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">audit</text>
+<text text-anchor="start" x="49.63" y="-84.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="56.63" y="-84.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">service</text>
+</g>
+<g id="edge19" class="edge">
+<title>a1&#45;&gt;a2</title>
+<path fill="none" stroke="#6a6e73" d="M198.32,-374C205.95,-374 213.67,-374 221.2,-374"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="221.66,-376.45 228.66,-374 221.66,-371.55 221.66,-376.45"/>
+</g>
+<g id="edge20" class="edge">
+<title>a2&#45;&gt;g1</title>
+<path fill="none" stroke="#6a6e73" d="M302.81,-355.93C328.52,-326.31 379.63,-267.45 408.16,-234.58"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="410.13,-236.04 412.87,-229.15 406.43,-232.83 410.13,-236.04"/>
+</g>
+<g id="edge21" class="edge">
+<title>g1&#45;&gt;g2</title>
+<path fill="none" stroke="#6a6e73" d="M485.17,-211C493,-211 501.04,-211 508.81,-211"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="508.85,-213.45 515.85,-211 508.85,-208.55 508.85,-213.45"/>
+</g>
+<g id="edge22" class="edge">
+<title>g2&#45;&gt;p1</title>
+<path fill="none" stroke="#6a6e73" d="M593.1,-192.42C613.22,-180.34 639.54,-164.55 660.67,-151.87"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="662.02,-153.92 666.76,-148.22 659.5,-149.72 662.02,-153.92"/>
+</g>
+<g id="edge30" class="edge">
+<title>g2&#45;&gt;u1</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M564.98,-191.9C573.93,-139.96 606.45,0 697.13,0 697.13,0 697.13,0 1305.51,0 1375.8,0 1454.71,-15.99 1509.46,-29.7"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1508.96,-32.1 1516.34,-31.45 1510.16,-27.35 1508.96,-32.1"/>
+</g>
+<g id="edge25" class="edge">
+<title>g5&#45;&gt;g6</title>
+<path fill="none" stroke="#6a6e73" d="M1042.28,-210.34C1050.11,-210.41 1058.39,-210.47 1066.56,-210.54"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1066.99,-212.99 1074.01,-210.6 1067.03,-208.09 1066.99,-212.99"/>
+</g>
+<g id="edge31" class="edge">
+<title>g5&#45;&gt;u1</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M1015.54,-191.74C1045.79,-158.56 1115.34,-89.27 1191.01,-62 1296.6,-23.94 1429.07,-30 1508.45,-38.81"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1508.25,-41.26 1515.49,-39.62 1508.81,-36.39 1508.25,-41.26"/>
+</g>
+<g id="edge27" class="edge">
+<title>g6&#45;&gt;g7</title>
+<path fill="none" stroke="#6a6e73" d="M1176.07,-211C1235.44,-211 1333.5,-211 1393.81,-211"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1393.97,-213.45 1400.97,-211 1393.97,-208.55 1393.97,-213.45"/>
+<text text-anchor="middle" x="1199.51" y="-213.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> no</text>
+</g>
+<g id="edge26" class="edge">
+<title>g6&#45;&gt;d1</title>
+<path fill="none" stroke="#6a6e73" d="M1145.02,-222.03C1164.46,-232.84 1195.35,-249.49 1223.01,-262 1229.9,-265.12 1237.21,-268.22 1244.5,-271.18"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1243.77,-273.52 1251.18,-273.85 1245.59,-268.97 1243.77,-273.52"/>
+<text text-anchor="middle" x="1199.51" y="-256.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> yes</text>
+</g>
+<g id="edge23" class="edge">
+<title>p1&#45;&gt;p2</title>
+<path fill="none" stroke="#6a6e73" d="M759.38,-130C767.06,-130 774.99,-130 782.84,-130"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="783.03,-132.45 790.03,-130 783.03,-127.55 783.03,-132.45"/>
+</g>
+<g id="edge24" class="edge">
+<title>p2&#45;&gt;g5</title>
+<path fill="none" stroke="#6a6e73" d="M889.78,-148.15C910.56,-160.07 937.85,-175.72 959.77,-188.29"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="958.81,-190.56 966.1,-191.92 961.24,-186.31 958.81,-190.56"/>
+</g>
+<g id="edge28" class="edge">
+<title>d1&#45;&gt;a9</title>
+<path fill="none" stroke="#6a6e73" d="M1368.02,-312.04C1415.1,-326.38 1478.99,-345.84 1523.89,-359.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1523.24,-361.88 1530.65,-361.58 1524.67,-357.19 1523.24,-361.88"/>
+</g>
+<g id="edge29" class="edge">
+<title>d1&#45;&gt;d2</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M1386.16,-292.7C1425.15,-292.56 1471.47,-292.39 1508.83,-292.25"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1509.19,-294.7 1516.18,-292.23 1509.17,-289.8 1509.19,-294.7"/>
+</g>
+<g id="edge32" class="edge">
+<title>d1&#45;&gt;u1</title>
+<path fill="none" stroke="#8a8d90" stroke-dasharray="5,2" d="M1319.5,-273.83C1337.12,-250.37 1368.96,-210.04 1401.01,-180 1445.96,-137.86 1504.47,-96.85 1541.65,-72.26"/>
+<polygon fill="#8a8d90" stroke="#8a8d90" points="1543.38,-74.05 1547.88,-68.16 1540.68,-69.96 1543.38,-74.05"/>
+</g>
+<g id="node3" class="node">
+<title>a1</title>
+<ellipse fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" cx="125.38" cy="-374" rx="72.99" ry="18"/>
+<text text-anchor="middle" x="125.38" y="-371.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Open Account → Access</text>
+</g>
+<g id="node4" class="node">
+<title>a2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M331.13,-392C331.13,-392 241.13,-392 241.13,-392 235.13,-392 229.13,-386 229.13,-380 229.13,-380 229.13,-368 229.13,-368 229.13,-362 235.13,-356 241.13,-356 241.13,-356 331.13,-356 331.13,-356 337.13,-356 343.13,-362 343.13,-368 343.13,-368 343.13,-380 343.13,-380 343.13,-386 337.13,-392 331.13,-392"/>
+<text text-anchor="middle" x="286.13" y="-376.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Pick requestable role</text>
+<text text-anchor="middle" x="286.13" y="-366.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">or group, give reason</text>
+</g>
+<g id="node5" class="node">
+<title>a9</title>
+<ellipse fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" cx="1579.01" cy="-376" rx="70.01" ry="19.6"/>
+<text text-anchor="middle" x="1579.01" y="-378.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Access visible in</text>
+<text text-anchor="middle" x="1579.01" y="-368.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Account → Access</text>
+</g>
+<g id="node8" class="node">
+<title>g1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M473.13,-229C473.13,-229 386.13,-229 386.13,-229 380.13,-229 374.13,-223 374.13,-217 374.13,-217 374.13,-205 374.13,-205 374.13,-199 380.13,-193 386.13,-193 386.13,-193 473.13,-193 473.13,-193 479.13,-193 485.13,-199 485.13,-205 485.13,-205 485.13,-217 485.13,-217 485.13,-223 479.13,-229 473.13,-229"/>
+<text text-anchor="middle" x="429.63" y="-213.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Validate: requestable,</text>
+<text text-anchor="middle" x="429.63" y="-203.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">no duplicate pending</text>
+</g>
+<g id="node9" class="node">
+<title>g2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M606.13,-226.55C606.13,-228.45 585.96,-230 561.13,-230 536.3,-230 516.13,-228.45 516.13,-226.55 516.13,-226.55 516.13,-195.45 516.13,-195.45 516.13,-193.55 536.3,-192 561.13,-192 585.96,-192 606.13,-193.55 606.13,-195.45 606.13,-195.45 606.13,-226.55 606.13,-226.55"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M606.13,-226.55C606.13,-224.64 585.96,-223.09 561.13,-223.09 536.3,-223.09 516.13,-224.64 516.13,-226.55"/>
+<text text-anchor="middle" x="561.13" y="-213.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">AccessRequest</text>
+<text text-anchor="middle" x="561.13" y="-203.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Status = Pending</text>
+</g>
+<g id="node10" class="node">
+<title>g5</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1030.13,-228C1030.13,-228 967.13,-228 967.13,-228 961.13,-228 955.13,-222 955.13,-216 955.13,-216 955.13,-204 955.13,-204 955.13,-198 961.13,-192 967.13,-192 967.13,-192 1030.13,-192 1030.13,-192 1036.13,-192 1042.13,-198 1042.13,-204 1042.13,-204 1042.13,-216 1042.13,-216 1042.13,-222 1036.13,-228 1030.13,-228"/>
+<text text-anchor="middle" x="998.63" y="-207.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Record decision</text>
+</g>
+<g id="node11" class="node">
+<title>g6</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1124.57,-229 1073.19,-211 1124.57,-193 1175.94,-211 1124.57,-229"/>
+<text text-anchor="middle" x="1124.57" y="-208.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approved?</text>
+</g>
+<g id="node12" class="node">
+<title>g7</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1494.01,-225.73C1494.01,-227.53 1473.16,-229 1447.51,-229 1421.85,-229 1401.01,-227.53 1401.01,-225.73 1401.01,-225.73 1401.01,-196.27 1401.01,-196.27 1401.01,-194.47 1421.85,-193 1447.51,-193 1473.16,-193 1494.01,-194.47 1494.01,-196.27 1494.01,-196.27 1494.01,-225.73 1494.01,-225.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1494.01,-225.73C1494.01,-223.92 1473.16,-222.45 1447.51,-222.45 1421.85,-222.45 1401.01,-223.92 1401.01,-225.73"/>
+<text text-anchor="middle" x="1447.51" y="-208.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Status = Rejected</text>
+</g>
+<g id="node15" class="node">
+<title>p1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M747.13,-148C747.13,-148 649.13,-148 649.13,-148 643.13,-148 637.13,-142 637.13,-136 637.13,-136 637.13,-124 637.13,-124 637.13,-118 643.13,-112 649.13,-112 649.13,-112 747.13,-112 747.13,-112 753.13,-112 759.13,-118 759.13,-124 759.13,-124 759.13,-136 759.13,-136 759.13,-142 753.13,-148 747.13,-148"/>
+<text text-anchor="middle" x="698.13" y="-127.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Review pending request</text>
+</g>
+<g id="node16" class="node">
+<title>p2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M912.13,-148C912.13,-148 802.13,-148 802.13,-148 796.13,-148 790.13,-142 790.13,-136 790.13,-136 790.13,-124 790.13,-124 790.13,-118 796.13,-112 802.13,-112 802.13,-112 912.13,-112 912.13,-112 918.13,-112 924.13,-118 924.13,-124 924.13,-124 924.13,-136 924.13,-136 924.13,-142 918.13,-148 912.13,-148"/>
+<text text-anchor="middle" x="857.13" y="-132.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Approve (optional N days)</text>
+<text text-anchor="middle" x="857.13" y="-122.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">or reject</text>
+</g>
+<g id="node19" class="node">
+<title>d1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1374.01,-312C1374.01,-312 1235.01,-312 1235.01,-312 1229.01,-312 1223.01,-306 1223.01,-300 1223.01,-300 1223.01,-286 1223.01,-286 1223.01,-280 1229.01,-274 1235.01,-274 1235.01,-274 1374.01,-274 1374.01,-274 1380.01,-274 1386.01,-280 1386.01,-286 1386.01,-286 1386.01,-300 1386.01,-300 1386.01,-306 1380.01,-312 1374.01,-312"/>
+<text text-anchor="middle" x="1304.51" y="-300.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">POST /internal/entitlements/grant</text>
+<text text-anchor="middle" x="1304.51" y="-290.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">RoleAssignment / membership</text>
+<text text-anchor="middle" x="1304.51" y="-280.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ExpiresAt = now + N days</text>
+</g>
+<g id="node20" class="node">
+<title>d2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" stroke-dasharray="5,2" d="M1629.51,-310C1629.51,-310 1528.51,-310 1528.51,-310 1522.51,-310 1516.51,-304 1516.51,-298 1516.51,-298 1516.51,-286 1516.51,-286 1516.51,-280 1522.51,-274 1528.51,-274 1528.51,-274 1629.51,-274 1629.51,-274 1635.51,-274 1641.51,-280 1641.51,-286 1641.51,-286 1641.51,-298 1641.51,-298 1641.51,-304 1635.51,-310 1629.51,-310"/>
+<text text-anchor="middle" x="1579.01" y="-294.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">EntitlementExpiryWorker</text>
+<text text-anchor="middle" x="1579.01" y="-284.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">removes at ExpiresAt</text>
+</g>
+<g id="node23" class="node">
+<title>u1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1642.51,-64.55C1642.51,-66.45 1614.05,-68 1579.01,-68 1543.97,-68 1515.51,-66.45 1515.51,-64.55 1515.51,-64.55 1515.51,-33.45 1515.51,-33.45 1515.51,-31.55 1543.97,-30 1579.01,-30 1614.05,-30 1642.51,-31.55 1642.51,-33.45 1642.51,-33.45 1642.51,-64.55 1642.51,-64.55"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1642.51,-64.55C1642.51,-62.64 1614.05,-61.09 1579.01,-61.09 1543.97,-61.09 1515.51,-62.64 1515.51,-64.55"/>
+<text text-anchor="middle" x="1579.01" y="-51.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">AuditRecorded</text>
+<text text-anchor="middle" x="1579.01" y="-41.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">request · decision · grant</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+// Domain-Driven Design context map
+digraph context_map {
+  rankdir=LR; ranksep=1.1; nodesep=0.35; splines=spline;
+  label=<<b>Bounded-context map (DDD)</b><br/><font point-size="9" color="#6A6E73">U→D upstream to downstream · OHS open-host service · PL published language (integration events) · CF conformist · ACL anticorruption layer · SK shared kernel</font>>;
+  node [shape=box style="rounded,filled" penwidth=1.4 margin="0.2,0.1" fontsize=10.5];
+  edge [fontsize=8.5 color="#6A6E73" penwidth=1.1];
+
+  sk [label=<<b>Shared kernel</b><br/><font point-size="9">Nexid.Common.* · Nexid.Auth.SharedKernel · src/SideCar<br/>LoginMethods, policies, IntegrationEvent, service tokens</font>> fillcolor="#F2F2F2" color="#4F5255" shape=note];
+
+  subgraph cluster_core { label=<<b>Core domain</b>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; fontcolor="#003366"; margin=14;
+    dir [label=<<b>Identity directory</b><br/><font point-size="9">directory: users, groups, roles,<br/>entitlements, lifecycle</font>> fillcolor="#E7F1FA" color="#0066CC"];
+    acc [label=<<b>Access policy</b><br/><font point-size="9">appregistry: applications,<br/>sign-in policy, PDP</font>> fillcolor="#E7F1FA" color="#0066CC"];
+    ses [label=<<b>Session and assurance</b><br/><font point-size="9">session: sessions, amr, step-up</font>> fillcolor="#E7F1FA" color="#0066CC"];
+  }
+  subgraph cluster_support { label=<<b>Supporting subdomains</b>>; style="rounded,filled"; fillcolor="#E6F6F755"; color="#00838F"; fontcolor="#004D54"; margin=14;
+    cred [label=<<b>Credentials</b><br/><font point-size="9">password · totp · passkey</font>> fillcolor="#E6F6F7" color="#00838F"];
+    broker [label=<<b>Identity brokering</b><br/><font point-size="9">federation · ldap · kerberos</font>> fillcolor="#E6F6F7" color="#00838F"];
+    ten [label=<<b>Tenancy and licensing</b><br/><font point-size="9">tenant: plans, onboarding saga</font>> fillcolor="#E6F6F7" color="#00838F"];
+    gov [label=<<b>Governance</b><br/><font point-size="9">requests, reviews, reports</font>> fillcolor="#FDEDEC" color="#C9190B"];
+    comp [label=<<b>Compliance</b><br/><font point-size="9">audit chain · privacy (LGPD)</font>> fillcolor="#FDEDEC" color="#C9190B"];
+  }
+  subgraph cluster_generic { label=<<b>Generic subdomains · protocol adapters</b>>; style="rounded,filled"; fillcolor="#F1EAFB55"; color="#6A3BB8"; fontcolor="#3A1F6B"; margin=14;
+    proto [label=<<b>Federation protocols</b><br/><font point-size="9">oidc · oauth · saml · wsfed</font>> fillcolor="#F1EAFB" color="#6A3BB8"];
+    legacy [label=<<b>Legacy protocols</b><br/><font point-size="9">ldapserver · radius</font>> fillcolor="#F1EAFB" color="#6A3BB8"];
+    prov [label=<<b>Provisioning</b><br/><font point-size="9">scim</font>> fillcolor="#F1EAFB" color="#6A3BB8"];
+  }
+  subgraph cluster_ext { label=<<b>External contexts</b>>; style="rounded,dashed"; color="#8A8D90"; fontcolor="#3C3F42"; margin=14;
+    std [label=<<b>Standards</b><br/><font point-size="9">OIDC, SAML, WS-Fed, LDAP, RADIUS, SCIM RFCs</font>> fillcolor="#FFFFFF" color="#8A8D90"];
+    idp [label=<<b>External IdPs and directories</b><br/><font point-size="9">Google, Entra, Okta, AD, KDC</font>> fillcolor="#FFFFFF" color="#8A8D90"];
+  }
+
+  dir -> acc   [label=<<font point-size="8.5"><b>U→D · OHS</b><br/>entitlements</font>>];
+  dir -> ses   [label=<<font point-size="8.5"><b>U→D · PL</b><br/>UserStatusChanged</font>>];
+  acc -> proto [label=<<font point-size="8.5"><b>customer–supplier</b><br/>policy decision</font>>];
+  acc -> legacy[label=<<font point-size="8.5"><b>customer–supplier</b></font>>];
+  ses -> proto [label=<<font point-size="8.5"><b>U→D</b><br/>pending sign-in, amr</font>>];
+  cred -> ses  [label=<<font point-size="8.5"><b>U→D · PL</b><br/>factor assertions</font>>];
+  broker -> ses[label=<<font point-size="8.5"><b>U→D</b><br/>external identity</font>>];
+  dir -> gov   [label=<<font point-size="8.5"><b>customer–supplier</b><br/>grant / revoke</font>>];
+  dir -> prov  [label=<<font point-size="8.5"><b>U→D · OHS</b><br/>provisioning API</font>>];
+  ten -> dir   [label=<<font point-size="8.5"><b>U→D · PL</b><br/>TenantChanged</font>>];
+  dir -> comp  [label=<<font point-size="8.5"><b>U→D · PL</b><br/>UserErased, AuditRecorded</font>>];
+  proto -> std [arrowhead=none style=dashed label=<<font point-size="8.5"><b>CF</b></font>>];
+  legacy -> std[arrowhead=none style=dashed label=<<font point-size="8.5"><b>CF</b></font>>];
+  prov -> std  [arrowhead=none style=dashed label=<<font point-size="8.5"><b>CF</b></font>>];
+  broker -> idp[arrowhead=none style=dashed label=<<font point-size="8.5"><b>ACL</b></font>>];
+  sk -> dir [style=dotted arrowhead=none color="#8A8D90" label=<<font point-size="8.5"><b>SK</b> (all contexts)</font>>];
+}

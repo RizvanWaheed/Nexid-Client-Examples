@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web console - Nexid 1.5.0</title>
+<meta name="description" content="Every setting of the Angular console: environment files, build configurations, dev server, proxy, scripts, server links and values fixed in code.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide kind-config" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="index.html" class="active">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Configuration"><div class="side-cat">Default configuration</div><ul><li><a href="index.html">Overview</a></li><li><a href="server.html">Server settings</a></li><li><a href="fixed-in-code.html">Fixed in code</a></li><li><a href="web-console.html" class="current" aria-current="page">Web console</a><div class="side-toc"><ul class="toc-list"><li><a href="#environment-files">Environment files</a><ul><li><a href="#example-values">Example values</a></li></ul></li><li><a href="#build-configurations">Build configurations</a></li><li><a href="#dev-server-and-proxy">Dev server and proxy</a></li><li><a href="#npm-scripts">npm scripts</a></li><li><a href="#server-links">Server links</a></li><li><a href="#fixed-in-code">Fixed in code</a></li><li><a href="#formatting">Formatting</a></li></ul></div></li><li><a href="kubernetes.html">Kubernetes</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Configuration</a><span class="sep">›</span><span>Web console</span></nav>
+    <header class="guide-head"><h1>Web console</h1><p class="lead">Every setting of the Angular console: environment files, build configurations, dev server, proxy, scripts, server links and values fixed in code.</p></header>
+    <article class="content"><p>The Angular console (<code>web/</code>) has no run-time configuration: every value below is compiled into the build. The production build is served by the gateway on the same origin as the API, so its defaults need no change.</p>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>Generated by <code>docs/tools/gen_configuration.py</code> from <code>web/src/environments</code>, <code>angular.json</code>, <code>proxy.conf.json</code>, <code>package.json</code>, <code>.prettierrc.json</code> and <code>web/src/app</code>. Run <code>python3 docs/tools/build_site.py</code> after changing a default; do not edit this page by hand.</p>
+</div></div>
+<h2 id="environment-files"><a class="anchor" href="#environment-files" aria-hidden="true">#</a>Environment files</h2>
+<p><code>src/environments/environment.ts</code> is the production file. The <code>development</code> configuration of <code>angular.json</code> replaces it with <code>environment.development.ts</code> (<code>src/environments/environment.ts</code> → <code>src/environments/environment.development.ts</code>). The shape of both is <code>EnvironmentConfig</code> in <code>environment-config.ts</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Type</th>
+<th>environment.ts (production)</th>
+<th>environment.development.ts</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>production</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td>True in the production build (<code>environment.ts</code>), false in <code>environment.development.ts</code>.</td>
+</tr>
+<tr class="even">
+<td><code>apiBaseUrl</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td><code>""</code></td>
+<td>Origin of the Nexid gateway's <code>/api</code>. Empty: the console is served by the gateway itself (same origin).</td>
+</tr>
+<tr class="odd">
+<td><code>issuerUrl</code></td>
+<td>string</td>
+<td><code>""</code></td>
+<td><code>""</code></td>
+<td>Public issuer of OIDC, OAuth, SAML and WS-Federation. Empty: the console's own origin.</td>
+</tr>
+<tr class="even">
+<td><code>i18nBaseUrl</code></td>
+<td>string</td>
+<td><code>/i18n</code></td>
+<td><code>/i18n</code></td>
+<td>Where the translation catalogs <code>{locale}.json</code> are served.</td>
+</tr>
+<tr class="odd">
+<td><code>examples</code></td>
+<td>EnvironmentExamples</td>
+<td><code>EXAMPLE_VALUES</code></td>
+<td><code>EXAMPLE_VALUES</code></td>
+<td>Placeholder values of the admin console's input fields (<code>example-values.ts</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Tip</span></div><div class="adm-body"><p>To serve the console from another origin (a CDN), set <code>apiBaseUrl</code> and <code>issuerUrl</code> to the gateway's public URL and allow that origin on the gateway. Empty values keep every link relative to the console's own origin.</p>
+</div></div>
+<h3 id="example-values"><a class="anchor" href="#example-values" aria-hidden="true">#</a>Example values</h3>
+<p>Placeholders shown in empty input fields of the admin console (<code>examples</code>, from <code>example-values.ts</code>). They are never sent to the server.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>examples.redirectUri</code></td>
+<td><code>https://app.example.com/signin-oidc</code></td>
+</tr>
+<tr class="even">
+<td><code>examples.postLogoutRedirectUri</code></td>
+<td><code>https://app.example.com/</code></td>
+</tr>
+<tr class="odd">
+<td><code>examples.logoUrl</code></td>
+<td><code>https://…</code></td>
+</tr>
+<tr class="even">
+<td><code>examples.samlSpMetadataUrl</code></td>
+<td><code>https://sp.example.com/saml/metadata</code></td>
+</tr>
+<tr class="odd">
+<td><code>examples.wsfedReplyUrl</code></td>
+<td><code>https://portal.example.com/_trust/</code></td>
+</tr>
+<tr class="even">
+<td><code>examples.oidcIssuerUrl</code></td>
+<td><code>https://idp.example.com/realms/corp</code></td>
+</tr>
+<tr class="odd">
+<td><code>examples.samlIdpMetadataUrl</code></td>
+<td><code>https://idp.example.com/FederationMetadata.xml</code></td>
+</tr>
+<tr class="even">
+<td><code>examples.siemCollectorUrl</code></td>
+<td><code>https://siem.example.com/collector</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="build-configurations"><a class="anchor" href="#build-configurations" aria-hidden="true">#</a>Build configurations</h2>
+<p>Project <code>nexid-web</code>, builder <code>@angular/build:application</code>. Default configuration of <code>ng build</code>: <code>production</code>; of <code>ng serve</code>: <code>development</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>All configurations</th>
+<th><code>production</code></th>
+<th><code>development</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>browser</code></td>
+<td><code>src/main.ts</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>tsConfig</code></td>
+<td><code>tsconfig.app.json</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>inlineStyleLanguage</code></td>
+<td><code>scss</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>assets</code></td>
+<td><code>[{"glob": "**/*", "input": "public"}]</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>styles</code></td>
+<td><code>["src/styles.scss"]</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>outputPath</code></td>
+<td><code>{"base": "dist/nexid-web", "browser": ""}</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>budgets</code></td>
+<td>—</td>
+<td><code>[{"type": "initial", "maximumWarning": "600kB", "maximumError": "1.2MB"}, {"type": "anyComponentStyle", "maximumWarning": "8kB", "maximumError": "16kB"}]</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>outputHashing</code></td>
+<td>—</td>
+<td><code>all</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>subresourceIntegrity</code></td>
+<td>—</td>
+<td><code>true</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>fileReplacements</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>[{"replace": "src/environments/environment.ts", "with": "src/environments/environment.development.ts"}]</code></td>
+</tr>
+<tr class="odd">
+<td><code>optimization</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>extractLicenses</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>false</code></td>
+</tr>
+<tr class="odd">
+<td><code>sourceMap</code></td>
+<td>—</td>
+<td>—</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dev-server-and-proxy"><a class="anchor" href="#dev-server-and-proxy" aria-hidden="true">#</a>Dev server and proxy</h2>
+<p><code>npm start</code> runs <code>ng serve</code> on <code>http://localhost:4200</code> (Angular's default port) with <code>proxy.conf.json</code>. The proxy forwards server paths to the gateway so the console and the API share one origin, as in production.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Forwarded to</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/api</code></td>
+<td><code>http://localhost:8080</code></td>
+<td><code>changeOrigin: false</code>, <code>xfwd: true</code></td>
+</tr>
+<tr class="even">
+<td><code>/connect</code></td>
+<td><code>http://localhost:8080</code></td>
+<td><code>changeOrigin: false</code>, <code>xfwd: true</code></td>
+</tr>
+<tr class="odd">
+<td><code>/.well-known</code></td>
+<td><code>http://localhost:8080</code></td>
+<td><code>changeOrigin: false</code>, <code>xfwd: true</code></td>
+</tr>
+<tr class="even">
+<td><code>/saml</code></td>
+<td><code>http://localhost:8080</code></td>
+<td><code>changeOrigin: false</code>, <code>xfwd: true</code></td>
+</tr>
+<tr class="odd">
+<td><code>/wsfed</code></td>
+<td><code>http://localhost:8080</code></td>
+<td><code>changeOrigin: false</code>, <code>xfwd: true</code></td>
+</tr>
+<tr class="even">
+<td><code>/health</code></td>
+<td><code>http://localhost:8080</code></td>
+<td><code>secure: false</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="npm-scripts"><a class="anchor" href="#npm-scripts" aria-hidden="true">#</a>npm scripts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>npm run ng</code></td>
+<td><code>ng</code></td>
+</tr>
+<tr class="even">
+<td><code>npm start</code></td>
+<td><code>ng serve --proxy-config proxy.conf.json</code></td>
+</tr>
+<tr class="odd">
+<td><code>npm run build</code></td>
+<td><code>ng build</code></td>
+</tr>
+<tr class="even">
+<td><code>npm run build:api</code></td>
+<td><code>ng build --output-path ../src/Gateway/Nexid.Gateway/wwwroot --delete-output-path</code></td>
+</tr>
+<tr class="odd">
+<td><code>npm test</code></td>
+<td><code>ng test</code></td>
+</tr>
+<tr class="even">
+<td><code>npm run format</code></td>
+<td><code>prettier --write "src/**/*.{ts,html,scss}"</code></td>
+</tr>
+<tr class="odd">
+<td><code>npm run format:check</code></td>
+<td><code>prettier --check "src/**/*.{ts,html,scss}"</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Node.js: <code>^22.22.3 || ^24.15.0 || ^26.0.0</code>.</p>
+<h2 id="server-links"><a class="anchor" href="#server-links" aria-hidden="true">#</a>Server links</h2>
+<p>Every server URL the console calls, from <code>src/app/core/api-endpoints.ts</code>. <code>{apiBaseUrl}</code>, <code>{issuerUrl}</code> and <code>{i18nBaseUrl}</code> are the environment settings above. With the defaults <code>apiBaseUrl</code> and <code>issuerUrl</code> are empty and <code>i18nBaseUrl</code> is <code>/i18n</code>, so every link is relative to the console's origin.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>URL</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>API.prefixes.api</code></td>
+<td><code>{apiBaseUrl}/api</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.prefixes.admin</code></td>
+<td><code>{apiBaseUrl}/api/admin</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.prefixes.auth</code></td>
+<td><code>{apiBaseUrl}/api/auth</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.prefixes.onboarding</code></td>
+<td><code>{apiBaseUrl}/api/onboarding</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.serverPathPrefixes</code></td>
+<td><code>/api/, /connect/, /saml/, /wsfed/</code></td>
+<td>Path prefixes of server routes (not SPA routes): a return URL starting with one needs a full navigation.</td>
+</tr>
+<tr class="even">
+<td><code>API.account.me</code></td>
+<td><code>{apiBaseUrl}/api/account/me</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.accessRequests</code></td>
+<td><code>{apiBaseUrl}/api/account/access-requests</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.accessRequestCancel</code></td>
+<td><code>{apiBaseUrl}/api/account/access-requests/{id}/cancel</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.approvals</code></td>
+<td><code>{apiBaseUrl}/api/account/approvals</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.approval</code></td>
+<td><code>{apiBaseUrl}/api/account/approvals/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.catalog</code></td>
+<td><code>{apiBaseUrl}/api/account/catalog</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.entitlements</code></td>
+<td><code>{apiBaseUrl}/api/account/entitlements</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.externalLogins</code></td>
+<td><code>{apiBaseUrl}/api/account/external-logins</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.externalLogin</code></td>
+<td><code>{apiBaseUrl}/api/account/external-logins/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.recoveryCodes</code></td>
+<td><code>{apiBaseUrl}/api/account/mfa/recovery-codes</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.totp</code></td>
+<td><code>{apiBaseUrl}/api/account/mfa/totp</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.totpSetup</code></td>
+<td><code>{apiBaseUrl}/api/account/mfa/totp/setup</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.totpEnable</code></td>
+<td><code>{apiBaseUrl}/api/account/mfa/totp/enable</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.passkeys</code></td>
+<td><code>{apiBaseUrl}/api/account/passkeys</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.passkeyOptions</code></td>
+<td><code>{apiBaseUrl}/api/account/passkeys/options</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.passkey</code></td>
+<td><code>{apiBaseUrl}/api/account/passkeys/{id}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.password</code></td>
+<td><code>{apiBaseUrl}/api/account/password</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.privacyExport</code></td>
+<td><code>{apiBaseUrl}/api/account/privacy/export</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.privacyRequests</code></td>
+<td><code>{apiBaseUrl}/api/account/privacy/requests</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.reviews</code></td>
+<td><code>{apiBaseUrl}/api/account/reviews</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.reviewItem</code></td>
+<td><code>{apiBaseUrl}/api/account/reviews/items/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.sessions</code></td>
+<td><code>{apiBaseUrl}/api/account/sessions</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.account.session</code></td>
+<td><code>{apiBaseUrl}/api/account/sessions/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.account.revokeOtherSessions</code></td>
+<td><code>{apiBaseUrl}/api/account/sessions/revoke-others</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.accessRequests</code></td>
+<td><code>{apiBaseUrl}/api/admin/access-requests</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.accessRequestDecision</code></td>
+<td><code>{apiBaseUrl}/api/admin/access-requests/{id}/decision</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.apps</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.app</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.appAssignments</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/assignments</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.appClaims</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/claims</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.appPolicy</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/policy</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.appRoles</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/roles</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.appRole</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/roles/{roleId}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.appOAuth</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/oauth{subPath}</code></td>
+<td>OIDC / OAuth registration of an application; <code>subPath</code> such as <code>/secret</code>.</td>
+</tr>
+<tr class="even">
+<td><code>API.admin.appSaml</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/saml{subPath}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.appWsFed</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/wsfed</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.appLdap</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/ldap{subPath}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.appRadius</code></td>
+<td><code>{apiBaseUrl}/api/admin/apps/{id}/radius{subPath}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.audit</code></td>
+<td><code>{apiBaseUrl}/api/admin/audit</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.auditEventTypes</code></td>
+<td><code>{apiBaseUrl}/api/admin/audit/event-types</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.auditVerify</code></td>
+<td><code>{apiBaseUrl}/api/admin/audit/verify</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.auditExport</code></td>
+<td><code>{apiBaseUrl}/api/admin/audit/export</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.groups</code></td>
+<td><code>{apiBaseUrl}/api/admin/groups</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.group</code></td>
+<td><code>{apiBaseUrl}/api/admin/groups/{id}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.groupMembers</code></td>
+<td><code>{apiBaseUrl}/api/admin/groups/{id}/members</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.groupMember</code></td>
+<td><code>{apiBaseUrl}/api/admin/groups/{id}/members/{userId}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.groupRoles</code></td>
+<td><code>{apiBaseUrl}/api/admin/groups/{id}/roles</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.groupRole</code></td>
+<td><code>{apiBaseUrl}/api/admin/groups/{id}/roles/{assignmentId}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.identityProviders</code></td>
+<td><code>{apiBaseUrl}/api/admin/identity-providers</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.identityProvider</code></td>
+<td><code>{apiBaseUrl}/api/admin/identity-providers/{id}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.identityProviderCallbackUri</code></td>
+<td><code>{apiBaseUrl}/api/admin/identity-providers/callback-uri</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.kerberosRealms</code></td>
+<td><code>{apiBaseUrl}/api/admin/kerberos/realms</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.kerberosRealm</code></td>
+<td><code>{apiBaseUrl}/api/admin/kerberos/realms/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.ldapConnections</code></td>
+<td><code>{apiBaseUrl}/api/admin/ldap</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.ldapConnection</code></td>
+<td><code>{apiBaseUrl}/api/admin/ldap/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.ldapConnectionSync</code></td>
+<td><code>{apiBaseUrl}/api/admin/ldap/{id}/sync</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.ldapConnectionTest</code></td>
+<td><code>{apiBaseUrl}/api/admin/ldap/{id}/test</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.privacyRequests</code></td>
+<td><code>{apiBaseUrl}/api/admin/privacy/requests</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.privacyRequest</code></td>
+<td><code>{apiBaseUrl}/api/admin/privacy/requests/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.privacyRequestAction</code></td>
+<td><code>{apiBaseUrl}/api/admin/privacy/requests/{id}/{action}</code></td>
+<td><code>complete</code>, <code>erase</code>, <code>reject</code> or <code>export</code>.</td>
+</tr>
+<tr class="even">
+<td><code>API.admin.report</code></td>
+<td><code>{apiBaseUrl}/api/admin/reports/{name}</code></td>
+<td><code>summary</code>, <code>entitlements</code>, <code>inactive</code>, …</td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.reviews</code></td>
+<td><code>{apiBaseUrl}/api/admin/reviews</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.review</code></td>
+<td><code>{apiBaseUrl}/api/admin/reviews/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.reviewClose</code></td>
+<td><code>{apiBaseUrl}/api/admin/reviews/{id}/close</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.reviewItem</code></td>
+<td><code>{apiBaseUrl}/api/admin/reviews/items/{itemId}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.samlEndpoints</code></td>
+<td><code>{apiBaseUrl}/api/admin/saml/endpoints</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.samlSigningKeyRotate</code></td>
+<td><code>{apiBaseUrl}/api/admin/saml/signing-key/rotate</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.samlIdentityProviders</code></td>
+<td><code>{apiBaseUrl}/api/admin/saml/identity-providers</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.samlIdentityProvider</code></td>
+<td><code>{apiBaseUrl}/api/admin/saml/identity-providers/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.samlIdentityProviderMetadata</code></td>
+<td><code>{apiBaseUrl}/api/admin/saml/identity-providers/metadata</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.scimClients</code></td>
+<td><code>{apiBaseUrl}/api/admin/scim/clients</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.scimClient</code></td>
+<td><code>{apiBaseUrl}/api/admin/scim/clients/{id}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.scimClientAction</code></td>
+<td><code>{apiBaseUrl}/api/admin/scim/clients/{id}/{action}</code></td>
+<td><code>enable</code> or <code>disable</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.sessions</code></td>
+<td><code>{apiBaseUrl}/api/admin/sessions</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.session</code></td>
+<td><code>{apiBaseUrl}/api/admin/sessions/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.revokeSessions</code></td>
+<td><code>{apiBaseUrl}/api/admin/sessions/revoke</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.tenant</code></td>
+<td><code>{apiBaseUrl}/api/admin/tenant</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.tenantSection</code></td>
+<td><code>{apiBaseUrl}/api/admin/tenant/{section}</code></td>
+<td><code>authorization</code>, <code>children</code>, <code>license</code>, <code>branding</code>, <code>password-policy</code>, …</td>
+</tr>
+<tr class="even">
+<td><code>API.admin.users</code></td>
+<td><code>{apiBaseUrl}/api/admin/users</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.user</code></td>
+<td><code>{apiBaseUrl}/api/admin/users/{id}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.userAction</code></td>
+<td><code>{apiBaseUrl}/api/admin/users/{id}/{action}</code></td>
+<td><code>reactivate</code>, <code>suspend</code>, <code>entitlements</code>, <code>mfa/reset</code>, …</td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.userRoles</code></td>
+<td><code>{apiBaseUrl}/api/admin/users/{id}/roles</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.userRole</code></td>
+<td><code>{apiBaseUrl}/api/admin/users/{id}/roles/{assignmentId}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.webhooks</code></td>
+<td><code>{apiBaseUrl}/api/admin/webhooks</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.webhook</code></td>
+<td><code>{apiBaseUrl}/api/admin/webhooks/{id}</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.webhookDeliveries</code></td>
+<td><code>{apiBaseUrl}/api/admin/webhooks/{id}/deliveries</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.webhookRotateSecret</code></td>
+<td><code>{apiBaseUrl}/api/admin/webhooks/{id}/rotate-secret</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.admin.webhookTest</code></td>
+<td><code>{apiBaseUrl}/api/admin/webhooks/{id}/test</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.admin.webhookDeliveryRetry</code></td>
+<td><code>{apiBaseUrl}/api/admin/webhooks/deliveries/{deliveryId}/retry</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.context</code></td>
+<td><code>{apiBaseUrl}/api/auth/context</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.kerberos</code></td>
+<td><code>{apiBaseUrl}/api/auth/kerberos</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.external</code></td>
+<td><code>{apiBaseUrl}/api/auth/external/{providerId}</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.passwordVerify</code></td>
+<td><code>{apiBaseUrl}/api/auth/password/verify</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.passwordRegister</code></td>
+<td><code>{apiBaseUrl}/api/auth/password/register</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.passwordForgot</code></td>
+<td><code>{apiBaseUrl}/api/auth/password/forgot</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.passwordReset</code></td>
+<td><code>{apiBaseUrl}/api/auth/password/reset</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.passwordConfirmEmail</code></td>
+<td><code>{apiBaseUrl}/api/auth/password/confirm-email</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.passkeyOptions</code></td>
+<td><code>{apiBaseUrl}/api/auth/passkey/options</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.passkeyVerify</code></td>
+<td><code>{apiBaseUrl}/api/auth/passkey/verify</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.passkeyMfaOptions</code></td>
+<td><code>{apiBaseUrl}/api/auth/passkey/mfa/options</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.passkeyMfaVerify</code></td>
+<td><code>{apiBaseUrl}/api/auth/passkey/mfa/verify</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.auth.totpVerify</code></td>
+<td><code>{apiBaseUrl}/api/auth/totp/verify</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.auth.totpRecovery</code></td>
+<td><code>{apiBaseUrl}/api/auth/totp/recovery</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.session.establish</code></td>
+<td><code>{apiBaseUrl}/api/session/establish</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.session.pending</code></td>
+<td><code>{apiBaseUrl}/api/session/pending</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.session.stepUp</code></td>
+<td><code>{apiBaseUrl}/api/session/step-up</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.session.logout</code></td>
+<td><code>{apiBaseUrl}/api/session/logout</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.platform.modules</code></td>
+<td><code>{apiBaseUrl}/api/platform/modules</code></td>
+<td>The modules this installation runs (Nexid:Modules): the console hides features of the others.</td>
+</tr>
+<tr class="even">
+<td><code>API.onboarding.signup</code></td>
+<td><code>{apiBaseUrl}/api/onboarding/signup</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.onboarding.slugAvailable</code></td>
+<td><code>{apiBaseUrl}/api/onboarding/slug-available</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.onboarding.referenceClient</code></td>
+<td><code>{apiBaseUrl}/api/onboarding/reference-client</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.protocol.discovery</code></td>
+<td><code>{issuerUrl}/.well-known/openid-configuration</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.protocol.jwks</code></td>
+<td><code>{issuerUrl}/.well-known/jwks</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.protocol.authorize</code></td>
+<td><code>{issuerUrl}/connect/authorize</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.protocol.token</code></td>
+<td><code>{issuerUrl}/connect/token</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.protocol.userinfo</code></td>
+<td><code>{issuerUrl}/connect/userinfo</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.protocol.introspect</code></td>
+<td><code>{issuerUrl}/connect/introspect</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.protocol.endSession</code></td>
+<td><code>{issuerUrl}/connect/endsession</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.protocol.deviceAuthorization</code></td>
+<td><code>{issuerUrl}/connect/device</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>API.protocol.deviceVerify</code></td>
+<td><code>{issuerUrl}/connect/verify</code></td>
+<td>Where the device page posts (or GETs) the user code for verification.</td>
+</tr>
+<tr class="even">
+<td><code>API.protocol.deviceVerification</code></td>
+<td><code>{issuerUrl}/device</code></td>
+<td>The console page where users confirm a device code.</td>
+</tr>
+<tr class="odd">
+<td><code>API.protocol.samlLogoutStart</code></td>
+<td><code>{issuerUrl}/saml/{tenant}/slo/start</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>API.i18n.catalog</code></td>
+<td><code>{i18nBaseUrl}/{locale}.json</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fixed-in-code"><a class="anchor" href="#fixed-in-code" aria-hidden="true">#</a>Fixed in code</h2>
+<p>Values compiled into the console that no environment setting changes.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Value</th>
+<th>Meaning</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DEFAULT_LOCALE</code></td>
+<td><code>en</code></td>
+<td>Language used when neither the request, the saved choice nor the browser names an offered one.</td>
+<td><code>web/src/app/core/i18n/default-locale.ts</code></td>
+</tr>
+<tr class="even">
+<td><code>STORAGE_KEY</code></td>
+<td><code>nx.locale</code></td>
+<td>localStorage key of the language chosen on this device.</td>
+<td><code>web/src/app/core/i18n/storage-key.ts</code></td>
+</tr>
+<tr class="odd">
+<td><code>ALL_LOGIN_METHODS</code></td>
+<td><code>63</code></td>
+<td>Bit mask of every sign-in method an application can allow (the default of a new application).</td>
+<td><code>web/src/app/core/models/all-login-methods.ts</code></td>
+</tr>
+<tr class="even">
+<td><code>PENDING_KEY</code></td>
+<td><code>nexid.pending</code></td>
+<td>sessionStorage key of the pending (MFA) sign-in token.</td>
+<td><code>web/src/app/core/signin.ts</code></td>
+</tr>
+<tr class="odd">
+<td><code>REMEMBER_KEY</code></td>
+<td><code>nexid.remember</code></td>
+<td>sessionStorage key of the "keep me signed in" choice, kept until the sign-in completes.</td>
+<td><code>web/src/app/core/signin.ts</code></td>
+</tr>
+<tr class="even">
+<td>page size</td>
+<td>50</td>
+<td>Rows requested per page</td>
+<td><code>web/src/app/features/admin/audit-page/audit-page.ts</code></td>
+</tr>
+<tr class="odd">
+<td>page size</td>
+<td>8</td>
+<td>Rows requested per page</td>
+<td><code>web/src/app/features/admin/user-picker/user-picker.ts</code></td>
+</tr>
+<tr class="even">
+<td>typing delay</td>
+<td>250 ms</td>
+<td>Wait after the last keystroke before searching or checking</td>
+<td><code>web/src/app/features/admin/user-picker/user-picker.ts</code></td>
+</tr>
+<tr class="odd">
+<td>page size</td>
+<td>25</td>
+<td>Rows requested per page</td>
+<td><code>web/src/app/features/admin/users-page/users-page.ts</code></td>
+</tr>
+<tr class="even">
+<td>typing delay</td>
+<td>350 ms</td>
+<td>Wait after the last keystroke before searching or checking</td>
+<td><code>web/src/app/features/onboarding/signup-page/signup-page.ts</code></td>
+</tr>
+<tr class="odd">
+<td><code>LOCALES</code></td>
+<td>26 languages</td>
+<td>en, hy, ca, zh-Hans, zh-Hant, cs, da, nl, fr, ka, de, el, hu, id, it, ja, fa, pt-BR, ro, ru, sl, es, sv, tr, uk, vi</td>
+<td><code>web/src/app/core/i18n/locales.ts</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="formatting"><a class="anchor" href="#formatting" aria-hidden="true">#</a>Formatting</h2>
+<p>Prettier (<code>.prettierrc.json</code>, run with <code>npm run format</code>) and <code>.editorconfig</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Prettier option</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>printWidth</code></td>
+<td><code>120</code></td>
+</tr>
+<tr class="even">
+<td><code>tabWidth</code></td>
+<td><code>2</code></td>
+</tr>
+<tr class="odd">
+<td><code>singleQuote</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>trailingComma</code></td>
+<td><code>all</code></td>
+</tr>
+<tr class="odd">
+<td><code>arrowParens</code></td>
+<td><code>avoid</code></td>
+</tr>
+<tr class="even">
+<td><code>bracketSameLine</code></td>
+<td><code>false</code></td>
+</tr>
+<tr class="odd">
+<td><code>singleAttributePerLine</code></td>
+<td><code>false</code></td>
+</tr>
+<tr class="even">
+<td><code>overrides</code></td>
+<td><code>[{"files": "*.html", "options": {"parser": "angular", "htmlWhitespaceSensitivity": "css", "printWidth": 120}}, {"files": "*.scss", "options": {"singleQuote": false}}]</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Files</th>
+<th>EditorConfig setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>*</code></td>
+<td><code>charset</code></td>
+<td><code>utf-8</code></td>
+</tr>
+<tr class="even">
+<td><code>*</code></td>
+<td><code>indent_style</code></td>
+<td><code>space</code></td>
+</tr>
+<tr class="odd">
+<td><code>*</code></td>
+<td><code>indent_size</code></td>
+<td><code>2</code></td>
+</tr>
+<tr class="even">
+<td><code>*</code></td>
+<td><code>end_of_line</code></td>
+<td><code>lf</code></td>
+</tr>
+<tr class="odd">
+<td><code>*</code></td>
+<td><code>insert_final_newline</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="even">
+<td><code>*</code></td>
+<td><code>trim_trailing_whitespace</code></td>
+<td><code>true</code></td>
+</tr>
+<tr class="odd">
+<td><code>*.md</code></td>
+<td><code>trim_trailing_whitespace</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+    <nav class="pager"><a class="prev" href="fixed-in-code.html"><small>Previous</small>Fixed in code</a><a class="next" href="kubernetes.html"><small>Next</small>Kubernetes</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../configuration/web-console.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

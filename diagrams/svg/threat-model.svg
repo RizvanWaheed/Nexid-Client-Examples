@@ -1,0 +1,146 @@
+<svg width="2396" height="361" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1797.00 271.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 253)">
+<title>threat_model</title>
+<text text-anchor="start" x="272.5" y="-223.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Threat model · trust boundaries and STRIDE</text>
+<text text-anchor="start" x="8" y="-213.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">red dashed boxes: trust boundaries · numbered flows cross a boundary · S spoofing · T tampering · R repudiation · I information disclosure · D denial of service · E elevation of privilege</text>
+<g id="clust1" class="cluster">
+<title>cluster_b0</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="8,-33 8,-109 121,-109 121,-33 8,-33"/>
+<text text-anchor="start" x="16" y="-97.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB0 · Internet</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_b1</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="207,-33 207,-109 281,-109 281,-33 207,-33"/>
+<text text-anchor="start" x="215" y="-97.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB1 · DMZ</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_b2</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="558.5,-78 558.5,-154 1029,-154 1029,-78 558.5,-78"/>
+<text text-anchor="start" x="566.5" y="-142.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB2 · Application overlay</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_b3</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="1303.5,-123 1303.5,-199 1392.5,-199 1392.5,-123 1303.5,-123"/>
+<text text-anchor="start" x="1311.5" y="-187.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB3 · Data</text>
+</g>
+<g id="edge1" class="edge">
+<title>att&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M111.21,-61C142.04,-61 182.02,-61 209.83,-61"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="209.97,-63.45 216.97,-61 209.97,-58.55 209.97,-63.45"/>
+<text text-anchor="middle" x="164" y="-63.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ① HTTPS</text>
+</g>
+<g id="edge2" class="edge">
+<title>lb&#45;&gt;gw</title>
+<path fill="none" stroke="#4f5255" d="M271.27,-64.38C333.92,-72.45 492.01,-92.8 561.2,-101.71"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="561.15,-104.18 568.4,-102.64 561.77,-99.32 561.15,-104.18"/>
+<text text-anchor="middle" x="364.5" y="-86.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ② HTTP + forwarded headers</text>
+</g>
+<g id="edge5" class="edge">
+<title>lb&#45;&gt;t1</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M271.27,-58.9C310.88,-55.72 388.64,-49.49 457.96,-43.94"/>
+</g>
+<g id="edge3" class="edge">
+<title>gw&#45;&gt;svc</title>
+<path fill="none" stroke="#4f5255" d="M622.52,-106C690.69,-106 874.57,-106 952.65,-106"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="952.87,-108.45 959.87,-106 952.87,-103.55 952.87,-108.45"/>
+<text text-anchor="middle" x="800.5" y="-108.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ③ context token</text>
+</g>
+<g id="edge6" class="edge">
+<title>gw&#45;&gt;t2</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M622.52,-101.68C671.77,-93.52 781.41,-75.34 867.92,-60.99"/>
+</g>
+<g id="edge4" class="edge">
+<title>svc&#45;&gt;db</title>
+<path fill="none" stroke="#4f5255" d="M1019.07,-109.61C1082.09,-117.56 1233.19,-136.63 1306.18,-145.85"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1306.16,-148.31 1313.41,-146.76 1306.78,-143.45 1306.16,-148.31"/>
+<text text-anchor="middle" x="1170.5" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ④ SQL (TLS)</text>
+</g>
+<g id="edge7" class="edge">
+<title>svc&#45;&gt;t3</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M1019.07,-103.76C1064.34,-100.2 1155.08,-93.07 1229.65,-87.22"/>
+</g>
+<g id="edge8" class="edge">
+<title>db&#45;&gt;t4</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M1382.55,-151C1418.12,-151 1476.28,-151 1528.72,-151"/>
+</g>
+<g id="node1" class="node">
+<title>att</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M99,-79C99,-79 30,-79 30,-79 24,-79 18,-73 18,-67 18,-67 18,-55 18,-55 18,-49 24,-43 30,-43 30,-43 99,-43 99,-43 105,-43 111,-49 111,-55 111,-55 111,-67 111,-67 111,-73 105,-79 99,-79"/>
+<text text-anchor="middle" x="64.5" y="-63.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Browser / client</text>
+<text text-anchor="middle" x="64.5" y="-53.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(possibly hostile)</text>
+</g>
+<g id="node2" class="node">
+<title>lb</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M259,-79C259,-79 229,-79 229,-79 223,-79 217,-73 217,-67 217,-67 217,-55 217,-55 217,-49 223,-43 229,-43 229,-43 259,-43 259,-43 265,-43 271,-49 271,-55 271,-55 271,-67 271,-67 271,-73 265,-79 259,-79"/>
+<text text-anchor="middle" x="244" y="-58.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">NGINX</text>
+</g>
+<g id="node3" class="node">
+<title>gw</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M610.5,-124C610.5,-124 580.5,-124 580.5,-124 574.5,-124 568.5,-118 568.5,-112 568.5,-112 568.5,-100 568.5,-100 568.5,-94 574.5,-88 580.5,-88 580.5,-88 610.5,-88 610.5,-88 616.5,-88 622.5,-94 622.5,-100 622.5,-100 622.5,-112 622.5,-112 622.5,-118 616.5,-124 610.5,-124"/>
+<text text-anchor="middle" x="595.5" y="-103.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">gateway</text>
+</g>
+<g id="node4" class="node">
+<title>svc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1007,-124C1007,-124 972,-124 972,-124 966,-124 960,-118 960,-112 960,-112 960,-100 960,-100 960,-94 966,-88 972,-88 972,-88 1007,-88 1007,-88 1013,-88 1019,-94 1019,-100 1019,-100 1019,-112 1019,-112 1019,-118 1013,-124 1007,-124"/>
+<text text-anchor="middle" x="989.5" y="-108.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">services</text>
+<text text-anchor="middle" x="989.5" y="-98.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">/internal/*</text>
+</g>
+<g id="node5" class="node">
+<title>db</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1382.5,-165.73C1382.5,-167.53 1367.04,-169 1348,-169 1328.96,-169 1313.5,-167.53 1313.5,-165.73 1313.5,-165.73 1313.5,-136.27 1313.5,-136.27 1313.5,-134.47 1328.96,-133 1348,-133 1367.04,-133 1382.5,-134.47 1382.5,-136.27 1382.5,-136.27 1382.5,-165.73 1382.5,-165.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1382.5,-165.73C1382.5,-163.92 1367.04,-162.45 1348,-162.45 1328.96,-162.45 1313.5,-163.92 1313.5,-165.73"/>
+<text text-anchor="middle" x="1348" y="-148.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">PostgreSQL</text>
+</g>
+<g id="node6" class="node">
+<title>t1</title>
+<polygon fill="#ffffff" stroke="transparent" points="458,0 458,-66 733,-66 733,0 458,0"/>
+<polygon fill="#fdedec" stroke="transparent" points="459.5,-49 459.5,-65 732.5,-65 732.5,-49 459.5,-49"/>
+<text text-anchor="start" x="462.5" y="-55.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">① Internet → DMZ</text>
+<text text-anchor="start" x="462.5" y="-39.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">S</text>
+<text text-anchor="start" x="475.5" y="-38.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">credential stuffing → lockout, HIBP, rate limits, passkeys</text>
+<text text-anchor="start" x="462.5" y="-23.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">T</text>
+<text text-anchor="start" x="475.5" y="-22.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">TLS 1.2+, HSTS, CSRF tokens, signed SAML/JWT</text>
+<text text-anchor="start" x="462.5" y="-7.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">D</text>
+<text text-anchor="start" x="475.5" y="-6.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">body limit 2 MB, per&#45;route rate limits</text>
+<polygon fill="none" stroke="#c9190b" points="458,0 458,-66 733,-66 733,0 458,0"/>
+</g>
+<g id="node7" class="node">
+<title>t2</title>
+<polygon fill="#ffffff" stroke="transparent" points="868,-16 868,-66 1111,-66 1111,-16 868,-16"/>
+<polygon fill="#fdedec" stroke="transparent" points="869.5,-49 869.5,-65 1110.5,-65 1110.5,-49 869.5,-49"/>
+<text text-anchor="start" x="872.5" y="-55.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">② DMZ → gateway</text>
+<text text-anchor="start" x="872.5" y="-39.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">S</text>
+<text text-anchor="start" x="885.5" y="-38.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">X&#45;Nexid&#45;Context cleared · one trusted proxy hop</text>
+<text text-anchor="start" x="872.5" y="-23.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">E</text>
+<text text-anchor="start" x="885.5" y="-22.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">/internal returns 404 at NGINX and gateway</text>
+<polygon fill="none" stroke="#c9190b" points="868,-16 868,-66 1111,-66 1111,-16 868,-16"/>
+</g>
+<g id="node8" class="node">
+<title>t3</title>
+<polygon fill="#ffffff" stroke="transparent" points="1230,-45 1230,-111 1466,-111 1466,-45 1230,-45"/>
+<polygon fill="#fdedec" stroke="transparent" points="1231,-94 1231,-110 1465,-110 1465,-94 1231,-94"/>
+<text text-anchor="start" x="1234" y="-100.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">③ gateway → services</text>
+<text text-anchor="start" x="1234" y="-84.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">S</text>
+<text text-anchor="start" x="1247" y="-83.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">HMAC context token (2 min) and service tokens</text>
+<text text-anchor="start" x="1234" y="-68.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">E</text>
+<text text-anchor="start" x="1247" y="-67.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">tenant from session only · admin role checks</text>
+<text text-anchor="start" x="1234" y="-52.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">I</text>
+<text text-anchor="start" x="1247" y="-51.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">encrypted overlay (IPsec)</text>
+<polygon fill="none" stroke="#c9190b" points="1230,-45 1230,-111 1466,-111 1466,-45 1230,-45"/>
+</g>
+<g id="node9" class="node">
+<title>t4</title>
+<polygon fill="#ffffff" stroke="transparent" points="1529,-118 1529,-184 1761,-184 1761,-118 1529,-118"/>
+<polygon fill="#fdedec" stroke="transparent" points="1530,-167 1530,-183 1760,-183 1760,-167 1530,-167"/>
+<text text-anchor="start" x="1533" y="-173.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">④ services → data</text>
+<text text-anchor="start" x="1533" y="-157.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">I</text>
+<text text-anchor="start" x="1546" y="-156.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">tenant query filter · hashed / encrypted secrets</text>
+<text text-anchor="start" x="1533" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">R</text>
+<text text-anchor="start" x="1546" y="-140.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">hash&#45;chained audit, SIEM copy</text>
+<text text-anchor="start" x="1533" y="-125.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">T</text>
+<text text-anchor="start" x="1546" y="-124.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">schema per service · least&#45;privilege role</text>
+<polygon fill="none" stroke="#c9190b" points="1529,-118 1529,-184 1761,-184 1761,-118 1529,-118"/>
+</g>
+</g>
+</svg>

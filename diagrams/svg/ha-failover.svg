@@ -1,0 +1,136 @@
+<svg width="992" height="483" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 744.00 362.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<title>ha_failover</title>
+<text text-anchor="start" x="149" y="-314.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">High availability and failover</text>
+<text text-anchor="start" x="8" y="-304.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">no single point of failure at any tier · green: active · amber: standby / takes over · red dashed: failure path</text>
+<g id="clust1" class="cluster">
+<title>cluster_t1</title>
+<path fill="#fff4e5" fill-opacity="0.333333" stroke="#e07a00" d="M240,-214C240,-214 523,-214 523,-214 529,-214 535,-220 535,-226 535,-226 535,-278 535,-278 535,-284 529,-290 523,-290 523,-290 240,-290 240,-290 234,-290 228,-284 228,-278 228,-278 228,-226 228,-226 228,-220 234,-214 240,-214"/>
+<text text-anchor="start" x="236" y="-278.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tier 1 · entry</text>
+<text text-anchor="start" x="302" y="-278.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="309" y="-278.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">VRRP failover 1–3 s</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_t2</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M20,-111C20,-111 542,-111 542,-111 548,-111 554,-117 554,-123 554,-123 554,-175 554,-175 554,-181 548,-187 542,-187 542,-187 20,-187 20,-187 14,-187 8,-181 8,-175 8,-175 8,-123 8,-123 8,-117 14,-111 20,-111"/>
+<text text-anchor="start" x="16" y="-175.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tier 2 · stateless services</text>
+<text text-anchor="start" x="153" y="-175.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="160" y="-175.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">NGINX max_fails=3 · Swarm reschedules · start&#45;first updates</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_t3</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M100,-8C100,-8 688,-8 688,-8 694,-8 700,-14 700,-20 700,-20 700,-72 700,-72 700,-78 694,-84 688,-84 688,-84 100,-84 100,-84 94,-84 88,-78 88,-72 88,-72 88,-20 88,-20 88,-14 94,-8 100,-8"/>
+<text text-anchor="start" x="96" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Tier 3 · state</text>
+<text text-anchor="start" x="163" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="170" y="-72.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Patroni/repmgr promotes the standby · Npgsql reconnects · consumers resume from offsets</text>
+</g>
+<g id="edge5" class="edge">
+<title>lb1&#45;&gt;lb2</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M321.64,-242C338.94,-242 359.53,-242 379.19,-242"/>
+<text text-anchor="start" x="339.5" y="-247.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">VRRP</text>
+</g>
+<g id="edge1" class="edge">
+<title>lb1&#45;&gt;n1</title>
+<path fill="none" stroke="#6a6e73" d="M310.7,-223.87C342,-206.4 390.57,-179.3 423.98,-160.66"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="425.53,-162.6 430.45,-157.05 423.14,-158.32 425.53,-162.6"/>
+</g>
+<g id="edge2" class="edge">
+<title>lb1&#45;&gt;n2</title>
+<path fill="none" stroke="#6a6e73" d="M277.46,-223.87C275.02,-207.47 271.32,-182.58 268.59,-164.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="271.01,-163.78 267.56,-157.22 266.16,-164.5 271.01,-163.78"/>
+</g>
+<g id="edge3" class="edge">
+<title>lb1&#45;&gt;n3</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M242.5,-223.94C220.34,-213.64 191.84,-200.03 167,-187 151.23,-178.73 134.1,-169.03 119.6,-160.59"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="120.83,-158.48 113.55,-157.06 118.36,-162.71 120.83,-158.48"/>
+<text text-anchor="start" x="198" y="-197.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#c9190b">marked down</text>
+</g>
+<g id="edge4" class="edge">
+<title>lb2&#45;&gt;n1</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="1,5" d="M453.53,-223.87C454.97,-207.62 457.17,-183.02 458.8,-164.66"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="461.28,-164.41 459.47,-157.22 456.4,-163.97 461.28,-164.41"/>
+</g>
+<g id="edge6" class="edge">
+<title>n1&#45;&gt;pgp</title>
+<path fill="none" stroke="#6a6e73" d="M447.94,-120.87C435.22,-104.18 415.79,-78.7 401.69,-60.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="403.32,-58.3 397.13,-54.22 399.42,-61.27 403.32,-58.3"/>
+</g>
+<g id="edge8" class="edge">
+<title>n1&#45;&gt;rd</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M481.36,-120.87C501.7,-103.75 533.05,-77.36 555.14,-58.77"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="556.77,-60.6 560.54,-54.22 553.61,-56.85 556.77,-60.6"/>
+</g>
+<g id="edge7" class="edge">
+<title>n2&#45;&gt;pgp</title>
+<path fill="none" stroke="#6a6e73" d="M285.19,-120.87C305.36,-103.75 336.45,-77.36 358.35,-58.77"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="359.96,-60.61 363.71,-54.22 356.79,-56.88 359.96,-60.61"/>
+</g>
+<g id="edge10" class="edge">
+<title>n2&#45;&gt;pgs</title>
+<path fill="none" stroke="#e07a00" stroke-dasharray="1,5" d="M246.68,-120.87C228.45,-103.82 200.4,-77.58 180.53,-59"/>
+<polygon fill="#e07a00" stroke="#e07a00" points="182.2,-57.21 175.41,-54.22 178.85,-60.79 182.2,-57.21"/>
+<text text-anchor="start" x="224" y="-94.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">after promotion</text>
+</g>
+<g id="edge9" class="edge">
+<title>pgp&#45;&gt;pgs</title>
+<path fill="none" stroke="#6a6e73" d="M324.85,-36C293.69,-36 255.38,-36 223.23,-36"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="223.05,-33.55 216.05,-36 223.05,-38.45 223.05,-33.55"/>
+<text text-anchor="start" x="230.5" y="-41.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#3c3f42">streaming replication</text>
+</g>
+<g id="node1" class="node">
+<title>lb1</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M309.5,-260C309.5,-260 250.5,-260 250.5,-260 244.5,-260 238.5,-254 238.5,-248 238.5,-248 238.5,-236 238.5,-236 238.5,-230 244.5,-224 250.5,-224 250.5,-224 309.5,-224 309.5,-224 315.5,-224 321.5,-230 321.5,-236 321.5,-236 321.5,-248 321.5,-248 321.5,-254 315.5,-260 309.5,-260"/>
+<text text-anchor="start" x="247.5" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">lb&#45;1</text>
+<text text-anchor="start" x="266.5" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> MASTER</text>
+<text text-anchor="start" x="261.5" y="-235.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">holds VIP</text>
+</g>
+<g id="node2" class="node">
+<title>lb2</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M512.5,-260C512.5,-260 391.5,-260 391.5,-260 385.5,-260 379.5,-254 379.5,-248 379.5,-248 379.5,-236 379.5,-236 379.5,-230 385.5,-224 391.5,-224 391.5,-224 512.5,-224 512.5,-224 518.5,-224 524.5,-230 524.5,-236 524.5,-236 524.5,-248 524.5,-248 524.5,-254 518.5,-260 512.5,-260"/>
+<text text-anchor="start" x="419" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">lb&#45;2</text>
+<text text-anchor="start" x="439" y="-244" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> BACKUP</text>
+<text text-anchor="start" x="388.5" y="-235.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">takes VIP when lb&#45;1 or nginx fails</text>
+</g>
+<g id="node3" class="node">
+<title>n1</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M532.5,-157C532.5,-157 389.5,-157 389.5,-157 383.5,-157 377.5,-151 377.5,-145 377.5,-145 377.5,-133 377.5,-133 377.5,-127 383.5,-121 389.5,-121 389.5,-121 532.5,-121 532.5,-121 538.5,-121 544.5,-127 544.5,-133 544.5,-133 544.5,-145 544.5,-145 544.5,-151 538.5,-157 532.5,-157"/>
+<text text-anchor="start" x="444" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">node&#45;1</text>
+<text text-anchor="start" x="386.5" y="-132.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">gateway · ldapserver · radius · replicas</text>
+</g>
+<g id="node4" class="node">
+<title>n2</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M336.5,-157C336.5,-157 193.5,-157 193.5,-157 187.5,-157 181.5,-151 181.5,-145 181.5,-145 181.5,-133 181.5,-133 181.5,-127 187.5,-121 193.5,-121 193.5,-121 336.5,-121 336.5,-121 342.5,-121 348.5,-127 348.5,-133 348.5,-133 348.5,-145 348.5,-145 348.5,-151 342.5,-157 336.5,-157"/>
+<text text-anchor="start" x="247.5" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">node&#45;2</text>
+<text text-anchor="start" x="190.5" y="-132.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">gateway · ldapserver · radius · replicas</text>
+</g>
+<g id="node5" class="node">
+<title>n3</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" stroke-dasharray="5,2" d="M140,-157C140,-157 30,-157 30,-157 24,-157 18,-151 18,-145 18,-145 18,-133 18,-133 18,-127 24,-121 30,-121 30,-121 140,-121 140,-121 146,-121 152,-127 152,-133 152,-133 152,-145 152,-145 152,-151 146,-157 140,-157"/>
+<text text-anchor="start" x="48" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">node&#45;3</text>
+<text text-anchor="start" x="84" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515"> </text>
+<text text-anchor="start" x="88" y="-141" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#c9190b">(failed)</text>
+<text text-anchor="start" x="27" y="-132.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">tasks rescheduled to node&#45;1/2</text>
+</g>
+<g id="node6" class="node">
+<title>pgp</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M443,-50.73C443,-52.53 416.56,-54 384,-54 351.44,-54 325,-52.53 325,-50.73 325,-50.73 325,-21.27 325,-21.27 325,-19.47 351.44,-18 384,-18 416.56,-18 443,-19.47 443,-21.27 443,-21.27 443,-50.73 443,-50.73"/>
+<path fill="none" stroke="#3e8635" stroke-width="1.1" d="M443,-50.73C443,-48.92 416.56,-47.45 384,-47.45 351.44,-47.45 325,-48.92 325,-50.73"/>
+<text text-anchor="start" x="334" y="-34.5" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">PostgreSQL primary</text>
+</g>
+<g id="node7" class="node">
+<title>pgs</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M216,-50.73C216,-52.53 189.56,-54 157,-54 124.44,-54 98,-52.53 98,-50.73 98,-50.73 98,-21.27 98,-21.27 98,-19.47 124.44,-18 157,-18 189.56,-18 216,-19.47 216,-21.27 216,-21.27 216,-50.73 216,-50.73"/>
+<path fill="none" stroke="#e07a00" stroke-width="1.1" d="M216,-50.73C216,-48.92 189.56,-47.45 157,-47.45 124.44,-47.45 98,-48.92 98,-50.73"/>
+<text text-anchor="start" x="107" y="-38" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">PostgreSQL standby</text>
+<text text-anchor="start" x="120" y="-29.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">promoted on failure</text>
+</g>
+<g id="node8" class="node">
+<title>rd</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M689.5,-50.73C689.5,-52.53 640.87,-54 581,-54 521.13,-54 472.5,-52.53 472.5,-50.73 472.5,-50.73 472.5,-21.27 472.5,-21.27 472.5,-19.47 521.13,-18 581,-18 640.87,-18 689.5,-19.47 689.5,-21.27 689.5,-21.27 689.5,-50.73 689.5,-50.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M689.5,-50.73C689.5,-48.92 640.87,-47.45 581,-47.45 521.13,-47.45 472.5,-48.92 472.5,-50.73"/>
+<text text-anchor="start" x="567" y="-38" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Redis</text>
+<text text-anchor="start" x="481.5" y="-29.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">ephemeral: only in&#45;flight passkey/RADIUS steps lost</text>
+</g>
+</g>
+</svg>

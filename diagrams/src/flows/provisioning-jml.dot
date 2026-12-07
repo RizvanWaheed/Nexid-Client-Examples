@@ -1,0 +1,26 @@
+// Joiner-mover-leaver lifecycle across provisioning sources
+digraph provisioning_jml {
+  rankdir=LR; ranksep=0.6; nodesep=0.3;
+  label=<<b>Joiner · mover · leaver (identity lifecycle)</b><br/><font point-size="9" color="#6A6E73">every source converges on the directory · leavers fan out through UserStatusChanged</font>>;
+  node [fontsize=9.5 margin="0.1,0.05" shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255"];
+  edge [fontsize=8.5];
+
+  subgraph cluster_src { label=<<b>Sources</b>>; style="rounded,dashed"; color="#8A8D90"; margin=8;
+    hr [label="HR / Entra / Okta\nSCIM 2.0"]; ad [label="Active Directory\nLDAP connector sync"]; jit [label="Just-in-time\nfirst federated or LDAP sign-in"]; adm [label="Administrator\nor self-registration"]; }
+  scim [label=<<b>scim</b><br/><font point-size="9">filter, PATCH, PUT</font>> fillcolor="#F1EAFB" color="#6A3BB8"];
+  ldap [label=<<b>ldap</b><br/><font point-size="9">scheduled sync, database lease</font>> fillcolor="#E6F6F7" color="#00838F"];
+  dir [label=<<b>directory</b><br/><font point-size="9">User · Group · GroupMembership<br/>Source = Scim | Ldap | External | Local</font>> fillcolor="#E7F1FA" color="#0066CC"];
+
+  subgraph cluster_ev { label=<<b>Lifecycle events</b>>; style="rounded,filled"; fillcolor="#F7F7F8"; color="#4F5255"; margin=8;
+    j [label="Joiner\nUserRegistered" shape=box style="rounded,filled" fillcolor="#EEF7EE" color="#3E8635"];
+    m [label="Mover\ngroups / attributes changed" shape=box style="rounded,filled" fillcolor="#FFFDE7" color="#C9A800"];
+    l [label="Leaver\nUserStatusChanged\n(Suspended / Deprovisioned)" shape=box style="rounded,filled" fillcolor="#FDEDEC" color="#C9190B"]; }
+
+  subgraph cluster_eff { label=<<b>Effects</b>>; style="rounded,dashed"; color="#8A8D90"; margin=8;
+    e1 [label="session: revoke all sessions"]; e2 [label="oauth: revoke refresh tokens, grants"]; e3 [label="governance: cancel pending\nrequests (deprovision)"];
+    e4 [label="ldapserver / scim views:\nuser disappears"]; e5 [label="every protocol: PDP denies\naccount_inactive"]; }
+
+  hr -> scim -> dir [label=" provisioning API"]; ad -> ldap -> dir [label=" directory-sync"]; jit -> dir; adm -> dir;
+  dir -> j; dir -> m; dir -> l;
+  l -> e1; l -> e2; l -> e3; l -> e4 [style=dashed]; l -> e5 [style=dashed];
+}

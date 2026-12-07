@@ -1,0 +1,154 @@
+<svg width="1800" height="427" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1350.00 320.10" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 302.1)">
+<title>cqrs_pipeline</title>
+<text text-anchor="start" x="240.5" y="-272.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">CQRS inside a service</text>
+<text text-anchor="start" x="8" y="-262.9" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">thin endpoints · one command or query per endpoint · one handler per request · behaviours around every handler · queries on the read side</text>
+<g id="clust1" class="cluster">
+<title>cluster_api</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M20,-86.1C20,-86.1 181,-86.1 181,-86.1 187,-86.1 193,-92.1 193,-98.1 193,-98.1 193,-208.1 193,-208.1 193,-214.1 187,-220.1 181,-220.1 181,-220.1 20,-220.1 20,-220.1 14,-220.1 8,-214.1 8,-208.1 8,-208.1 8,-98.1 8,-98.1 8,-92.1 14,-86.1 20,-86.1"/>
+<text text-anchor="start" x="16" y="-208.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Api</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_bb</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M246,-172.1C246,-172.1 792.5,-172.1 792.5,-172.1 798.5,-172.1 804.5,-178.1 804.5,-184.1 804.5,-184.1 804.5,-236.1 804.5,-236.1 804.5,-242.1 798.5,-248.1 792.5,-248.1 792.5,-248.1 246,-248.1 246,-248.1 240,-248.1 234,-242.1 234,-236.1 234,-236.1 234,-184.1 234,-184.1 234,-178.1 240,-172.1 246,-172.1"/>
+<text text-anchor="start" x="242" y="-236.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Nexid.Common.Application · Cqrs</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_app</title>
+<path fill="#eef7ee" fill-opacity="0.333333" stroke="#3e8635" d="M381,-30.1C381,-30.1 1084,-30.1 1084,-30.1 1090,-30.1 1096,-36.1 1096,-42.1 1096,-42.1 1096,-152.1 1096,-152.1 1096,-158.1 1090,-164.1 1084,-164.1 1084,-164.1 381,-164.1 381,-164.1 375,-164.1 369,-158.1 369,-152.1 369,-152.1 369,-42.1 369,-42.1 369,-36.1 375,-30.1 381,-30.1"/>
+<text text-anchor="start" x="377" y="-152.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Application · Features/&lt;Surface&gt;/&lt;Resource&gt;</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_data</title>
+<path fill="#fff4e5" fill-opacity="0.333333" stroke="#e07a00" d="M1129,-21.1C1129,-21.1 1294,-21.1 1294,-21.1 1300,-21.1 1306,-27.1 1306,-33.1 1306,-33.1 1306,-159.1 1306,-159.1 1306,-165.1 1300,-171.1 1294,-171.1 1294,-171.1 1129,-171.1 1129,-171.1 1123,-171.1 1117,-165.1 1117,-159.1 1117,-159.1 1117,-33.1 1117,-33.1 1117,-27.1 1123,-21.1 1129,-21.1"/>
+<text text-anchor="start" x="1125" y="-159.3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Persistence</text>
+</g>
+<g id="edge2" class="edge">
+<title>ep&#45;&gt;d</title>
+<path fill="none" stroke="#6a6e73" d="M175.6,-182.52C195.68,-185.35 217.23,-188.38 236.69,-191.12"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="236.48,-193.56 243.76,-192.11 237.17,-188.71 236.48,-193.56"/>
+</g>
+<g id="edge1" class="edge">
+<title>ep&#45;&gt;cmd</title>
+<path fill="none" stroke="#6a6e73" d="M175.74,-159.46C234.96,-149.38 316.79,-135.45 371.57,-126.13"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="372.29,-128.49 378.78,-124.9 371.47,-123.66 372.29,-128.49"/>
+<text text-anchor="middle" x="213.5" y="-156.9" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> new</text>
+</g>
+<g id="edge3" class="edge">
+<title>d&#45;&gt;lb</title>
+<path fill="none" stroke="#6a6e73" d="M359.12,-200.1C399.64,-200.1 454.26,-200.1 496.39,-200.1"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="496.57,-202.55 503.57,-200.1 496.57,-197.65 496.57,-202.55"/>
+</g>
+<g id="edge4" class="edge">
+<title>lb&#45;&gt;vb</title>
+<path fill="none" stroke="#6a6e73" d="M619.46,-200.1C631.26,-200.1 643.84,-200.1 656.1,-200.1"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="656.27,-202.55 663.27,-200.1 656.27,-197.65 656.27,-202.55"/>
+</g>
+<g id="edge5" class="edge">
+<title>vb&#45;&gt;ch</title>
+<path fill="none" stroke="#6a6e73" d="M794.71,-187.04C816.91,-181.93 841.76,-175.51 864,-168.1 889.88,-159.47 917.9,-147.49 940.35,-137.2"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="941.5,-139.37 946.82,-134.21 939.44,-134.92 941.5,-139.37"/>
+<text text-anchor="middle" x="841" y="-182.9" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> command</text>
+</g>
+<g id="edge6" class="edge">
+<title>vb&#45;&gt;qh</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M782.61,-181.95C790.28,-178.26 797.83,-173.98 804.5,-169.1 812.01,-163.6 811.7,-159.95 818,-153.1 846.07,-122.55 848.29,-108.21 884,-87.1 889.09,-84.09 894.51,-81.38 900.09,-78.93"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="901.19,-81.13 906.72,-76.19 899.31,-76.61 901.19,-81.13"/>
+<text text-anchor="middle" x="841" y="-155.9" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> query</text>
+</g>
+<g id="edge9" class="edge">
+<title>cmd&#45;&gt;ch</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M484.38,-116.1C575.62,-116.1 766.24,-116.1 883.86,-116.1"/>
+</g>
+<g id="edge11" class="edge">
+<title>ch&#45;&gt;map</title>
+<path fill="none" stroke="#6a6e73" d="M910.78,-98.09C901.57,-94.89 892.44,-91.24 884,-87.1 844.74,-67.83 846.08,-42.65 804.5,-29.1 569.57,47.49 270.18,-48.58 152.38,-93.4"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="151.22,-91.23 145.56,-96.02 152.97,-95.8 151.22,-91.23"/>
+<text text-anchor="middle" x="561.5" y="-8.9" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> Outcome</text>
+</g>
+<g id="edge7" class="edge">
+<title>ch&#45;&gt;w</title>
+<path fill="none" stroke="#6a6e73" d="M1086.1,-117.44C1105.82,-117.7 1126.04,-117.97 1144.3,-118.21"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1144.43,-120.66 1151.46,-118.31 1144.49,-115.77 1144.43,-120.66"/>
+</g>
+<g id="edge10" class="edge">
+<title>qry&#45;&gt;qh</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M798.07,-58.1C827.9,-58.1 863.3,-58.1 895.17,-58.1"/>
+</g>
+<g id="edge8" class="edge">
+<title>qh&#45;&gt;r</title>
+<path fill="none" stroke="#6a6e73" d="M1074.73,-56.12C1089.47,-55.79 1104.79,-55.45 1119.59,-55.12"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1119.86,-57.57 1126.8,-54.96 1119.75,-52.67 1119.86,-57.57"/>
+</g>
+<g id="node1" class="node">
+<title>ep</title>
+<path fill="#ffffff" stroke="#0066cc" stroke-width="1.1" d="M163.5,-190.1C163.5,-190.1 37.5,-190.1 37.5,-190.1 31.5,-190.1 25.5,-184.1 25.5,-178.1 25.5,-178.1 25.5,-166.1 25.5,-166.1 25.5,-160.1 31.5,-154.1 37.5,-154.1 37.5,-154.1 163.5,-154.1 163.5,-154.1 169.5,-154.1 175.5,-160.1 175.5,-166.1 175.5,-166.1 175.5,-178.1 175.5,-178.1 175.5,-184.1 169.5,-190.1 163.5,-190.1"/>
+<text text-anchor="start" x="79" y="-178.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">Endpoint</text>
+<text text-anchor="start" x="35.5" y="-169.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Endpoints/Admin/Users/Create.cs</text>
+<text text-anchor="start" x="53.5" y="-161.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">bind route · query · body</text>
+</g>
+<g id="node2" class="node">
+<title>map</title>
+<path fill="#ffffff" stroke="#0066cc" stroke-width="1.1" d="M171,-132.1C171,-132.1 30,-132.1 30,-132.1 24,-132.1 18,-126.1 18,-120.1 18,-120.1 18,-108.1 18,-108.1 18,-102.1 24,-96.1 30,-96.1 30,-96.1 171,-96.1 171,-96.1 177,-96.1 183,-102.1 183,-108.1 183,-108.1 183,-120.1 183,-120.1 183,-126.1 177,-132.1 171,-132.1"/>
+<text text-anchor="start" x="65" y="-116.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ToHttpResult()</text>
+<text text-anchor="start" x="28" y="-107.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Outcome → 201 / 204 / 404 / problem</text>
+</g>
+<g id="node3" class="node">
+<title>d</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M347,-218.1C347,-218.1 256,-218.1 256,-218.1 250,-218.1 244,-212.1 244,-206.1 244,-206.1 244,-194.1 244,-194.1 244,-188.1 250,-182.1 256,-182.1 256,-182.1 347,-182.1 347,-182.1 353,-182.1 359,-188.1 359,-194.1 359,-194.1 359,-206.1 359,-206.1 359,-212.1 353,-218.1 347,-218.1"/>
+<text text-anchor="start" x="272.5" y="-202.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">IDispatcher</text>
+<text text-anchor="start" x="254" y="-193.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">SendAsync · QueryAsync</text>
+</g>
+<g id="node4" class="node">
+<title>lb</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M607,-218.1C607,-218.1 516,-218.1 516,-218.1 510,-218.1 504,-212.1 504,-206.1 504,-206.1 504,-194.1 504,-194.1 504,-188.1 510,-182.1 516,-182.1 516,-182.1 607,-182.1 607,-182.1 613,-182.1 619,-188.1 619,-194.1 619,-194.1 619,-206.1 619,-206.1 619,-212.1 613,-218.1 607,-218.1"/>
+<text text-anchor="start" x="520" y="-202.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">LoggingBehavior</text>
+<text text-anchor="start" x="514" y="-193.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">span Nexid.Cqrs · timing</text>
+</g>
+<g id="node5" class="node">
+<title>vb</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M782.5,-218.1C782.5,-218.1 675.5,-218.1 675.5,-218.1 669.5,-218.1 663.5,-212.1 663.5,-206.1 663.5,-206.1 663.5,-194.1 663.5,-194.1 663.5,-188.1 669.5,-182.1 675.5,-182.1 675.5,-182.1 782.5,-182.1 782.5,-182.1 788.5,-182.1 794.5,-188.1 794.5,-194.1 794.5,-194.1 794.5,-206.1 794.5,-206.1 794.5,-212.1 788.5,-218.1 782.5,-218.1"/>
+<text text-anchor="start" x="682" y="-202.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ValidationBehavior</text>
+<text text-anchor="start" x="673.5" y="-193.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">IRequestValidator&lt;T&gt; → 400</text>
+</g>
+<g id="node6" class="node">
+<title>cmd</title>
+<path fill="#ffffff" stroke="#3e8635" stroke-width="1.1" d="M472,-134.1C472,-134.1 391,-134.1 391,-134.1 385,-134.1 379,-128.1 379,-122.1 379,-122.1 379,-110.1 379,-110.1 379,-104.1 385,-98.1 391,-98.1 391,-98.1 472,-98.1 472,-98.1 478,-98.1 484,-104.1 484,-110.1 484,-110.1 484,-122.1 484,-122.1 484,-128.1 478,-134.1 472,-134.1"/>
+<text text-anchor="start" x="390" y="-118.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">CreateCommand</text>
+<text text-anchor="start" x="389" y="-109.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">ICommand&lt;Outcome&gt;</text>
+</g>
+<g id="node7" class="node">
+<title>ch</title>
+<path fill="#ffffff" stroke="#3e8635" stroke-width="1.1" d="M1074,-134.1C1074,-134.1 896,-134.1 896,-134.1 890,-134.1 884,-128.1 884,-122.1 884,-122.1 884,-110.1 884,-110.1 884,-104.1 890,-98.1 896,-98.1 896,-98.1 1074,-98.1 1074,-98.1 1080,-98.1 1086,-104.1 1086,-110.1 1086,-110.1 1086,-122.1 1086,-122.1 1086,-128.1 1080,-134.1 1074,-134.1"/>
+<text text-anchor="start" x="924.5" y="-118.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">CreateCommandHandler</text>
+<text text-anchor="start" x="894" y="-109.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">ICommandHandler&lt;CreateCommand, Outcome&gt;</text>
+</g>
+<g id="node8" class="node">
+<title>qry</title>
+<path fill="#ffffff" stroke="#3e8635" stroke-width="1.1" d="M786,-76.1C786,-76.1 672,-76.1 672,-76.1 666,-76.1 660,-70.1 660,-64.1 660,-64.1 660,-52.1 660,-52.1 660,-46.1 666,-40.1 672,-40.1 672,-40.1 786,-40.1 786,-40.1 792,-40.1 798,-46.1 798,-52.1 798,-52.1 798,-64.1 798,-64.1 798,-70.1 792,-76.1 786,-76.1"/>
+<text text-anchor="start" x="704.5" y="-60.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ListQuery</text>
+<text text-anchor="start" x="670" y="-51.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">IQuery&lt;Paged&lt;UserListItem&gt;&gt;</text>
+</g>
+<g id="node9" class="node">
+<title>qh</title>
+<path fill="#ffffff" stroke="#3e8635" stroke-width="1.1" d="M1062.5,-76.1C1062.5,-76.1 907.5,-76.1 907.5,-76.1 901.5,-76.1 895.5,-70.1 895.5,-64.1 895.5,-64.1 895.5,-52.1 895.5,-52.1 895.5,-46.1 901.5,-40.1 907.5,-40.1 907.5,-40.1 1062.5,-40.1 1062.5,-40.1 1068.5,-40.1 1074.5,-46.1 1074.5,-52.1 1074.5,-52.1 1074.5,-64.1 1074.5,-64.1 1074.5,-70.1 1068.5,-76.1 1062.5,-76.1"/>
+<text text-anchor="start" x="941.5" y="-60.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.00" fill="#151515">ListQueryHandler</text>
+<text text-anchor="start" x="905.5" y="-51.7" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">[FromKeyedServices(DataSources.Read)]</text>
+</g>
+<g id="node10" class="node">
+<title>w</title>
+<path fill="#ffffff" stroke="#e07a00" stroke-width="1.1" d="M1271.5,-137.1C1271.5,-139.3 1244.61,-141.1 1211.5,-141.1 1178.39,-141.1 1151.5,-139.3 1151.5,-137.1 1151.5,-137.1 1151.5,-101.1 1151.5,-101.1 1151.5,-98.89 1178.39,-97.1 1211.5,-97.1 1244.61,-97.1 1271.5,-98.89 1271.5,-101.1 1271.5,-101.1 1271.5,-137.1 1271.5,-137.1"/>
+<path fill="none" stroke="#e07a00" stroke-width="1.1" d="M1271.5,-137.1C1271.5,-134.89 1244.61,-133.1 1211.5,-133.1 1178.39,-133.1 1151.5,-134.89 1151.5,-137.1"/>
+<text text-anchor="middle" x="1211.5" y="-122.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">Primary</text>
+<text text-anchor="middle" x="1211.5" y="-111.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(read&#45;write, tracking)</text>
+</g>
+<g id="node11" class="node">
+<title>r</title>
+<path fill="#ffffff" stroke="#e07a00" stroke-width="1.1" d="M1296,-71.1C1296,-73.3 1258.13,-75.1 1211.5,-75.1 1164.87,-75.1 1127,-73.3 1127,-71.1 1127,-71.1 1127,-35.1 1127,-35.1 1127,-32.89 1164.87,-31.1 1211.5,-31.1 1258.13,-31.1 1296,-32.89 1296,-35.1 1296,-35.1 1296,-71.1 1296,-71.1"/>
+<path fill="none" stroke="#e07a00" stroke-width="1.1" d="M1296,-71.1C1296,-68.89 1258.13,-67.1 1211.5,-67.1 1164.87,-67.1 1127,-68.89 1127,-71.1"/>
+<text text-anchor="middle" x="1211.5" y="-56.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">NexidRead</text>
+<text text-anchor="middle" x="1211.5" y="-45.1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.00" fill="#151515">(no tracking; replica or primary)</text>
+</g>
+</g>
+</svg>

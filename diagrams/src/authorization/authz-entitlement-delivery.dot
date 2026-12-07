@@ -1,0 +1,35 @@
+// The three ways an organisation's entitlements reach its applications
+digraph authz_entitlement_delivery {
+  rankdir=LR; ranksep=0.7; nodesep=0.35; compound=true;
+  label=<<b>Entitlement delivery per organisation</b><br/><font point-size="9" color="#6A6E73">access profile · delivery = token | cache | api · content = roles, groups, permissions, attributes</font>>;
+  node [shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" fontsize=9.5 margin="0.12,0.06"];
+  edge [color="#6A6E73" fontsize=8.5];
+
+  prof [label=<<b>Access profile</b><br/><font point-size="8.5">enabled models · delivery · content ·<br/>attributes · allTokens · maxTokenBytes · cacheSeconds</font>> shape=note fillcolor="#FFFDE7" color="#C9A800"];
+  token [label=<<b>Token endpoint</b> (oauth)<br/><font point-size="8.5">code · refresh · device · client_credentials</font>> fillcolor="#F1EAFB" color="#6A3BB8"];
+  dec [label=<<b>authz-decision</b><br/><font point-size="8.5">merge groups → rbac, abac shares<br/>no partial results</font>> fillcolor="#EAF6EC" color="#2E7D32"];
+
+  subgraph cluster_token { label=<<b>token</b>  <font point-size="9">claims</font>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; margin=10;
+    t1 [label=<<font face="DejaVu Sans Mono" point-size="8.5">authz_mode=token<br/>authz_roles · authz_groups<br/>authz_permissions · authz_denied<br/>authz_attributes · authz_rev</font>> shape=note];
+  }
+  subgraph cluster_cache { label=<<b>cache</b>  <font point-size="9">Redis + reference</font>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; margin=10;
+    t2 [label=<<font face="DejaVu Sans Mono" point-size="8.5">authz_mode=cache<br/>authz_ctx=ent:{tenant}:{subject}<br/>authz_rev</font>> shape=note];
+    r [label=<<b>Redis</b><br/><font face="DejaVu Sans Mono" point-size="8">nexid-authz:ent:{tenant}:{subject}<br/>nexid-authz:rev:{tenant}:{model}</font>> shape=cylinder fillcolor="#F2F2F2"];
+  }
+  subgraph cluster_api { label=<<b>api</b>  <font point-size="9">separate call after authentication</font>>; style="rounded,filled"; fillcolor="#E7F1FA55"; color="#0066CC"; margin=10;
+    t3 [label=<<font face="DejaVu Sans Mono" point-size="8.5">no entitlement claims</font>> shape=note];
+    api [label=<<b>GET /v1/decision/entitlements/{subject}</b><br/><b>POST /access/v1/evaluation</b>>];
+  }
+  app [label=<<b>Application</b><br/><font point-size="8.5">Nexid.Authz.Client · IEntitlementsProvider ·<br/>RequirePermission · RequireAccess</font>> fillcolor="#FFF4E5" color="#E07A00"];
+  writes [label=<<b>Model writes</b><br/><font point-size="8.5">rbac · groups · abac · decision</font>> fillcolor="#EAF6EC" color="#2E7D32"];
+
+  prof -> dec [style=dashed label=" read"];
+  token -> dec [label=" /internal/v1/token-entitlements"];
+  dec -> t1 [lhead=cluster_token label=" fits maxTokenBytes"];
+  dec -> t2 [lhead=cluster_cache label=" cache, or overage"];
+  dec -> r [label=" SET (cacheSeconds)" color="#2E7D32"];
+  dec -> t3 [lhead=cluster_api label=" api"];
+  t1 -> app [label=" claims"]; t2 -> r [style=dotted label=" names"]; r -> app [label=" fresh entry"];
+  r -> api [label=" stale or missing" style=dashed]; t3 -> api [style=dotted]; api -> app;
+  writes -> r [label=" publish revision → entries stale" color="#2E7D32" style=dashed constraint=false];
+}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring the database - Nexid 1.5.0</title>
+<meta name="description" content="Learn how to run Nexid on PostgreSQL, SQL Server, Oracle or MySQL.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/mermaid.min.js" defer></script>
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li><a href="database.html" class="current" aria-current="page">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring the database</h1><p class="lead">Learn how to run Nexid on PostgreSQL, SQL Server, Oracle or MySQL.</p></header>
+    <article class="content"><p>Nexid stores all durable state in <strong>one relational database</strong>. The 20 services keep their tables apart, and they share the <code>bus</code> tables that hold the event log, the consumer positions and the distributed leases. The engine is selected with one setting, <code>Database:Provider</code>, and the same build runs on all four supported engines. This guide covers choosing and connecting an engine, the privileges Nexid needs, what happens at start-up, read replicas and the differences between engines. The <a href="../../books/data-model.html">Data Model Guide</a> describes every table.</p>
+<h2 id="supported-databases"><a class="anchor" href="#supported-databases" aria-hidden="true">#</a>Supported databases</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th><code>Database:Provider</code></th>
+<th>Engine</th>
+<th>EF Core provider</th>
+<th>How services are separated</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PostgreSql</code> (default)</td>
+<td>PostgreSQL 15, 16, 17</td>
+<td>Npgsql.EntityFrameworkCore.PostgreSQL</td>
+<td>One schema per service (<code>directory.Users</code>)</td>
+</tr>
+<tr class="even">
+<td><code>SqlServer</code></td>
+<td>SQL Server 2019, 2022, Azure SQL, Always On availability groups</td>
+<td>Microsoft.EntityFrameworkCore.SqlServer</td>
+<td>One schema per service (<code>[directory].[Users]</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>Oracle</code></td>
+<td>Oracle Database 19c, 21c, 23ai</td>
+<td>Oracle.EntityFrameworkCore</td>
+<td>Table prefix in one schema (<code>"directory_Users"</code>)</td>
+</tr>
+<tr class="even">
+<td><code>MySql</code></td>
+<td>MySQL 8.0.16 or later, 8.4 LTS (InnoDB, utf8mb4)</td>
+<td>MySql.EntityFrameworkCore</td>
+<td>Table prefix in one database (<code>`directory_Users`</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>Note</span></div><div class="adm-body"><p>Oracle and MySQL treat a schema as a user or a database. Instead of asking for 21 users or databases, Nexid keeps all services in one schema and prefixes every table with the service name. PostgreSQL and SQL Server use real schemas. All services of one deployment must use the <strong>same engine and the same database</strong>, because they share the bus tables.</p>
+</div></div>
+<h2 id="selecting-the-engine"><a class="anchor" href="#selecting-the-engine" aria-hidden="true">#</a>Selecting the engine</h2>
+<p>Set the provider and the connection string on every service (environment variables shown):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Database__Provider</span><span class="o">=</span>SqlServer
+<span class="nv">ConnectionStrings__Nexid</span><span class="o">=</span><span class="s2">"Server=tcp:sql.internal,1433;Database=nexid;User Id=nexid;Password=__FROM_FILE__;Encrypt=True"</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Database:Provider</code></td>
+<td><code>PostgreSql</code></td>
+<td><code>PostgreSql</code>, <code>SqlServer</code>, <code>Oracle</code> or <code>MySql</code></td>
+</tr>
+<tr class="even">
+<td><code>Database:ConnectionStringName</code></td>
+<td><code>Nexid</code></td>
+<td>Primary (read-write) connection string under <code>ConnectionStrings</code></td>
+</tr>
+<tr class="odd">
+<td><code>Database:ReadConnectionStringName</code></td>
+<td><code>NexidRead</code></td>
+<td>Optional read-replica connection string used by query handlers</td>
+</tr>
+<tr class="even">
+<td><code>Database:EnableRetryOnFailure</code></td>
+<td><code>false</code></td>
+<td>Retry transient errors (failover, deadlock victim, connection reset). Nexid's own transactions run inside the execution strategy, so this is safe. Recommended for Always On and managed databases</td>
+</tr>
+<tr class="odd">
+<td><code>Database:MaxRetryCount</code> / <code>MaxRetryDelaySeconds</code></td>
+<td>6 / 30</td>
+<td>Retry policy</td>
+</tr>
+<tr class="even">
+<td><code>Database:CommandTimeoutSeconds</code></td>
+<td>provider default</td>
+<td>Command timeout</td>
+</tr>
+<tr class="odd">
+<td><code>Database:MigrationsAssembly</code></td>
+<td>none</td>
+<td>Assembly with the service's migrations for this engine, for example <code>Nexid.{Service}.Migrations.{Provider}</code></td>
+</tr>
+<tr class="even">
+<td><code>Database:CreateDatabaseIfMissing</code></td>
+<td><code>false</code></td>
+<td>Create the database itself on first start (development only)</td>
+</tr>
+<tr class="odd">
+<td><code>Database:EnableSensitiveDataLogging</code></td>
+<td><code>false</code></td>
+<td>Log SQL parameter values (development only)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="connection-strings"><a class="anchor" href="#connection-strings" aria-hidden="true">#</a>Connection strings</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Engine</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PostgreSQL</td>
+<td><code>Host=pg.internal;Port=5432;Database=nexid;Username=nexid;Password=__FROM_FILE__;SSL Mode=Require;Maximum Pool Size=50</code></td>
+</tr>
+<tr class="even">
+<td>SQL Server</td>
+<td><code>Server=tcp:sql.internal,1433;Database=nexid;User Id=nexid;Password=__FROM_FILE__;Encrypt=True;Max Pool Size=50</code></td>
+</tr>
+<tr class="odd">
+<td>SQL Server Always On</td>
+<td><code>Server=tcp:ag-listener.internal,1433;Database=nexid;User Id=nexid;Password=__FROM_FILE__;MultiSubnetFailover=True;Encrypt=True</code></td>
+</tr>
+<tr class="even">
+<td>Oracle</td>
+<td><code>User Id=nexid;Password=__FROM_FILE__;Data Source=ora.internal:1521/NEXIDPDB;Max Pool Size=50</code></td>
+</tr>
+<tr class="odd">
+<td>MySQL</td>
+<td><code>Server=mysql.internal;Port=3306;Database=nexid;Uid=nexid;Pwd=__FROM_FILE__;SslMode=Required;Maximum Pool Size=50</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>__FROM_FILE__</code> is replaced with the <code>nexid_db_password</code> Docker secret by the Swarm entrypoint, in both <code>ConnectionStrings__Nexid</code> and <code>ConnectionStrings__NexidRead</code>.</p>
+<h3 id="local-evaluation"><a class="anchor" href="#local-evaluation" aria-hidden="true">#</a>Local evaluation</h3>
+<p>The Compose stack ships one preset per engine:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w">                                         </span><span class="c1"># PostgreSQL 17 (default, from .env)</span>
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>deploy/db/sqlserver.env<span class="w"> </span>up<span class="w">      </span><span class="c1"># SQL Server 2022 Developer</span>
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>deploy/db/oracle.env<span class="w"> </span>up<span class="w">         </span><span class="c1"># Oracle Database 23ai Free</span>
+docker<span class="w"> </span>compose<span class="w"> </span>--env-file<span class="w"> </span>deploy/db/mysql.env<span class="w"> </span>up<span class="w">          </span><span class="c1"># MySQL 8.4 LTS</span>
+</code></pre></div>
+<p>Each preset sets <code>COMPOSE_PROFILES</code>, so only the selected database container starts. Compose 2.20 or later is required.</p>
+<h2 id="privileges"><a class="anchor" href="#privileges" aria-hidden="true">#</a>Privileges</h2>
+<p>At start-up each service creates its own tables (or applies its migrations). The account therefore needs DDL rights in the target database. Afterwards you can reduce them to data access plus <code>CREATE TRIGGER</code>, which the Audit service re-applies at every start.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">sql</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1">-- PostgreSQL</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="s1">'…'</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="k">OWNER</span><span class="w"> </span><span class="n">nexid</span><span class="p">;</span>
+
+<span class="c1">-- SQL Server</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="k">WITH</span><span class="w"> </span><span class="n">PASSWORD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'…'</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">nexid</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">READ_COMMITTED_SNAPSHOT</span><span class="w"> </span><span class="k">ON</span><span class="p">;</span><span class="w">   </span><span class="c1">-- recommended: readers never wait for writers</span>
+<span class="n">USE</span><span class="w"> </span><span class="n">nexid</span><span class="p">;</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="k">FOR</span><span class="w"> </span><span class="n">LOGIN</span><span class="w"> </span><span class="n">nexid</span><span class="p">;</span><span class="w"> </span><span class="k">ALTER</span><span class="w"> </span><span class="k">ROLE</span><span class="w"> </span><span class="n">db_owner</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="n">MEMBER</span><span class="w"> </span><span class="n">nexid</span><span class="p">;</span>
+
+<span class="c1">-- Oracle (in the pluggable database)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="ss">"…"</span><span class="w"> </span><span class="n">QUOTA</span><span class="w"> </span><span class="n">UNLIMITED</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">USERS</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">SESSION</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="k">TRIGGER</span><span class="p">,</span><span class="w"> </span><span class="k">CREATE</span><span class="w"> </span><span class="n">SEQUENCE</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">nexid</span><span class="p">;</span>
+
+<span class="c1">-- MySQL (server started with --log-bin-trust-function-creators=1 when binary logging is on)</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">nexid</span><span class="w"> </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8mb4</span><span class="w"> </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">utf8mb4_0900_ai_ci</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'nexid'</span><span class="o">@</span><span class="s1">'%'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'…'</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">nexid</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'nexid'</span><span class="o">@</span><span class="s1">'%'</span><span class="p">;</span>
+</code></pre></div>
+<h2 id="what-happens-at-start-up"><a class="anchor" href="#what-happens-at-start-up" aria-hidden="true">#</a>What happens at start-up</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant S as Service replica
+    participant DB as Database
+    S-&gt;&gt;DB: connect (retry up to 30 times, 2 s apart), create the database if CreateDatabaseIfMissing
+    S-&gt;&gt;DB: bus tables exist? If not, create them with the provider DDL
+    S-&gt;&gt;DB: acquire lease nexid.schema.&lt;service&gt; (bus.leases, conditional UPDATE)
+    alt migrations for this provider
+        S-&gt;&gt;DB: apply pending migrations
+    else no migrations yet
+        S-&gt;&gt;DB: any of the service&#x27;s tables present?
+        S-&gt;&gt;DB: none: create every table from the model, then functional indexes (Oracle, MySQL)
+        S-&gt;&gt;DB: all: add model columns the tables lack, as nullable columns (additive upgrade)
+    end
+    S-&gt;&gt;DB: hardening DDL (Audit: append-only trigger on AuditEvents)
+    S-&gt;&gt;DB: release the lease
+</pre></div></figure>
+<p>Several replicas, and several services, can start at the same time: the lease lets one replica per service create its tables, and concurrent creation of the bus tables is detected and ignored.</p>
+<p>When every table of a service exists, the service compares the model with the catalog (<code>INFORMATION_SCHEMA.COLUMNS</code>, <code>information_schema.columns</code> or <code>user_tab_columns</code>) and adds each missing column with <code>ALTER TABLE … ADD &lt;column&gt; &lt;type&gt; NULL</code>. Releases only ever add optional columns, and the code reads a missing value as the default. 1.2.0 uses this for the tenant <code>Localization</code> document (see <a href="localization.html">Configuring languages</a>).</p>
+<div class="admonition warning"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Warning</span></div><div class="adm-body"><p>Without migrations, existing columns are never altered or dropped, and only nullable columns are added. Before you upgrade to a version that changes existing columns, create baseline migrations per provider as described in the <a href="../../books/upgrading.html">Upgrading Guide</a>. The start-up account needs <code>ALTER</code> on the service tables for the additive upgrade.</p>
+</div></div>
+<h2 id="how-nexid-stays-portable"><a class="anchor" href="#how-nexid-stays-portable" aria-hidden="true">#</a>How Nexid stays portable</h2>
+<p>Everything Nexid needs from the database is expressed through EF Core LINQ, which each provider translates, plus a small dialect for the few places that need raw SQL:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>How it works on every engine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Event log ordering</td>
+<td>Producers insert into <code>bus.events</code> with <code>seq = NULL</code> in their business transaction. A single sequencer (lease <code>bus.sequencer</code> + unique index on <code>seq</code>) numbers committed rows; consumers read <code>seq &gt; offset</code>. A slow transaction can never be skipped</td>
+</tr>
+<tr class="even">
+<td>Singleton work</td>
+<td>Leases in <code>bus.leases</code>: a conditional <code>UPDATE … WHERE owner = me OR expires_at &lt; now</code>, or an <code>INSERT</code> whose primary key settles races (event sequencer, consumers, LDAP sync, audit retention, schema creation)</td>
+</tr>
+<tr class="odd">
+<td>Work queues</td>
+<td>Webhook deliveries are claimed one by one with a conditional <code>UPDATE</code> of <code>LockedUntil</code></td>
+</tr>
+<tr class="even">
+<td>Audit hash chain</td>
+<td>Unique <code>(TenantId, Sequence)</code>; a concurrent append fails on commit and is retried against the new head</td>
+</tr>
+<tr class="odd">
+<td>Case-insensitive search</td>
+<td><code>LOWER(column) LIKE LOWER(pattern)</code></td>
+</tr>
+<tr class="even">
+<td>Partial unique indexes</td>
+<td>Filtered indexes on PostgreSQL and SQL Server; functional unique indexes on Oracle and MySQL, created after the tables</td>
+</tr>
+<tr class="odd">
+<td>JSON documents and lists</td>
+<td>Native JSON mapping where available; a JSON text column with a value converter on MySQL (and for lists on Oracle)</td>
+</tr>
+<tr class="even">
+<td>Long text</td>
+<td><code>text</code> / <code>nvarchar(max)</code> / <code>longtext</code>; on Oracle, payload-like columns are <code>NCLOB</code> instead of the default <code>NVARCHAR2(2000)</code></td>
+</tr>
+<tr class="odd">
+<td>Index key limits</td>
+<td>Indexed strings get an index-safe length (SQL Server and Oracle 450, MySQL 255); on MySQL, long identifier columns are stored as ASCII (<code>ascii_bin</code>) so keys stay under 3072 bytes</td>
+</tr>
+<tr class="even">
+<td>Time stamps</td>
+<td><code>timestamptz</code>, <code>datetimeoffset</code>, <code>TIMESTAMP WITH TIME ZONE</code>; UTC <code>DATETIME(6)</code> on MySQL</td>
+</tr>
+<tr class="odd">
+<td>Audit immutability</td>
+<td>Append-only trigger: PL/pgSQL, T-SQL <code>INSTEAD OF</code>, PL/SQL, MySQL <code>SIGNAL</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The test suite builds every service model for every engine and generates its DDL (<code>Persistence/ProviderModelTests</code>), so an unsupported mapping fails in CI rather than at deployment.</p>
+<h2 id="read-replicas-cqrs-read-side"><a class="anchor" href="#read-replicas-cqrs-read-side" aria-hidden="true">#</a>Read replicas (CQRS read side)</h2>
+<p>Every HTTP endpoint dispatches a command or a query. Query handlers resolve the service's DbContext with <code>[FromKeyedServices(DataSources.Read)]</code>. When <code>ConnectionStrings:NexidRead</code> is set, that context is a no-tracking context on the replica; otherwise it is the primary context.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1"># SQL Server Always On: queries go to a readable secondary through the listener</span>
+<span class="nv">ConnectionStrings__Nexid</span><span class="o">=</span><span class="s2">"Server=tcp:ag-listener,1433;Database=nexid;…;MultiSubnetFailover=True"</span>
+<span class="nv">ConnectionStrings__NexidRead</span><span class="o">=</span><span class="s2">"Server=tcp:ag-listener,1433;Database=nexid;…;MultiSubnetFailover=True;ApplicationIntent=ReadOnly"</span>
+
+<span class="c1"># PostgreSQL: a hot standby (or a pooler pointing at the standbys)</span>
+<span class="nv">ConnectionStrings__NexidRead</span><span class="o">=</span><span class="s2">"Host=pg-standby.internal;Database=nexid;Username=nexid;Password=__FROM_FILE__;Target Session Attributes=prefer-standby"</span>
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Replication lag</td>
+<td>Queries may briefly lag behind commands. The admin UI tolerates this; integrations that read their own writes should use the command's response</td>
+</tr>
+<tr class="even">
+<td>What stays on the primary</td>
+<td>Commands, event consumers, the sequencer, leases, start-up DDL, and services called by query handlers (they use the primary context)</td>
+</tr>
+<tr class="odd">
+<td>Always On</td>
+<td>Configure read-only routing on the availability group. <code>ApplicationIntent=ReadOnly</code> requests it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="engine-notes"><a class="anchor" href="#engine-notes" aria-hidden="true">#</a>Engine notes</h2>
+<ul>
+<li><strong>SQL Server:</strong> turn on <code>READ_COMMITTED_SNAPSHOT</code>, otherwise the sequencer waits on uncommitted outbox rows. TRUNCATE cannot be trapped by a trigger, so deny <code>ALTER</code> on <code>audit.AuditEvents</code> to the application login after the first start. Indexes on columns longer than 850 characters (SAML entity IDs) are created with a size warning; values that long are rejected on insert.</li>
+<li><strong>Oracle:</strong> an empty string is stored as NULL, so a required (NOT NULL) text column rejects <code>""</code>. Extensions must not rely on <code>""</code> being distinct from NULL. Identifiers longer than 30 bytes need <code>COMPATIBLE</code> 12.2 or later.</li>
+<li><strong>MySQL:</strong> binary logging requires <code>log_bin_trust_function_creators=1</code> for the audit triggers. Comparisons on ASCII identifier columns are case-sensitive (<code>ascii_bin</code>), which matches PostgreSQL.</li>
+<li><strong>PostgreSQL:</strong> unchanged from earlier releases, apart from the bus tables (see the <a href="../../books/upgrading.html">Upgrading Guide</a>).</li>
+</ul>
+<h2 id="operations"><a class="anchor" href="#operations" aria-hidden="true">#</a>Operations</h2>
+<ul>
+<li><strong>Backups:</strong> one database holds everything, so one consistent backup covers all services: <code>pg_basebackup</code> + WAL archiving, SQL Server full + log backups (or the availability group's), RMAN, or MySQL binlog-based PITR.</li>
+<li><strong>Moving a service to its own database:</strong> possible, but every service must still reach the shared bus tables. Keep the bus on the shared database.</li>
+<li><strong>Sizing:</strong> the busiest tables are the audit events, <code>bus.events</code>, the user sessions and the OAuth tokens. Partition the audit events by month at very high volume.</li>
+</ul>
+<h2 id="additional-resources"><a class="anchor" href="#additional-resources" aria-hidden="true">#</a>Additional resources</h2>
+<ul>
+<li><a href="../../books/data-model.html">Data Model Guide</a></li>
+<li><a href="../../books/server-developer.html">Server Developer Guide: CQRS and persistence</a></li>
+<li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="tls.html"><small>Previous</small>Configuring TLS</a><a class="next" href="caching.html"><small>Next</small>Configuring caching</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/database.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#supported-databases">Supported databases</a></li><li><a href="#selecting-the-engine">Selecting the engine</a><ul><li><a href="#connection-strings">Connection strings</a></li><li><a href="#local-evaluation">Local evaluation</a></li></ul></li><li><a href="#privileges">Privileges</a></li><li><a href="#what-happens-at-start-up">What happens at start-up</a></li><li><a href="#how-nexid-stays-portable">How Nexid stays portable</a></li><li><a href="#read-replicas-cqrs-read-side">Read replicas (CQRS read side)</a></li><li><a href="#engine-notes">Engine notes</a></li><li><a href="#operations">Operations</a></li><li><a href="#additional-resources">Additional resources</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

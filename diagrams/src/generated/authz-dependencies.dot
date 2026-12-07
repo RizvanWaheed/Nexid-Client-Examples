@@ -1,0 +1,32 @@
+digraph authz_dependencies {
+
+  graph [fontname="Inter" fontsize=11 bgcolor="transparent" pad=0.25 nodesep=0.35 ranksep=0.55 newrank=true
+         labeljust=l labelloc=t fontcolor="#151515" splines=spline outputorder=edgesfirst];
+  node  [fontname="Inter" fontsize=10.5 shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" penwidth=1.1 margin="0.14,0.07" fontcolor="#151515"];
+  edge  [fontname="Inter" fontsize=9 color="#6A6E73" arrowsize=0.7 penwidth=1.0 fontcolor="#3C3F42"];
+
+  rankdir=LR; ranksep=1.1; nodesep=0.4;
+  label=<<b>Authorization: service calls</b><br/><font point-size="9" color="#6A6E73">/internal/v1/* with authorization service tokens · generated from the engine, fact and profile clients each service uses</font>>;
+  subgraph cluster_authz { label=<<b>Authorization (src/Services/Authz.*)</b>>; style="rounded,filled"; fillcolor="#EAF6EC55"; color="#2E7D32"; fontcolor="#1B4D1F"; margin=12;
+    "authz-abac" [label=<<b>authz-abac</b>> fillcolor="#EAF6EC" color="#2E7D32" fontcolor="#1B4D1F"];
+    "authz-decision" [label=<<b>authz-decision</b>> fillcolor="#EAF6EC" color="#2E7D32" fontcolor="#1B4D1F"];
+    "authz-groups" [label=<<b>authz-groups</b>> fillcolor="#EAF6EC" color="#2E7D32" fontcolor="#1B4D1F"];
+    "authz-rbac" [label=<<b>authz-rbac</b>> fillcolor="#EAF6EC" color="#2E7D32" fontcolor="#1B4D1F"];
+    "authz-rebac" [label=<<b>authz-rebac</b>> fillcolor="#EAF6EC" color="#2E7D32" fontcolor="#1B4D1F"];
+  }
+  "oauth" [label=<<b>oauth</b>> fillcolor="#F1EAFB" color="#6A3BB8" fontcolor="#3A1F6B"];
+  "tenant" [label=<<b>tenant</b>> fillcolor="#E7F1FA" color="#0066CC" fontcolor="#003366"];
+  "authz-abac" -> "authz-decision" [label="access profile" color="#2E7D32"];
+  "authz-abac" -> "authz-groups" [label="group facts" color="#2E7D32"];
+  "authz-abac" -> "authz-rbac" [label="role facts" color="#2E7D32"];
+  "authz-decision" -> "authz-abac" [label="check · entitlements" color="#2E7D32"];
+  "authz-decision" -> "authz-groups" [label="check · entitlements, group facts" color="#2E7D32"];
+  "authz-decision" -> "authz-rbac" [label="check · entitlements" color="#2E7D32"];
+  "authz-decision" -> "authz-rebac" [label="check · entitlements" color="#2E7D32"];
+  "authz-groups" -> "authz-decision" [label="access profile" color="#2E7D32"];
+  "authz-rbac" -> "authz-decision" [label="access profile" color="#2E7D32"];
+  "authz-rbac" -> "authz-groups" [label="group facts" color="#2E7D32"];
+  "authz-rebac" -> "authz-decision" [label="access profile" color="#2E7D32"];
+  "oauth" -> "authz-decision" [label="token entitlements" color="#2E7D32"];
+  "tenant" -> "authz-decision" [label="access profile (console)" color="#2E7D32"];
+}

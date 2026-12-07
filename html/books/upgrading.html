@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrading Guide - Nexid 1.5.0</title>
+<meta name="description" content="Upgrade Nexid safely: versioning, database migrations, event compatibility and rolling updates.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-book" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html" class="active">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.5.0</div><div class="booktoc-title">Upgrading Guide</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#versioning-policy"><span class="n">1.</span> Versioning policy</a></li><li><a href="#before-you-upgrade"><span class="n">2.</span> Before you upgrade</a></li><li><a href="#rolling-upgrade"><span class="n">3.</span> Rolling upgrade</a></li><li><a href="#database-migrations"><span class="n">4.</span> Database migrations</a><ul><li><a href="#current-state"><span class="n">4.1.</span> Current state</a></li><li><a href="#creating-the-baseline-migrations"><span class="n">4.2.</span> Creating the baseline migrations</a></li><li><a href="#writing-compatible-migrations"><span class="n">4.3.</span> Writing compatible migrations</a></li></ul></li><li><a href="#upgrading-to-14-authorization-services"><span class="n">5.</span> Upgrading to 1.4: authorization services</a></li><li><a href="#upgrading-to-11-event-log-and-leases"><span class="n">6.</span> Upgrading to 1.1: event log and leases</a></li><li><a href="#event-compatibility"><span class="n">7.</span> Event compatibility</a></li><li><a href="#keys-and-configuration"><span class="n">8.</span> Keys and configuration</a></li><li><a href="#upgrading-to-10"><span class="n">9.</span> Upgrading to 1.0</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Upgrading Guide</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.5.0</div><h1>Upgrading Guide</h1><p class="lead">Upgrade Nexid safely: versioning, database migrations, event compatibility and rolling updates.</p></header>
+    <article class="content book"><p>This guide explains how Nexid versions are numbered, what can change between versions, and how to upgrade a running installation without downtime. Read the release notes of every version between your current one and the target before you start.</p>
+<h2 id="versioning-policy"><a class="anchor" href="#versioning-policy" aria-hidden="true">#</a><span class="sectnum">1.</span> Versioning policy</h2>
+<p>Nexid uses semantic versioning for the platform as a whole. All services in a release share one version and one image tag.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Example</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Patch <code>1.0.x</code></td>
+<td>Bug and security fixes</td>
+<td>Rolling update. No schema changes, or only additive ones</td>
+</tr>
+<tr class="even">
+<td>Minor <code>1.x.0</code></td>
+<td>New features, new endpoints, new event types</td>
+<td>Rolling update. Additive, backward-compatible schema changes</td>
+</tr>
+<tr class="odd">
+<td>Major <code>x.0.0</code></td>
+<td>Removed endpoints or settings, incompatible events or schemas</td>
+<td>Planned upgrade following that version's chapter in this guide</td>
+</tr>
+</tbody>
+</table></div>
+<p>Public contracts are kept stable within a major version:</p>
+<ul>
+<li>the protocol endpoints</li>
+<li>the Administration and Account REST APIs</li>
+<li>configuration keys</li>
+<li>audit event types</li>
+</ul>
+<p>The internal service API and the <code>bus</code> event payloads are internal. They can change in any version, but always in a way that lets old and new replicas run side by side during a rolling update.</p>
+<h2 id="before-you-upgrade"><a class="anchor" href="#before-you-upgrade" aria-hidden="true">#</a><span class="sectnum">2.</span> Before you upgrade</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>Read the release notes and the upgrade chapter for every version you skip.</li>
+<li>Take a database backup and confirm it restores (see <a href="../guides/high-availability/backup-restore.html">Backup and disaster recovery</a>).</li>
+<li>Check that the event bus is healthy, with no growing lag and no new dead letters (see <a href="../guides/server/observability.html">Logging, monitoring and alerts</a>).</li>
+<li>Build and push the images of the new version under a new tag. Never reuse a tag.</li>
+<li>Upgrade a staging installation first, with production-like data.</li>
+</ol>
+<h2 id="rolling-upgrade"><a class="anchor" href="#rolling-upgrade" aria-hidden="true">#</a><span class="sectnum">3.</span> Rolling upgrade</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant Op as Operator
+    participant SW as Docker Swarm
+    participant PG as PostgreSQL
+    Op-&gt;&gt;SW: export TAG=1.1.0 and docker stack deploy
+    loop each service, one task at a time
+        SW-&gt;&gt;SW: start the new task (start-first)
+        SW-&gt;&gt;PG: the new task applies its pending migrations (schema lease)
+        SW-&gt;&gt;SW: stop an old task
+    end
+    Note over SW,PG: old and new tasks share the database and the event bus during the update
+    Op-&gt;&gt;Op: verify, then watch errors and event lag for 30 minutes
+</pre></div></figure>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nb">export</span><span class="w"> </span><span class="nv">TAG</span><span class="o">=</span><span class="m">1</span>.1.0
+docker<span class="w"> </span>stack<span class="w"> </span>deploy<span class="w"> </span>--with-registry-auth<span class="w"> </span>-c<span class="w"> </span>deploy/docker-stack.yml<span class="w"> </span>nexid
+watch<span class="w"> </span>docker<span class="w"> </span>stack<span class="w"> </span>services<span class="w"> </span>nexid
+</code></pre></div>
+<p>Swarm rolls back a service automatically if its new tasks fail to start (<code>failure_action: rollback</code>). To roll back by hand:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code>docker<span class="w"> </span>service<span class="w"> </span>rollback<span class="w"> </span>nexid_saml
+</code></pre></div>
+<div class="admonition warning"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Warning</span></div><div class="adm-body"><p>A rollback restores the old images, but not the database. Because migrations within a major version are additive only, old images keep working against the newer schema. Never roll back across a major version without restoring the database.</p>
+</div></div>
+<h2 id="database-migrations"><a class="anchor" href="#database-migrations" aria-hidden="true">#</a><span class="sectnum">4.</span> Database migrations</h2>
+<h3 id="current-state"><a class="anchor" href="#current-state" aria-hidden="true">#</a><span class="sectnum">4.1.</span> Current state</h3>
+<p>Nexid 1.0 ships <strong>without</strong> EF Core migrations. On an empty database each service creates its tables from the model, under a lease in <code>bus.leases</code>. Once a service's schema exists, it is never changed automatically. This is fine for a first installation, but before the first version that changes a model, each service needs a <strong>baseline migration</strong>.</p>
+<figure class="figure" id="dgm-2"><div class="diagram"><pre class="mermaid">flowchart TD
+    S[Service starts] --&gt; M{Migrations in the assembly?}
+    M --&gt;|no| E{Schema exists?}
+    E --&gt;|no| C[Create the schema from the model]
+    E --&gt;|yes| N[Leave the schema as it is]
+    M --&gt;|yes| A[Apply pending migrations&lt;br/&gt;EF __ef_migrations in the service schema]
+</pre></div></figure>
+<h3 id="creating-the-baseline-migrations"><a class="anchor" href="#creating-the-baseline-migrations" aria-hidden="true">#</a><span class="sectnum">4.2.</span> Creating the baseline migrations</h3>
+<p>Do this once, on the version that is currently deployed, before any model changes.</p>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li><p>Install the EF Core tools: <code>dotnet tool install --global dotnet-ef</code>. The service's Api project must reference <code>Microsoft.EntityFrameworkCore.Design</code>. Some already do. For the others, add <code>&lt;PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" /&gt;</code>. The version comes from <code>Directory.Packages.props</code>.</p></li>
+<li><p>Migrations are SQL-specific, so keep <strong>one migrations project per engine you deploy</strong> (for example <code>Nexid.Directory.Migrations.SqlServer</code>, a class library that references the service's Infrastructure project and <code>Microsoft.EntityFrameworkCore.Design</code>). Reference it from the service's Api project and set <code>Database:MigrationsAssembly=Nexid.{Service}.Migrations.{Provider}</code>. For a single-engine deployment you can instead keep the migrations in the Infrastructure project. Add the baseline migration with the provider selected:</p>
+<pre class="bash"><code>dotnet ef migrations add Baseline \
+  --project src/Services/Directory/Nexid.Directory.Infrastructure \
+  --startup-project src/Services/Directory/Nexid.Directory.Api \
+  --output-dir Persistence/Migrations \
+  -- --Database:Provider=SqlServer --Database:MigrationsAssembly=Nexid.Directory.Migrations.SqlServer</code></pre>
+<p>Repeat for every service with a schema, and for every engine you support (<code>--project</code> pointing at that engine's migrations project). The engine-specific functional indexes (Oracle, MySQL) and the audit triggers are created by the initializer, not by migrations.</p></li>
+<li><p>Existing installations already have these tables, so mark the baseline as applied instead of running it. The history table is <code>__ef_migrations</code> in the service schema (PostgreSQL, SQL Server) or <code>&lt;service&gt;___ef_migrations</code> (Oracle, MySQL):</p>
+<pre class="sql"><code>-- PostgreSQL
+CREATE TABLE IF NOT EXISTS directory.&quot;__ef_migrations&quot; (&quot;MigrationId&quot; varchar(150) PRIMARY KEY, &quot;ProductVersion&quot; varchar(32) NOT NULL);
+INSERT INTO directory.&quot;__ef_migrations&quot; VALUES (&#39;&lt;timestamp&gt;_Baseline&#39;, &#39;10.0.12&#39;) ON CONFLICT DO NOTHING;</code></pre>
+<p>Use the migration ID that <code>dotnet ef migrations list</code> prints, and the service's own schema.</p></li>
+<li><p>Release this as a patch version. From then on, every model change ships as a normal migration.</p></li>
+</ol>
+<h3 id="writing-compatible-migrations"><a class="anchor" href="#writing-compatible-migrations" aria-hidden="true">#</a><span class="sectnum">4.3.</span> Writing compatible migrations</h3>
+<p>During a rolling update, old and new code run against the same schema. Use the expand-and-contract pattern:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Release</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Expand</td>
+<td>N</td>
+<td>Add the new nullable column or table. New code writes both the old and new shape</td>
+</tr>
+<tr class="even">
+<td>Migrate data</td>
+<td>N (background) or N+1</td>
+<td>Back-fill the new column</td>
+</tr>
+<tr class="odd">
+<td>Switch</td>
+<td>N+1</td>
+<td>Read from the new shape only</td>
+</tr>
+<tr class="even">
+<td>Contract</td>
+<td>N+2</td>
+<td>Drop the old column</td>
+</tr>
+</tbody>
+</table></div>
+<p>Never rename or drop a column, or add a <code>NOT NULL</code> column without a default, in the same release that stops using the old one.</p>
+<h2 id="upgrading-to-14-authorization-services"><a class="anchor" href="#upgrading-to-14-authorization-services" aria-hidden="true">#</a><span class="sectnum">5.</span> Upgrading to 1.4: authorization services</h2>
+<p>Nexid 1.4 adds the authorization services (<code>authz-decision</code>, <code>authz-rbac</code>, <code>authz-groups</code>, <code>authz-abac</code>, <code>authz-rebac</code>). Nothing changes for existing tokens and applications until an organisation configures them.</p>
+<ol type="1">
+<li>Create the authorization key: <code>openssl rand -base64 48 | docker secret create nexid_authz_internal_key -</code>.</li>
+<li>Build and push the five images (<code>--target service</code>, <code>PROJECT=src/Services/Authz.&lt;Model&gt;/Nexid.Authz.&lt;Model&gt;.Api/…</code>).</li>
+<li>Deploy the new stack file: it adds the five services and mounts the key on <code>oauth</code> and <code>tenant</code>. Each service creates its schema (<code>authz_*</code>) at first start under a lease; no existing table changes.</li>
+<li>The OAuth service registers the scopes <code>authz.check</code>, <code>authz.read</code>, <code>authz.admin</code> (audience <code>nexid-authz</code>) and <code>authz.entitlements</code> at start-up.</li>
+<li>Organisations start with every model enabled and entitlement delivery <strong>api</strong> (nothing added to tokens).</li>
+</ol>
+<p>To stay identity-only, leave the <code>authz-*</code> services out and set <code>Nexid__Authorization__Enabled=false</code> on <code>oauth</code> and <code>tenant</code> (or simply do not mount the key: outside Development the bridge stays off without it).</p>
+<h2 id="upgrading-to-11-event-log-and-leases"><a class="anchor" href="#upgrading-to-11-event-log-and-leases" aria-hidden="true">#</a><span class="sectnum">6.</span> Upgrading to 1.1: event log and leases</h2>
+<p>Nexid 1.1 orders the event log with a sequencer instead of PostgreSQL transaction ids, so it runs on every supported engine. Existing PostgreSQL installations convert the <code>bus</code> tables once, with all services stopped (<code>docker service scale</code> to 0, or <code>docker compose stop</code>):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">sql</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="c1">-- 1. number every existing event in commit order</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="nb">bigint</span><span class="p">;</span>
+<span class="k">WITH</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">row_number</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">tx_id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="p">)</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">n</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">id</span><span class="p">;</span>
+<span class="c1">-- 2. translate each consumer position (tx_id, id) into a sequence number</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">consumer_offsets</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">last_seq</span><span class="w"> </span><span class="nb">bigint</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">consumer_offsets</span><span class="w"> </span><span class="k">c</span>
+<span class="w">   </span><span class="k">SET</span><span class="w"> </span><span class="n">last_seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">COALESCE</span><span class="p">((</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">seq</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">tx_id</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">last_tx</span><span class="p">::</span><span class="n">xid8</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">last_id</span><span class="p">)),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">consumer_offsets</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">last_tx</span><span class="p">,</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">last_id</span><span class="p">;</span>
+<span class="c1">-- 3. new indexes, drop the transaction-id column</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">ix_events_tx_id</span><span class="p">;</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">tx_id</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">UNIQUE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ux_events_seq</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">seq</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_events_type_seq</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="k">type</span><span class="p">,</span><span class="w"> </span><span class="n">seq</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">ix_events_occurred_at</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">events</span><span class="w"> </span><span class="p">(</span><span class="n">occurred_at</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">ix_dead_letters_failed_at</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">dead_letters</span><span class="w"> </span><span class="p">(</span><span class="n">failed_at</span><span class="p">);</span>
+<span class="c1">-- 4. leases replace advisory locks</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bus</span><span class="p">.</span><span class="n">leases</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="k">owner</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">expires_at</span><span class="w"> </span><span class="n">timestamptz</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p>Then start the services. The audit service adds its new append-only trigger next to the old one; you can drop the old trigger and function (<code>trg_audit_no_update_delete</code>, <code>trg_audit_no_truncate</code>, <code>audit.nexid_audit_immutable</code>) afterwards.</p>
+<p>Moving an existing installation <strong>to another engine</strong> is a data migration: export each service's tables and the audit chain with your ETL tool of choice into a fresh database created by 1.1 on the target engine, with the services stopped. The bus tables do not need to be copied once all consumers have caught up.</p>
+<h2 id="event-compatibility"><a class="anchor" href="#event-compatibility" aria-hidden="true">#</a><span class="sectnum">7.</span> Event compatibility</h2>
+<p>Services exchange events through <code>bus.events</code>, and a consumer may read events written by an older or newer version.</p>
+<ul>
+<li>Add properties only. Consumers must ignore unknown properties and tolerate missing ones (<code>System.Text.Json</code> does both by default).</li>
+<li>Never change the meaning or type of an existing property. Publish a new event type instead.</li>
+<li>Keep handling a retired event type for one minor version, so events still in the log are processed.</li>
+<li>Events are kept for <code>Nexid:Retention:BusEventDays</code>, 14 by default. A service that stays offline longer than that misses events. Upgrade within the retention window.</li>
+</ul>
+<h2 id="keys-and-configuration"><a class="anchor" href="#keys-and-configuration" aria-hidden="true">#</a><span class="sectnum">8.</span> Keys and configuration</h2>
+<ul>
+<li>Keep every Docker secret and the token signing certificate. A new signing certificate invalidates issued tokens, so rotate it separately (see <a href="../guides/server/keys-and-secrets.html">Managing keys and secrets</a>).</li>
+<li>Compare the <a href="../reference/all-configuration.html">All configuration</a> reference of both versions. New settings have safe defaults. Renamed settings are listed in the release notes and keep their old name for one minor version.</li>
+</ul>
+<h2 id="upgrading-to-10"><a class="anchor" href="#upgrading-to-10" aria-hidden="true">#</a><span class="sectnum">9.</span> Upgrading to 1.0</h2>
+<p>1.0 is the first release, so there is nothing to migrate. For a new installation, follow <a href="../guides/getting-started/docker-swarm.html">Get started on Docker Swarm</a>, then create the baseline migrations described above before you upgrade to 1.0.1.</p>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../books/upgrading.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

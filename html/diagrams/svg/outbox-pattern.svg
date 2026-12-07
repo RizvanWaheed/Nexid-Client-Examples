@@ -1,0 +1,197 @@
+<svg width="2023" height="653" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1517.00 490.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 472)">
+<title>outbox_pattern</title>
+<text text-anchor="start" x="273.5" y="-442.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Transactional outbox and commit&#45;ordered consumption</text>
+<text text-anchor="start" x="8" y="-432.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">at&#45;least&#45;once delivery · no broker · a sequencer numbers committed events · per&#45;consumer offsets and leases · dead letters after 8 attempts · same SQL on PostgreSQL, SQL Server, Oracle, MySQL</text>
+<g id="clust1" class="cluster">
+<title>cluster_pub</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M20,-338C20,-338 720.5,-338 720.5,-338 726.5,-338 732.5,-344 732.5,-350 732.5,-350 732.5,-406 732.5,-406 732.5,-412 726.5,-418 720.5,-418 720.5,-418 20,-418 20,-418 14,-418 8,-412 8,-406 8,-406 8,-350 8,-350 8,-344 14,-338 20,-338"/>
+<text text-anchor="start" x="16" y="-406.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Publishing service</text>
+<text text-anchor="start" x="116" y="-406.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> </text>
+<text text-anchor="start" x="120" y="-406.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(e.g. directory)</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_db</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M569.5,-96C569.5,-96 1431,-96 1431,-96 1437,-96 1443,-102 1443,-108 1443,-108 1443,-318 1443,-318 1443,-324 1437,-330 1431,-330 1431,-330 569.5,-330 569.5,-330 563.5,-330 557.5,-324 557.5,-318 557.5,-318 557.5,-108 557.5,-108 557.5,-102 563.5,-96 569.5,-96"/>
+<text text-anchor="start" x="565.5" y="-318.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Database</text>
+<text text-anchor="start" x="617.5" y="-318.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> </text>
+<text text-anchor="start" x="621.5" y="-318.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(any supported engine)</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_seq</title>
+<path fill="#f2eefa" fill-opacity="0.333333" stroke="#6a3bb8" d="M242.5,-150C242.5,-150 470.5,-150 470.5,-150 476.5,-150 482.5,-156 482.5,-162 482.5,-162 482.5,-220 482.5,-220 482.5,-226 476.5,-232 470.5,-232 470.5,-232 242.5,-232 242.5,-232 236.5,-232 230.5,-226 230.5,-220 230.5,-220 230.5,-162 230.5,-162 230.5,-156 236.5,-150 242.5,-150"/>
+<text text-anchor="start" x="238.5" y="-220.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Sequencer</text>
+<text text-anchor="start" x="298.5" y="-220.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> </text>
+<text text-anchor="start" x="302.5" y="-220.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(lease holder: any replica of any service)</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_con</title>
+<path fill="#e6f6f7" fill-opacity="0.333333" stroke="#00838f" d="M285.5,-8C285.5,-8 1120,-8 1120,-8 1126,-8 1132,-14 1132,-20 1132,-20 1132,-76 1132,-76 1132,-82 1126,-88 1120,-88 1120,-88 285.5,-88 285.5,-88 279.5,-88 273.5,-82 273.5,-76 273.5,-76 273.5,-20 273.5,-20 273.5,-14 279.5,-8 285.5,-8"/>
+<text text-anchor="start" x="281.5" y="-76.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Consuming service</text>
+<text text-anchor="start" x="385.5" y="-76.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> </text>
+<text text-anchor="start" x="389.5" y="-76.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">(e.g. session)</text>
+</g>
+<g id="edge1" class="edge">
+<title>uc&#45;&gt;enq</title>
+<path fill="none" stroke="#6a6e73" d="M180.13,-368C196.09,-368 213.23,-368 230.33,-368"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="230.65,-370.45 237.65,-368 230.65,-365.55 230.65,-370.45"/>
+</g>
+<g id="edge2" class="edge">
+<title>enq&#45;&gt;save</title>
+<path fill="none" stroke="#6a6e73" d="M475.4,-368C514.39,-368 556.44,-368 590.34,-368"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="590.45,-370.45 597.45,-368 590.45,-365.55 590.45,-370.45"/>
+</g>
+<g id="edge3" class="edge">
+<title>save&#45;&gt;ent</title>
+<path fill="none" stroke="#6a6e73" d="M720.57,-355.68C764.95,-346.3 826.52,-332.56 880,-318 901.11,-312.25 923.85,-305.31 944.53,-298.69"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="945.55,-300.94 951.46,-296.46 944.05,-296.27 945.55,-300.94"/>
+<text text-anchor="middle" x="833" y="-342.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> UPDATE</text>
+</g>
+<g id="edge4" class="edge">
+<title>save&#45;&gt;ev</title>
+<path fill="none" stroke="#6a6e73" d="M720.64,-351.88C734.21,-347.43 748.33,-342.11 761,-336 818.4,-308.32 827.21,-291.7 880,-256 891.13,-248.47 893.01,-245.07 905,-239 912.41,-235.24 920.27,-231.69 928.25,-228.37"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="929.41,-230.54 934.97,-225.64 927.56,-226.01 929.41,-230.54"/>
+<text text-anchor="middle" x="833" y="-323.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> INSERT (same TX)</text>
+</g>
+<g id="edge13" class="edge">
+<title>ev&#45;&gt;note</title>
+<path fill="none" stroke="#c9a800" stroke-dasharray="1,5" d="M1115.9,-224.87C1121.86,-228.89 1127.32,-233.57 1132,-239 1164.71,-276.98 1114.95,-316.24 1152,-350 1171.17,-367.47 1196.15,-376.17 1221.88,-379.73"/>
+</g>
+<g id="edge6" class="edge">
+<title>s&#45;&gt;ev</title>
+<path fill="none" stroke="#6a6e73" d="M438.78,-183.35C554.05,-186.68 765.67,-192.8 897.88,-196.62"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="897.83,-199.06 904.9,-196.82 897.97,-194.17 897.83,-199.06"/>
+<text text-anchor="middle" x="659" y="-195.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> number committed rows</text>
+</g>
+<g id="edge5" class="edge">
+<title>s&#45;&gt;ls</title>
+<path fill="none" stroke="#6a6e73" d="M438.82,-166.93C476.86,-160.34 522.44,-152.46 562.15,-145.59"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="563.01,-147.92 569.49,-144.32 562.18,-143.1 563.01,-147.92"/>
+<text text-anchor="middle" x="519.5" y="-157.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> lease</text>
+</g>
+<g id="edge7" class="edge">
+<title>w&#45;&gt;ls</title>
+<path fill="none" stroke="#6a6e73" d="M417.23,-56.09C466.04,-70.87 535.18,-91.81 586.86,-107.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="586.3,-109.85 593.71,-109.53 587.72,-105.16 586.3,-109.85"/>
+<text text-anchor="middle" x="519.5" y="-91.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> lease</text>
+</g>
+<g id="edge8" class="edge">
+<title>w&#45;&gt;q</title>
+<path fill="none" stroke="#6a6e73" d="M427.57,-38C463.89,-38 509.04,-38 549.72,-38"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="549.74,-40.45 556.74,-38 549.74,-35.55 549.74,-40.45"/>
+</g>
+<g id="edge9" class="edge">
+<title>q&#45;&gt;ev</title>
+<path fill="none" stroke="#6a6e73" d="M699.38,-56.01C718.49,-65.3 741.47,-77.34 761,-90 772.94,-97.74 773.79,-102.69 786,-110 835.36,-139.58 851.41,-140.04 905,-161 914.12,-164.57 923.72,-168.18 933.29,-171.69"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="932.49,-174.01 939.91,-174.1 934.17,-169.4 932.49,-174.01"/>
+<text text-anchor="middle" x="833" y="-154.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> read in commit order</text>
+</g>
+<g id="edge10" class="edge">
+<title>q&#45;&gt;off</title>
+<path fill="none" stroke="#6a6e73" d="M731.41,-56.1C791.85,-71.43 878.21,-93.32 939.72,-108.91"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="939.33,-111.34 946.71,-110.69 940.53,-106.59 939.33,-111.34"/>
+<text text-anchor="middle" x="833" y="-96.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> advance (conditional)</text>
+</g>
+<g id="edge11" class="edge">
+<title>q&#45;&gt;h</title>
+<path fill="none" stroke="#6a6e73" d="M761.25,-38C806.09,-38 858.94,-38 904.76,-38"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="904.76,-40.45 911.76,-38 904.76,-35.55 904.76,-40.45"/>
+<text text-anchor="middle" x="833" y="-40.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> each event</text>
+</g>
+<g id="edge12" class="edge">
+<title>h&#45;&gt;dl</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="5,2" d="M1084.09,-56.1C1138.92,-70.9 1216.47,-91.83 1273.76,-107.29"/>
+<polygon fill="#c9190b" stroke="#c9190b" points="1273.25,-109.69 1280.65,-109.15 1274.53,-104.96 1273.25,-109.69"/>
+<text text-anchor="middle" x="1174.5" y="-88.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#c9190b"> 8th failure</text>
+</g>
+<g id="node1" class="node">
+<title>uc</title>
+<path fill="#ffffff" stroke="#0066cc" stroke-width="1.1" d="M168,-386C168,-386 32,-386 32,-386 26,-386 20,-380 20,-374 20,-374 20,-362 20,-362 20,-356 26,-350 32,-350 32,-350 168,-350 168,-350 174,-350 180,-356 180,-362 180,-362 180,-374 180,-374 180,-380 174,-386 168,-386"/>
+<text text-anchor="start" x="30" y="-370.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">SuspendCommandHandler</text>
+<text text-anchor="start" x="71.5" y="-361.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">suspend user</text>
+</g>
+<g id="node2" class="node">
+<title>enq</title>
+<path fill="#ffffff" stroke="#0066cc" stroke-width="1.1" d="M463,-386C463,-386 250,-386 250,-386 244,-386 238,-380 238,-374 238,-374 238,-362 238,-362 238,-356 244,-350 250,-350 250,-350 463,-350 463,-350 469,-350 475,-356 475,-362 475,-362 475,-374 475,-374 475,-380 469,-386 463,-386"/>
+<text text-anchor="start" x="248" y="-366.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">events.Enqueue(new UserStatusChanged(…))</text>
+</g>
+<g id="node3" class="node">
+<title>save</title>
+<path fill="#ffffff" stroke="#0066cc" stroke-width="1.1" d="M708.5,-386C708.5,-386 609.5,-386 609.5,-386 603.5,-386 597.5,-380 597.5,-374 597.5,-374 597.5,-362 597.5,-362 597.5,-356 603.5,-350 609.5,-350 609.5,-350 708.5,-350 708.5,-350 714.5,-350 720.5,-356 720.5,-362 720.5,-362 720.5,-374 720.5,-374 720.5,-380 714.5,-386 708.5,-386"/>
+<text text-anchor="start" x="607.5" y="-370.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">SaveChangesAsync</text>
+<text text-anchor="start" x="625.5" y="-361.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">one transaction</text>
+</g>
+<g id="node4" class="node">
+<title>ent</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1080.5,-294.02C1080.5,-296.36 1051.59,-298.25 1016,-298.25 980.41,-298.25 951.5,-296.36 951.5,-294.02 951.5,-294.02 951.5,-255.98 951.5,-255.98 951.5,-253.64 980.41,-251.75 1016,-251.75 1051.59,-251.75 1080.5,-253.64 1080.5,-255.98 1080.5,-255.98 1080.5,-294.02 1080.5,-294.02"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1080.5,-294.02C1080.5,-291.69 1051.59,-289.8 1016,-289.8 980.41,-289.8 951.5,-291.69 951.5,-294.02"/>
+<text text-anchor="middle" x="1016" y="-278.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">directory Users</text>
+<text text-anchor="middle" x="1016" y="-266.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515">(Status = Suspended)</text>
+</g>
+<g id="node5" class="node">
+<title>ev</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1127,-221.63C1127,-224.28 1077.25,-226.44 1016,-226.44 954.75,-226.44 905,-224.28 905,-221.63 905,-221.63 905,-178.37 905,-178.37 905,-175.72 954.75,-173.56 1016,-173.56 1077.25,-173.56 1127,-175.72 1127,-178.37 1127,-178.37 1127,-221.63 1127,-221.63"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1127,-221.63C1127,-218.98 1077.25,-216.82 1016,-216.82 954.75,-216.82 905,-218.98 905,-221.63"/>
+<text text-anchor="start" x="987" y="-206.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">bus.events</text>
+<text text-anchor="start" x="952.5" y="-197.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">id · seq (NULL until numbered)</text>
+<text text-anchor="start" x="915" y="-188.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">type · tenant_id · payload (JSON text) · producer</text>
+</g>
+<g id="node6" class="node">
+<title>off</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1085,-144.42C1085,-146.43 1054.07,-148.06 1016,-148.06 977.93,-148.06 947,-146.43 947,-144.42 947,-144.42 947,-111.58 947,-111.58 947,-109.57 977.93,-107.94 1016,-107.94 1054.07,-107.94 1085,-109.57 1085,-111.58 1085,-111.58 1085,-144.42 1085,-144.42"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1085,-144.42C1085,-142.4 1054.07,-140.77 1016,-140.77 977.93,-140.77 947,-142.4 947,-144.42"/>
+<text text-anchor="start" x="957" y="-130.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">bus.consumer_offsets</text>
+<text text-anchor="start" x="974" y="-121.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">consumer · last_seq</text>
+</g>
+<g id="node7" class="node">
+<title>ls</title>
+<path fill="#f2eefa" stroke="#6a3bb8" stroke-width="1.1" d="M748.5,-145.42C748.5,-147.43 708.38,-149.06 659,-149.06 609.62,-149.06 569.5,-147.43 569.5,-145.42 569.5,-145.42 569.5,-112.58 569.5,-112.58 569.5,-110.57 609.62,-108.94 659,-108.94 708.38,-108.94 748.5,-110.57 748.5,-112.58 748.5,-112.58 748.5,-145.42 748.5,-145.42"/>
+<path fill="none" stroke="#6a3bb8" stroke-width="1.1" d="M748.5,-145.42C748.5,-143.4 708.38,-141.77 659,-141.77 609.62,-141.77 569.5,-143.4 569.5,-145.42"/>
+<text text-anchor="start" x="630.5" y="-131.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">bus.leases</text>
+<text text-anchor="start" x="579.5" y="-122.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">bus.sequencer · bus.consumer:&lt;svc&gt;</text>
+</g>
+<g id="node8" class="node">
+<title>dl</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M1431,-144.42C1431,-146.43 1395.37,-148.06 1351.5,-148.06 1307.63,-148.06 1272,-146.43 1272,-144.42 1272,-144.42 1272,-111.58 1272,-111.58 1272,-109.57 1307.63,-107.94 1351.5,-107.94 1395.37,-107.94 1431,-109.57 1431,-111.58 1431,-111.58 1431,-144.42 1431,-144.42"/>
+<path fill="none" stroke="#c9190b" stroke-width="1.1" d="M1431,-144.42C1431,-142.4 1395.37,-140.77 1351.5,-140.77 1307.63,-140.77 1272,-142.4 1272,-144.42"/>
+<text text-anchor="start" x="1307.5" y="-130.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">bus.dead_letters</text>
+<text text-anchor="start" x="1282" y="-121.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">consumer · event_id · type · error</text>
+</g>
+<g id="node9" class="node">
+<title>s</title>
+<path fill="#ffffff" stroke="#6a3bb8" stroke-width="1.1" d="M426.5,-200C426.5,-200 286.5,-200 286.5,-200 280.5,-200 274.5,-194 274.5,-188 274.5,-188 274.5,-174 274.5,-174 274.5,-168 280.5,-162 286.5,-162 286.5,-162 426.5,-162 426.5,-162 432.5,-162 438.5,-168 438.5,-174 438.5,-174 438.5,-188 438.5,-188 438.5,-194 432.5,-200 426.5,-200"/>
+<text text-anchor="start" x="317" y="-188.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">EventSequencer</text>
+<text text-anchor="start" x="284.5" y="-179.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">WHERE seq IS NULL ORDER BY id</text>
+<text text-anchor="start" x="293" y="-170.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">seq = max(seq) + 1 … (unique)</text>
+</g>
+<g id="node10" class="node">
+<title>w</title>
+<path fill="#ffffff" stroke="#00838f" stroke-width="1.1" d="M415.5,-56C415.5,-56 297.5,-56 297.5,-56 291.5,-56 285.5,-50 285.5,-44 285.5,-44 285.5,-32 285.5,-32 285.5,-26 291.5,-20 297.5,-20 297.5,-20 415.5,-20 415.5,-20 421.5,-20 427.5,-26 427.5,-32 427.5,-32 427.5,-44 427.5,-44 427.5,-50 421.5,-56 415.5,-56"/>
+<text text-anchor="start" x="295.5" y="-40.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">EventConsumerWorker</text>
+<text text-anchor="start" x="308" y="-31.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">every 1 s · batch of 100</text>
+</g>
+<g id="node11" class="node">
+<title>q</title>
+<path fill="#ffffff" stroke="#00838f" stroke-width="1.1" d="M749,-56C749,-56 569,-56 569,-56 563,-56 557,-50 557,-44 557,-44 557,-32 557,-32 557,-26 563,-20 569,-20 569,-20 749,-20 749,-20 755,-20 761,-26 761,-32 761,-32 761,-44 761,-44 761,-50 755,-56 749,-56"/>
+<text text-anchor="start" x="567" y="-40.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">WHERE seq &gt; last_seq AND type IN (…)</text>
+<text text-anchor="start" x="627.5" y="-31.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">ORDER BY seq</text>
+</g>
+<g id="node12" class="node">
+<title>h</title>
+<path fill="#ffffff" stroke="#00838f" stroke-width="1.1" d="M1108,-56C1108,-56 924,-56 924,-56 918,-56 912,-50 912,-44 912,-44 912,-32 912,-32 912,-26 918,-20 924,-20 924,-20 1108,-20 1108,-20 1114,-20 1120,-26 1120,-32 1120,-32 1120,-44 1120,-44 1120,-50 1114,-56 1108,-56"/>
+<text text-anchor="start" x="922" y="-40.35" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">EventHandler&lt;UserStatusChanged&gt;</text>
+<text text-anchor="start" x="954" y="-31.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">revoke sessions (idempotent)</text>
+</g>
+<g id="node13" class="node">
+<title>note</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="1475,-392 1222,-392 1222,-342 1481,-342 1481,-386 1475,-392"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="1475,-392 1475,-386 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="1481,-386 1475,-386 "/>
+<text text-anchor="middle" x="1351.5" y="-379.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Why a sequencer?</text>
+<text text-anchor="middle" x="1351.5" y="-369.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Only committed rows are visible to it, and one sequencer</text>
+<text text-anchor="middle" x="1351.5" y="-359.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">runs at a time, so numbers follow commit order:</text>
+<text text-anchor="middle" x="1351.5" y="-349.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">a slow writer is never skipped by a consumer.</text>
+</g>
+</g>
+</svg>

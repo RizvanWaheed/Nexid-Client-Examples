@@ -1,0 +1,187 @@
+<svg width="1537" height="563" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1153.00 422.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 404)">
+<title>provisioning_jml</title>
+<text text-anchor="start" x="79.5" y="-374.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Joiner · mover · leaver (identity lifecycle)</text>
+<text text-anchor="start" x="8" y="-364.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">every source converges on the directory · leavers fan out through UserStatusChanged</text>
+<g id="clust1" class="cluster">
+<title>cluster_src</title>
+<path fill="transparent" stroke="#8a8d90" stroke-dasharray="5,2" d="M20,-220C20,-220 389,-220 389,-220 395,-220 401,-226 401,-232 401,-232 401,-338 401,-338 401,-344 395,-350 389,-350 389,-350 20,-350 20,-350 14,-350 8,-344 8,-338 8,-338 8,-232 8,-232 8,-226 14,-220 20,-220"/>
+<text text-anchor="start" x="16" y="-338.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Sources</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_ev</title>
+<path fill="#f7f7f8" stroke="#4f5255" d="M734,-123C734,-123 873,-123 873,-123 879,-123 885,-129 885,-135 885,-135 885,-301 885,-301 885,-307 879,-313 873,-313 873,-313 734,-313 734,-313 728,-313 722,-307 722,-301 722,-301 722,-135 722,-135 722,-129 728,-123 734,-123"/>
+<text text-anchor="start" x="730" y="-301.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Lifecycle events</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_eff</title>
+<path fill="transparent" stroke="#8a8d90" stroke-dasharray="5,2" d="M926,-8C926,-8 1097,-8 1097,-8 1103,-8 1109,-14 1109,-20 1109,-20 1109,-300 1109,-300 1109,-306 1103,-312 1097,-312 1097,-312 926,-312 926,-312 920,-312 914,-306 914,-300 914,-300 914,-20 914,-20 914,-14 920,-8 926,-8"/>
+<text text-anchor="start" x="922" y="-300.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Effects</text>
+</g>
+<g id="edge1" class="edge">
+<title>hr&#45;&gt;scim</title>
+<path fill="none" stroke="#6a6e73" d="M106.58,-285.87C155.31,-259.96 239.15,-215.38 240,-215 247.76,-211.57 256.1,-208.25 264.31,-205.17"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="265.44,-207.36 271.16,-202.64 263.75,-202.77 265.44,-207.36"/>
+<text text-anchor="middle" x="183.5" y="-264.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> provisioning API</text>
+</g>
+<g id="edge3" class="edge">
+<title>ad&#45;&gt;ldap</title>
+<path fill="none" stroke="#6a6e73" d="M104.7,-227.89C138.04,-209.48 191.89,-180.65 240,-159 246.24,-156.19 252.84,-153.4 259.44,-150.72"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="260.44,-152.96 266.03,-148.09 258.62,-148.41 260.44,-152.96"/>
+<text text-anchor="middle" x="183.5" y="-204.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> directory&#45;sync</text>
+</g>
+<g id="edge5" class="edge">
+<title>jit&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M370.25,-285.91C417.33,-269.76 486.19,-246.15 535.17,-229.35"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="536.12,-231.61 541.94,-227.03 534.53,-226.98 536.12,-231.61"/>
+</g>
+<g id="edge6" class="edge">
+<title>adm&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M366.07,-239.51C402.67,-234.62 454.03,-227.76 498.78,-221.79"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="499.29,-224.19 505.9,-220.83 498.64,-219.33 499.29,-224.19"/>
+</g>
+<g id="edge2" class="edge">
+<title>scim&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M361.7,-191.35C398.45,-194.14 452.09,-198.2 498.61,-201.73"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="498.55,-204.18 505.72,-202.27 498.92,-199.3 498.55,-204.18"/>
+<text text-anchor="middle" x="449.5" y="-202.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> provisioning API</text>
+</g>
+<g id="edge4" class="edge">
+<title>ldap&#45;&gt;dir</title>
+<path fill="none" stroke="#6a6e73" d="M380.7,-148.03C423.44,-160.22 479.93,-176.33 524.11,-188.92"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="523.69,-191.35 531.09,-190.92 525.03,-186.64 523.69,-191.35"/>
+<text text-anchor="middle" x="449.5" y="-178.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> directory&#45;sync</text>
+</g>
+<g id="edge7" class="edge">
+<title>dir&#45;&gt;j</title>
+<path fill="none" stroke="#6a6e73" d="M660.55,-227.03C690.82,-235.56 726.35,-245.56 754.29,-253.43"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="753.82,-255.84 761.23,-255.38 755.15,-251.12 753.82,-255.84"/>
+</g>
+<g id="edge8" class="edge">
+<title>dir&#45;&gt;m</title>
+<path fill="none" stroke="#6a6e73" d="M685.06,-209C698.68,-209 712.64,-209 725.96,-209"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="726.3,-211.45 733.3,-209 726.3,-206.55 726.3,-211.45"/>
+</g>
+<g id="edge9" class="edge">
+<title>dir&#45;&gt;l</title>
+<path fill="none" stroke="#6a6e73" d="M659.43,-190.98C681.41,-184.68 706.28,-177.56 729.04,-171.04"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="729.98,-173.32 736.03,-169.04 728.63,-168.61 729.98,-173.32"/>
+</g>
+<g id="edge10" class="edge">
+<title>l&#45;&gt;e1</title>
+<path fill="none" stroke="#6a6e73" d="M869.41,-169.1C875.02,-172.22 880.33,-175.83 885,-180 906.21,-198.92 892.19,-218.78 914,-237 919.96,-241.98 926.76,-246.11 933.92,-249.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="933.2,-251.88 940.59,-252.47 935.17,-247.4 933.2,-251.88"/>
+</g>
+<g id="edge11" class="edge">
+<title>l&#45;&gt;e2</title>
+<path fill="none" stroke="#6a6e73" d="M872.24,-169.07C893.82,-175.15 917.76,-181.89 939.57,-188.03"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="939.16,-190.46 946.57,-190 940.49,-185.74 939.16,-190.46"/>
+</g>
+<g id="edge12" class="edge">
+<title>l&#45;&gt;e3</title>
+<path fill="none" stroke="#6a6e73" d="M877.13,-150C895.54,-150 915.36,-150 933.96,-150"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="934.29,-152.45 941.29,-150 934.29,-147.55 934.29,-152.45"/>
+</g>
+<g id="edge13" class="edge">
+<title>l&#45;&gt;e4</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M872.24,-130.93C894.66,-124.61 919.62,-117.59 942.09,-111.26"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="942.91,-113.58 948.98,-109.32 941.58,-108.86 942.91,-113.58"/>
+</g>
+<g id="edge14" class="edge">
+<title>l&#45;&gt;e5</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M823.85,-130.79C844.55,-111.22 879.14,-81.22 914,-63 920.83,-59.43 928.16,-56.23 935.62,-53.38"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="936.77,-55.57 942.5,-50.86 935.08,-50.97 936.77,-55.57"/>
+</g>
+<g id="node1" class="node">
+<title>hr</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M105,-322C105,-322 38,-322 38,-322 32,-322 26,-316 26,-310 26,-310 26,-298 26,-298 26,-292 32,-286 38,-286 38,-286 105,-286 105,-286 111,-286 117,-292 117,-298 117,-298 117,-310 117,-310 117,-316 111,-322 105,-322"/>
+<text text-anchor="middle" x="71.5" y="-306.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">HR / Entra / Okta</text>
+<text text-anchor="middle" x="71.5" y="-296.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SCIM 2.0</text>
+</g>
+<g id="node2" class="node">
+<title>ad</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M115,-264C115,-264 28,-264 28,-264 22,-264 16,-258 16,-252 16,-252 16,-240 16,-240 16,-234 22,-228 28,-228 28,-228 115,-228 115,-228 121,-228 127,-234 127,-240 127,-240 127,-252 127,-252 127,-258 121,-264 115,-264"/>
+<text text-anchor="middle" x="71.5" y="-248.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Active Directory</text>
+<text text-anchor="middle" x="71.5" y="-238.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">LDAP connector sync</text>
+</g>
+<g id="node3" class="node">
+<title>jit</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M381,-322C381,-322 252,-322 252,-322 246,-322 240,-316 240,-310 240,-310 240,-298 240,-298 240,-292 246,-286 252,-286 252,-286 381,-286 381,-286 387,-286 393,-292 393,-298 393,-298 393,-310 393,-310 393,-316 387,-322 381,-322"/>
+<text text-anchor="middle" x="316.5" y="-306.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Just&#45;in&#45;time</text>
+<text text-anchor="middle" x="316.5" y="-296.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">first federated or LDAP sign&#45;in</text>
+</g>
+<g id="node4" class="node">
+<title>adm</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M354,-264C354,-264 279,-264 279,-264 273,-264 267,-258 267,-252 267,-252 267,-240 267,-240 267,-234 273,-228 279,-228 279,-228 354,-228 354,-228 360,-228 366,-234 366,-240 366,-240 366,-252 366,-252 366,-258 360,-264 354,-264"/>
+<text text-anchor="middle" x="316.5" y="-248.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Administrator</text>
+<text text-anchor="middle" x="316.5" y="-238.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">or self&#45;registration</text>
+</g>
+<g id="node5" class="node">
+<title>scim</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M349.5,-206C349.5,-206 283.5,-206 283.5,-206 277.5,-206 271.5,-200 271.5,-194 271.5,-194 271.5,-182 271.5,-182 271.5,-176 277.5,-170 283.5,-170 283.5,-170 349.5,-170 349.5,-170 355.5,-170 361.5,-176 361.5,-182 361.5,-182 361.5,-194 361.5,-194 361.5,-200 355.5,-206 349.5,-206"/>
+<text text-anchor="start" x="305.5" y="-190.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">scim</text>
+<text text-anchor="start" x="278.5" y="-181.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">filter, PATCH, PUT</text>
+</g>
+<g id="node6" class="node">
+<title>ldap</title>
+<path fill="#e6f6f7" stroke="#00838f" stroke-width="1.1" d="M379,-148C379,-148 254,-148 254,-148 248,-148 242,-142 242,-136 242,-136 242,-124 242,-124 242,-118 248,-112 254,-112 254,-112 379,-112 379,-112 385,-112 391,-118 391,-124 391,-124 391,-136 391,-136 391,-142 385,-148 379,-148"/>
+<text text-anchor="start" x="306.5" y="-132.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">ldap</text>
+<text text-anchor="start" x="249" y="-123.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">scheduled sync, database lease</text>
+</g>
+<g id="node7" class="node">
+<title>dir</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M673,-227C673,-227 518,-227 518,-227 512,-227 506,-221 506,-215 506,-215 506,-203 506,-203 506,-197 512,-191 518,-191 518,-191 673,-191 673,-191 679,-191 685,-197 685,-203 685,-203 685,-215 685,-215 685,-221 679,-227 673,-227"/>
+<text text-anchor="start" x="574" y="-216.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">directory</text>
+<text text-anchor="start" x="526" y="-207.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">User · Group · GroupMembership</text>
+<text text-anchor="start" x="513" y="-198.05" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Source = Scim | Ldap | External | Local</text>
+</g>
+<g id="node8" class="node">
+<title>j</title>
+<path fill="#eef7ee" stroke="#3e8635" stroke-width="1.1" d="M833.5,-285C833.5,-285 773.5,-285 773.5,-285 767.5,-285 761.5,-279 761.5,-273 761.5,-273 761.5,-261 761.5,-261 761.5,-255 767.5,-249 773.5,-249 773.5,-249 833.5,-249 833.5,-249 839.5,-249 845.5,-255 845.5,-261 845.5,-261 845.5,-273 845.5,-273 845.5,-279 839.5,-285 833.5,-285"/>
+<text text-anchor="middle" x="803.5" y="-269.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Joiner</text>
+<text text-anchor="middle" x="803.5" y="-259.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserRegistered</text>
+</g>
+<g id="node9" class="node">
+<title>m</title>
+<path fill="#fffde7" stroke="#c9a800" stroke-width="1.1" d="M861.5,-227C861.5,-227 745.5,-227 745.5,-227 739.5,-227 733.5,-221 733.5,-215 733.5,-215 733.5,-203 733.5,-203 733.5,-197 739.5,-191 745.5,-191 745.5,-191 861.5,-191 861.5,-191 867.5,-191 873.5,-197 873.5,-203 873.5,-203 873.5,-215 873.5,-215 873.5,-221 867.5,-227 861.5,-227"/>
+<text text-anchor="middle" x="803.5" y="-211.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Mover</text>
+<text text-anchor="middle" x="803.5" y="-201.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">groups / attributes changed</text>
+</g>
+<g id="node10" class="node">
+<title>l</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M865,-169C865,-169 742,-169 742,-169 736,-169 730,-163 730,-157 730,-157 730,-143 730,-143 730,-137 736,-131 742,-131 742,-131 865,-131 865,-131 871,-131 877,-137 877,-143 877,-143 877,-157 877,-157 877,-163 871,-169 865,-169"/>
+<text text-anchor="middle" x="803.5" y="-157.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Leaver</text>
+<text text-anchor="middle" x="803.5" y="-147.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">UserStatusChanged</text>
+<text text-anchor="middle" x="803.5" y="-137.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(Suspended / Deprovisioned)</text>
+</g>
+<g id="node11" class="node">
+<title>e1</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1070,-284C1070,-284 953,-284 953,-284 947,-284 941,-278 941,-272 941,-272 941,-260 941,-260 941,-254 947,-248 953,-248 953,-248 1070,-248 1070,-248 1076,-248 1082,-254 1082,-260 1082,-260 1082,-272 1082,-272 1082,-278 1076,-284 1070,-284"/>
+<text text-anchor="middle" x="1011.5" y="-263.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">session: revoke all sessions</text>
+</g>
+<g id="node12" class="node">
+<title>e2</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1089,-226C1089,-226 934,-226 934,-226 928,-226 922,-220 922,-214 922,-214 922,-202 922,-202 922,-196 928,-190 934,-190 934,-190 1089,-190 1089,-190 1095,-190 1101,-196 1101,-202 1101,-202 1101,-214 1101,-214 1101,-220 1095,-226 1089,-226"/>
+<text text-anchor="middle" x="1011.5" y="-205.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">oauth: revoke refresh tokens, grants</text>
+</g>
+<g id="node13" class="node">
+<title>e3</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1069.5,-168C1069.5,-168 953.5,-168 953.5,-168 947.5,-168 941.5,-162 941.5,-156 941.5,-156 941.5,-144 941.5,-144 941.5,-138 947.5,-132 953.5,-132 953.5,-132 1069.5,-132 1069.5,-132 1075.5,-132 1081.5,-138 1081.5,-144 1081.5,-144 1081.5,-156 1081.5,-156 1081.5,-162 1075.5,-168 1069.5,-168"/>
+<text text-anchor="middle" x="1011.5" y="-152.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">governance: cancel pending</text>
+<text text-anchor="middle" x="1011.5" y="-142.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">requests (deprovision)</text>
+</g>
+<g id="node14" class="node">
+<title>e4</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1062,-110C1062,-110 961,-110 961,-110 955,-110 949,-104 949,-98 949,-98 949,-86 949,-86 949,-80 955,-74 961,-74 961,-74 1062,-74 1062,-74 1068,-74 1074,-80 1074,-86 1074,-86 1074,-98 1074,-98 1074,-104 1068,-110 1062,-110"/>
+<text text-anchor="middle" x="1011.5" y="-94.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ldapserver / scim views:</text>
+<text text-anchor="middle" x="1011.5" y="-84.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">user disappears</text>
+</g>
+<g id="node15" class="node">
+<title>e5</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1068.5,-52C1068.5,-52 954.5,-52 954.5,-52 948.5,-52 942.5,-46 942.5,-40 942.5,-40 942.5,-28 942.5,-28 942.5,-22 948.5,-16 954.5,-16 954.5,-16 1068.5,-16 1068.5,-16 1074.5,-16 1080.5,-22 1080.5,-28 1080.5,-28 1080.5,-40 1080.5,-40 1080.5,-46 1074.5,-52 1068.5,-52"/>
+<text text-anchor="middle" x="1011.5" y="-36.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">every protocol: PDP denies</text>
+<text text-anchor="middle" x="1011.5" y="-26.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">account_inactive</text>
+</g>
+</g>
+</svg>

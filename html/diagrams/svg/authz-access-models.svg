@@ -1,0 +1,239 @@
+<svg width="1793" height="625" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1345.00 469.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 451)">
+<title>authz_access_models</title>
+<text text-anchor="start" x="208.5" y="-421.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Access&#45;control models</text>
+<text text-anchor="start" x="8" y="-411.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">one microservice per model · each answers Permit, Deny, NotApplicable or Indeterminate · the decision point combines them</text>
+<g id="clust1" class="cluster">
+<title>cluster_rbac</title>
+<path fill="#eaf6ec" stroke="#2e7d32" d="M20,-115C20,-115 333,-115 333,-115 339,-115 345,-121 345,-127 345,-127 345,-385 345,-385 345,-391 339,-397 333,-397 333,-397 20,-397 20,-397 14,-397 8,-391 8,-385 8,-385 8,-127 8,-127 8,-121 14,-115 20,-115"/>
+<text text-anchor="start" x="16" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">RBAC</text>
+<text text-anchor="start" x="47" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> · authz&#45;rbac &#160;</text>
+<text text-anchor="start" x="120" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">who has which role, where</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_groups</title>
+<path fill="#eaf6ec" stroke="#2e7d32" d="M365,-115C365,-115 687,-115 687,-115 693,-115 699,-121 699,-127 699,-127 699,-385 699,-385 699,-391 693,-397 687,-397 687,-397 365,-397 365,-397 359,-397 353,-391 353,-385 353,-385 353,-127 353,-127 353,-121 359,-115 365,-115"/>
+<text text-anchor="start" x="361" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Groups</text>
+<text text-anchor="start" x="401" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> · authz&#45;groups &#160;</text>
+<text text-anchor="start" x="488" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">what membership grants</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_abac</title>
+<path fill="#eaf6ec" stroke="#2e7d32" d="M719,-61C719,-61 1049,-61 1049,-61 1055,-61 1061,-67 1061,-73 1061,-73 1061,-385 1061,-385 1061,-391 1055,-397 1049,-397 1049,-397 719,-397 719,-397 713,-397 707,-391 707,-385 707,-385 707,-73 707,-73 707,-67 713,-61 719,-61"/>
+<text text-anchor="start" x="715" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">ABAC</text>
+<text text-anchor="start" x="747" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> · authz&#45;abac &#160;</text>
+<text text-anchor="start" x="822" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">conditions over attributes</text>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_rebac</title>
+<path fill="#eaf6ec" stroke="#2e7d32" d="M1081,-61C1081,-61 1289,-61 1289,-61 1295,-61 1301,-67 1301,-73 1301,-73 1301,-385 1301,-385 1301,-391 1295,-397 1289,-397 1289,-397 1081,-397 1081,-397 1075,-397 1069,-391 1069,-385 1069,-385 1069,-73 1069,-73 1069,-67 1075,-61 1081,-61"/>
+<text text-anchor="start" x="1077" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">ReBAC</text>
+<text text-anchor="start" x="1114" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> · authz&#45;rebac &#160;</text>
+<text text-anchor="start" x="1193" y="-385.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">relationships (Zanzibar)</text>
+</g>
+<g id="edge1" class="edge">
+<title>role&#45;&gt;inh</title>
+<path fill="none" stroke="#2e7d32" d="M264.08,-330.98C267.01,-318.79 270.93,-302.44 273.87,-290.21"/>
+</g>
+<g id="edge2" class="edge">
+<title>role&#45;&gt;asg</title>
+<path fill="none" stroke="#2e7d32" d="M225.74,-330.98C203.23,-319.8 173.66,-305.12 149.92,-293.33"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="150.75,-291 143.39,-290.08 148.57,-295.39 150.75,-291"/>
+<text text-anchor="middle" x="213" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> assigned</text>
+</g>
+<g id="edge4" class="edge">
+<title>asg&#45;&gt;rans</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="1,5" d="M118.17,-253.87C131.15,-229.63 154.74,-185.57 167.76,-161.26"/>
+</g>
+<g id="edge3" class="edge">
+<title>sod&#45;&gt;asg</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M109,-330.98C109,-321.08 109,-308.43 109,-297.47"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="111.45,-297.21 109,-290.21 106.55,-297.21 111.45,-297.21"/>
+<text text-anchor="middle" x="124.5" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> guards</text>
+</g>
+<g id="edge15" class="edge">
+<title>rans&#45;&gt;pdp</title>
+<path fill="none" stroke="#2e7d32" d="M297.06,-115C401.36,-91.55 549.68,-58.2 641.22,-37.61"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="641.77,-40 648.06,-36.08 640.69,-35.22 641.77,-40"/>
+</g>
+<g id="edge5" class="edge">
+<title>grp&#45;&gt;mem</title>
+<path fill="none" stroke="#2e7d32" d="M504.49,-330.98C492.26,-320.32 476.37,-306.46 463.2,-294.97"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="464.62,-292.97 457.74,-290.21 461.4,-296.66 464.62,-292.97"/>
+<text text-anchor="middle" x="494.5" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> has</text>
+</g>
+<g id="edge6" class="edge">
+<title>grp&#45;&gt;gnt</title>
+<path fill="none" stroke="#2e7d32" d="M543.97,-330.98C556.48,-320.32 572.73,-306.46 586.22,-294.97"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="588.07,-296.62 591.81,-290.21 584.89,-292.89 588.07,-296.62"/>
+<text text-anchor="middle" x="594.5" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> is granted</text>
+</g>
+<g id="edge7" class="edge">
+<title>gnt&#45;&gt;gans</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="1,5" d="M613.75,-253.87C616.23,-229.63 620.74,-185.57 623.23,-161.26"/>
+</g>
+<g id="edge16" class="edge">
+<title>gans&#45;&gt;pdp</title>
+<path fill="none" stroke="#2e7d32" d="M646.73,-115C664.35,-93.11 688.92,-62.58 705.59,-41.87"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="707.55,-43.34 710.03,-36.35 703.73,-40.27 707.55,-43.34"/>
+</g>
+<g id="edge8" class="edge">
+<title>pol&#45;&gt;rule</title>
+<path fill="none" stroke="#2e7d32" d="M948.59,-330.98C928.86,-319.94 903.02,-305.47 882.08,-293.75"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="883.06,-291.49 875.75,-290.21 880.66,-295.77 883.06,-291.49"/>
+<text text-anchor="middle" x="938.5" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> contains</text>
+</g>
+<g id="edge9" class="edge">
+<title>rule&#45;&gt;obl</title>
+<path fill="none" stroke="#2e7d32" d="M829.57,-253.98C820.07,-243.51 807.79,-229.96 797.48,-218.59"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="799.12,-216.75 792.6,-213.21 795.49,-220.04 799.12,-216.75"/>
+<text text-anchor="middle" x="831" y="-231.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> returns</text>
+</g>
+<g id="edge11" class="edge">
+<title>rule&#45;&gt;aans</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="1,5" d="M849.32,-253.98C850.42,-248.88 851.45,-243.24 852,-238 852.42,-234.02 852.15,-233 852,-229 851.11,-205.84 851.12,-199.97 848,-177 844.69,-152.6 838.88,-124.72 834.98,-107.23"/>
+</g>
+<g id="edge10" class="edge">
+<title>attr&#45;&gt;rule</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M810.98,-330.98C816.96,-320.79 824.65,-307.7 831.2,-296.53"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="833.47,-297.49 834.9,-290.21 829.25,-295.01 833.47,-297.49"/>
+<text text-anchor="middle" x="841.5" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> read by</text>
+</g>
+<g id="edge17" class="edge">
+<title>aans&#45;&gt;pdp</title>
+<path fill="none" stroke="#2e7d32" d="M789.14,-61C778.29,-54.01 766.77,-46.58 756.48,-39.95"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="757.73,-37.83 750.52,-36.1 755.07,-41.95 757.73,-37.83"/>
+</g>
+<g id="edge12" class="edge">
+<title>sch&#45;&gt;tup</title>
+<path fill="none" stroke="#2e7d32" d="M1170,-330.98C1170,-321.08 1170,-308.43 1170,-297.47"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1172.45,-297.21 1170,-290.21 1167.55,-297.21 1172.45,-297.21"/>
+<text text-anchor="middle" x="1189.5" y="-308.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> validates</text>
+</g>
+<g id="edge13" class="edge">
+<title>tup&#45;&gt;chk</title>
+<path fill="none" stroke="#2e7d32" d="M1170,-253.98C1170,-244.08 1170,-231.43 1170,-220.47"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1172.45,-220.21 1170,-213.21 1167.55,-220.21 1172.45,-220.21"/>
+<text text-anchor="middle" x="1186.5" y="-231.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> read by</text>
+</g>
+<g id="edge14" class="edge">
+<title>chk&#45;&gt;rbans</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="1,5" d="M1170,-176.83C1170,-157.56 1170,-126.48 1170,-107.2"/>
+</g>
+<g id="edge18" class="edge">
+<title>rbans&#45;&gt;pdp</title>
+<path fill="none" stroke="#2e7d32" d="M1069,-61.58C1068,-61.38 1067,-61.19 1066,-61 1007.67,-49.9 943.16,-41.09 886.03,-34.47"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="885.98,-32 878.75,-33.63 885.42,-36.86 885.98,-32"/>
+</g>
+<g id="node1" class="node">
+<title>role</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M310,-367C310,-367 210,-367 210,-367 204,-367 198,-361 198,-355 198,-355 198,-343 198,-343 198,-337 204,-331 210,-331 210,-331 310,-331 310,-331 316,-331 322,-337 322,-343 322,-343 322,-355 322,-355 322,-361 316,-367 310,-367"/>
+<text text-anchor="start" x="249.5" y="-351.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Role</text>
+<text text-anchor="start" x="207" y="-342.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">permissions type:action, *:*</text>
+</g>
+<g id="node2" class="node">
+<title>inh</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M322.5,-290C322.5,-290 233.5,-290 233.5,-290 227.5,-290 221.5,-284 221.5,-278 221.5,-278 221.5,-266 221.5,-266 221.5,-260 227.5,-254 233.5,-254 233.5,-254 322.5,-254 322.5,-254 328.5,-254 334.5,-260 334.5,-266 334.5,-266 334.5,-278 334.5,-278 334.5,-284 328.5,-290 322.5,-290"/>
+<text text-anchor="start" x="251" y="-274.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Inheritance</text>
+<text text-anchor="start" x="230.5" y="-265.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">editor → viewer (acyclic)</text>
+</g>
+<g id="node3" class="node">
+<title>asg</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M187.5,-290C187.5,-290 30.5,-290 30.5,-290 24.5,-290 18.5,-284 18.5,-278 18.5,-278 18.5,-266 18.5,-266 18.5,-260 24.5,-254 30.5,-254 30.5,-254 187.5,-254 187.5,-254 193.5,-254 199.5,-260 199.5,-266 199.5,-266 199.5,-278 199.5,-278 199.5,-284 193.5,-290 187.5,-290"/>
+<text text-anchor="start" x="80.5" y="-274.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Assignment</text>
+<text text-anchor="start" x="27.5" y="-265.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">subject · role · scope /org/acme · expiresAt</text>
+</g>
+<g id="node4" class="node">
+<title>sod</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M150.5,-367C150.5,-367 67.5,-367 67.5,-367 61.5,-367 55.5,-361 55.5,-355 55.5,-355 55.5,-343 55.5,-343 55.5,-337 61.5,-331 67.5,-331 67.5,-331 150.5,-331 150.5,-331 156.5,-331 162.5,-337 162.5,-343 162.5,-343 162.5,-355 162.5,-355 162.5,-361 156.5,-367 150.5,-367"/>
+<text text-anchor="start" x="65.5" y="-351.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Separation of duty</text>
+<text text-anchor="start" x="64.5" y="-342.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">at most N of these roles</text>
+</g>
+<g id="node5" class="node">
+<title>rans</title>
+<text text-anchor="start" x="91.5" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-style="italic" font-size="9.50" fill="#1b4d1f">Permit</text>
+<text text-anchor="start" x="120.5" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#1b4d1f"> or </text>
+<text text-anchor="start" x="136.5" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-style="italic" font-size="9.50" fill="#1b4d1f">NotApplicable</text>
+<text text-anchor="start" x="201.5" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#1b4d1f"> (never Deny)</text>
+</g>
+<g id="node6" class="node">
+<title>grp</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M591,-367C591,-367 457,-367 457,-367 451,-367 445,-361 445,-355 445,-355 445,-343 445,-343 445,-337 451,-331 457,-331 457,-331 591,-331 591,-331 597,-331 603,-337 603,-343 603,-343 603,-355 603,-355 603,-361 597,-367 591,-367"/>
+<text text-anchor="start" x="509" y="-351.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Group</text>
+<text text-anchor="start" x="454" y="-342.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">static · dynamic (NAEL rule) · synced</text>
+</g>
+<g id="node7" class="node">
+<title>mem</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M501,-290C501,-290 375,-290 375,-290 369,-290 363,-284 363,-278 363,-278 363,-266 363,-266 363,-260 369,-254 375,-254 375,-254 501,-254 501,-254 507,-254 513,-260 513,-266 513,-266 513,-278 513,-278 513,-284 507,-290 501,-290"/>
+<text text-anchor="start" x="408" y="-274.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Membership</text>
+<text text-anchor="start" x="372" y="-265.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">user, client or group (nesting ≤ 32)</text>
+</g>
+<g id="node8" class="node">
+<title>gnt</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M676.5,-290C676.5,-290 547.5,-290 547.5,-290 541.5,-290 535.5,-284 535.5,-278 535.5,-278 535.5,-266 535.5,-266 535.5,-260 541.5,-254 547.5,-254 547.5,-254 676.5,-254 676.5,-254 682.5,-254 688.5,-260 688.5,-266 688.5,-266 688.5,-278 688.5,-278 688.5,-284 682.5,-290 676.5,-290"/>
+<text text-anchor="start" x="598.5" y="-274.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Grant</text>
+<text text-anchor="start" x="544.5" y="-265.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">permit / deny · type:action @ scope</text>
+</g>
+<g id="node9" class="node">
+<title>gans</title>
+<text text-anchor="start" x="575" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-style="italic" font-size="9.50" fill="#1b4d1f">Deny overrides Permit</text>
+</g>
+<g id="node10" class="node">
+<title>pol</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M1038.5,-367C1038.5,-367 919.5,-367 919.5,-367 913.5,-367 907.5,-361 907.5,-355 907.5,-355 907.5,-343 907.5,-343 907.5,-337 913.5,-331 919.5,-331 919.5,-331 1038.5,-331 1038.5,-331 1044.5,-331 1050.5,-337 1050.5,-343 1050.5,-343 1050.5,-355 1050.5,-355 1050.5,-361 1044.5,-367 1038.5,-367"/>
+<text text-anchor="start" x="965" y="-351.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Policy</text>
+<text text-anchor="start" x="916.5" y="-342.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">targets types, actions · algorithm</text>
+</g>
+<g id="node11" class="node">
+<title>rule</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M885,-290C885,-290 805,-290 805,-290 799,-290 793,-284 793,-278 793,-278 793,-266 793,-266 793,-260 799,-254 805,-254 805,-254 885,-254 885,-254 891,-254 897,-260 897,-266 897,-266 897,-278 897,-278 897,-284 891,-290 885,-290"/>
+<text text-anchor="start" x="834.5" y="-274.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Rule</text>
+<text text-anchor="start" x="802" y="-265.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">effect · NAEL condition</text>
+</g>
+<g id="node12" class="node">
+<title>obl</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M824.5,-213C824.5,-213 729.5,-213 729.5,-213 723.5,-213 717.5,-207 717.5,-201 717.5,-201 717.5,-189 717.5,-189 717.5,-183 723.5,-177 729.5,-177 729.5,-177 824.5,-177 824.5,-177 830.5,-177 836.5,-183 836.5,-189 836.5,-189 836.5,-201 836.5,-201 836.5,-207 830.5,-213 824.5,-213"/>
+<text text-anchor="start" x="753" y="-197.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Obligation</text>
+<text text-anchor="start" x="726.5" y="-188.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">watermark, notify_owner …</text>
+</g>
+<g id="node13" class="node">
+<title>attr</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M873.5,-367C873.5,-367 728.5,-367 728.5,-367 722.5,-367 716.5,-361 716.5,-355 716.5,-355 716.5,-343 716.5,-343 716.5,-337 722.5,-331 728.5,-331 728.5,-331 873.5,-331 873.5,-331 879.5,-331 885.5,-337 885.5,-343 885.5,-343 885.5,-355 885.5,-355 885.5,-361 879.5,-367 873.5,-367"/>
+<text text-anchor="start" x="777.5" y="-351.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Attributes</text>
+<text text-anchor="start" x="725.5" y="-342.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">subject · resource · action · context · env</text>
+</g>
+<g id="node14" class="node">
+<title>aans</title>
+<text text-anchor="start" x="755.5" y="-87.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-style="italic" font-size="9.50" fill="#1b4d1f">missing attribute → Indeterminate</text>
+</g>
+<g id="node15" class="node">
+<title>sch</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M1245.5,-367C1245.5,-367 1094.5,-367 1094.5,-367 1088.5,-367 1082.5,-361 1082.5,-355 1082.5,-355 1082.5,-343 1082.5,-343 1082.5,-337 1088.5,-331 1094.5,-331 1094.5,-331 1245.5,-331 1245.5,-331 1251.5,-331 1257.5,-337 1257.5,-343 1257.5,-343 1257.5,-355 1257.5,-355 1257.5,-361 1251.5,-367 1245.5,-367"/>
+<text text-anchor="start" x="1151" y="-351.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Schema</text>
+<text text-anchor="start" x="1091.5" y="-342.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">definition · relation · permission (+ &amp; − →)</text>
+</g>
+<g id="node16" class="node">
+<title>tup</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M1246.5,-290C1246.5,-290 1093.5,-290 1093.5,-290 1087.5,-290 1081.5,-284 1081.5,-278 1081.5,-278 1081.5,-266 1081.5,-266 1081.5,-260 1087.5,-254 1093.5,-254 1093.5,-254 1246.5,-254 1246.5,-254 1252.5,-254 1258.5,-260 1258.5,-266 1258.5,-266 1258.5,-278 1258.5,-278 1258.5,-284 1252.5,-290 1246.5,-290"/>
+<text text-anchor="start" x="1141" y="-274.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Relationship</text>
+<text text-anchor="start" x="1090.5" y="-265.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">document:q3#viewer@group:fin#member</text>
+</g>
+<g id="node17" class="node">
+<title>chk</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M1222,-213C1222,-213 1118,-213 1118,-213 1112,-213 1106,-207 1106,-201 1106,-201 1106,-189 1106,-189 1106,-183 1112,-177 1118,-177 1118,-177 1222,-177 1222,-177 1228,-177 1234,-183 1234,-189 1234,-189 1234,-201 1234,-201 1234,-207 1228,-213 1222,-213"/>
+<text text-anchor="start" x="1115" y="-197.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Check · expand · lookup</text>
+<text text-anchor="start" x="1130.5" y="-188.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">at a revision (MVCC)</text>
+</g>
+<g id="node18" class="node">
+<title>rbans</title>
+<text text-anchor="start" x="1088.5" y="-87.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-style="italic" font-size="9.50" fill="#1b4d1f">bounded: depth 50, 10 000 lookups</text>
+</g>
+<g id="node19" class="node">
+<title>pdp</title>
+<path fill="#2e7d32" stroke="#1b4d1f" stroke-width="1.1" d="M866.5,-36C866.5,-36 581.5,-36 581.5,-36 575.5,-36 569.5,-30 569.5,-24 569.5,-24 569.5,-12 569.5,-12 569.5,-6 575.5,0 581.5,0 581.5,0 866.5,0 866.5,0 872.5,0 878.5,-6 878.5,-12 878.5,-12 878.5,-24 878.5,-24 878.5,-30 872.5,-36 866.5,-36"/>
+<text text-anchor="start" x="689" y="-20.65" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#ffffff">authz&#45;decision</text>
+<text text-anchor="start" x="578.5" y="-11.55" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#ffffff">bindings per resource type · combining algorithm · only Permit allows</text>
+</g>
+</g>
+</svg>

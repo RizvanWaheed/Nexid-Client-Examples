@@ -1,0 +1,181 @@
+<svg width="2500" height="528" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1875.00 395.57" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 377.57)">
+<title>authz_entitlement_delivery</title>
+<text text-anchor="start" x="104.5" y="-347.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Entitlement delivery per organisation</text>
+<text text-anchor="start" x="8" y="-338.37" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">access profile · delivery = token | cache | api · content = roles, groups, permissions, attributes</text>
+<g id="clust1" class="cluster">
+<title>cluster_token</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M926,-37.57C926,-37.57 1085,-37.57 1085,-37.57 1091,-37.57 1097,-43.57 1097,-49.57 1097,-49.57 1097,-109.57 1097,-109.57 1097,-115.57 1091,-121.57 1085,-121.57 1085,-121.57 926,-121.57 926,-121.57 920,-121.57 914,-115.57 914,-109.57 914,-109.57 914,-49.57 914,-49.57 914,-43.57 920,-37.57 926,-37.57"/>
+<text text-anchor="start" x="922" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">token</text>
+<text text-anchor="start" x="953" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="960" y="-109.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">claims</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_cache</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M738,-129.57C738,-129.57 1282,-129.57 1282,-129.57 1288,-129.57 1294,-135.57 1294,-141.57 1294,-141.57 1294,-203.57 1294,-203.57 1294,-209.57 1288,-215.57 1282,-215.57 1282,-215.57 738,-215.57 738,-215.57 732,-215.57 726,-209.57 726,-203.57 726,-203.57 726,-141.57 726,-141.57 726,-135.57 732,-129.57 738,-129.57"/>
+<text text-anchor="start" x="734" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">cache</text>
+<text text-anchor="start" x="768" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="775" y="-203.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Redis + reference</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_api</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M951,-247.57C951,-247.57 1607,-247.57 1607,-247.57 1613,-247.57 1619,-253.57 1619,-259.57 1619,-259.57 1619,-311.57 1619,-311.57 1619,-317.57 1613,-323.57 1607,-323.57 1607,-323.57 951,-323.57 951,-323.57 945,-323.57 939,-317.57 939,-311.57 939,-311.57 939,-259.57 939,-259.57 939,-253.57 945,-247.57 951,-247.57"/>
+<text text-anchor="start" x="947" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">api</text>
+<text text-anchor="start" x="964" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="971" y="-311.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">separate call after authentication</text>
+</g>
+<g id="edge1" class="edge">
+<title>prof&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M180.43,-53.58C194.87,-57.66 209.98,-62.11 224,-66.57 293.89,-88.77 373.29,-117.7 424.66,-136.92"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="423.99,-139.28 431.4,-139.45 425.71,-134.7 423.99,-139.28"/>
+<text text-anchor="middle" x="314" y="-120.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> read</text>
+</g>
+<g id="edge2" class="edge">
+<title>token&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" d="M200.2,-157.57C259.83,-157.57 338.37,-157.57 396.88,-157.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="396.92,-160.02 403.92,-157.57 396.92,-155.12 396.92,-160.02"/>
+<text text-anchor="middle" x="314" y="-159.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> /internal/v1/token&#45;entitlements</text>
+</g>
+<g id="edge3" class="edge">
+<title>dec&#45;&gt;t1</title>
+<path fill="none" stroke="#6a6e73" d="M556,-144.96C648.37,-129.43 805.48,-103.02 907.09,-85.94"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="907.51,-88.36 914,-84.78 906.69,-83.52 907.51,-88.36"/>
+<text text-anchor="middle" x="646" y="-141.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> fits maxTokenBytes</text>
+</g>
+<g id="edge4" class="edge">
+<title>dec&#45;&gt;t2</title>
+<path fill="none" stroke="#6a6e73" d="M556.29,-157.57C604.28,-157.57 666.95,-157.57 718.76,-157.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="719,-160.02 726,-157.57 719,-155.12 719,-160.02"/>
+<text text-anchor="middle" x="646" y="-159.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> cache, or overage</text>
+</g>
+<g id="edge5" class="edge">
+<title>dec&#45;&gt;r</title>
+<path fill="none" stroke="#2e7d32" d="M556.04,-169.15C564.45,-170.35 572.91,-171.51 581,-172.57 808.42,-202.16 868.75,-197.87 1097,-175.57 1099.59,-175.31 1102.22,-175.05 1104.87,-174.77"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1105.24,-177.19 1111.94,-174 1104.71,-172.32 1105.24,-177.19"/>
+<text text-anchor="middle" x="817.5" y="-194.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> SET (cacheSeconds)</text>
+</g>
+<g id="edge6" class="edge">
+<title>dec&#45;&gt;t3</title>
+<path fill="none" stroke="#6a6e73" d="M495.36,-175.7C513.02,-196.49 545.1,-229.62 581,-244.57 696.44,-292.63 844.82,-290.61 931.81,-283.78"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="932.22,-286.2 939,-283.19 931.82,-281.32 932.22,-286.2"/>
+<text text-anchor="middle" x="646" y="-279.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> api</text>
+</g>
+<g id="edge7" class="edge">
+<title>t1&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1087.32,-79.7C1225.09,-96.96 1504.82,-132.02 1652.38,-150.52"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1652.49,-153 1659.74,-151.44 1653.1,-148.14 1652.49,-153"/>
+<text text-anchor="middle" x="1342.5" y="-117.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> claims</text>
+</g>
+<g id="edge8" class="edge">
+<title>t2&#45;&gt;r</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M899.23,-158.63C959.44,-159.43 1041.78,-160.52 1104.62,-161.35"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1104.76,-163.8 1111.79,-161.44 1104.82,-158.9 1104.76,-163.8"/>
+<text text-anchor="middle" x="1005.5" y="-162.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> names</text>
+</g>
+<g id="edge10" class="edge">
+<title>r&#45;&gt;api</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="5,2" d="M1259.62,-185.03C1314.6,-205.4 1394.98,-235.17 1448.35,-254.95"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1447.63,-257.3 1455.05,-257.43 1449.34,-252.7 1447.63,-257.3"/>
+<text text-anchor="middle" x="1342.5" y="-227.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> stale or missing</text>
+</g>
+<g id="edge9" class="edge">
+<title>r&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1284.26,-162.57C1384.01,-162.57 1548.73,-162.57 1652.78,-162.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1652.85,-165.02 1659.85,-162.57 1652.85,-160.12 1652.85,-165.02"/>
+<text text-anchor="middle" x="1505" y="-164.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> fresh entry</text>
+</g>
+<g id="edge11" class="edge">
+<title>t3&#45;&gt;api</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M1062.12,-275.57C1142.06,-275.57 1291.08,-275.57 1393.81,-275.57"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1393.82,-278.02 1400.82,-275.57 1393.82,-273.12 1393.82,-278.02"/>
+</g>
+<g id="edge12" class="edge">
+<title>api&#45;&gt;app</title>
+<path fill="none" stroke="#6a6e73" d="M1544.69,-257.54C1587.77,-237.46 1657.33,-205.05 1702.99,-183.78"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="1704.23,-185.9 1709.54,-180.72 1702.16,-181.46 1704.23,-185.9"/>
+</g>
+<g id="edge13" class="edge">
+<title>writes&#45;&gt;r</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M179.21,-83.69C372.95,-47.34 935.3,48.43 1097,-31.57 1139.5,-52.59 1168.88,-101.29 1184.32,-133.02"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1182.19,-134.25 1187.4,-139.52 1186.61,-132.15 1182.19,-134.25"/>
+<text text-anchor="middle" x="646" y="-23.77" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> publish revision → entries stale</text>
+</g>
+<g id="node1" class="node">
+<title>prof</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="218,-53.57 0,-53.57 0,-17.57 224,-17.57 224,-47.57 218,-53.57"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="218,-53.57 218,-47.57 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="224,-47.57 218,-47.57 "/>
+<text text-anchor="start" x="78.5" y="-41.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Access profile</text>
+<text text-anchor="start" x="43.5" y="-33.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">enabled models · delivery · content ·</text>
+<text text-anchor="start" x="9" y="-25.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">attributes · allTokens · maxTokenBytes · cacheSeconds</text>
+</g>
+<g id="node2" class="node">
+<title>token</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M188,-175.57C188,-175.57 36,-175.57 36,-175.57 30,-175.57 24,-169.57 24,-163.57 24,-163.57 24,-151.57 24,-151.57 24,-145.57 30,-139.57 36,-139.57 36,-139.57 188,-139.57 188,-139.57 194,-139.57 200,-145.57 200,-151.57 200,-151.57 200,-163.57 200,-163.57 200,-169.57 194,-175.57 188,-175.57"/>
+<text text-anchor="start" x="58" y="-159.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Token endpoint</text>
+<text text-anchor="start" x="131" y="-159.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515"> (oauth)</text>
+<text text-anchor="start" x="33" y="-151.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">code · refresh · device · client_credentials</text>
+</g>
+<g id="node3" class="node">
+<title>dec</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M544,-175.57C544,-175.57 416,-175.57 416,-175.57 410,-175.57 404,-169.57 404,-163.57 404,-163.57 404,-151.57 404,-151.57 404,-145.57 410,-139.57 416,-139.57 416,-139.57 544,-139.57 544,-139.57 550,-139.57 556,-145.57 556,-151.57 556,-151.57 556,-163.57 556,-163.57 556,-169.57 550,-175.57 544,-175.57"/>
+<text text-anchor="start" x="445" y="-163.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authz&#45;decision</text>
+<text text-anchor="start" x="413" y="-155.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">merge groups → rbac, abac shares</text>
+<text text-anchor="start" x="448" y="-147.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">no partial results</text>
+</g>
+<g id="node4" class="node">
+<title>t1</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1081,-91.57 924,-91.57 924,-47.57 1087,-47.57 1087,-85.57 1081,-91.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1081,-91.57 1081,-85.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1087,-85.57 1081,-85.57 "/>
+<text text-anchor="start" x="969" y="-81.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_mode=token</text>
+<text text-anchor="start" x="946.5" y="-72.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_roles · authz_groups</text>
+<text text-anchor="start" x="933" y="-63.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_permissions · authz_denied</text>
+<text text-anchor="start" x="942" y="-54.17" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_attributes · authz_rev</text>
+</g>
+<g id="node5" class="node">
+<title>t2</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="893,-175.57 736,-175.57 736,-139.57 899,-139.57 899,-169.57 893,-175.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="893,-175.57 893,-169.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="899,-169.57 893,-169.57 "/>
+<text text-anchor="start" x="781" y="-164.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_mode=cache</text>
+<text text-anchor="start" x="745" y="-155.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_ctx=ent:{tenant}:{subject}</text>
+<text text-anchor="start" x="797" y="-146.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">authz_rev</text>
+</g>
+<g id="node6" class="node">
+<title>r</title>
+<path fill="#f2f2f2" stroke="#4f5255" stroke-width="1.1" d="M1284,-181.44C1284,-183.75 1245.45,-185.63 1198,-185.63 1150.55,-185.63 1112,-183.75 1112,-181.44 1112,-181.44 1112,-143.7 1112,-143.7 1112,-141.38 1150.55,-139.5 1198,-139.5 1245.45,-139.5 1284,-141.38 1284,-143.7 1284,-143.7 1284,-181.44 1284,-181.44"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1284,-181.44C1284,-179.12 1245.45,-177.24 1198,-177.24 1150.55,-177.24 1112,-179.12 1112,-181.44"/>
+<text text-anchor="start" x="1185" y="-168.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Redis</text>
+<text text-anchor="start" x="1121" y="-160.42" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">nexid&#45;authz:ent:{tenant}:{subject}</text>
+<text text-anchor="start" x="1125.5" y="-152.42" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">nexid&#45;authz:rev:{tenant}:{model}</text>
+</g>
+<g id="node7" class="node">
+<title>t3</title>
+<polygon fill="#ffffff" stroke="#4f5255" stroke-width="1.1" points="1056,-293.57 949,-293.57 949,-257.57 1062,-257.57 1062,-287.57 1056,-293.57"/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1056,-293.57 1056,-287.57 "/>
+<polyline fill="none" stroke="#4f5255" stroke-width="1.1" points="1062,-287.57 1056,-287.57 "/>
+<text text-anchor="start" x="958" y="-273.67" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="8.00" fill="#151515">no entitlement claims</text>
+</g>
+<g id="node8" class="node">
+<title>api</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1597,-293.57C1597,-293.57 1413,-293.57 1413,-293.57 1407,-293.57 1401,-287.57 1401,-281.57 1401,-281.57 1401,-269.57 1401,-269.57 1401,-263.57 1407,-257.57 1413,-257.57 1413,-257.57 1597,-257.57 1597,-257.57 1603,-257.57 1609,-263.57 1609,-269.57 1609,-269.57 1609,-281.57 1609,-281.57 1609,-287.57 1603,-293.57 1597,-293.57"/>
+<text text-anchor="start" x="1410" y="-278.47" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">GET /v1/decision/entitlements/{subject}</text>
+<text text-anchor="start" x="1440.5" y="-268.97" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">POST /access/v1/evaluation</text>
+</g>
+<g id="node9" class="node">
+<title>app</title>
+<path fill="#fff4e5" stroke="#e07a00" stroke-width="1.1" d="M1827,-180.57C1827,-180.57 1672,-180.57 1672,-180.57 1666,-180.57 1660,-174.57 1660,-168.57 1660,-168.57 1660,-156.57 1660,-156.57 1660,-150.57 1666,-144.57 1672,-144.57 1672,-144.57 1827,-144.57 1827,-144.57 1833,-144.57 1839,-150.57 1839,-156.57 1839,-156.57 1839,-168.57 1839,-168.57 1839,-174.57 1833,-180.57 1827,-180.57"/>
+<text text-anchor="start" x="1723" y="-168.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Application</text>
+<text text-anchor="start" x="1669" y="-160.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Nexid.Authz.Client · IEntitlementsProvider ·</text>
+<text text-anchor="start" x="1681.5" y="-152.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RequirePermission · RequireAccess</text>
+</g>
+<g id="node10" class="node">
+<title>writes</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M167,-114.57C167,-114.57 57,-114.57 57,-114.57 51,-114.57 45,-108.57 45,-102.57 45,-102.57 45,-90.57 45,-90.57 45,-84.57 51,-78.57 57,-78.57 57,-78.57 167,-78.57 167,-78.57 173,-78.57 179,-84.57 179,-90.57 179,-90.57 179,-102.57 179,-102.57 179,-108.57 173,-114.57 167,-114.57"/>
+<text text-anchor="start" x="81.5" y="-98.72" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Model writes</text>
+<text text-anchor="start" x="54" y="-90.42" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">rbac · groups · abac · decision</text>
+</g>
+</g>
+</svg>

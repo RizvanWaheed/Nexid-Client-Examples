@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security - Nexid 1.5.0</title>
+<meta name="description" content="Threat model with trust boundaries, STRIDE analysis (including the authorization services), key hierarchy and security requirements traceability.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/mermaid.min.js" defer></script>
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-diagram" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="index.html" class="active">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Diagrams"><div class="side-cat">Diagrams</div><ul><li><a href="index.html">Overview and catalogue<span class="count">94</span></a></li><li><a href="architecture.html">Architecture<span class="count">9</span></a></li><li><a href="microservices.html">Microservices<span class="count">9</span></a></li><li><a href="infrastructure.html">Infrastructure<span class="count">7</span></a></li><li><a href="database.html">Database and ERD<span class="count">27</span></a></li><li><a href="flows.html">Flows and processes<span class="count">10</span></a></li><li><a href="behaviour.html">Behaviour<span class="count">9</span></a></li><li><a href="security.html" class="current" aria-current="page">Security<span class="count">4</span></a></li><li><a href="engineering.html">Engineering<span class="count">3</span></a></li><li><a href="authorization.html">Authorization<span class="count">16</span></a></li></ul></aside>
+  <main id="main" class="guide-main diagrams-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><a href="index.html">Diagrams</a><span class="sep">›</span><span>Security</span></nav>
+    <header class="guide-head"><h1>Security</h1><p class="lead">Threat model with trust boundaries, STRIDE analysis (including the authorization services), key hierarchy and security requirements traceability.</p></header>
+    <article class="content"><h2 id="threat-model"><a class="anchor" href="#threat-model" aria-hidden="true">#</a>Threat model</h2>
+<figure class="figure" id="fig-threat-model"><div class="diagram static" data-title="Threat model · trust boundaries and STRIDE" data-name="threat-model"><svg width="2396" height="361" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1797.00 271.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="threat-model-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 253)">
+<title>threat_model</title>
+<text text-anchor="start" x="272.5" y="-223.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Threat model · trust boundaries and STRIDE</text>
+<text text-anchor="start" x="8" y="-213.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">red dashed boxes: trust boundaries · numbered flows cross a boundary · S spoofing · T tampering · R repudiation · I information disclosure · D denial of service · E elevation of privilege</text>
+<g id="threat-model-clust1" class="cluster">
+<title>cluster_b0</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="8,-33 8,-109 121,-109 121,-33 8,-33"/>
+<text text-anchor="start" x="16" y="-97.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB0 · Internet</text>
+</g>
+<g id="threat-model-clust2" class="cluster">
+<title>cluster_b1</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="207,-33 207,-109 281,-109 281,-33 207,-33"/>
+<text text-anchor="start" x="215" y="-97.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB1 · DMZ</text>
+</g>
+<g id="threat-model-clust3" class="cluster">
+<title>cluster_b2</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="558.5,-78 558.5,-154 1029,-154 1029,-78 558.5,-78"/>
+<text text-anchor="start" x="566.5" y="-142.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB2 · Application overlay</text>
+</g>
+<g id="threat-model-clust4" class="cluster">
+<title>cluster_b3</title>
+<polygon fill="transparent" stroke="#c9190b" stroke-width="1.6" stroke-dasharray="5,2" points="1303.5,-123 1303.5,-199 1392.5,-199 1392.5,-123 1303.5,-123"/>
+<text text-anchor="start" x="1311.5" y="-187.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#c9190b">TB3 · Data</text>
+</g>
+<g id="threat-model-edge1" class="edge">
+<title>att&#45;&gt;lb</title>
+<path fill="none" stroke="#4f5255" d="M111.21,-61C142.04,-61 182.02,-61 209.83,-61"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="209.97,-63.45 216.97,-61 209.97,-58.55 209.97,-63.45"/>
+<text text-anchor="middle" x="164" y="-63.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ① HTTPS</text>
+</g>
+<g id="threat-model-edge2" class="edge">
+<title>lb&#45;&gt;gw</title>
+<path fill="none" stroke="#4f5255" d="M271.27,-64.38C333.92,-72.45 492.01,-92.8 561.2,-101.71"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="561.15,-104.18 568.4,-102.64 561.77,-99.32 561.15,-104.18"/>
+<text text-anchor="middle" x="364.5" y="-86.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ② HTTP + forwarded headers</text>
+</g>
+<g id="threat-model-edge5" class="edge">
+<title>lb&#45;&gt;t1</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M271.27,-58.9C310.88,-55.72 388.64,-49.49 457.96,-43.94"/>
+</g>
+<g id="threat-model-edge3" class="edge">
+<title>gw&#45;&gt;svc</title>
+<path fill="none" stroke="#4f5255" d="M622.52,-106C690.69,-106 874.57,-106 952.65,-106"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="952.87,-108.45 959.87,-106 952.87,-103.55 952.87,-108.45"/>
+<text text-anchor="middle" x="800.5" y="-108.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ③ context token</text>
+</g>
+<g id="threat-model-edge6" class="edge">
+<title>gw&#45;&gt;t2</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M622.52,-101.68C671.77,-93.52 781.41,-75.34 867.92,-60.99"/>
+</g>
+<g id="threat-model-edge4" class="edge">
+<title>svc&#45;&gt;db</title>
+<path fill="none" stroke="#4f5255" d="M1019.07,-109.61C1082.09,-117.56 1233.19,-136.63 1306.18,-145.85"/>
+<polygon fill="#4f5255" stroke="#4f5255" points="1306.16,-148.31 1313.41,-146.76 1306.78,-143.45 1306.16,-148.31"/>
+<text text-anchor="middle" x="1170.5" y="-133.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> ④ SQL (TLS)</text>
+</g>
+<g id="threat-model-edge7" class="edge">
+<title>svc&#45;&gt;t3</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M1019.07,-103.76C1064.34,-100.2 1155.08,-93.07 1229.65,-87.22"/>
+</g>
+<g id="threat-model-edge8" class="edge">
+<title>db&#45;&gt;t4</title>
+<path fill="none" stroke="#c9190b" stroke-dasharray="1,5" d="M1382.55,-151C1418.12,-151 1476.28,-151 1528.72,-151"/>
+</g>
+<g id="threat-model-node1" class="node">
+<title>att</title>
+<path fill="#fdedec" stroke="#c9190b" stroke-width="1.1" d="M99,-79C99,-79 30,-79 30,-79 24,-79 18,-73 18,-67 18,-67 18,-55 18,-55 18,-49 24,-43 30,-43 30,-43 99,-43 99,-43 105,-43 111,-49 111,-55 111,-55 111,-67 111,-67 111,-73 105,-79 99,-79"/>
+<text text-anchor="middle" x="64.5" y="-63.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Browser / client</text>
+<text text-anchor="middle" x="64.5" y="-53.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(possibly hostile)</text>
+</g>
+<g id="threat-model-node2" class="node">
+<title>lb</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M259,-79C259,-79 229,-79 229,-79 223,-79 217,-73 217,-67 217,-67 217,-55 217,-55 217,-49 223,-43 229,-43 229,-43 259,-43 259,-43 265,-43 271,-49 271,-55 271,-55 271,-67 271,-67 271,-73 265,-79 259,-79"/>
+<text text-anchor="middle" x="244" y="-58.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">NGINX</text>
+</g>
+<g id="threat-model-node3" class="node">
+<title>gw</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M610.5,-124C610.5,-124 580.5,-124 580.5,-124 574.5,-124 568.5,-118 568.5,-112 568.5,-112 568.5,-100 568.5,-100 568.5,-94 574.5,-88 580.5,-88 580.5,-88 610.5,-88 610.5,-88 616.5,-88 622.5,-94 622.5,-100 622.5,-100 622.5,-112 622.5,-112 622.5,-118 616.5,-124 610.5,-124"/>
+<text text-anchor="middle" x="595.5" y="-103.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">gateway</text>
+</g>
+<g id="threat-model-node4" class="node">
+<title>svc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1007,-124C1007,-124 972,-124 972,-124 966,-124 960,-118 960,-112 960,-112 960,-100 960,-100 960,-94 966,-88 972,-88 972,-88 1007,-88 1007,-88 1013,-88 1019,-94 1019,-100 1019,-100 1019,-112 1019,-112 1019,-118 1013,-124 1007,-124"/>
+<text text-anchor="middle" x="989.5" y="-108.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">services</text>
+<text text-anchor="middle" x="989.5" y="-98.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">/internal/*</text>
+</g>
+<g id="threat-model-node5" class="node">
+<title>db</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M1382.5,-165.73C1382.5,-167.53 1367.04,-169 1348,-169 1328.96,-169 1313.5,-167.53 1313.5,-165.73 1313.5,-165.73 1313.5,-136.27 1313.5,-136.27 1313.5,-134.47 1328.96,-133 1348,-133 1367.04,-133 1382.5,-134.47 1382.5,-136.27 1382.5,-136.27 1382.5,-165.73 1382.5,-165.73"/>
+<path fill="none" stroke="#4f5255" stroke-width="1.1" d="M1382.5,-165.73C1382.5,-163.92 1367.04,-162.45 1348,-162.45 1328.96,-162.45 1313.5,-163.92 1313.5,-165.73"/>
+<text text-anchor="middle" x="1348" y="-148.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">PostgreSQL</text>
+</g>
+<g id="threat-model-node6" class="node">
+<title>t1</title>
+<polygon fill="#ffffff" stroke="transparent" points="458,0 458,-66 733,-66 733,0 458,0"/>
+<polygon fill="#fdedec" stroke="transparent" points="459.5,-49 459.5,-65 732.5,-65 732.5,-49 459.5,-49"/>
+<text text-anchor="start" x="462.5" y="-55.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">① Internet → DMZ</text>
+<text text-anchor="start" x="462.5" y="-39.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">S</text>
+<text text-anchor="start" x="475.5" y="-38.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">credential stuffing → lockout, HIBP, rate limits, passkeys</text>
+<text text-anchor="start" x="462.5" y="-23.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">T</text>
+<text text-anchor="start" x="475.5" y="-22.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">TLS 1.2+, HSTS, CSRF tokens, signed SAML/JWT</text>
+<text text-anchor="start" x="462.5" y="-7.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">D</text>
+<text text-anchor="start" x="475.5" y="-6.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">body limit 2 MB, per&#45;route rate limits</text>
+<polygon fill="none" stroke="#c9190b" points="458,0 458,-66 733,-66 733,0 458,0"/>
+</g>
+<g id="threat-model-node7" class="node">
+<title>t2</title>
+<polygon fill="#ffffff" stroke="transparent" points="868,-16 868,-66 1111,-66 1111,-16 868,-16"/>
+<polygon fill="#fdedec" stroke="transparent" points="869.5,-49 869.5,-65 1110.5,-65 1110.5,-49 869.5,-49"/>
+<text text-anchor="start" x="872.5" y="-55.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">② DMZ → gateway</text>
+<text text-anchor="start" x="872.5" y="-39.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">S</text>
+<text text-anchor="start" x="885.5" y="-38.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">X&#45;Nexid&#45;Context cleared · one trusted proxy hop</text>
+<text text-anchor="start" x="872.5" y="-23.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">E</text>
+<text text-anchor="start" x="885.5" y="-22.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">/internal returns 404 at NGINX and gateway</text>
+<polygon fill="none" stroke="#c9190b" points="868,-16 868,-66 1111,-66 1111,-16 868,-16"/>
+</g>
+<g id="threat-model-node8" class="node">
+<title>t3</title>
+<polygon fill="#ffffff" stroke="transparent" points="1230,-45 1230,-111 1466,-111 1466,-45 1230,-45"/>
+<polygon fill="#fdedec" stroke="transparent" points="1231,-94 1231,-110 1465,-110 1465,-94 1231,-94"/>
+<text text-anchor="start" x="1234" y="-100.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">③ gateway → services</text>
+<text text-anchor="start" x="1234" y="-84.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">S</text>
+<text text-anchor="start" x="1247" y="-83.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">HMAC context token (2 min) and service tokens</text>
+<text text-anchor="start" x="1234" y="-68.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">E</text>
+<text text-anchor="start" x="1247" y="-67.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">tenant from session only · admin role checks</text>
+<text text-anchor="start" x="1234" y="-52.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">I</text>
+<text text-anchor="start" x="1247" y="-51.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">encrypted overlay (IPsec)</text>
+<polygon fill="none" stroke="#c9190b" points="1230,-45 1230,-111 1466,-111 1466,-45 1230,-45"/>
+</g>
+<g id="threat-model-node9" class="node">
+<title>t4</title>
+<polygon fill="#ffffff" stroke="transparent" points="1529,-118 1529,-184 1761,-184 1761,-118 1529,-118"/>
+<polygon fill="#fdedec" stroke="transparent" points="1530,-167 1530,-183 1760,-183 1760,-167 1530,-167"/>
+<text text-anchor="start" x="1533" y="-173.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">④ services → data</text>
+<text text-anchor="start" x="1533" y="-157.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">I</text>
+<text text-anchor="start" x="1546" y="-156.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">tenant query filter · hashed / encrypted secrets</text>
+<text text-anchor="start" x="1533" y="-141.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">R</text>
+<text text-anchor="start" x="1546" y="-140.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">hash&#45;chained audit, SIEM copy</text>
+<text text-anchor="start" x="1533" y="-125.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">T</text>
+<text text-anchor="start" x="1546" y="-124.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">schema per service · least&#45;privilege role</text>
+<polygon fill="none" stroke="#c9190b" points="1529,-118 1529,-184 1761,-184 1761,-118 1529,-118"/>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 1.</span> Threat model · trust boundaries and STRIDE<span class="fig-meta"></span></figcaption></figure>
+<h2 id="stride-per-component"><a class="anchor" href="#stride-per-component" aria-hidden="true">#</a>STRIDE per component</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>S</th>
+<th>T</th>
+<th>R</th>
+<th>I</th>
+<th>D</th>
+<th>E</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gateway</td>
+<td>session cookie + CSRF, context token minted only here</td>
+<td>—</td>
+<td>audit IP and user agent</td>
+<td>security headers</td>
+<td>rate limits per route</td>
+<td><code>/internal</code> blocked, tenant from session</td>
+</tr>
+<tr class="even">
+<td>password</td>
+<td>lockout, breached-password check</td>
+<td>PBKDF2 hashes</td>
+<td>login audit</td>
+<td>constant-time verify</td>
+<td>lockout per user</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>oidc / oauth</td>
+<td>PKCE, client authentication</td>
+<td>signed and encrypted tokens</td>
+<td>token audit</td>
+<td>short-lived access tokens</td>
+<td>—</td>
+<td>scopes and policy decision</td>
+</tr>
+<tr class="even">
+<td>saml / wsfed</td>
+<td>signed AuthnRequests, Issuer and ACS check</td>
+<td>XML-DSig, replay cache</td>
+<td>participation log</td>
+<td>encrypted assertions</td>
+<td>—</td>
+<td>policy decision</td>
+</tr>
+<tr class="odd">
+<td>ldapserver</td>
+<td>secure bind required</td>
+<td>read-only directory</td>
+<td>bind audit</td>
+<td>per-application subtree</td>
+<td>max connections, size limit</td>
+<td>service accounts per application</td>
+</tr>
+<tr class="even">
+<td>radius</td>
+<td>per-NAS secret, Message-Authenticator</td>
+<td>authenticator check</td>
+<td>auth audit</td>
+<td>PAP inside RADIUS secret</td>
+<td>concurrency cap, duplicate cache</td>
+<td>NAS bound to one application</td>
+</tr>
+<tr class="odd">
+<td>audit</td>
+<td>—</td>
+<td>hash chain per tenant</td>
+<td>append-only</td>
+<td>role-based read</td>
+<td>—</td>
+<td>Auditor read-only</td>
+</tr>
+<tr class="even">
+<td>authz-decision</td>
+<td>Nexid tokens (aud <code>nexid-authz</code>), service tokens inside</td>
+<td>revisioned writes, change log</td>
+<td>decision log, change log</td>
+<td>entitlements only as the profile allows; explain needs <code>authz.read</code></td>
+<td>rate limit <code>check</code>, bounded log queue</td>
+<td>scopes <code>authz.check</code> / <code>read</code> / <code>admin</code>; fail closed</td>
+</tr>
+<tr class="odd">
+<td>authz engines</td>
+<td>same</td>
+<td>schema and tuple validation</td>
+<td>change log per model</td>
+<td>tenant query filters, model gate</td>
+<td>check limits (ReBAC depth 50, 10 000 lookups; NAEL step and regex budgets)</td>
+<td><code>/internal</code> only with the authorization service key</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="authorization-trust-boundaries"><a class="anchor" href="#authorization-trust-boundaries" aria-hidden="true">#</a>Authorization trust boundaries</h2>
+<figure class="figure" id="fig-authz-trust-boundaries"><div class="diagram static" data-title="Authorization · trust boundaries" data-name="authz-trust-boundaries"><svg width="1969" height="455" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1477.00 341.46" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="authz-trust-boundaries-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 323.46)">
+<title>authz_trust_boundaries</title>
+<text text-anchor="start" x="163.5" y="-293.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Authorization · trust boundaries</text>
+<text text-anchor="start" x="8" y="-284.26" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">two credentials: Nexid access tokens (aud nexid&#45;authz) from outside · authorization service tokens (HS256) inside</text>
+<g id="authz-trust-boundaries-clust1" class="cluster">
+<title>cluster_out</title>
+<path fill="transparent" stroke="#c9190b" stroke-dasharray="5,2" d="M20,-77.46C20,-77.46 151,-77.46 151,-77.46 157,-77.46 163,-83.46 163,-89.46 163,-89.46 163,-257.46 163,-257.46 163,-263.46 157,-269.46 151,-269.46 151,-269.46 20,-269.46 20,-269.46 14,-269.46 8,-263.46 8,-257.46 8,-257.46 8,-89.46 8,-89.46 8,-83.46 14,-77.46 20,-77.46"/>
+<text text-anchor="start" x="16" y="-257.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#6b0d06">Untrusted networks</text>
+</g>
+<g id="authz-trust-boundaries-clust2" class="cluster">
+<title>cluster_dmz</title>
+<path fill="#fff4e5" fill-opacity="0.333333" stroke="#e07a00" d="M316,-135.46C316,-135.46 498,-135.46 498,-135.46 504,-135.46 510,-141.46 510,-147.46 510,-147.46 510,-199.46 510,-199.46 510,-205.46 504,-211.46 498,-211.46 498,-211.46 316,-211.46 316,-211.46 310,-211.46 304,-205.46 304,-199.46 304,-199.46 304,-147.46 304,-147.46 304,-141.46 310,-135.46 316,-135.46"/>
+<text text-anchor="start" x="312" y="-199.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Edge</text>
+</g>
+<g id="authz-trust-boundaries-clust3" class="cluster">
+<title>cluster_backend</title>
+<path fill="#e7f1fa" fill-opacity="0.200000" stroke="#0066cc" d="M613,-27.46C613,-27.46 1421,-27.46 1421,-27.46 1427,-27.46 1433,-33.46 1433,-39.46 1433,-39.46 1433,-162.46 1433,-162.46 1433,-168.46 1427,-174.46 1421,-174.46 1421,-174.46 613,-174.46 613,-174.46 607,-174.46 601,-168.46 601,-162.46 601,-162.46 601,-39.46 601,-39.46 601,-33.46 607,-27.46 613,-27.46"/>
+<text text-anchor="start" x="609" y="-162.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Backend overlay network (encrypted)</text>
+</g>
+<g id="authz-trust-boundaries-clust4" class="cluster">
+<title>cluster_az</title>
+<path fill="#eaf6ec" fill-opacity="0.333333" stroke="#2e7d32" d="M952,-37.46C952,-37.46 1411,-37.46 1411,-37.46 1417,-37.46 1423,-43.46 1423,-49.46 1423,-49.46 1423,-132.46 1423,-132.46 1423,-138.46 1417,-144.46 1411,-144.46 1411,-144.46 952,-144.46 952,-144.46 946,-144.46 940,-138.46 940,-132.46 940,-132.46 940,-49.46 940,-49.46 940,-43.46 946,-37.46 952,-37.46"/>
+<text text-anchor="start" x="948" y="-132.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Authorization services</text>
+</g>
+<g id="authz-trust-boundaries-edge1" class="edge">
+<title>app&#45;&gt;gw</title>
+<path fill="none" stroke="#6a6e73" d="M153.09,-209.37C197.54,-201.3 256.79,-190.55 306.76,-181.47"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="307.3,-183.87 313.75,-180.21 306.43,-179.05 307.3,-183.87"/>
+<text text-anchor="middle" x="233.5" y="-204.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Bearer (aud nexid&#45;authz)</text>
+</g>
+<g id="authz-trust-boundaries-edge2" class="edge">
+<title>adm&#45;&gt;gw</title>
+<path fill="none" stroke="#6a6e73" d="M144.36,-163.46C189.54,-163.46 253.37,-163.46 306.68,-163.46"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="306.79,-165.91 313.79,-163.46 306.79,-161.01 306.79,-165.91"/>
+<text text-anchor="middle" x="233.5" y="-165.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> Bearer</text>
+</g>
+<g id="authz-trust-boundaries-edge3" class="edge">
+<title>spa&#45;&gt;gw</title>
+<path fill="none" stroke="#6a6e73" d="M151.54,-117.27C196.15,-125.36 256.18,-136.26 306.73,-145.44"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="306.48,-147.88 313.8,-146.72 307.35,-143.06 306.48,-147.88"/>
+<text text-anchor="middle" x="233.5" y="-142.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> cookie</text>
+</g>
+<g id="authz-trust-boundaries-edge5" class="edge">
+<title>gw&#45;&gt;tenant</title>
+<path fill="none" stroke="#6a6e73" d="M500.09,-147.89C534.47,-142.07 573.06,-135.55 605.65,-130.03"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="606.45,-132.38 612.94,-128.8 605.63,-127.55 606.45,-132.38"/>
+<text text-anchor="middle" x="555.5" y="-143.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> /api/admin/*</text>
+</g>
+<g id="authz-trust-boundaries-edge4" class="edge">
+<title>gw&#45;&gt;dec</title>
+<path fill="none" stroke="#2e7d32" d="M477.31,-181.54C579.96,-204.46 775.91,-233.19 921,-163.46 928.59,-159.81 935.62,-154.93 942.09,-149.33"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="943.89,-151 947.38,-144.46 940.57,-147.39 943.89,-151"/>
+<text text-anchor="middle" x="681" y="-208.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> /access/v1 · /v1/decision</text>
+</g>
+<g id="authz-trust-boundaries-edge6" class="edge">
+<title>tenant&#45;&gt;dec</title>
+<path fill="none" stroke="#2e7d32" d="M749.1,-107.97C807.25,-99.74 890.11,-88.02 942.72,-80.57"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="943.34,-82.96 949.93,-79.55 942.66,-78.11 943.34,-82.96"/>
+<text text-anchor="middle" x="850.5" y="-104.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> internal token: profile</text>
+</g>
+<g id="authz-trust-boundaries-edge7" class="edge">
+<title>oauth&#45;&gt;dec</title>
+<path fill="none" stroke="#2e7d32" d="M751.02,-62.57C808.96,-65.17 890.39,-68.84 942.43,-71.18"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="942.46,-73.64 949.57,-71.5 942.68,-68.74 942.46,-73.64"/>
+<text text-anchor="middle" x="850.5" y="-71.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> internal token: token entitlements</text>
+</g>
+<g id="authz-trust-boundaries-edge8" class="edge">
+<title>dec&#45;&gt;eng</title>
+<path fill="none" stroke="#2e7d32" d="M1038.01,-71.37C1047.55,-70.99 1057.62,-70.65 1067,-70.46 1130.99,-69.13 1147.09,-67.12 1211,-70.46 1218.04,-70.83 1225.31,-71.32 1232.61,-71.9"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1232.74,-74.37 1239.92,-72.5 1233.15,-69.49 1232.74,-74.37"/>
+<text text-anchor="middle" x="1139" y="-72.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> internal token: check, entitlements</text>
+</g>
+<g id="authz-trust-boundaries-edge9" class="edge">
+<title>eng&#45;&gt;dec</title>
+<path fill="none" stroke="#2e7d32" stroke-dasharray="5,2" d="M1239.88,-83C1189.51,-82.94 1124.61,-82.19 1067,-79.46 1060.05,-79.13 1052.72,-78.66 1045.52,-78.13"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="1045.54,-75.67 1038.37,-77.58 1045.16,-80.56 1045.54,-75.67"/>
+<text text-anchor="middle" x="1139" y="-84.66" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.50" fill="#3c3f42"> internal token: profile</text>
+</g>
+<g id="authz-trust-boundaries-edge10" class="edge">
+<title>key&#45;&gt;tenant</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M475.24,-73.8C517.08,-82.72 570.72,-94.16 612.59,-103.09"/>
+</g>
+<g id="authz-trust-boundaries-edge11" class="edge">
+<title>key&#45;&gt;oauth</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M475.24,-59.46C516.45,-59.46 569.11,-59.46 610.7,-59.46"/>
+</g>
+<g id="authz-trust-boundaries-edge12" class="edge">
+<title>key&#45;&gt;dec</title>
+<path fill="none" stroke="#6a6e73" stroke-dasharray="1,5" d="M467.72,-41.4C565.13,-14.99 763.16,25.97 921,-23.46 931.05,-26.61 940.92,-31.7 949.98,-37.46"/>
+</g>
+<g id="authz-trust-boundaries-node1" class="node">
+<title>app</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M141,-239.46C141,-239.46 30,-239.46 30,-239.46 24,-239.46 18,-233.46 18,-227.46 18,-227.46 18,-215.46 18,-215.46 18,-209.46 24,-203.46 30,-203.46 30,-203.46 141,-203.46 141,-203.46 147,-203.46 153,-209.46 153,-215.46 153,-215.46 153,-227.46 153,-227.46 153,-233.46 147,-239.46 141,-239.46"/>
+<text text-anchor="start" x="38" y="-223.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Application backend</text>
+<text text-anchor="start" x="27" y="-215.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">client credentials · authz.check</text>
+</g>
+<g id="authz-trust-boundaries-node2" class="node">
+<title>adm</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M132,-181.46C132,-181.46 39,-181.46 39,-181.46 33,-181.46 27,-175.46 27,-169.46 27,-169.46 27,-157.46 27,-157.46 27,-151.46 33,-145.46 39,-145.46 39,-145.46 132,-145.46 132,-145.46 138,-145.46 144,-151.46 144,-157.46 144,-157.46 144,-169.46 144,-169.46 144,-175.46 138,-181.46 132,-181.46"/>
+<text text-anchor="start" x="36" y="-165.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Administrator tooling</text>
+<text text-anchor="start" x="38.5" y="-157.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">authz.admin / authz.read</text>
+</g>
+<g id="authz-trust-boundaries-node3" class="node">
+<title>spa</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M139.5,-123.46C139.5,-123.46 31.5,-123.46 31.5,-123.46 25.5,-123.46 19.5,-117.46 19.5,-111.46 19.5,-111.46 19.5,-99.46 19.5,-99.46 19.5,-93.46 25.5,-87.46 31.5,-87.46 31.5,-87.46 139.5,-87.46 139.5,-87.46 145.5,-87.46 151.5,-93.46 151.5,-99.46 151.5,-99.46 151.5,-111.46 151.5,-111.46 151.5,-117.46 145.5,-123.46 139.5,-123.46"/>
+<text text-anchor="start" x="52.5" y="-107.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Nexid console</text>
+<text text-anchor="start" x="28.5" y="-99.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">session cookie (TenantAdmin)</text>
+</g>
+<g id="authz-trust-boundaries-node4" class="node">
+<title>gw</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M488,-181.46C488,-181.46 326,-181.46 326,-181.46 320,-181.46 314,-175.46 314,-169.46 314,-169.46 314,-157.46 314,-157.46 314,-151.46 320,-145.46 326,-145.46 326,-145.46 488,-145.46 488,-145.46 494,-145.46 500,-151.46 500,-157.46 500,-157.46 500,-169.46 500,-169.46 500,-175.46 494,-181.46 488,-181.46"/>
+<text text-anchor="start" x="387" y="-165.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">gateway</text>
+<text text-anchor="start" x="323" y="-157.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">rate limit check 12 000/min · /internal → 404</text>
+</g>
+<g id="authz-trust-boundaries-node5" class="node">
+<title>tenant</title>
+<path fill="#e7f1fa" stroke="#0066cc" stroke-width="1.1" d="M737,-135.46C737,-135.46 625,-135.46 625,-135.46 619,-135.46 613,-129.46 613,-123.46 613,-123.46 613,-111.46 613,-111.46 613,-105.46 619,-99.46 625,-99.46 625,-99.46 737,-99.46 737,-99.46 743,-99.46 749,-105.46 749,-111.46 749,-111.46 749,-123.46 749,-123.46 749,-129.46 743,-135.46 737,-135.46"/>
+<text text-anchor="start" x="665.5" y="-119.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">tenant</text>
+<text text-anchor="start" x="622" y="-111.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">/api/admin/tenant/authorization</text>
+</g>
+<g id="authz-trust-boundaries-node6" class="node">
+<title>oauth</title>
+<path fill="#f1eafb" stroke="#6a3bb8" stroke-width="1.1" d="M739,-77.46C739,-77.46 623,-77.46 623,-77.46 617,-77.46 611,-71.46 611,-65.46 611,-65.46 611,-53.46 611,-53.46 611,-47.46 617,-41.46 623,-41.46 623,-41.46 739,-41.46 739,-41.46 745,-41.46 751,-47.46 751,-53.46 751,-53.46 751,-65.46 751,-65.46 751,-71.46 745,-77.46 739,-77.46"/>
+<text text-anchor="start" x="667" y="-61.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">oauth</text>
+<text text-anchor="start" x="620" y="-53.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">issues tokens (aud nexid&#45;authz)</text>
+</g>
+<g id="authz-trust-boundaries-node7" class="node">
+<title>dec</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M1026,-91.46C1026,-91.46 962,-91.46 962,-91.46 956,-91.46 950,-85.46 950,-79.46 950,-79.46 950,-67.46 950,-67.46 950,-61.46 956,-55.46 962,-55.46 962,-55.46 1026,-55.46 1026,-55.46 1032,-55.46 1038,-61.46 1038,-67.46 1038,-67.46 1038,-79.46 1038,-79.46 1038,-85.46 1032,-91.46 1026,-91.46"/>
+<text text-anchor="start" x="959" y="-71.86" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authz&#45;decision</text>
+</g>
+<g id="authz-trust-boundaries-node8" class="node">
+<title>eng</title>
+<path fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.1" d="M1401,-100.46C1401,-100.46 1252,-100.46 1252,-100.46 1246,-100.46 1240,-94.46 1240,-88.46 1240,-88.46 1240,-76.46 1240,-76.46 1240,-70.46 1246,-64.46 1252,-64.46 1252,-64.46 1401,-64.46 1401,-64.46 1407,-64.46 1413,-70.46 1413,-76.46 1413,-76.46 1413,-88.46 1413,-88.46 1413,-94.46 1407,-100.46 1401,-100.46"/>
+<text text-anchor="start" x="1249" y="-80.86" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">authz&#45;rbac · groups · abac · rebac</text>
+</g>
+<g id="authz-trust-boundaries-node9" class="node">
+<title>key</title>
+<polygon fill="#fffde7" stroke="#c9a800" stroke-width="1.1" points="469,-77.46 339,-77.46 339,-41.46 475,-41.46 475,-71.46 469,-77.46"/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="469,-77.46 469,-71.46 "/>
+<polyline fill="none" stroke="#c9a800" stroke-width="1.1" points="475,-71.46 469,-71.46 "/>
+<text text-anchor="start" x="348" y="-61.61" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_authz_internal_key</text>
+<text text-anchor="start" x="380.5" y="-53.31" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">Docker secret</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 2.</span> Authorization · trust boundaries<span class="fig-meta"></span></figcaption></figure>
+<h2 id="key-hierarchy"><a class="anchor" href="#key-hierarchy" aria-hidden="true">#</a>Key hierarchy</h2>
+<figure class="figure" id="fig-key-hierarchy"><div class="diagram static" data-title="Key and token hierarchy" data-name="key-hierarchy"><svg width="1347" height="1013" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1010.00 760.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="key-hierarchy-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 742)">
+<title>key_hierarchy</title>
+<text text-anchor="start" x="136.5" y="-712.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Key and token hierarchy</text>
+<text text-anchor="start" x="8" y="-702.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">operator&#45;provided secrets (left) · platform&#45;managed keys (middle) · what they protect (right)</text>
+<g id="key-hierarchy-clust1" class="cluster">
+<title>cluster_op</title>
+<path fill="#fffde7" stroke="#c9a800" d="M20,-248C20,-248 245,-248 245,-248 251,-248 257,-254 257,-260 257,-260 257,-572 257,-572 257,-578 251,-584 245,-584 245,-584 20,-584 20,-584 14,-584 8,-578 8,-572 8,-572 8,-260 8,-260 8,-254 14,-248 20,-248"/>
+<text text-anchor="start" x="16" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Docker secrets</text>
+<text text-anchor="start" x="98" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="105" y="-572.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">operator, vault</text>
+</g>
+<g id="key-hierarchy-clust2" class="cluster">
+<title>cluster_pf</title>
+<path fill="#e7f1fa" fill-opacity="0.333333" stroke="#0066cc" d="M26,-8C26,-8 617,-8 617,-8 623,-8 629,-14 629,-20 629,-20 629,-124 629,-124 629,-130 623,-136 617,-136 617,-136 26,-136 26,-136 20,-136 14,-130 14,-124 14,-124 14,-20 14,-20 14,-14 20,-8 26,-8"/>
+<text text-anchor="start" x="22" y="-124.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Platform&#45;managed</text>
+<text text-anchor="start" x="125" y="-124.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="11.00" fill="#151515"> &#160;</text>
+<text text-anchor="start" x="132" y="-124.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">stored in PostgreSQL</text>
+</g>
+<g id="key-hierarchy-clust3" class="cluster">
+<title>cluster_use</title>
+<path fill="#f2f2f2" stroke="#4f5255" d="M397,-144C397,-144 954,-144 954,-144 960,-144 966,-150 966,-156 966,-156 966,-676 966,-676 966,-682 960,-688 954,-688 954,-688 397,-688 397,-688 391,-688 385,-682 385,-676 385,-676 385,-156 385,-156 385,-150 391,-144 397,-144"/>
+<text text-anchor="start" x="393" y="-676.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Protects</text>
+</g>
+<g id="key-hierarchy-edge1" class="edge">
+<title>ik&#45;&gt;ctx</title>
+<path fill="none" stroke="#6a6e73" d="M184.98,-554.08C235.44,-571.3 314.79,-597.04 385,-614 399.89,-617.6 415.74,-620.91 431.32,-623.88"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="431.13,-626.33 438.46,-625.22 432.03,-621.52 431.13,-626.33"/>
+</g>
+<g id="key-hierarchy-edge2" class="edge">
+<title>ik&#45;&gt;svt</title>
+<path fill="none" stroke="#6a6e73" d="M185.38,-542.74C252.58,-551.48 370.54,-566.82 450.32,-577.19"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="450.18,-579.64 457.44,-578.11 450.81,-574.78 450.18,-579.64"/>
+</g>
+<g id="key-hierarchy-edge3" class="edge">
+<title>os&#45;&gt;tok</title>
+<path fill="none" stroke="#6a6e73" d="M185.79,-490.8C255.48,-499.86 379.22,-515.94 458.75,-526.28"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="458.56,-528.73 465.82,-527.2 459.2,-523.87 458.56,-528.73"/>
+</g>
+<g id="key-hierarchy-edge4" class="edge">
+<title>os&#45;&gt;code</title>
+<path fill="none" stroke="#6a6e73" d="M185.79,-484C249.11,-484 357.04,-484 435.89,-484"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="435.95,-486.45 442.95,-484 435.95,-481.55 435.95,-486.45"/>
+<text text-anchor="middle" x="321" y="-486.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> encrypt</text>
+</g>
+<g id="key-hierarchy-edge5" class="edge">
+<title>lc&#45;&gt;tls</title>
+<path fill="none" stroke="#6a6e73" d="M180.56,-380C254.98,-380 399.49,-380 478.56,-380"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="479,-382.45 486,-380 479,-377.55 479,-382.45"/>
+</g>
+<g id="key-hierarchy-edge6" class="edge">
+<title>kt&#45;&gt;spn</title>
+<path fill="none" stroke="#6a6e73" d="M185.38,-328C255.87,-328 382.19,-328 461.73,-328"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="461.8,-330.45 468.8,-328 461.8,-325.55 461.8,-330.45"/>
+</g>
+<g id="key-hierarchy-edge7" class="edge">
+<title>dbp&#45;&gt;conn</title>
+<path fill="none" stroke="#6a6e73" d="M187.86,-276C260.7,-276 389.83,-276 467.97,-276"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="468.36,-278.45 475.36,-276 468.36,-273.55 468.36,-278.45"/>
+</g>
+<g id="key-hierarchy-edge8" class="edge">
+<title>ak&#45;&gt;azt</title>
+<path fill="none" stroke="#2e7d32" d="M247.05,-432C290.77,-432 341.32,-432 387.66,-432"/>
+<polygon fill="#2e7d32" stroke="#2e7d32" points="387.77,-434.45 394.77,-432 387.77,-429.55 387.77,-434.45"/>
+</g>
+<g id="key-hierarchy-edge11" class="edge">
+<title>dp&#45;&gt;sk</title>
+<path fill="none" stroke="#6a6e73" d="M202.26,-40.64C268.56,-45.12 369.31,-51.92 442.28,-56.84"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="442.55,-59.32 449.7,-57.34 442.88,-54.43 442.55,-59.32"/>
+<text text-anchor="middle" x="321" y="-54.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#3c3f42"> encrypts private key</text>
+</g>
+<g id="key-hierarchy-edge10" class="edge">
+<title>dp&#45;&gt;ck</title>
+<path fill="none" stroke="#6a6e73" d="M202.02,-46.12C220.25,-49.97 239.69,-55.14 257,-62 272.48,-68.14 369.53,-133.83 385,-140 396.57,-144.62 408.93,-148.62 421.4,-152.08"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="420.93,-154.49 428.32,-153.95 422.2,-149.76 420.93,-154.49"/>
+</g>
+<g id="key-hierarchy-edge12" class="edge">
+<title>sk&#45;&gt;as</title>
+<path fill="none" stroke="#6a6e73" d="M586.71,-81.12C641.52,-100.52 728.33,-131.24 785.59,-151.51"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="785.01,-153.9 792.43,-153.93 786.65,-149.28 785.01,-153.9"/>
+</g>
+<g id="key-hierarchy-edge13" class="edge">
+<title>hs&#45;&gt;auth</title>
+<path fill="none" stroke="#6a6e73" d="M167.5,-106C214.93,-130.39 304.24,-173.65 385,-198 405.6,-204.21 428.28,-209.11 449.59,-212.91"/>
+<polygon fill="#6a6e73" stroke="#6a6e73" points="449.44,-215.37 456.75,-214.15 450.28,-210.54 449.44,-215.37"/>
+</g>
+<g id="key-hierarchy-node1" class="node">
+<title>ik</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M173,-554C173,-554 92,-554 92,-554 86,-554 80,-548 80,-542 80,-542 80,-530 80,-530 80,-524 86,-518 92,-518 92,-518 173,-518 173,-518 179,-518 185,-524 185,-530 185,-530 185,-542 185,-542 185,-548 179,-554 173,-554"/>
+<text text-anchor="start" x="89" y="-538.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_internal_key</text>
+<text text-anchor="start" x="100.5" y="-529.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">≥ 256&#45;bit HMAC</text>
+</g>
+<g id="key-hierarchy-node2" class="node">
+<title>os</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M173.5,-502C173.5,-502 91.5,-502 91.5,-502 85.5,-502 79.5,-496 79.5,-490 79.5,-490 79.5,-478 79.5,-478 79.5,-472 85.5,-466 91.5,-466 91.5,-466 173.5,-466 173.5,-466 179.5,-466 185.5,-472 185.5,-478 185.5,-478 185.5,-490 185.5,-490 185.5,-496 179.5,-502 173.5,-502"/>
+<text text-anchor="start" x="88.5" y="-486.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_oidc_signing</text>
+<text text-anchor="start" x="105.5" y="-477.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RSA PKCS#12</text>
+</g>
+<g id="key-hierarchy-node3" class="node">
+<title>lc</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M168.5,-398C168.5,-398 96.5,-398 96.5,-398 90.5,-398 84.5,-392 84.5,-386 84.5,-386 84.5,-374 84.5,-374 84.5,-368 90.5,-362 96.5,-362 96.5,-362 168.5,-362 168.5,-362 174.5,-362 180.5,-368 180.5,-374 180.5,-374 180.5,-386 180.5,-386 180.5,-392 174.5,-398 168.5,-398"/>
+<text text-anchor="start" x="93.5" y="-378.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_ldaps_cert</text>
+</g>
+<g id="key-hierarchy-node4" class="node">
+<title>kt</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M173,-346C173,-346 92,-346 92,-346 86,-346 80,-340 80,-334 80,-334 80,-322 80,-322 80,-316 86,-310 92,-310 92,-310 173,-310 173,-310 179,-310 185,-316 185,-322 185,-322 185,-334 185,-334 185,-340 179,-346 173,-346"/>
+<text text-anchor="start" x="89" y="-326.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_krb5_keytab</text>
+</g>
+<g id="key-hierarchy-node5" class="node">
+<title>dbp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M175.5,-294C175.5,-294 89.5,-294 89.5,-294 83.5,-294 77.5,-288 77.5,-282 77.5,-282 77.5,-270 77.5,-270 77.5,-264 83.5,-258 89.5,-258 89.5,-258 175.5,-258 175.5,-258 181.5,-258 187.5,-264 187.5,-270 187.5,-270 187.5,-282 187.5,-282 187.5,-288 181.5,-294 175.5,-294"/>
+<text text-anchor="start" x="86.5" y="-274.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_db_password</text>
+</g>
+<g id="key-hierarchy-node6" class="node">
+<title>ak</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M235,-450C235,-450 30,-450 30,-450 24,-450 18,-444 18,-438 18,-438 18,-426 18,-426 18,-420 24,-414 30,-414 30,-414 235,-414 235,-414 241,-414 247,-420 247,-426 247,-426 247,-438 247,-438 247,-444 241,-450 235,-450"/>
+<text text-anchor="start" x="73.5" y="-434.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">nexid_authz_internal_key</text>
+<text text-anchor="start" x="27" y="-425.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">≥ 256&#45;bit HMAC · authorization services + oauth, tenant</text>
+</g>
+<g id="key-hierarchy-node7" class="node">
+<title>dp</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M190,-54C190,-54 75,-54 75,-54 69,-54 63,-48 63,-42 63,-42 63,-30 63,-30 63,-24 69,-18 75,-18 75,-18 190,-18 190,-18 196,-18 202,-24 202,-30 202,-30 202,-42 202,-42 202,-48 196,-54 190,-54"/>
+<text text-anchor="start" x="74" y="-38.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Data Protection key rings</text>
+<text text-anchor="start" x="72" y="-29.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">one per service · rotate 90 days</text>
+</g>
+<g id="key-hierarchy-node8" class="node">
+<title>sk</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M607,-81C607,-81 462,-81 462,-81 456,-81 450,-75 450,-69 450,-69 450,-57 450,-57 450,-51 456,-45 462,-45 462,-45 607,-45 607,-45 613,-45 619,-51 619,-57 619,-57 619,-69 619,-69 619,-75 613,-81 607,-81"/>
+<text text-anchor="start" x="468.5" y="-65.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Tenant SAML / WS&#45;Fed keys</text>
+<text text-anchor="start" x="459" y="-56.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">RSA · auto&#45;rotate 30 days before expiry</text>
+</g>
+<g id="key-hierarchy-node9" class="node">
+<title>hs</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M229,-106C229,-106 36,-106 36,-106 30,-106 24,-100 24,-94 24,-94 24,-82 24,-82 24,-76 30,-70 36,-70 36,-70 229,-70 229,-70 235,-70 241,-76 241,-82 241,-82 241,-94 241,-94 241,-100 235,-106 229,-106"/>
+<text text-anchor="start" x="96" y="-90.15" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="9.50" fill="#151515">Hashed secrets</text>
+<text text-anchor="start" x="33" y="-81.85" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#151515">client secrets · SCIM tokens · LDAP service accounts</text>
+</g>
+<g id="key-hierarchy-node10" class="node">
+<title>ctx</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M618.5,-658C618.5,-658 450.5,-658 450.5,-658 444.5,-658 438.5,-652 438.5,-646 438.5,-646 438.5,-634 438.5,-634 438.5,-628 444.5,-622 450.5,-622 450.5,-622 618.5,-622 618.5,-622 624.5,-622 630.5,-628 630.5,-634 630.5,-634 630.5,-646 630.5,-646 630.5,-652 624.5,-658 618.5,-658"/>
+<text text-anchor="middle" x="534.5" y="-637.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Gateway context token (HS256, 2 min)</text>
+</g>
+<g id="key-hierarchy-node11" class="node">
+<title>svt</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M599.5,-606C599.5,-606 469.5,-606 469.5,-606 463.5,-606 457.5,-600 457.5,-594 457.5,-594 457.5,-582 457.5,-582 457.5,-576 463.5,-570 469.5,-570 469.5,-570 599.5,-570 599.5,-570 605.5,-570 611.5,-576 611.5,-582 611.5,-582 611.5,-594 611.5,-594 611.5,-600 605.5,-606 599.5,-606"/>
+<text text-anchor="middle" x="534.5" y="-585.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Service tokens nexid:{service}</text>
+</g>
+<g id="key-hierarchy-node12" class="node">
+<title>tok</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M591,-554C591,-554 478,-554 478,-554 472,-554 466,-548 466,-542 466,-542 466,-530 466,-530 466,-524 472,-518 478,-518 478,-518 591,-518 591,-518 597,-518 603,-524 603,-530 603,-530 603,-542 603,-542 603,-548 597,-554 591,-554"/>
+<text text-anchor="middle" x="534.5" y="-533.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">ID / access tokens · JWKS</text>
+</g>
+<g id="key-hierarchy-node13" class="node">
+<title>code</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M614,-502C614,-502 455,-502 455,-502 449,-502 443,-496 443,-490 443,-490 443,-478 443,-478 443,-472 449,-466 455,-466 455,-466 614,-466 614,-466 620,-466 626,-472 626,-478 626,-478 626,-490 626,-490 626,-496 620,-502 614,-502"/>
+<text text-anchor="middle" x="534.5" y="-481.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authorization codes · refresh tokens</text>
+</g>
+<g id="key-hierarchy-node14" class="node">
+<title>tls</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M571,-398C571,-398 498,-398 498,-398 492,-398 486,-392 486,-386 486,-386 486,-374 486,-374 486,-368 492,-362 498,-362 498,-362 571,-362 571,-362 577,-362 583,-368 583,-374 583,-374 583,-386 583,-386 583,-392 577,-398 571,-398"/>
+<text text-anchor="middle" x="534.5" y="-377.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">LDAPS / StartTLS</text>
+</g>
+<g id="key-hierarchy-node15" class="node">
+<title>spn</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M588,-346C588,-346 481,-346 481,-346 475,-346 469,-340 469,-334 469,-334 469,-322 469,-322 469,-316 475,-310 481,-310 481,-310 588,-310 588,-310 594,-310 600,-316 600,-322 600,-322 600,-334 600,-334 600,-340 594,-346 588,-346"/>
+<text text-anchor="middle" x="534.5" y="-325.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SPNEGO ticket validation</text>
+</g>
+<g id="key-hierarchy-node16" class="node">
+<title>conn</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M581.5,-294C581.5,-294 487.5,-294 487.5,-294 481.5,-294 475.5,-288 475.5,-282 475.5,-282 475.5,-270 475.5,-270 475.5,-264 481.5,-258 487.5,-258 487.5,-258 581.5,-258 581.5,-258 587.5,-258 593.5,-264 593.5,-270 593.5,-270 593.5,-282 593.5,-282 593.5,-288 587.5,-294 581.5,-294"/>
+<text text-anchor="middle" x="534.5" y="-273.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Database connections</text>
+</g>
+<g id="key-hierarchy-node17" class="node">
+<title>ck</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M635.5,-190C635.5,-190 433.5,-190 433.5,-190 427.5,-190 421.5,-184 421.5,-178 421.5,-178 421.5,-166 421.5,-166 421.5,-160 427.5,-154 433.5,-154 433.5,-154 635.5,-154 635.5,-154 641.5,-154 647.5,-160 647.5,-166 647.5,-166 647.5,-178 647.5,-178 647.5,-184 641.5,-190 635.5,-190"/>
+<text text-anchor="middle" x="534.5" y="-174.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Cookies · protocol state · encrypted columns</text>
+<text text-anchor="middle" x="534.5" y="-164.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(IdP secrets, RADIUS secrets, bind password)</text>
+</g>
+<g id="key-hierarchy-node18" class="node">
+<title>as</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M944,-190C944,-190 745,-190 745,-190 739,-190 733,-184 733,-178 733,-178 733,-166 733,-166 733,-160 739,-154 745,-154 745,-154 944,-154 944,-154 950,-154 956,-160 956,-166 956,-166 956,-178 956,-178 956,-184 950,-190 944,-190"/>
+<text text-anchor="middle" x="844.5" y="-169.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">SAML assertions · WS&#45;Fed tokens · metadata</text>
+</g>
+<g id="key-hierarchy-node19" class="node">
+<title>auth</title>
+<path fill="#ffffff" stroke="#4f5255" stroke-width="1.1" d="M600,-242C600,-242 469,-242 469,-242 463,-242 457,-236 457,-230 457,-230 457,-218 457,-218 457,-212 463,-206 469,-206 469,-206 600,-206 600,-206 606,-206 612,-212 612,-218 612,-218 612,-230 612,-230 612,-236 606,-242 600,-242"/>
+<text text-anchor="middle" x="534.5" y="-221.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Client and token authentication</text>
+</g>
+<g id="key-hierarchy-node20" class="node">
+<title>azt</title>
+<path fill="#ffffff" stroke="#2e7d32" stroke-width="1.1" d="M662,-450C662,-450 407,-450 407,-450 401,-450 395,-444 395,-438 395,-438 395,-426 395,-426 395,-420 401,-414 407,-414 407,-414 662,-414 662,-414 668,-414 674,-420 674,-426 674,-426 674,-438 674,-438 674,-444 668,-450 662,-450"/>
+<text text-anchor="middle" x="534.5" y="-434.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">Authorization service tokens nexid&#45;authz&#45;internal</text>
+<text text-anchor="middle" x="534.5" y="-424.4" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.50" fill="#151515">(engines ↔ decision · token entitlements · access profile)</text>
+</g>
+</g>
+</svg>
+</div><figcaption><span class="fig-n">Figure 3.</span> Key and token hierarchy<span class="fig-meta"></span></figcaption></figure>
+<h2 id="security-requirements-traceability"><a class="anchor" href="#security-requirements-traceability" aria-hidden="true">#</a>Security requirements traceability</h2>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">requirementDiagram
+    requirement mfa_enforcement {
+        id: &quot;SEC-1&quot;
+        text: &quot;Applications can require a second factor for all or selected users&quot;
+        risk: high
+        verifymethod: test
+    }
+    requirement tenant_isolation {
+        id: &quot;SEC-2&quot;
+        text: &quot;No request can read or change another tenant&#x27;s data&quot;
+        risk: high
+        verifymethod: test
+    }
+    requirement tamper_evident_audit {
+        id: &quot;SEC-3&quot;
+        text: &quot;Changes to the audit history are detectable&quot;
+        risk: medium
+        verifymethod: demonstration
+    }
+    requirement internal_api_isolation {
+        id: &quot;SEC-4&quot;
+        text: &quot;Service-to-service routes are unreachable from outside&quot;
+        risk: high
+        verifymethod: inspection
+    }
+    element pdp {
+        type: component
+        docref: &quot;appregistry PolicyDecisionPoint&quot;
+    }
+    element tenant_filter {
+        type: component
+        docref: &quot;ServiceDbContext global query filter&quot;
+    }
+    element hash_chain {
+        type: component
+        docref: &quot;audit hash chain and verify endpoint&quot;
+    }
+    element path_guard {
+        type: component
+        docref: &quot;NGINX internal block and InternalPathGuardMiddleware&quot;
+    }
+    pdp - satisfies -&gt; mfa_enforcement
+    tenant_filter - satisfies -&gt; tenant_isolation
+    hash_chain - satisfies -&gt; tamper_evident_audit
+    path_guard - satisfies -&gt; internal_api_isolation
+</pre></div><figcaption><span class="fig-n">Figure 4.</span> Security requirements traceability<span class="fig-meta"> · Requirements</span></figcaption></figure>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../diagrams/security.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#threat-model">Threat model</a></li><li><a href="#stride-per-component">STRIDE per component</a></li><li><a href="#authorization-trust-boundaries">Authorization trust boundaries</a></li><li><a href="#key-hierarchy">Key hierarchy</a></li><li><a href="#security-requirements-traceability">Security requirements traceability</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring single-page applications - Nexid 1.5.0</title>
+<meta name="description" content="Register an Angular or React SPA as a public client, configure it at build time or run time, reach Nexid without CORS, and handle access-token expiry, refresh-token rotation and the end of the Nexid session.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/mermaid.min.js" defer></script>
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.5.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.5.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="single-page-apps.html" class="current" aria-current="page">Configuring single-page applications</a></li></ul><div class="side-cat">Server</div><ul><li><a href="../server/configuration.html">Configuring Nexid</a></li><li><a href="../server/production.html">Configuring Nexid for production</a></li><li><a href="../server/deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="../server/containers.html">Running Nexid in containers</a></li><li><a href="../server/hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="../server/reverse-proxy.html">Using a reverse proxy</a></li><li><a href="../server/tls.html">Configuring TLS</a></li><li><a href="../server/database.html">Configuring the database</a></li><li><a href="../server/caching.html">Configuring caching</a></li><li><a href="../server/keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="../server/authorization.html">Configuring authorization</a></li><li><a href="../server/ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="../server/radius-listener.html">Configuring the RADIUS listener</a></li><li><a href="../server/kerberos.html">Configuring Kerberos</a></li><li><a href="../server/localization.html">Configuring languages</a></li><li><a href="../server/health.html">Enabling health checks</a></li><li><a href="../server/observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Applications</span></nav>
+    <header class="guide-head"><h1>Configuring single-page applications</h1><p class="lead">Register an Angular or React SPA as a public client, configure it at build time or run time, reach Nexid without CORS, and handle access-token expiry, refresh-token rotation and the end of the Nexid session.</p></header>
+    <article class="content"><p>A single-page application (SPA) runs entirely in the browser, so it cannot keep a secret. It signs in with Nexid as a <strong>public client</strong>: OpenID Connect authorization code flow with PKCE, no client secret, and tokens kept in the page's memory. This guide covers the whole setup for Angular and React, from registering the application to handling every way a token runs out.</p>
+<p>Two runnable examples apply everything below. They share one Nexid client and work against any of the Orders APIs in <code>examples/</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Example</th>
+<th>Framework</th>
+<th>Configuration style</th>
+<th>Port</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../../../examples/angular/README.md"><code>examples/angular</code></a></td>
+<td>Angular 22, standalone components, signals, functional interceptor</td>
+<td>run time (<code>config.json</code>)</td>
+<td>7403</td>
+</tr>
+<tr class="even">
+<td><a href="../../../../examples/react/README.md"><code>examples/react</code></a></td>
+<td>React 19, Vite, <code>useSyncExternalStore</code></td>
+<td>build time (<code>VITE_*</code>)</td>
+<td>7503</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both use <a href="https://github.com/authts/oidc-client-ts">oidc-client-ts</a>. Any certified OpenID Connect library that supports PKCE and refresh tokens works the same way, for example <code>angular-auth-oidc-client</code>, <code>angular-oauth2-oidc</code> or <code>react-oidc-context</code>. The rules in <a href="#handling-token-expiry">Handling token expiry</a> apply whichever library you choose.</p>
+<h2 id="register-the-application"><a class="anchor" href="#register-the-application" aria-hidden="true">#</a>Register the application</h2>
+<div class="block-title">Procedure</div>
+<ol type="1">
+<li>In the admin console, open <strong>Applications</strong> and create an application with the <strong>OpenID Connect</strong> protocol.</li>
+<li>In its OpenID Connect settings, register a client:
+<ul>
+<li><strong>Client type:</strong> <em>Single-page (public)</em>. Nexid issues no secret and requires PKCE (S256).</li>
+<li><strong>Redirect URIs:</strong> the SPA's callback route, exactly as the browser will request it, for example <code>https://app.example.com/callback</code>. Add <code>http://localhost:4200/callback</code> for development if you need it. Nexid compares the URI exactly: scheme, host, port and path.</li>
+<li><strong>Post-logout redirect URIs:</strong> where Nexid sends the user after sign-out, for example <code>https://app.example.com/</code>.</li>
+<li><strong>Allow refresh tokens:</strong> on. Without it, the SPA must send the user through the sign-in page again every 15 minutes.</li>
+<li><strong>Authorization APIs:</strong> only if the SPA calls Nexid Authorization directly; most SPAs call their own API.</li>
+</ul></li>
+<li>Set the sign-in policy (login methods, MFA) and assign users or groups, as for any application.</li>
+<li>Note the <strong>Client ID</strong>. It is public: it goes into the SPA's configuration.</li>
+</ol>
+<p>The same registration through the admin API (what <code>examples/seed/seed.py</code> does):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">http</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="err">POST /api/admin/apps/{appId}/oauth</span>
+<span class="err">Content-Type: application/json</span>
+
+<span class="err">{</span>
+<span class="err">  "kind": "SinglePage",</span>
+<span class="err">  "redirectUris": ["https://app.example.com/callback"],</span>
+<span class="err">  "postLogoutRedirectUris": ["https://app.example.com/"],</span>
+<span class="err">  "allowRefreshTokens": true,</span>
+<span class="err">  "allowDeviceFlow": false,</span>
+<span class="err">  "authorizationScopes": []</span>
+<span class="err">}</span>
+</code></pre></div>
+<p><strong>Scopes to request:</strong> <code>openid</code> (always), <code>profile</code>, <code>email</code>, <code>roles</code>, <code>groups</code> as needed, and <strong><code>offline_access</code></strong> for a refresh token.</p>
+<h2 id="token-lifetimes-and-the-end-of-a-session"><a class="anchor" href="#token-lifetimes-and-the-end-of-a-session" aria-hidden="true">#</a>Token lifetimes and the end of a session</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Lifetime</th>
+<th>Set in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Authorization code</td>
+<td>2 minutes</td>
+<td>code (<a href="../../configuration/fixed-in-code.html#openid-connect-and-oauth-tokens">Fixed in code</a>)</td>
+</tr>
+<tr class="even">
+<td>Access token</td>
+<td>15 minutes</td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>ID token</td>
+<td>15 minutes</td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Refresh token</td>
+<td>14 days; each refresh returns a new refresh token with a new lifetime</td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Nexid sign-in session, idle</td>
+<td>60 minutes without activity</td>
+<td>tenant: <strong>Settings → Sessions → Idle timeout</strong></td>
+</tr>
+<tr class="even">
+<td>Nexid sign-in session, absolute</td>
+<td>12 hours</td>
+<td>tenant: <strong>Settings → Sessions → Absolute lifetime</strong></td>
+</tr>
+<tr class="odd">
+<td>Session with <em>Keep me signed in</em></td>
+<td>14 days, no idle timeout</td>
+<td>tenant: <strong>Settings → Sessions → "Keep me signed in" (days)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A refresh token works only while the user's <strong>Nexid session</strong> is active. At every refresh Nexid checks the session and the user again. It answers <code>400 invalid_grant</code> in these cases:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th><code>error_description</code></th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The sign-in session has ended.</td>
+<td>The user signed out, an administrator revoked the session, or it reached its idle or absolute limit</td>
+</tr>
+<tr class="even">
+<td>The account is no longer active.</td>
+<td>The account was disabled or is no longer active</td>
+</tr>
+<tr class="odd">
+<td>You are no longer assigned to this application.</td>
+<td>The user lost the application role or group</td>
+</tr>
+<tr class="even">
+<td>This application now requires multi-factor authentication; sign in again.</td>
+<td>The sign-in policy changed</td>
+</tr>
+<tr class="odd">
+<td>(from the token endpoint)</td>
+<td>The refresh token expired, was revoked, or was already used</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition important"><div class="adm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg><span>Important</span></div><div class="adm-body"><p>Refreshing tokens does <strong>not</strong> count as activity for the idle timeout. Only requests the browser makes to Nexid with its session cookie do (sign-in, the account pages, an authorization request). An SPA that is used all day still meets <code>invalid_grant</code> one idle timeout after the user's last visit to Nexid. Plan for it in one of these ways:</p>
+<ul>
+<li>Handle it, as the examples do: keep the user's page, show <em>Your sign-in session has ended</em>, sign in again and return to the same route.</li>
+<li>Let users choose <strong>Keep me signed in</strong> on the Nexid sign-in page: their session has no idle timeout.</li>
+<li>Raise the tenant's idle timeout (<strong>Settings → Sessions</strong>). It applies to every application of the tenant.</li>
+</ul>
+</div></div>
+<p>Roles, groups, profile claims and entitlements are computed again at every refresh, so a change made by an administrator reaches the SPA within one access-token lifetime.</p>
+<h2 id="reaching-nexid-from-the-browser"><a class="anchor" href="#reaching-nexid-from-the-browser" aria-hidden="true">#</a>Reaching Nexid from the browser</h2>
+<p>The authorization and end-session endpoints are full-page redirects, so the browser goes to Nexid directly. The <strong>token</strong>, <strong>userinfo</strong> and <strong>revocation</strong> endpoints are called with <code>fetch</code>. Nexid sends <strong>no CORS headers</strong>, so the browser blocks those calls from another origin. Make them same-origin requests:</p>
+<figure class="figure" id="dgm-1"><div class="diagram"><pre class="mermaid">flowchart LR
+    B[Browser&lt;br/&gt;https://app.example.com] --&gt;|&quot;/ and /callback&quot;| W[Web server&lt;br/&gt;SPA files]
+    B --&gt;|&quot;/nexid/connect/token&lt;br/&gt;/nexid/connect/userinfo&lt;br/&gt;/nexid/connect/revoke&quot;| W
+    W --&gt;|&quot;proxy_pass&lt;br/&gt;(strips /nexid)&quot;| N[Nexid&lt;br/&gt;https://id.example.com]
+    B -.-&gt;|&quot;redirect: /connect/authorize&lt;br/&gt;/connect/endsession&quot;| N
+    B --&gt;|&quot;Authorization: Bearer&lt;br/&gt;(CORS)&quot;| API[Your API]
+</pre></div></figure>
+<ul>
+<li><p><strong>Development.</strong> The dev server proxies the path: <code>proxy.conf.mjs</code> for <code>ng serve</code>, <code>server.proxy</code> in <code>vite.config.ts</code> for Vite.</p></li>
+<li><p><strong>Production.</strong> The web server that serves the SPA forwards the same path. With NGINX:</p>
+<pre class="nginx"><code>location /nexid/ {
+    proxy_pass https://id.example.com/;    # trailing slash: /nexid/connect/token → /connect/token
+    proxy_set_header Host id.example.com;
+    proxy_ssl_server_name on;
+}</code></pre></li>
+<li><p><strong>Library settings.</strong> Give the endpoints explicitly, so the library needs no cross-origin discovery request: the front-channel endpoints point at the issuer, the back-channel ones at the proxy. The ID token's <code>iss</code> is still checked against the issuer.</p>
+<pre class="ts"><code>metadata: {
+  issuer: &#39;https://id.example.com&#39;,
+  authorization_endpoint: &#39;https://id.example.com/connect/authorize&#39;,
+  end_session_endpoint: &#39;https://id.example.com/connect/endsession&#39;,
+  token_endpoint: `${location.origin}/nexid/connect/token`,
+  userinfo_endpoint: `${location.origin}/nexid/connect/userinfo`,
+  revocation_endpoint: `${location.origin}/nexid/connect/revoke`,
+},</code></pre></li>
+</ul>
+<p>Alternatives: serve the SPA from the Nexid origin, or use a backend-for-frontend (a <em>Web</em> client that keeps the tokens on the server and gives the browser a cookie).</p>
+<p><strong>Your API</strong> is called across origins with an <code>Authorization</code> header, so it must allow the SPA's origin and the <code>Authorization</code> request header in its CORS policy. If the SPA should read <code>WWW-Authenticate</code> from a 401, the API must also list that header in <code>Access-Control-Expose-Headers</code>. The examples don't need it: they treat any 401 as a reason to renew once.</p>
+<h2 id="configuring-the-client"><a class="anchor" href="#configuring-the-client" aria-hidden="true">#</a>Configuring the client</h2>
+<p>The SPA needs only public values. Never put a client secret, an API key or any other secret in a browser bundle or in <code>config.json</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Issuer (authority)</td>
+<td><code>https://id.example.com</code></td>
+<td>Must equal the <code>iss</code> of Nexid's tokens: the public origin of Nexid</td>
+</tr>
+<tr class="even">
+<td>Client ID</td>
+<td><code>acme-7hq2m0zt</code></td>
+<td>From the application's OpenID Connect settings</td>
+</tr>
+<tr class="odd">
+<td>Redirect URI</td>
+<td><code>https://app.example.com/callback</code></td>
+<td>Registered exactly</td>
+</tr>
+<tr class="even">
+<td>Post-logout redirect URI</td>
+<td><code>https://app.example.com/</code></td>
+<td>Registered exactly</td>
+</tr>
+<tr class="odd">
+<td>Scope</td>
+<td><code>openid profile email roles groups offline_access</code></td>
+<td><code>offline_access</code> for the refresh token</td>
+</tr>
+<tr class="even">
+<td>API URL</td>
+<td><code>https://orders.example.com</code></td>
+<td>Attach the access token to requests for this URL only</td>
+</tr>
+<tr class="odd">
+<td>Proxy path</td>
+<td><code>/nexid</code></td>
+<td>See <a href="#reaching-nexid-from-the-browser">Reaching Nexid from the browser</a></td>
+</tr>
+<tr class="even">
+<td>Renew ahead</td>
+<td><code>60</code> seconds</td>
+<td>Renew when the access token has less time left</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are two ways to supply these values. Both are shown in the examples.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Build time</th>
+<th>Run time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How</td>
+<td>Values compiled into the bundle</td>
+<td><code>config.json</code> fetched before the app starts</td>
+</tr>
+<tr class="even">
+<td>Angular</td>
+<td><code>src/environments/environment*.ts</code> and <code>fileReplacements</code> in <code>angular.json</code></td>
+<td><code>provideAppInitializer</code> loads <code>/config.json</code> (<a href="../../../../examples/angular/src/app/config/app-settings.service.ts">example</a>)</td>
+</tr>
+<tr class="odd">
+<td>React (Vite)</td>
+<td><code>import.meta.env.VITE_*</code> from <code>.env</code>, <code>.env.production</code> or CI (<a href="../../../../examples/react/src/config/settings.ts">example</a>)</td>
+<td><code>fetch('/config.json')</code> before <code>createRoot().render()</code></td>
+</tr>
+<tr class="even">
+<td>One build for every environment</td>
+<td>No: rebuild per environment</td>
+<td>Yes: each environment serves its own <code>config.json</code></td>
+</tr>
+<tr class="odd">
+<td>Use when</td>
+<td>One environment per build pipeline, or simple setups</td>
+<td>Promoting the same artifact from test to production, containers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Angular, build time:</strong></p>
+<div class="listing"><div class="listing-bar"><span class="lang">typescript</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1">// src/environments/environment.ts (production); environment.development.ts holds the local values</span>
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">environment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">issuer</span><span class="o">:</span><span class="w"> </span><span class="s1">'https://id.example.com'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">clientId</span><span class="o">:</span><span class="w"> </span><span class="s1">'acme-7hq2m0zt'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">apiUrl</span><span class="o">:</span><span class="w"> </span><span class="s1">'https://orders.example.com'</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="listing"><div class="listing-bar"><span class="lang">json</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1">// angular.json → build → configurations → development</span>
+<span class="nt">"fileReplacements"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"replace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/environments/environment.ts"</span><span class="p">,</span><span class="w"> </span><span class="nt">"with"</span><span class="p">:</span><span class="w"> </span><span class="s2">"src/environments/environment.development.ts"</span><span class="w"> </span><span class="p">}]</span>
+</code></pre></div>
+<p><strong>Angular, run time</strong> (the example):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">typescript</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nx">provideAppInitializer</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">inject</span><span class="p">(</span><span class="nx">AppSettingsService</span><span class="p">);</span><span class="w">   </span><span class="c1">// fetches /config.json</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">inject</span><span class="p">(</span><span class="nx">AuthService</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">settings</span><span class="p">.</span><span class="nx">load</span><span class="p">().</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">init</span><span class="p">());</span>
+<span class="p">}),</span>
+</code></pre></div>
+<p><strong>React with Vite, build time</strong> (the example). Only variables starting with <code>VITE_</code> reach the bundle; declare them in <code>src/vite-env.d.ts</code> for type checking:</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1"># .env.production</span>
+<span class="nv">VITE_NEXID_ISSUER</span><span class="o">=</span>https://id.example.com
+<span class="nv">VITE_NEXID_CLIENT_ID</span><span class="o">=</span>acme-7hq2m0zt
+<span class="nv">VITE_API_URL</span><span class="o">=</span>https://orders.example.com
+</code></pre></div>
+<p><strong>React, run time:</strong></p>
+<div class="listing"><div class="listing-bar"><span class="lang">tsx</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="kd">const</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/config.json'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cache</span><span class="o">:</span><span class="w"> </span><span class="s1">'no-store'</span><span class="w"> </span><span class="p">})).</span><span class="nx">json</span><span class="p">();</span>
+<span class="nx">createRoot</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'root'</span><span class="p">)</span><span class="o">!</span><span class="p">).</span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">App</span><span class="w"> </span><span class="na">config</span><span class="o">=</span><span class="p">{</span><span class="nx">config</span><span class="p">}</span><span class="w"> </span><span class="p">/&gt;);</span>
+</code></pre></div>
+<p>Serve <code>config.json</code> with <code>Cache-Control: no-store</code>, so a new deployment takes effect immediately.</p>
+<h2 id="handling-token-expiry"><a class="anchor" href="#handling-token-expiry" aria-hidden="true">#</a>Handling token expiry</h2>
+<p>An access token from Nexid lasts 15 minutes. A good SPA never shows an error just because one expired. It renews the token in time, and it asks the user to sign in again only when Nexid has ended the session.</p>
+<figure class="figure" id="dgm-2"><div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant UI as SPA
+    participant A as Auth service
+    participant N as Nexid (via /nexid)
+    participant API as Your API
+    Note over A: 60 s before exp: &quot;access token expiring&quot;
+    A-&gt;&gt;N: POST /connect/token grant_type=refresh_token
+    N--&gt;&gt;A: new access token + new refresh token
+    UI-&gt;&gt;A: token for an API call
+    alt token has more than 60 s left
+        A--&gt;&gt;UI: current token
+    else about to expire
+        A-&gt;&gt;N: refresh (one request, callers share it)
+        N--&gt;&gt;A: new tokens
+        A--&gt;&gt;UI: new token
+    end
+    UI-&gt;&gt;API: GET /orders (Bearer)
+    alt 401
+        UI-&gt;&gt;A: renew once
+        A-&gt;&gt;N: refresh
+        UI-&gt;&gt;API: repeat with the new token
+    end
+    alt Nexid answers invalid_grant
+        A--&gt;&gt;UI: session ended: keep the page, offer &quot;Sign in again&quot;
+    end
+</pre></div></figure>
+<p><strong>Rules</strong></p>
+<ol type="1">
+<li><strong>Renew ahead of expiry.</strong> Start the refresh about 60 seconds before <code>exp</code>. Browsers slow down timers in background tabs and stop them during sleep. So check again once a second, and also when the tab becomes visible (<code>visibilitychange</code>).</li>
+<li><strong>Renew before a call if needed.</strong> Before each API request, if the token has less than the margin left, wait for a new one.</li>
+<li><strong>Run one renewal at a time.</strong> Nexid rotates refresh tokens: every refresh returns a new refresh token and the old one stops working. Keep the renewal in a shared promise and let every caller await it. Turn off the library's own timer (<code>automaticSilentRenew: false</code> in oidc-client-ts and <code>react-oidc-context</code>). Otherwise it races with your renewals using the same refresh token.</li>
+<li><strong>Retry once after a 401.</strong> The token can expire in flight, or the API's clock can be ahead. Renew and repeat the request once. If the API refuses the new token too, report the error; don't loop.</li>
+<li><strong>Tell a transient failure from the end of the session.</strong> A network error or a <code>5xx</code> is transient: keep the current token while it lasts and retry. <code>invalid_grant</code> is final: drop the tokens and stop retrying.</li>
+<li><strong>End the session gracefully.</strong> Keep the user's page and any unsaved input. Show a message and a <em>Sign in again</em> button that comes back to the same route (pass it in the <code>state</code> of the sign-in request).</li>
+<li><strong>Keep tokens in memory.</strong> Not in <code>localStorage</code> or <code>sessionStorage</code>, where any script on the origin could read them. After a reload the tokens are gone. Sign in again at once: while the Nexid session lives this is a quick redirect without a prompt. The examples keep a non-secret marker in <code>sessionStorage</code> to know they should do it.</li>
+<li><strong>Sign out properly.</strong> Revoke the refresh token (<code>/connect/revoke</code>), then redirect to <code>/connect/endsession</code> with <code>id_token_hint</code> and a registered <code>post_logout_redirect_uri</code>. This ends the Nexid session too.</li>
+</ol>
+<p><strong>Angular:</strong> an <code>HttpInterceptorFn</code> that applies rules 2 and 4 (<a href="../../../../examples/angular/src/app/auth/auth.interceptor.ts">full file</a>):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">typescript</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">authInterceptor</span><span class="o">:</span><span class="w"> </span><span class="kt">HttpInterceptorFn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">request</span><span class="p">,</span><span class="w"> </span><span class="nx">next</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">inject</span><span class="p">(</span><span class="nx">AppSettingsService</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">request</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="nx">settings</span><span class="p">.</span><span class="nx">apiUrl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">'/'</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">next</span><span class="p">(</span><span class="nx">request</span><span class="p">);</span><span class="w">   </span><span class="c1">// token for the API only</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">inject</span><span class="p">(</span><span class="nx">AuthService</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">next</span><span class="p">(</span><span class="nx">request</span><span class="p">.</span><span class="nx">clone</span><span class="p">({</span><span class="w"> </span><span class="nx">setHeaders</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">token</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}));</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="kr">from</span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">accessToken</span><span class="p">()).</span><span class="nx">pipe</span><span class="p">(</span><span class="w">                                       </span><span class="c1">// renews first if about to expire</span>
+<span class="w">    </span><span class="nx">switchMap</span><span class="p">(</span><span class="nx">token</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">      </span><span class="nx">send</span><span class="p">(</span><span class="nx">token</span><span class="p">).</span><span class="nx">pipe</span><span class="p">(</span>
+<span class="w">        </span><span class="nx">catchError</span><span class="p">((</span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">HttpErrorResponse</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="mf">401</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">throwError</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">          </span><span class="k">return</span><span class="w"> </span><span class="kr">from</span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">renew</span><span class="p">(</span><span class="s1">'the API answered 401'</span><span class="p">)).</span><span class="nx">pipe</span><span class="p">(</span><span class="nx">switchMap</span><span class="p">(</span><span class="nx">user</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">send</span><span class="p">(</span><span class="nx">user</span><span class="p">.</span><span class="nx">access_token</span><span class="p">)));</span>
+<span class="w">        </span><span class="p">}),</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>React:</strong> a <code>fetch</code> wrapper with the same rules (<a href="../../../../examples/react/src/api/apiFetch.ts">full file</a>):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">typescript</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">apiFetch</span><span class="p">(</span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">init</span><span class="o">:</span><span class="w"> </span><span class="kt">RequestInit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{})</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">Response</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">send</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">headers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Headers</span><span class="p">(</span><span class="nx">init</span><span class="p">.</span><span class="nx">headers</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">headers</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'Authorization'</span><span class="p">,</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">token</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">settings</span><span class="p">.</span><span class="nx">apiUrl</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">init</span><span class="p">,</span><span class="w"> </span><span class="nx">headers</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">send</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">accessToken</span><span class="p">());</span><span class="w">   </span><span class="c1">// renews first if about to expire</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="mf">401</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">response</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">renewed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">renew</span><span class="p">(</span><span class="s1">'the API answered 401'</span><span class="p">);</span><span class="w"> </span><span class="c1">// one renewal, shared by concurrent callers</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">send</span><span class="p">(</span><span class="nx">renewed</span><span class="p">.</span><span class="nx">access_token</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Single-flight renewal and the end of the session</strong>, the core of both examples (<a href="../../../../examples/angular/src/app/auth/auth.service.ts">Angular</a>, <a href="../../../../examples/react/src/auth/authClient.ts">React</a>):</p>
+<div class="listing"><div class="listing-bar"><span class="lang">typescript</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nx">renew</span><span class="p">(</span><span class="nx">reason</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">User</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">this</span><span class="p">.</span><span class="nx">renewing</span><span class="w"> </span><span class="o">??=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">refresh</span><span class="p">(</span><span class="nx">reason</span><span class="p">).</span><span class="k">finally</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="nx">renewing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">undefined</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">renewing</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">private</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nx">refresh</span><span class="p">(</span><span class="nx">reason</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">User</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">manager</span><span class="p">.</span><span class="nx">signinSilent</span><span class="p">();</span><span class="w">          </span><span class="c1">// refresh_token grant</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">user</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'No tokens returned.'</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">user</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ErrorResponse</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">error</span><span class="p">.</span><span class="nx">error</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'invalid_grant'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">throw</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">endSession</span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">error_description</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">'The refresh token was refused.'</span><span class="p">);</span><span class="w">   </span><span class="c1">// final</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="nx">error</span><span class="p">;</span><span class="w">                                             </span><span class="c1">// transient: the timer retries</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Testing expiry.</strong> The examples have an <em>Expire access token now</em> button, which marks the token as expired so the next call renews first. To test the end of a session, revoke it in the admin console (<strong>Sessions → Revoke</strong>) and click <em>Renew now</em>. To see the idle timeout quickly, set the tenant's idle timeout to 5 minutes (<strong>Settings → Sessions</strong>), sign in without <em>Keep me signed in</em>, and leave the SPA open.</p>
+<h2 id="security-checklist"><a class="anchor" href="#security-checklist" aria-hidden="true">#</a>Security checklist</h2>
+<ul>
+<li>Authorization code + PKCE (S256) only; Nexid does not offer the implicit flow.</li>
+<li>Redirect and post-logout URIs registered exactly, HTTPS outside <code>localhost</code>.</li>
+<li>Tokens in memory only; the access token attached to your API's URL only.</li>
+<li>A Content Security Policy that allows scripts from your origin only. Allow <code>connect-src</code> for your origin (including the <code>/nexid</code> proxy) and your API.</li>
+<li><code>offline_access</code> requested only by SPAs that need to stay signed in longer than 15 minutes.</li>
+<li>The API validates every token: signature against Nexid's JWKS, <code>iss</code>, <code>exp</code>, <code>typ: at+jwt</code>, and the caller's <code>client_id</code> or <code>azp</code>. User access tokens have no <code>aud</code> unless an <code>authz.*</code> scope was requested.</li>
+</ul>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nexid shows an error about <code>redirect_uri</code></td>
+<td>The redirect URI differs from the registered one (port, trailing slash, path)</td>
+<td>Register it exactly as the browser requests it</td>
+</tr>
+<tr class="even">
+<td>Token request blocked by CORS</td>
+<td>The SPA calls Nexid's token endpoint from another origin</td>
+<td>Use the same-origin proxy path (<a href="#reaching-nexid-from-the-browser">above</a>)</td>
+</tr>
+<tr class="odd">
+<td>No refresh token in the response</td>
+<td><code>offline_access</code> not requested, or <em>Allow refresh tokens</em> is off</td>
+<td>Request the scope; turn the option on</td>
+</tr>
+<tr class="even">
+<td><code>invalid_grant</code> a few seconds after a renewal</td>
+<td>Two renewals ran in parallel with the same refresh token</td>
+<td>One renewal at a time; <code>automaticSilentRenew: false</code></td>
+</tr>
+<tr class="odd">
+<td><em>Your sign-in session has ended</em> after about an hour</td>
+<td>The Nexid session reached its idle timeout; refreshing is not activity</td>
+<td>See <a href="#token-lifetimes-and-the-end-of-a-session">Token lifetimes</a></td>
+</tr>
+<tr class="even">
+<td>ID token rejected: <code>iss</code> mismatch</td>
+<td>The configured issuer differs from Nexid's public origin (<code>Nexid:PublicOrigin</code>)</td>
+<td>Use the exact issuer from <code>/.well-known/openid-configuration</code></td>
+</tr>
+<tr class="odd">
+<td>API call fails with no status (0)</td>
+<td>The API's CORS policy does not allow the SPA's origin</td>
+<td>Add the origin and the <code>Authorization</code> header to the API's CORS policy</td>
+</tr>
+<tr class="even">
+<td>Signed out on every reload</td>
+<td>Expected with in-memory tokens; the restore redirect should make it invisible</td>
+<td>Keep the restore step (<a href="#handling-token-expiry">rule 7</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="related-pages"><a class="anchor" href="#related-pages" aria-hidden="true">#</a>Related pages</h2>
+<ul>
+<li><a href="../../books/securing-apps.html#openid-connect">Securing applications: OpenID Connect</a></li>
+<li><a href="../getting-started/client-examples.html">Client examples</a></li>
+<li><a href="../../configuration/fixed-in-code.html#openid-connect-and-oauth-tokens">Fixed in code: token lifetimes</a></li>
+<li><a href="../../configuration/web-console.html">Web console</a>: how Nexid's own Angular console is configured</li>
+</ul>
+</article>
+    <nav class="pager"><span></span><span></span></nav>
+    <footer class="sitefoot"><span>Nexid 1.5.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/applications/single-page-apps.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#register-the-application">Register the application</a></li><li><a href="#token-lifetimes-and-the-end-of-a-session">Token lifetimes and the end of a session</a></li><li><a href="#reaching-nexid-from-the-browser">Reaching Nexid from the browser</a></li><li><a href="#configuring-the-client">Configuring the client</a></li><li><a href="#handling-token-expiry">Handling token expiry</a></li><li><a href="#security-checklist">Security checklist</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#related-pages">Related pages</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

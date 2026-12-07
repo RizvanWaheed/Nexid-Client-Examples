@@ -1,0 +1,12 @@
+digraph erd_kerberos {
+
+  graph [fontname="Inter" fontsize=11 bgcolor="transparent" pad=0.25 nodesep=0.35 ranksep=0.55 newrank=true
+         labeljust=l labelloc=t fontcolor="#151515" splines=spline outputorder=edgesfirst];
+  node  [fontname="Inter" fontsize=10.5 shape=box style="rounded,filled" fillcolor="#FFFFFF" color="#4F5255" penwidth=1.1 margin="0.14,0.07" fontcolor="#151515"];
+  edge  [fontname="Inter" fontsize=9 color="#6A6E73" arrowsize=0.7 penwidth=1.0 fontcolor="#3C3F42"];
+
+  rankdir=LR; nodesep=0.35; ranksep=0.9; splines=spline;
+  label=<<b>Schema kerberos</b>  <font point-size="9" color="#6A6E73">owned by the kerberos service · 1 tables · PK primary key · FK foreign key · UK unique index · generated from KerberosDbContextPersistence</font>>;
+  node [shape=plaintext style="" margin=0];
+  "KerberosRealm" [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" color="#00838F" bgcolor="#FFFFFF"><tr><td colspan="4" bgcolor="#E6F6F7" align="left"><font color="#004D54"><b>Realms</b></font> <font point-size="8" color="#6A6E73">KerberosRealm</font></td></tr><tr><td align="left" port="Id"><font point-size="8.5" color="#C9190B">PK</font></td><td align="left"><b>Id</b></td><td align="left"><font color="#6A6E73" point-size="8.5">uuid</font></td><td align="left"> </td></tr><tr><td align="left" port="TenantId"> </td><td align="left">TenantId</td><td align="left"><font color="#6A6E73" point-size="8.5">uuid</font></td><td align="left"> </td></tr><tr><td align="left" port="Realm"><font point-size="8.5" color="#6A3BB8">UK</font></td><td align="left">Realm</td><td align="left"><font color="#6A6E73" point-size="8.5">varchar(255)</font></td><td align="left"> </td></tr><tr><td align="left" port="UserMapping"> </td><td align="left">UserMapping</td><td align="left"><font color="#6A6E73" point-size="8.5">text (enum)</font></td><td align="left"> </td></tr><tr><td align="left" port="EmailDomain"> </td><td align="left">EmailDomain</td><td align="left"><font color="#6A6E73" point-size="8.5">text</font></td><td align="left"><font color="#8A8D90">null</font></td></tr><tr><td align="left" port="Enabled"> </td><td align="left">Enabled</td><td align="left"><font color="#6A6E73" point-size="8.5">boolean</font></td><td align="left"> </td></tr><tr><td align="left" port="CreatedAt"> </td><td align="left">CreatedAt</td><td align="left"><font color="#6A6E73" point-size="8.5">timestamptz</font></td><td align="left"> </td></tr></table>>];
+}
