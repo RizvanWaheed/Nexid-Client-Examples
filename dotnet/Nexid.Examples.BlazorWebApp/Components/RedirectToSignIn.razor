@@ -1,0 +1,6 @@
+@inject NavigationManager Navigation
+@code {
+    // [Authorize] pages: start the OpenID Connect challenge and come back to the requested page.
+    protected override void OnInitialized() =>
+        Navigation.NavigateTo($"/signin?returnUrl={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}", forceLoad: true);
+}

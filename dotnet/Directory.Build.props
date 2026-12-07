@@ -1,0 +1,10 @@
+<Project>
+  <!-- Client examples: inherit the repository settings (net10.0, nullable, analyzers), never packed or published as Nexid. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <Product>Nexid examples</Product>
+    <!-- Examples read their settings from examples/.env (see Nexid.Examples.Shared/DotEnv.cs), never from user secrets. -->
+    <GenerateUserSecretsAttribute>false</GenerateUserSecretsAttribute>
+  </PropertyGroup>
+</Project>

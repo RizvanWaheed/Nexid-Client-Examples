@@ -1,106 +1,86 @@
-# Nexid documentation
+# Nexid client examples
 
-The documentation is organised the way large identity-server projects document themselves: short task **guides**, long reference **books**, generated **API references**, a generated **configuration** tab and **release notes**.
+Runnable clients of every protocol Nexid speaks, in five stacks, all against the local development stack and all
+pointed at the same seeded tenant. Each stack has its own README with run commands and notes.
 
-**Read it as a website:** open [`html/index.html`](html/index.html). It works offline from disk. Rebuild it with `python3 docs/tools/build_site.py`, which regenerates the references and the diagrams too.
-**Read it on GitHub:** follow the links below. Every diagram is [Mermaid](https://mermaid.js.org) and renders natively.
+| | .NET 10 | Node.js / TypeScript | Java 21 / Spring Boot 4.1 | Python 3.12 | PHP 8.3 |
+|---|---|---|---|---|---|
+| **OIDC web app** (code + PKCE, confidential, refresh, logout) | [OidcWebApp](dotnet/Nexid.Examples.OidcWebApp) · [BlazorWebApp](dotnet/Nexid.Examples.BlazorWebApp) | [web-express](node/src/web-express) | [web-login](java/web-login) | [web_login.py](python/web_login.py) | [web](php/web/index.php) |
+| **SPA** (code + PKCE, public) | — | [spa](node/spa) (oidc-client-ts) · [Angular](angular) · [React](react) | — | — | — |
+| **API / resource server** (JWT + AuthZEN) | [OrdersApi](dotnet/Nexid.Examples.OrdersApi) | [api-nestjs](node/src/api-nestjs) | [resource-server](java/resource-server) | [orders_api.py](python/orders_api.py) | [api](php/api/index.php) |
+| **Client credentials** | [Worker](dotnet/Nexid.Examples.Worker) | [client-credentials.ts](node/src/clients/client-credentials.ts) | `cli client-credentials` | [client_credentials.py](python/client_credentials.py) | [client-credentials.php](php/bin/client-credentials.php) |
+| **Device flow** (RFC 8628) | [DeviceCli](dotnet/Nexid.Examples.DeviceCli) | [device.ts](node/src/clients/device.ts) | `cli device` | [device.py](python/device.py) | [device.php](php/bin/device.php) |
+| **SAML 2.0 SP** | [SamlSp](dotnet/Nexid.Examples.SamlSp) (Sustainsys) | [saml-sp](node/src/saml-sp) (node-saml) | [saml-sp](java/saml-sp) (Spring Security) | [saml_sp.py](python/saml_sp.py) (python3-saml) | [saml](php/saml/index.php) (php-saml) |
+| **WS-Federation RP** | [WsFedRp](dotnet/Nexid.Examples.WsFedRp) | — | — | — | — |
+| **Kerberos / Windows sign-in** (via OIDC) | OidcWebApp, profile `Kerberos` | — | — | — | — |
+| **LDAP** | [LdapClient](dotnet/Nexid.Examples.LdapClient) | [ldap.ts](node/src/clients/ldap.ts) (ldapts) | `cli ldap` (JNDI) | [ldap_client.py](python/ldap_client.py) (ldap3) | [ldap.php](php/bin/ldap.php) (ext-ldap) |
+| **RADIUS** | [RadiusClient](dotnet/Nexid.Examples.RadiusClient) | [radius.ts](node/src/clients/radius.ts) | `cli radius` | [radius_client.py](python/radius_client.py) | [radius.php](php/bin/radius.php) |
+| **SCIM 2.0** | [ScimClient](dotnet/Nexid.Examples.ScimClient) | [scim.ts](node/src/clients/scim.ts) | `cli scim` | [scim_client.py](python/scim_client.py) | [scim.php](php/bin/scim.php) |
+| **Authorization** (AuthZEN, RBAC, ABAC, ReBAC, explain) | [AuthzConsole](dotnet/Nexid.Examples.AuthzConsole) (SDK) | [authz.ts](node/src/clients/authz.ts) | `cli authz` | [authz_client.py](python/authz_client.py) | [authz.php](php/bin/authz.php) |
 
-## Guides
+Ports: .NET 70xx, Node 71xx, Java 72xx, Python 73xx, PHP 76xx (web 01, API 02, SPA/Blazor 03, SAML 04); the Angular
+and React SPAs use 7403 and 7503. Every web client and every SPA can call any of the five Orders APIs (`ORDERS_API_URL`),
+which share one contract.
 
-| Category | Guides |
-|---|---|
-| Getting started | [Docker Compose](guides/getting-started/docker-compose.md) · [Aspire](guides/getting-started/aspire.md) · [Docker Swarm](guides/getting-started/docker-swarm.md) · [Client examples](guides/getting-started/client-examples.md) |
-| Server | [Configuring Nexid](guides/server/configuration.md) · [Production](guides/server/production.md) · [Containers](guides/server/containers.md) · [Hostname and tenants](guides/server/hostname.md) · [Reverse proxy](guides/server/reverse-proxy.md) · [TLS](guides/server/tls.md) · [Database](guides/server/database.md) · [Caching](guides/server/caching.md) · [Keys and secrets](guides/server/keys-and-secrets.md) · [Authorization](guides/server/authorization.md) · [LDAP listener](guides/server/ldap-listener.md) · [RADIUS listener](guides/server/radius-listener.md) · [Kerberos](guides/server/kerberos.md) · [Health checks](guides/server/health.md) · [Observability](guides/server/observability.md) |
-| High availability | [Concepts](guides/high-availability/concepts.md) · [Deploying on Swarm](guides/high-availability/deploy-swarm.md) · [Scaling](guides/high-availability/scaling.md) · [Backup and DR](guides/high-availability/backup-restore.md) |
-| Operations | [Runbooks](guides/operations/runbooks.md) |
+**Token expiry in SPAs.** The [Angular](angular/README.md) and [React](react/README.md) examples renew the access
+token before it expires, renew before an API call if needed, retry once after a 401, keep to one renewal at a time
+(Nexid rotates refresh tokens), and ask the user to sign in again when Nexid ends the session. Their pages show a
+countdown and a log of every step.
 
-## Books
+## Quick start
 
-| Book | Audience |
-|---|---|
-| [Server Administration Guide](books/server-admin.md) | Tenant administrators, helpdesk, end users (account console chapter) |
-| [Securing Applications and Services Guide](books/securing-apps.md) | Engineers connecting applications, SaaS, devices and legacy systems |
-| [Server Developer Guide](books/server-developer.md) | Engineers working on Nexid |
-| [Data Model Guide](books/data-model.md) | Engineers and DBAs: schemas, ERDs, data flows, retention |
-| [Authorization Guide](books/authorization.md) | Engineers and administrators: roles, groups, attributes and relationships; AuthZEN decisions; SDK |
-| [Upgrading Guide](books/upgrading.md) | Operators: versioning, migrations, rolling upgrades |
+```bash
+# 1. Start Nexid (repository root): either
+aspire run --project src/Aspire/Nexid.AppHost
+docker compose up -d
 
-## Diagrams
+# 2. Register clients, users, groups and policies; writes examples/.env (mode 600)
+python3 examples/seed/seed.py
+#   --url http://localhost:8080 --tenant acme --admin-email … --admin-password …   (defaults: the dev bootstrap admin)
+#   --ldap-url ldap://localhost:389     under Docker Compose (Aspire publishes LDAP on 3389)
+#   --rotate-secrets                    new client secrets / SCIM token / LDAP and RADIUS secrets
+#   --skip-authorization                identity only
 
-The [Diagrams](diagrams/index.md) section collects every engineering diagram:
-* [Architecture](diagrams/architecture.md): C4 levels 1–4, Clean Architecture, layered view.
-* [Microservices](diagrams/microservices.md): bounded-context map, generated dependency graph, event catalogue and topology, gateway routes, outbox, saga.
-* [Infrastructure](diagrams/infrastructure.md): deployment, network zones, HA, DR, CI/CD, key hierarchy.
-* [Database and ERD](diagrams/database.md): a generated crow's-foot ERD for every schema, the logical model and the bus.
-* [Flows and processes](diagrams/flows.md): data-flow diagrams at levels 0 and 1, sign-in and policy flowcharts, swimlanes, joiner/mover/leaver, use cases.
-* [Behaviour](diagrams/behaviour.md): sequence diagrams and state machines.
-* [Security](diagrams/security.md): threat model, STRIDE, requirements traceability.
-* [Authorization](diagrams/authorization.md): identity/authorization context, service layers, decision sequence and state, combining algorithms, ReBAC evaluation, ERD, deployment.
-* [Engineering](diagrams/engineering.md): capability map, branching flow, RADIUS packet.
+# 3. Run any example (see the stack's README)
+dotnet run --project examples/dotnet/Nexid.Examples.OrdersApi
+dotnet run --project examples/dotnet/Nexid.Examples.OidcWebApp     # http://localhost:7001
+(cd examples/angular && npm install && npm start)                   # http://localhost:7403
+(cd examples/react && npm install && npm run dev)                   # http://localhost:7503
+(cd examples/php && composer install && composer web)               # http://localhost:7601
+```
 
-Graphviz sources are in `diagrams/src/` (`generated/` is rebuilt from the code), and the rendered SVGs are committed in `diagrams/svg/`. Regenerate them with `python3 docs/tools/gen_diagrams.py`, which needs Graphviz.
+The seed is idempotent: run it again at any time. It keeps the secrets already in `examples/.env` (Nexid shows a secret
+only once) and only creates what is missing.
 
-## Reference (generated)
+## What the seed creates
 
-[Administration REST API](reference/admin-rest-api.md) · [Account REST API](reference/account-rest-api.md) · [Sign-in API](reference/sign-in-api.md) · [Protocol endpoints](reference/protocol-endpoints.md) · [Internal service API](reference/internal-api.md) · [Authorization REST API](reference/authorization-rest-api.md) · [All configuration](reference/all-configuration.md)
+* **Users** (password `Examples-Pa55phrase!`): `alice@acme.test` (finance, approval limit 10 000), `bob@acme.test`
+  (sales), `carol@acme.test` (sales and contractors); directory groups `finance`, `sales`, `contractors`.
+* **Applications**: Orders web (Web), Orders SPA (SinglePage, shared by the
+  Node, Angular and React SPAs), Orders CLI (Native, device flow), Windows sign-in (Web,
+  Kerberos only), Orders API, Orders worker and Authorization admin (Machine), five SAML SPs (one per stack), a WS-Federation RP, an
+  LDAP application with service account `svc-orders`, a RADIUS application with NAS entries, and a SCIM client.
+* **Authorization** (Nexid Authorization): access profile with all four models; RBAC roles `order_viewer`,
+  `order_approver` (inherits viewer), `report_reader`; group grants (`sales` may read reports, `contractors` may never
+  export); ABAC policies `order_approval_limit` and `order_export_watermark` (obligation); a ReBAC schema of folders and
+  documents; bindings `orders`, `order-approval`, `documents`, `reports`.
 
-These pages are generated from the source by `docs/tools/gen_reference.py`. Don't edit them by hand.
+## Expected decisions
 
-## Configuration (generated)
+| | alice | bob | carol | worker (client) |
+|---|---|---|---|---|
+| `GET /orders` | ✔ | ✔ | ✔ | ✔ |
+| approve `o-1001` (finance, 2 500) | ✔ | ✘ no approver role | ✘ | ✘ |
+| approve `o-1002` (finance, 25 000) | ✘ above her limit (ABAC) | ✘ | ✘ | ✘ |
+| approve `o-1003` (sales, 800) | ✘ other department | ✘ | ✘ | ✘ |
+| export `o-1001` | ✔ + `watermark` outside 10.0.0.0/8 | ✘ | ✘ group deny | ✘ |
+| view document `q3-forecast` | ✔ owner | ✘ | ✘ | ✘ |
+| view document `price-list` | ✘ | ✔ editor | ✘ | ✘ |
 
-[Overview](configuration/index.md) · [Server settings](configuration/server.md) · [Fixed in code](configuration/fixed-in-code.md) · [Web console](configuration/web-console.md)
+## Security notes for production
 
-The default of every setting and where it is set: in an `*Options` class, in `appsettings.json` / `appsettings.Development.json`,
-in the deployment files, or in the web console's environment files and `angular.json`. Generated by `docs/tools/gen_configuration.py`
-(run by `build_site.py`). Don't edit them by hand.
-
-## Client examples
-
-[`examples/`](../examples/README.md) has runnable clients of every protocol — OIDC web apps, a SPA, APIs, client
-credentials, device flow, SAML, WS-Federation, Kerberos, LDAP, RADIUS, SCIM and Nexid Authorization — in .NET, Node.js,
-Java, Python and PHP (plus Angular and React SPAs), with a seed script for the local stack. See [Client examples](guides/getting-started/client-examples.md).
-
-## Release notes
-
-[1.5.0](release-notes/1.5.0.md) · [1.4.1](release-notes/1.4.1.md) · [1.4.0](release-notes/1.4.0.md) · [1.3.0](release-notes/1.3.0.md) · [1.2.0](release-notes/1.2.0.md) · [1.1.0](release-notes/1.1.0.md) · [1.0.0](release-notes/1.0.0.md)
-
-## Writing documentation
-
-* Every page starts with front matter (`title`, `summary`, and `category`/`order` for guides or `kind: book`).
-* Callouts use GitHub alert syntax: `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`.
-* Procedures use a bold **Prerequisites**, **Procedure** and **Verification** paragraph, followed by a numbered list.
-* Books are numbered automatically. Don't number headings by hand.
-* Embed a Graphviz figure with a normal image link to its SVG, for example `![C4 Level 2 · Container diagram](../diagrams/svg/c4-container.svg)`. The alt text becomes the numbered caption, and the site inlines the SVG so readers can zoom it and download it.
-* New Graphviz diagrams go in `diagrams/src/<category>/<name>.dot`. Use the palette in `tools/gen_diagrams.py` (the `TIERS` table). The shared theme is injected automatically.
-
-## Service catalogue
-
-| Service | Schema | Port(s) | Responsibility |
-|---|---|---|---|
-| gateway | — | 8080/tcp | Edge: session cookie → internal context token, tenant resolution, CSRF, rate limits, SPA |
-| session | `session` | 8080 | Sign-in orchestration, sessions, MFA pending/step-up |
-| password | `password` | 8080 | Passwords, e-mail confirmation, reset, HIBP, lockout |
-| totp | `totp` | 8080 | Authenticator apps (RFC 6238), recovery codes |
-| passkey | `passkey` | 8080 | WebAuthn / FIDO2 |
-| federation | `federation` | 8080 | Social and enterprise OIDC identity providers |
-| ldap | `ldap` | 8080 | LDAP/AD bind authentication, JIT, synchronisation |
-| kerberos | `kerberos` | 8080 | Windows Integrated Authentication (SPNEGO) |
-| appregistry | `appregistry` | 8080 | Applications of every protocol, policy decision point |
-| oidc | `oauth` (shared, read) | 8080 | OpenID Connect provider |
-| oauth | `oauth` (owner) | 8080 | OAuth 2.0 authorization server, clients |
-| saml | `saml` | 8080 | SAML 2.0 IdP and SP |
-| wsfed | `wsfed` | 8080 | WS-Federation passive STS |
-| ldapserver | `ldapserver` | 8080, 389/636 | Read-only LDAPv3 virtual directory |
-| radius | `radius` | 8080, 1812/udp | RADIUS authentication server |
-| scim | `scim` | 8080 | SCIM 2.0 inbound provisioning |
-| directory | `directory` | 8080 | Users, groups, roles, entitlements, lifecycle |
-| tenant | `tenant` | 8080 | Tenants, hierarchy, branding, policies, onboarding |
-| governance | `governance` | 8080 | Access requests and reviews, compliance reports |
-| audit | `audit` | 8080 | Hash-chained audit log, SIEM webhooks |
-| privacy | `privacy` | 8080 | LGPD data-subject requests |
-| authz-decision | `authz_decision` | 8080 | Nexid Authorization: AuthZEN decision point, access profile, entitlements, explain |
-| authz-rbac | `authz_rbac` | 8080 | Roles with inheritance and scoped assignments |
-| authz-groups | `authz_groups` | 8080 | Authorization groups, members and permit/deny grants |
-| authz-abac | `authz_abac` | 8080 | Attribute definitions and policies (NAEL conditions, obligations) |
-| authz-rebac | `authz_rebac` | 8080 | Relationship schema, tuples, checks and lookups |
-| — | `bus` | — | Shared event log (transactional outbox) |
+* Every example accepts plain HTTP **only** when the issuer is a loopback address; anything else must be HTTPS.
+* APIs validate access tokens offline (JWKS), require `typ: at+jwt` and check `client_id`/`azp` — Nexid user access
+  tokens have no `aud` unless an `authz.*` scope is requested. See [Securing applications](../docs/books/securing-apps.md).
+* Decisions fail closed; obligations that an API does not understand are a refusal.
+* `examples/.env` holds secrets: it is git-ignored and written with mode 600. Never ship it.

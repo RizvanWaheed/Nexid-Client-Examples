@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- RADIUS NAS simulator: PAP Access-Request with Message-Authenticator, Access-Challenge for MFA, Status-Server. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+  </ItemGroup>
+</Project>

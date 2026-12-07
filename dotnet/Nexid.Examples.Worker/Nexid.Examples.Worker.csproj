@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <!-- Background service calling the Orders API with a client-credentials token (no user). Hosting and HttpClientFactory
+       come with the ASP.NET Core shared framework referenced by Nexid.Examples.Shared. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+  </ItemGroup>
+</Project>

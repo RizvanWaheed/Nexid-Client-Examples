@@ -1,0 +1,24 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+
+  nav a {
+    margin-right: 1rem;
+    color: var(--muted);
+    text-decoration: none;
+
+    &.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

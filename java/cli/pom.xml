@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.nexid.examples</groupId>
+    <artifactId>nexid-examples-java</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>cli</artifactId>
+  <name>Nexid example · command-line clients (plain Java 21)</name>
+  <description>client-credentials, device, ldap (JNDI), radius (UDP), scim, authz: java.net.http, javax.naming and Jackson only.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- One executable jar; the first argument selects the client: java -jar cli/target/cli.jar authz -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <mainClass>com.nexid.examples.cli.Main</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+    <finalName>cli</finalName>
+  </build>
+</project>

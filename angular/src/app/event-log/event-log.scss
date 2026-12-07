@@ -1,0 +1,40 @@
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9em;
+
+  li {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  time {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kind {
+    display: inline-block;
+    min-width: 5.5rem;
+    margin: 0 0.6rem;
+    font-weight: 600;
+  }
+
+  .renewed .kind,
+  .signed-in .kind {
+    color: var(--ok);
+  }
+
+  .expiring .kind,
+  .api .kind,
+  .restore .kind {
+    color: var(--warn);
+  }
+
+  .error .kind,
+  .ended .kind,
+  .expired .kind {
+    color: var(--danger);
+  }
+}

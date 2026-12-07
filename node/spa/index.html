@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexid · SPA example</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #1b1f24; }
+    button { font: inherit; padding: .4rem .9rem; margin: 0 .3rem .3rem 0; cursor: pointer; }
+    pre { background: #f4f6f8; padding: .8rem; overflow: auto; border-radius: 6px; }
+    .muted { color: #5b6570; }
+  </style>
+</head>
+<body>
+  <h1>Nexid example · Browser SPA (oidc-client-ts)</h1>
+  <p class="muted">Public client: authorization code + PKCE (S256), no secret; tokens kept in memory (session storage for the state only).</p>
+  <div id="app">Loading…</div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

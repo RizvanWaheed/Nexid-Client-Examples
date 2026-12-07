@@ -1,0 +1,26 @@
+{
+  "name": "nexid-examples-react",
+  "private": true,
+  "description": "React single-page app of Nexid: authorization code + PKCE (public client) with oidc-client-ts, and the complete token-expiry handling: renew ahead of expiry, one renewal at a time, retry once on 401, end of session.",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" vite.config.ts"
+  },
+  "dependencies": {
+    "oidc-client-ts": "^3.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vite": "^7.1.0"
+  }
+}

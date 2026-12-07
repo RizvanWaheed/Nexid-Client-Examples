@@ -1,0 +1,14 @@
+# Nexid example · Orders API in Spring Boot (http://localhost:7202) — same contract as the .NET (7002) and NestJS (7102) APIs.
+spring:
+  config:
+    import: "optional:file:../.env[.properties],optional:file:../../.env[.properties]"
+server:
+  port: 7202
+nexid:
+  issuer: ${NEXID_ISSUER}
+  allowed-clients: ${ORDERS_API_ALLOWED_CLIENTS}
+  cors-origins: ${ORDERS_API_CORS_ORIGINS:http://localhost:7103,http://localhost:7403,http://localhost:7503}
+  # This API's own Machine client: client credentials with scope authz.check for the decision point
+  authz:
+    client-id: ${NEXID_API_CLIENT_ID}
+    client-secret: ${NEXID_API_CLIENT_SECRET}

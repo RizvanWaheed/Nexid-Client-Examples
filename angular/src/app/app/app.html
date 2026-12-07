@@ -1,0 +1,16 @@
+<header class="top">
+  <strong>Nexid · Angular SPA</strong>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/orders" routerLinkActive="active">Orders</a>
+  </nav>
+</header>
+
+<main>
+  <app-session-banner />
+  @if (auth.signedIn()) {
+    <app-token-panel />
+  }
+  <router-outlet />
+  <app-event-log />
+</main>

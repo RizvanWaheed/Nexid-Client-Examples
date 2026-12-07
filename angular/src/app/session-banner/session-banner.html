@@ -1,0 +1,9 @@
+@if (auth.status() === 'session-ended') {
+  <div class="banner" role="alert">
+    <p>
+      <strong>Your sign-in session has ended.</strong>
+      {{ auth.sessionEndReason() }}
+    </p>
+    <button class="primary" type="button" (click)="signInAgain()">Sign in again</button>
+  </div>
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Nexid Authorization from a service: AuthZEN evaluations (single and batch), consistency, ReBAC lookups, explain. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+    <!-- In your own solution, reference the Nexid.Authz.Client NuGet package instead of the project. -->
+    <ProjectReference Include="..\..\..\src\Sdk\Nexid.Authz.Client\Nexid.Authz.Client.csproj" />
+  </ItemGroup>
+</Project>

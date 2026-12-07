@@ -1,0 +1,8 @@
+{
+  "issuer": "https://id.example.com",
+  "clientId": "acme-7hq2m0zt",
+  "scope": "openid profile email roles groups offline_access",
+  "apiUrl": "https://orders.example.com",
+  "issuerProxyPath": "/nexid",
+  "renewBeforeSeconds": 60
+}

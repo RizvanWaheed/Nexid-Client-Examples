@@ -1,0 +1,18 @@
+<section class="panel">
+  <p>
+    Signed in as <strong>{{ name() }}</strong>
+    <span class="status" [class.renewing]="auth.status() === 'renewing'">{{ auth.status() }}</span>
+  </p>
+
+  <div class="meter" [class.low]="auth.secondsLeft() <= 60" [attr.aria-label]="'Access token expires in ' + countdown()">
+    <div class="fill" [style.width.%]="percent()"></div>
+  </div>
+  <p class="muted">
+    Access token expires in <strong>{{ countdown() }}</strong> · refresh token:
+    {{ hasRefreshToken() ? 'yes (rotated at each renewal)' : 'none' }}
+  </p>
+
+  <button type="button" (click)="renewNow()" [disabled]="auth.status() === 'renewing'">Renew now</button>
+  <button type="button" (click)="expireNow()">Expire access token now</button>
+  <button type="button" (click)="signOut()">Sign out</button>
+</section>

@@ -1,0 +1,9 @@
+# Nexid examples · Python 3.12+
+Flask>=3.1,<4             # web_login.py, saml_sp.py
+Authlib>=1.6,<2           # web_login.py (OIDC client, PKCE, nonce/ID token validation)
+requests>=2.32,<3         # every HTTP client
+fastapi>=0.120            # orders_api.py
+uvicorn>=0.38             # orders_api.py
+PyJWT[crypto]>=2.10,<3    # orders_api.py (JWKS, RS256/ES256)
+python3-saml>=1.16,<2     # saml_sp.py (OneLogin, xmlsec)
+ldap3>=2.9,<3             # ldap_client.py

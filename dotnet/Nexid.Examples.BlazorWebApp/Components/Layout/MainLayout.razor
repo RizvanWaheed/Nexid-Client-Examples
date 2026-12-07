@@ -1,0 +1,16 @@
+@inherits LayoutComponentBase
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/orders">Orders</a>
+    <AuthorizeView>
+        <Authorized>
+            <span class="muted">@context.User.Identity?.Name</span>
+            <form method="post" action="/signout"><AntiforgeryToken /><button>Sign out</button></form>
+        </Authorized>
+        <NotAuthorized>
+            <a href="/signin">Sign in</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</nav>
+<main>@Body</main>

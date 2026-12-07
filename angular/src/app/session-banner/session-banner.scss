@@ -1,0 +1,15 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  background: #fff7ed;
+
+  p {
+    margin: 0;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "nexid-examples-angular",
+  "private": true,
+  "description": "Angular single-page app of Nexid: authorization code + PKCE (public client) with oidc-client-ts, and the complete token-expiry handling: renew ahead of expiry, one renewal at a time, retry once on 401, end of session.",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "config": "node scripts/write-config.mjs",
+    "start": "npm run config && ng serve",
+    "build": "npm run config && ng build",
+    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"scripts/*.mjs\" proxy.conf.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "oidc-client-ts": "^3.3.0",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.0",
+    "@angular/cli": "^22.1.0",
+    "@angular/compiler-cli": "^22.1.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2"
+  }
+}

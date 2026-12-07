@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Resource server: validates Nexid access tokens offline (JWKS) and asks Nexid Authorization (Nexid.Authz.Client). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nexid.Examples.Shared\Nexid.Examples.Shared.csproj" />
+    <!-- In your own solution, reference the Nexid.Authz.Client NuGet package instead of the project. -->
+    <ProjectReference Include="..\..\..\src\Sdk\Nexid.Authz.Client\Nexid.Authz.Client.csproj" />
+  </ItemGroup>
+</Project>
