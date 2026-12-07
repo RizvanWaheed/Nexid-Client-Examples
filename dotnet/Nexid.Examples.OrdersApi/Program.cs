@@ -12,6 +12,7 @@ using Nexid.Examples.Shared;
 //   GET  /orders/{id}            fine-grained: AuthZEN "read" on order {id}
 //   POST /orders/{id}/approve    AuthZEN "approve" with resource properties (RBAC role AND ABAC limit, binding "order-approval")
 //   GET  /orders/{id}/export     AuthZEN "export"; honours the "watermark" obligation
+//   GET  /orders/{id}/actions    AuthZEN batch: which of read / approve / export the caller may do (for UIs, e.g. the mobile apps)
 //   GET  /documents/{id}         AuthZEN "view" on document {id} (ReBAC)
 //   GET  /me                     the caller's subject, claims and entitlements
 DotEnv.Load();
@@ -100,6 +101,31 @@ orders.MapGet("/{id}/export", async (string id, HttpContext http, OrderStore sto
     csv.AppendLine("id,customer,department,amount,status");
     csv.AppendLine($"{order.Id},{order.Customer},{order.Department},{order.Amount},{order.Status}");
     return Results.Text(csv.ToString(), "text/csv");
+});
+
+// What the caller may do with one order, decided by Nexid in one AuthZEN batch. Public clients (mobile apps, SPAs) cannot
+// ask Nexid themselves (authz.check is for confidential clients), so they ask the API. Hints for the UI only: every action
+// is decided again when it is called.
+orders.MapGet("/{id}/actions", async (string id, HttpContext http, OrderStore store, IAuthzClient authz, CancellationToken ct) =>
+{
+    if (store.Find(id) is not { } order) return Results.NotFound();
+    var detailed = new ResourceModel("order", order.Id, order.Properties());
+    string[] names = ["read", "approve", "export"];
+    var batch = await authz.EvaluateManyAsync(new BatchAccessRequestModel(
+        CallerSubject.Of(http.User), null, null,
+        [
+            new AccessRequestModel(null, new AccessActionModel("read"), new ResourceModel("order", order.Id)),
+            new AccessRequestModel(null, new AccessActionModel("approve"), detailed),
+            new AccessRequestModel(null, new AccessActionModel("export"), detailed),
+        ],
+        CallerSubject.Context(http)), ct);
+    return Results.Ok(new
+    {
+        order = order.Id,
+        actions = names.Select((name, i) => batch.Evaluations.ElementAtOrDefault(i) is { } d
+            ? new { name, allowed = d.Decision, decisionId = d.Context?.Id, obligations = (d.Context?.Obligations ?? []).Select(o => o.Id).ToArray() }
+            : new { name, allowed = false, decisionId = (string?)null, obligations = Array.Empty<string>() }), // fail closed
+    });
 });
 
 app.MapGet("/documents/{id}", (string id) => Results.Ok(new { id, title = $"Document {id}" }))

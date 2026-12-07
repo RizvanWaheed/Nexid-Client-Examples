@@ -55,6 +55,8 @@ WEB_REDIRECTS = [
     "http://localhost:7201/login/oauth2/code/nexid",  # Java web-login
     "http://localhost:7301/callback",               # Python flask-web
     "http://localhost:7601/callback",               # PHP web
+    "http://localhost:7701/callback",               # Go web
+    "http://localhost:7801/callback",               # Rust web
 ]
 WEB_POST_LOGOUT = [
     "http://localhost:7001/signout-callback-oidc",
@@ -63,11 +65,24 @@ WEB_POST_LOGOUT = [
     "http://localhost:7201/",
     "http://localhost:7301/",
     "http://localhost:7601/",
+    "http://localhost:7701/",
+    "http://localhost:7801/",
 ]
 # Browser SPAs: node/spa (7103), angular (7403), react (7503). One public client, one redirect URI each.
 SPA_REDIRECTS = ["http://localhost:7103/callback.html", "http://localhost:7403/callback", "http://localhost:7503/callback"]
 SPA_POST_LOGOUT = ["http://localhost:7103/", "http://localhost:7403/", "http://localhost:7503/"]
 NATIVE_REDIRECTS = ["http://127.0.0.1:7890/callback"]  # loopback (RFC 8252); the CLIs use the device flow
+# Mobile apps (examples/mobile): one private-use URI scheme per app (RFC 8252 §7.1), so two example apps on one device
+# never receive each other's redirects. Reverse-DNS names of a domain the publisher controls; the path is free.
+MOBILE_SCHEMES = {
+    "android-java": "com.nexid.examples.androidjava",
+    "android-kotlin": "com.nexid.examples.androidkotlin",
+    "ios-swift": "com.nexid.examples.iosswift",
+    "react-native": "com.nexid.examples.reactnative",
+    "flutter": "com.nexid.examples.flutter",
+}
+MOBILE_REDIRECTS = [f"{scheme}:/oauth2redirect" for scheme in MOBILE_SCHEMES.values()]
+MOBILE_POST_LOGOUT = [f"{scheme}:/logout" for scheme in MOBILE_SCHEMES.values()]
 KERBEROS_REDIRECTS = ["http://localhost:7006/signin-oidc"]
 KERBEROS_POST_LOGOUT = ["http://localhost:7006/signout-callback-oidc"]
 
@@ -78,6 +93,8 @@ SAML_SPS = {
     "java": ("urn:nexid:examples:saml:java", "http://localhost:7204/login/saml2/sso/nexid", "http://localhost:7204/logout/saml2/slo"),
     "python": ("urn:nexid:examples:saml:python", "http://localhost:7304/saml/acs", "http://localhost:7304/saml/sls"),
     "php": ("urn:nexid:examples:saml:php", "http://localhost:7604/saml/acs", "http://localhost:7604/saml/sls"),
+    "go": ("urn:nexid:examples:saml:go", "http://localhost:7704/saml/acs", "http://localhost:7704/saml/slo"),
+    "rust": ("urn:nexid:examples:saml:rust", "http://localhost:7804/saml/acs", "http://localhost:7804/saml/slo"),
 }
 WSFED_REALM = "urn:nexid:examples:wsfed:dotnet"
 WSFED_REPLY = ["http://localhost:7005/signin-wsfed"]
@@ -402,6 +419,15 @@ class Seeder:
         self.ensure_oauth(native, "NEXID_NATIVE", "Native", redirects=NATIVE_REDIRECTS, device=True,
                           authz_scopes=["authz.entitlements"])
 
+        # Mobile apps: public Native client, code + PKCE through the system browser, refresh tokens kept in the
+        # Keychain / Keystore. They ask the Orders API (GET /orders/{id}/actions) what the user may do: a public client
+        # never holds authz.check.
+        mobile = self.ensure_app("Examples · Mobile", "Oidc", "Android, iOS, React Native and Flutter apps of examples/mobile (code + PKCE)")
+        self.set_policy(mobile)
+        self.assign_to_groups(self.ensure_app_role(mobile, "member", "Can sign in"), groups)
+        self.ensure_oauth(mobile, "NEXID_MOBILE", "Native", redirects=MOBILE_REDIRECTS, post_logout=MOBILE_POST_LOGOUT,
+                          authz_scopes=["authz.entitlements"])
+
         kerberos = self.ensure_app("Examples · Windows sign-in", "Oidc", "OIDC web app that only accepts Kerberos (SPNEGO) sign-in")
         self.set_policy(kerberos, methods="Kerberos")
         self.assign_to_groups(self.ensure_app_role(kerberos, "member", "Can sign in"), groups)
@@ -416,7 +442,7 @@ class Seeder:
         admin = self.ensure_app("Examples · Authorization admin", "OAuth", "Configures Nexid Authorization for examples/ (authz.admin)")
         self.ensure_oauth(admin, "NEXID_AUTHZ_ADMIN", "Machine", refresh=False, authz_scopes=["authz.admin", "authz.read", "authz.check"])
 
-        allowed = ",".join(self.client_ids[k] for k in ("NEXID_WEB", "NEXID_SPA", "NEXID_NATIVE", "NEXID_WORKER"))
+        allowed = ",".join(self.client_ids[k] for k in ("NEXID_WEB", "NEXID_SPA", "NEXID_NATIVE", "NEXID_MOBILE", "NEXID_WORKER"))
         self.out.set("ORDERS_API_ALLOWED_CLIENTS", allowed,
                      "client_id/azp values the Orders APIs accept (user tokens carry no audience unless authz.* scopes are requested)")
 

@@ -107,6 +107,36 @@ public class AuthzClient {
         }
     }
 
+    /** One AuthZEN item of a batch: an action on a resource. */
+    public record Item(String action, Map<String, Object> resource) {}
+
+    /** AuthZEN batch (POST /access/v1/evaluations): one decision per item, in order; any failure denies every item. */
+    public List<Decision> evaluateMany(Jwt caller, List<Item> items, Map<String, Object> context) {
+        var body = new LinkedHashMap<String, Object>();
+        body.put("subject", subject(caller));
+        if (context != null) body.put("context", context);
+        body.put("evaluations", items.stream().map(i -> Map.of("action", Map.of("name", i.action()), "resource", i.resource())).toList());
+        var decisions = new ArrayList<Decision>();
+        try {
+            var result = http.post().uri("/access/v1/evaluations").headers(h -> h.setBearerAuth(token()))
+                .contentType(MediaType.APPLICATION_JSON).body(body).retrieve().body(MAP);
+            var evaluations = result != null && result.get("evaluations") instanceof List<?> list ? list : List.of();
+            for (var i = 0; i < items.size(); i++) {
+                if (i < evaluations.size() && evaluations.get(i) instanceof Map<?, ?> e) {
+                    @SuppressWarnings("unchecked")
+                    var ctx = e.get("context") instanceof Map<?, ?> m ? (Map<String, Object>) m : Map.<String, Object>of();
+                    decisions.add(new Decision(Boolean.TRUE.equals(e.get("decision")), ctx));
+                } else {
+                    decisions.add(new Decision(false, Map.of("error", "missing evaluation")));
+                }
+            }
+            return decisions;
+        } catch (Exception e) {
+            log.warn("Batch decision failed (deny): {}", e.getMessage());
+            return items.stream().map(i -> new Decision(false, Map.of("error", "decision point unavailable"))).toList();
+        }
+    }
+
     public Entitlements entitlements(Jwt caller) {
         if ("token".equals(caller.getClaimAsString("authz_mode"))) {
             @SuppressWarnings("unchecked")

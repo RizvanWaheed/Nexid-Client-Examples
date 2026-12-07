@@ -44,6 +44,7 @@ Sign in as `alice@acme.test`, `bob@acme.test` or `carol@acme.test` with the pass
 | `POST /orders/o-1001/approve` (finance, 2 500) | 200 | 403 | 403 | 403 |
 | `POST /orders/o-1002/approve` (finance, 25 000) | 403 — ABAC limit | 403 | 403 | 403 |
 | `GET /orders/o-1001/export` | 200 with `# Confidential` watermark (caller outside 10.0.0.0/8) | 403 | 403 — group deny | 403 |
+| `GET /orders/o-1001/actions` | read ✔ approve ✔ export ✔ (watermark) | read ✔ only | read ✔ only | read ✔ only |
 | `GET /documents/q3-forecast` | 200 (owner) | 403 | 403 | 403 |
 | `GET /documents/price-list` | 403 | 200 (editor) | 403 | 403 |
 

@@ -1,0 +1,30 @@
+# XcodeGen project (https://github.com/yonaskolb/XcodeGen): `brew install xcodegen && xcodegen` writes
+# NexidExample.xcodeproj. Run python3 examples/mobile/configure.py first (it writes NexidExample/Nexid.json).
+name: NexidExample
+options:
+  bundleIdPrefix: com.nexid.examples
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+targets:
+  NexidExample:
+    type: application
+    platform: iOS
+    sources:
+      - path: NexidExample
+    info:
+      path: NexidExample/Info.plist
+      properties:
+        CFBundleDisplayName: Nexid · Swift
+        UILaunchScreen: {}
+        # Plain HTTP only to the local development stack (http://localhost:8080 in the simulator).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexid.examples.iosswift
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic

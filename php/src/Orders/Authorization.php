@@ -41,6 +41,25 @@ final class Authorization
             : ['decision' => false, 'context' => ['error' => 'decision point unavailable']];
     }
 
+    /**
+     * AuthZEN batch (POST /access/v1/evaluations): one decision per item, in order; any failure denies every item.
+     *
+     * @param list<array{string, array}> $items [action, resource]
+     * @return list<array> decisions
+     */
+    public static function evaluateMany(array $claims, array $items, array $context = []): array
+    {
+        $result = self::call('POST', '/access/v1/evaluations', [
+            'subject' => self::subject($claims),
+            'context' => (object) $context,
+            'evaluations' => array_map(static fn($i) => ['action' => ['name' => $i[0]], 'resource' => $i[1]], $items),
+        ]);
+        $evaluations = is_array($result) ? ($result['evaluations'] ?? []) : [];
+        return array_map(static fn($i) => is_array($evaluations[$i] ?? null) && array_key_exists('decision', $evaluations[$i])
+            ? $evaluations[$i]
+            : ['decision' => false, 'context' => ['error' => 'decision point unavailable']], array_keys($items));
+    }
+
     public static function entitlements(array $claims): array
     {
         if (($claims['authz_mode'] ?? null) === 'token') {

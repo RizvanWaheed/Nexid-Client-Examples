@@ -8,6 +8,7 @@
  *     GET  /orders/{id}         AuthZEN "read" on order {id}
  *     POST /orders/{id}/approve AuthZEN "approve" with resource properties (RBAC role AND ABAC limit)
  *     GET  /orders/{id}/export  AuthZEN "export"; honours the "watermark" obligation
+ *     GET  /orders/{id}/actions AuthZEN batch: which of read / approve / export the caller may do (for UIs)
  *     GET  /documents/{id}      AuthZEN "view" on document {id} (ReBAC)
  *     GET  /me                  subject, client and entitlements
  *
@@ -49,6 +50,7 @@ match (true) {
     $method === 'GET' && (bool) preg_match('#^/orders/([\w-]+)$#', $path, $m) => getOrder($claims, $m[1]),
     $method === 'POST' && (bool) preg_match('#^/orders/([\w-]+)/approve$#', $path, $m) => approve($claims, $m[1]),
     $method === 'GET' && (bool) preg_match('#^/orders/([\w-]+)/export$#', $path, $m) => export($claims, $m[1]),
+    $method === 'GET' && (bool) preg_match('#^/orders/([\w-]+)/actions$#', $path, $m) => actions($claims, $m[1]),
     $method === 'GET' && (bool) preg_match('#^/documents/([\w-]+)$#', $path, $m) => document($claims, $m[1]),
     default => problem(404, 'Not found.'),
 };
@@ -127,6 +129,29 @@ function export(array $claims, string $id): never
     header('Content-Type: text/csv; charset=utf-8');
     echo implode("\n", $lines), "\n";
     exit;
+}
+
+/**
+ * What the caller may do with one order, decided by Nexid in one AuthZEN batch. Public clients (mobile apps, SPAs) cannot
+ * ask Nexid themselves (authz.check is for confidential clients), so they ask the API. Hints for the UI only: every
+ * action is decided again when it is called.
+ */
+function actions(array $claims, string $id): never
+{
+    $order = OrderStore::find($id) ?? problem(404, 'Not found.');
+    $items = [['read', ['type' => 'order', 'id' => $id]], ['approve', Authorization::orderResource($order)], ['export', Authorization::orderResource($order)]];
+    $decisions = Authorization::evaluateMany($claims, $items, ['ip' => $_SERVER['REMOTE_ADDR'] ?? null]);
+    $actions = [];
+    foreach ($items as $i => [$name]) {
+        $d = $decisions[$i];
+        $actions[] = [
+            'name' => $name,
+            'allowed' => ($d['decision'] ?? false) === true,
+            'decisionId' => $d['context']['id'] ?? null,
+            'obligations' => array_map(static fn($o) => $o['id'] ?? null, $d['context']['obligations'] ?? []),
+        ];
+    }
+    json(['order' => $id, 'actions' => $actions]);
 }
 
 function document(array $claims, string $id): never

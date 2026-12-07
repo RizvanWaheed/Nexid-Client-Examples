@@ -2,6 +2,7 @@ package com.nexid.examples.api;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,7 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * GET /orders (permission order:read) · GET /orders/{id} (AuthZEN read) · POST /orders/{id}/approve (RBAC role AND ABAC
- * limit) · GET /orders/{id}/export (obligation watermark) · GET /documents/{id} (ReBAC view) · GET /me.
+ * limit) · GET /orders/{id}/export (obligation watermark) · GET /orders/{id}/actions (AuthZEN batch, for UIs) ·
+ * GET /documents/{id} (ReBAC view) · GET /me.
  */
 @RestController
 public class OrdersController {
@@ -73,6 +75,36 @@ public class OrdersController {
         csv.append("id,customer,department,amount,status\n")
            .append(String.join(",", order.id(), order.customer(), order.department(), String.valueOf(order.amount()), order.status())).append('\n');
         return ResponseEntity.ok().contentType(MediaType.parseMediaType("text/csv")).body(csv.toString());
+    }
+
+    /**
+     * What the caller may do with one order, decided by Nexid in one AuthZEN batch. Public clients (mobile apps, SPAs)
+     * cannot ask Nexid themselves (authz.check is for confidential clients), so they ask the API. Hints for the UI only:
+     * every action is decided again when it is called.
+     */
+    @GetMapping("/orders/{id}/actions")
+    public ResponseEntity<?> actions(@PathVariable String id, @AuthenticationPrincipal Jwt caller, HttpServletRequest request) {
+        var order = store.find(id).orElse(null);
+        if (order == null) return ResponseEntity.notFound().build();
+        var names = List.of("read", "approve", "export");
+        var decisions = authz.evaluateMany(caller, List.of(
+            new AuthzClient.Item("read", Map.of("type", "order", "id", id)),
+            new AuthzClient.Item("approve", resource(order)),
+            new AuthzClient.Item("export", resource(order))), Map.of("ip", request.getRemoteAddr()));
+        var actions = new java.util.ArrayList<Map<String, Object>>();
+        for (var i = 0; i < names.size(); i++) {
+            var d = decisions.get(i);
+            var action = new LinkedHashMap<String, Object>();
+            action.put("name", names.get(i));
+            action.put("allowed", d.decision());
+            action.put("decisionId", d.id());
+            action.put("obligations", d.obligations().stream().map(o -> String.valueOf(o.get("id"))).toList());
+            actions.add(action);
+        }
+        var body = new LinkedHashMap<String, Object>();
+        body.put("order", id);
+        body.put("actions", actions);
+        return ResponseEntity.ok(body);
     }
 
     /** ReBAC through the decision point: the action is the schema permission ("view"). */

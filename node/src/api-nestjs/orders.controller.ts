@@ -43,6 +43,31 @@ export class OrdersController {
     return this.store.approve(order);
   }
 
+  /**
+   * What the caller may do with one order, decided by Nexid in one AuthZEN batch. Public clients (mobile apps, SPAs)
+   * cannot ask Nexid themselves (authz.check is for confidential clients), so they ask the API. Hints for the UI only:
+   * every action is decided again when it is called.
+   */
+  @Get(':id/actions')
+  async actions(@Param('id') id: string, @Req() req: AuthedRequest): Promise<{ order: string; actions: { name: string; allowed: boolean; decisionId: string | null; obligations: string[] }[] }> {
+    const order = this.store.find(id);
+    if (!order) throw new NotFoundException();
+    const detailed = { type: 'order', id, properties: OrderStore.properties(order) };
+    const names = ['read', 'approve', 'export'];
+    const decisions = await this.authz.evaluateMany(req.caller,
+      [{ action: 'read', resource: { type: 'order', id } }, { action: 'approve', resource: detailed }, { action: 'export', resource: detailed }],
+      { ip: clientIp(req) });
+    return {
+      order: id,
+      actions: names.map((name, i) => ({
+        name,
+        allowed: decisions[i]?.decision === true,
+        decisionId: decisions[i]?.context?.id ?? null,
+        obligations: (decisions[i]?.context?.obligations ?? []).map(o => o.id),
+      })),
+    };
+  }
+
   /** Obligations come with a permit and must be honoured (here: watermark), or the request refused. */
   @Get(':id/export')
   @Header('Content-Type', 'text/csv')

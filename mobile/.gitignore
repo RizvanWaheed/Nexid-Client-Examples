@@ -1,0 +1,19 @@
+# Written by configure.py from examples/.env
+android-java/app/src/main/assets/nexid.json
+android-kotlin/app/src/main/assets/nexid.json
+ios-swift/NexidExample/Nexid.json
+react-native/nexid.json
+flutter/assets/nexid.json
+# Build output
+**/build/
+**/.gradle/
+**/local.properties
+**/node_modules/
+**/.expo/
+react-native/android/
+react-native/ios/
+flutter/.dart_tool/
+flutter/android/
+flutter/ios/
+ios-swift/*.xcodeproj/
+**/DerivedData/

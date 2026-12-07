@@ -42,6 +42,24 @@ export class AuthzService {
     }
   }
 
+  /** AuthZEN batch (POST /access/v1/evaluations): one decision per item, in order; any failure denies every item. */
+  async evaluateMany(caller: Caller, items: { action: string; resource: { type: string; id: string; properties?: Record<string, unknown> } }[],
+    context?: Record<string, unknown>): Promise<Decision[]> {
+    const denied = (error: string) => items.map((): Decision => ({ decision: false, context: { error } }));
+    try {
+      const response = await this.call('/access/v1/evaluations', {
+        method: 'POST',
+        body: JSON.stringify({ subject: subjectOf(caller), context, evaluations: items.map(i => ({ action: { name: i.action }, resource: i.resource })) }),
+      });
+      if (!response.ok) return denied(`decision point answered ${response.status}`);
+      const body = (await response.json()) as { evaluations?: Decision[] };
+      return items.map((_, i) => body.evaluations?.[i] ?? { decision: false, context: { error: 'missing evaluation' } });
+    } catch (error) {
+      this.logger.warn(`Batch decision failed (deny): ${error instanceof Error ? error.message : error}`);
+      return denied('decision point unavailable');
+    }
+  }
+
   async entitlements(caller: Caller): Promise<Entitlements> {
     if (caller.authz_mode === 'token') {
       return {

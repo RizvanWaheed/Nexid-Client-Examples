@@ -52,6 +52,7 @@ Sign in as `alice@acme.test`, `bob@acme.test` or `carol@acme.test` with `EXAMPLE
 | `POST /orders/o-1002/approve` (finance, 25 000) | 403 — above her limit (ABAC) | 403 | 403 |
 | `POST /orders/o-1003/approve` (sales, 800) | 403 — other department | 403 — no approver role | 403 |
 | `GET /orders/o-1001/export` | 200 with `# Confidential` watermark | 403 | 403 — group grant `deny order:export` |
+| `GET /orders/o-1001/actions` (AuthZEN batch, for UIs) | read ✔ approve ✔ export ✔ (`watermark`) | read ✔ only | read ✔ only |
 | `GET /documents/q3-forecast` (ReBAC `view`) | 200 (owner) | 403 | 403 |
 
 ## Notes

@@ -4,6 +4,7 @@
     GET  /orders/{id}         AuthZEN "read" on order {id}
     POST /orders/{id}/approve AuthZEN "approve" with resource properties (RBAC role AND ABAC limit)
     GET  /orders/{id}/export  AuthZEN "export"; honours the "watermark" obligation
+    GET  /orders/{id}/actions AuthZEN batch: which of read / approve / export the caller may do (for UIs)
     GET  /documents/{id}      AuthZEN "view" on document {id} (ReBAC)
     GET  /me                  subject, client and entitlements
 
@@ -187,6 +188,28 @@ def export(order_id: str, claims: Caller, request: Request):
         lines.append(f"# {(obligation.get('arguments') or {}).get('text', 'Confidential')}")
     lines += ["id,customer,department,amount,status", ",".join(str(order[k]) for k in ("id", "customer", "department", "amount", "status"))]
     return PlainTextResponse("\n".join(lines) + "\n", media_type="text/csv")
+
+
+@app.get("/orders/{order_id}/actions")
+def actions(order_id: str, claims: Caller, request: Request):
+    """What the caller may do with one order, decided by Nexid in one AuthZEN batch. Public clients (mobile apps, SPAs)
+    cannot ask Nexid themselves (authz.check is for confidential clients), so they ask the API. Hints for the UI only:
+    every action is decided again when it is called."""
+    order = ORDERS.get(order_id)
+    if order is None:
+        raise HTTPException(404)
+    items = [("read", {"type": "order", "id": order_id}), ("approve", order_resource(order)), ("export", order_resource(order))]
+    result = authz("POST", "/access/v1/evaluations", {
+        "subject": subject(claims), "context": {"ip": client_ip(request)},
+        "evaluations": [{"action": {"name": name}, "resource": resource} for name, resource in items]})
+    evaluations = (result or {}).get("evaluations") or []  # fails closed: a missing decision is a denial
+    out = []
+    for i, (name, _) in enumerate(items):
+        d = evaluations[i] if i < len(evaluations) and isinstance(evaluations[i], dict) else {}
+        context = d.get("context") or {}
+        out.append({"name": name, "allowed": d.get("decision") is True, "decisionId": context.get("id"),
+                    "obligations": [o.get("id") for o in context.get("obligations") or []]})
+    return {"order": order_id, "actions": out}
 
 
 @app.get("/documents/{document_id}")

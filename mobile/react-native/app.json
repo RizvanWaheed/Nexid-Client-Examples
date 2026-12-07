@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Nexid · React Native",
+    "slug": "nexid-example-react-native",
+    "version": "1.5.0",
+    "scheme": "com.nexid.examples.reactnative",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "com.nexid.examples.reactnative",
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "com.nexid.examples.reactnative",
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-web-browser",
+      [
+        "expo-build-properties",
+        {
+          "android": { "usesCleartextTraffic": true }
+        }
+      ]
+    ]
+  }
+}
