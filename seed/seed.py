@@ -442,6 +442,11 @@ class Seeder:
         admin = self.ensure_app("Examples · Authorization admin", "OAuth", "Configures Nexid Authorization for examples/ (authz.admin)")
         self.ensure_oauth(admin, "NEXID_AUTHZ_ADMIN", "Machine", refresh=False, authz_scopes=["authz.admin", "authz.read", "authz.check"])
 
+        # Biometric API clients (examples/biometrics): a back end that registers subjects, enrolls, verifies and identifies.
+        bio = self.ensure_app("Examples · Biometrics", "OAuth", "Biometric API client of examples/biometrics (biometrics.*)")
+        self.ensure_oauth(bio, "NEXID_BIOMETRICS", "Machine", refresh=False,
+                          authz_scopes=["biometrics.read", "biometrics.enroll", "biometrics.verify", "biometrics.identify", "biometrics.admin"])
+
         allowed = ",".join(self.client_ids[k] for k in ("NEXID_WEB", "NEXID_SPA", "NEXID_NATIVE", "NEXID_MOBILE", "NEXID_WORKER"))
         self.out.set("ORDERS_API_ALLOWED_CLIENTS", allowed,
                      "client_id/azp values the Orders APIs accept (user tokens carry no audience unless authz.* scopes are requested)")

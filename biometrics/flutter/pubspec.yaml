@@ -1,0 +1,11 @@
+name: nexid_biometrics
+description: Client for the Nexid Biometrics API (Flutter / Dart).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  http: ^1.2.2
+  http_parser: ^4.1.0

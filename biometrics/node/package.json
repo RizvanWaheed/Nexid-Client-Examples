@@ -1,0 +1,16 @@
+{
+  "name": "@nexid/biometrics",
+  "version": "1.0.0",
+  "description": "Nexid Biometrics API client for Node.js 18+ and browsers (fetch, FormData, Blob)",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": { ".": { "types": "./dist/src/index.d.ts", "default": "./dist/src/index.js" } },
+  "files": ["dist"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p .",
+    "example": "node dist/examples/enroll-verify.js"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.7.0" }
+}

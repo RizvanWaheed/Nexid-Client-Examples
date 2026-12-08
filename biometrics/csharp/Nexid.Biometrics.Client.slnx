@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Nexid.Biometrics.Client/Nexid.Biometrics.Client.csproj" />
+  <Project Path="examples/Nexid.Biometrics.Client.Example/Nexid.Biometrics.Client.Example.csproj" />
+</Solution>
