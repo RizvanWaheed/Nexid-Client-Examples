@@ -1,0 +1,16 @@
+name: nexid_biometrics_example
+description: Face verification with the Nexid Biometrics API.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.11.0
+  flutter_appauth: ^8.0.0
+  nexid_biometrics:
+    path: ..

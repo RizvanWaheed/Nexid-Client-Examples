@@ -1,0 +1,12 @@
+{
+  "name": "nexid-biometrics-react-native-example",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "19.0.0",
+    "react-native": "0.79.0",
+    "react-native-app-auth": "^8.0.0",
+    "react-native-vision-camera": "^4.6.0"
+  },
+  "devDependencies": { "@types/react": "^19.0.0", "typescript": "^5.7.0" }
+}

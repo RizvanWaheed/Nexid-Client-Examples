@@ -1,0 +1,10 @@
+{
+  "name": "@nexid/biometrics-angular",
+  "version": "1.0.0",
+  "description": "Angular 22 integration for the Nexid Biometrics API (standalone, signals, zoneless-ready)",
+  "peerDependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "rxjs": "^7.8.0"
+  }
+}

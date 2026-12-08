@@ -18,6 +18,10 @@ local development stack and use the same seeded tenant. Each stack has its own R
 | **SCIM 2.0** | [ScimClient](dotnet/Nexid.Examples.ScimClient) | [scim.ts](node/src/clients/scim.ts) | `cli scim` | [scim_client.py](python/scim_client.py) | [scim.php](php/bin/scim.php) | [cmd/scim](go/cmd/scim) | [scim.rs](rust/src/bin/scim.rs) |
 | **Authorization** (AuthZEN, RBAC, ABAC, ReBAC, explain) | [AuthzConsole](dotnet/Nexid.Examples.AuthzConsole) (SDK) | [authz.ts](node/src/clients/authz.ts) | `cli authz` | [authz_client.py](python/authz_client.py) | [authz.php](php/bin/authz.php) | [cmd/authz](go/cmd/authz) | [authz.rs](rust/src/bin/authz.rs) |
 
+**Biometric API** ([biometrics/](biometrics/README.md)): clients in C#, Java, Node.js, Python, Go, Rust, Angular,
+React, Android (Java and Kotlin), iOS, React Native and Flutter that register subjects, enroll, verify (1:1) and
+identify (1:N) through `/v1/biometrics/**` with the `biometrics.*` scopes, plus a mock server to try them offline.
+
 **Mobile apps** ([mobile/](mobile/README.md)): [Android Java](mobile/android-java), [Android Kotlin](mobile/android-kotlin),
 [iOS Swift](mobile/ios-swift), [React Native](mobile/react-native) (Expo, Android and iOS) and [Flutter](mobile/flutter)
 (Android and iOS). They all use code + PKCE in the system browser with the public client "Examples · Mobile",
