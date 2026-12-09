@@ -99,6 +99,14 @@ SAML_SPS = {
 WSFED_REALM = "urn:nexid:examples:wsfed:dotnet"
 WSFED_REPLY = ["http://localhost:7005/signin-wsfed"]
 
+# MCP server example (examples/dotnet/Nexid.Examples.McpServer): its RFC 8707 resource identifier and scopes.
+MCP_RESOURCE = "http://localhost:7010/mcp"
+# orders.read is listed for the MCP server too: it calls the Orders API on the user's behalf (token exchange), and an
+# exchanged token never has more scopes than the one it replaces, so the user consents to it when signing in to the MCP server.
+MCP_SCOPES = ["mcp:tools", "orders.read"]
+ORDERS_RESOURCE = "http://localhost:7002"
+ORDERS_SCOPES = ["orders.read"]
+
 LDAP_ORGANIZATION = "orders"
 LDAP_ATTRIBUTES = ["uid", "cn", "sn", "givenName", "mail", "displayName", "title", "departmentNumber", "memberOf", "nexidRole", "entryUUID"]
 LDAP_SERVICE_ACCOUNT = "svc-orders"
@@ -376,12 +384,16 @@ class Seeder:
 
     def ensure_oauth(self, app_id: str, prefix: str, kind: str, *, redirects: list[str] | None = None,
                      post_logout: list[str] | None = None, refresh: bool = True, device: bool = False,
-                     authz_scopes: list[str] | None = None) -> None:
+                     authz_scopes: list[str] | None = None, resources: list[str] | None = None,
+                     token_exchange: dict[str, Any] | None = None) -> None:
         settings = {"redirectUris": redirects or [], "postLogoutRedirectUris": post_logout or [],
-                    "allowRefreshTokens": refresh, "allowDeviceFlow": device, "authorizationScopes": authz_scopes or []}
+                    "allowRefreshTokens": refresh, "allowDeviceFlow": device, "authorizationScopes": authz_scopes or [],
+                    "resources": resources or [], **(token_exchange or {})}
         created = self.http.post(f"/api/admin/apps/{app_id}/oauth", {"kind": kind, **settings}).body or {}
         client_id = created.get("clientId")
         secret = created.get("clientSecret")
+        if created.get("clientId") and (resources or token_exchange):  # registered without them: set them now
+            self.http.put(f"/api/admin/apps/{app_id}/oauth", settings)
         if secret is None:  # existing client: bring its settings in line, keep or rotate the secret
             self.http.put(f"/api/admin/apps/{app_id}/oauth", settings)
             client_id = client_id or self.http.get(f"/api/admin/apps/{app_id}/oauth").body["clientId"]
@@ -393,6 +405,44 @@ class Seeder:
         self.out.set(f"{prefix}_CLIENT_ID", client_id)
         if kind in ("Web", "Machine"):
             self.out.set(f"{prefix}_CLIENT_SECRET", secret)
+
+    def ensure_api_resources(self) -> None:
+        """RFC 8707 API resources: the MCP server example (examples/dotnet/Nexid.Examples.McpServer)."""
+        self.step("API resources")
+        existing = {r["identifier"]: r for r in items(self.http.get("/api/admin/api-resources").body)}
+        for identifier, name, description, scopes in [
+            (MCP_RESOURCE, "Examples · MCP server", "MCP server of examples/dotnet (tools over Streamable HTTP)", MCP_SCOPES),
+            (ORDERS_RESOURCE, "Examples · Orders API", "Orders API of examples/ (as a target of token exchange)", ORDERS_SCOPES),
+        ]:
+            # The MCP server is opened to self-registered MCP clients (RFC 7591, client ID metadata documents).
+            body = {"identifier": identifier, "name": name, "description": description, "scopes": scopes, "enabled": True,
+                    "dynamicClients": identifier == MCP_RESOURCE}
+            if identifier not in existing:
+                self.http.post("/api/admin/api-resources", body)
+            elif existing[identifier].get("id"):
+                self.http.put(f"/api/admin/api-resources/{existing[identifier]['id']}", body)
+        self.out.set("MCP_RESOURCE", MCP_RESOURCE)
+
+    def ensure_ciba(self) -> None:
+        """OpenID Connect CIBA: agents may ask this organisation's users for approval (push, My Account, e-mail)."""
+        self.step("Agent approvals (CIBA)")
+        self.http.put("/api/admin/oauth/ciba", {"enabled": True, "push": True, "email": True, "sms": False, "account": True,
+                                               "requireBindingMessage": True, "defaultExpirySeconds": 300})
+
+    def ensure_client_registration(self) -> None:
+        """RFC 7591: MCP clients register with an initial access token; client ID metadata documents are accepted."""
+        self.step("Client registration")
+        self.http.put("/api/admin/oauth/registration",
+                      {"mode": "token", "clientMetadataDocuments": True, "trustedClientDomains": [], "unusedClientDays": 30})
+        tokens = items(self.http.get("/api/admin/oauth/registration/tokens").body)
+        previous = self.out.previous.get("NEXID_REGISTRATION_TOKEN")
+        comment = "Initial access token for RFC 7591 registration (Authorization: Bearer on POST /connect/register)"
+        if previous and any(t.get("name") == "Examples · MCP clients" and t.get("usable") for t in tokens):
+            self.out.set("NEXID_REGISTRATION_TOKEN", previous, comment)  # its value is shown only once: keep it
+            return
+        created = self.http.post("/api/admin/oauth/registration/tokens",
+                                 {"name": "Examples · MCP clients", "expiresInDays": 30, "maxUses": None}).body
+        self.out.set("NEXID_REGISTRATION_TOKEN", created["value"], comment)
 
     def ensure_oidc_clients(self) -> None:
         self.step("OpenID Connect / OAuth 2.0 clients")
@@ -417,7 +467,7 @@ class Seeder:
         self.set_policy(native)
         self.assign_to_groups(self.ensure_app_role(native, "member", "Can sign in"), groups)
         self.ensure_oauth(native, "NEXID_NATIVE", "Native", redirects=NATIVE_REDIRECTS, device=True,
-                          authz_scopes=["authz.entitlements"])
+                          authz_scopes=["authz.entitlements"], resources=[MCP_RESOURCE])
 
         # Mobile apps: public Native client, code + PKCE through the system browser, refresh tokens kept in the
         # Keychain / Keystore. They ask the Orders API (GET /orders/{id}/actions) what the user may do: a public client
@@ -435,6 +485,12 @@ class Seeder:
 
         api = self.ensure_app("Examples · Orders API", "OAuth", "Resource server of examples/: asks Nexid Authorization (authz.check)")
         self.ensure_oauth(api, "NEXID_API", "Machine", refresh=False, authz_scopes=["authz.check"])
+
+        # The MCP server's own client: it exchanges its callers' tokens (RFC 8693, delegation) for Orders API tokens.
+        mcp = self.ensure_app("Examples · MCP server", "OAuth", "MCP server of examples/dotnet: token exchange to the Orders API")
+        self.ensure_oauth(mcp, "NEXID_MCP", "Machine", refresh=False, resources=[ORDERS_RESOURCE],
+                          token_exchange={"tokenExchange": True, "tokenExchangeMode": "delegation", "servedResources": [MCP_RESOURCE],
+                                          "ciba": True, "cibaDeliveryMode": "poll"})
 
         worker = self.ensure_app("Examples · Orders worker", "OAuth", "Background job of examples/ (client credentials)")
         self.ensure_oauth(worker, "NEXID_WORKER", "Machine", refresh=False)
@@ -665,6 +721,9 @@ class Seeder:
         self.sign_in()
         self.ensure_users()
         self.ensure_groups()
+        self.ensure_api_resources()
+        self.ensure_client_registration()
+        self.ensure_ciba()
         self.ensure_oidc_clients()
         self.ensure_saml()
         self.ensure_wsfed()
