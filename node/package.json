@@ -14,7 +14,8 @@
     "ldap": "node dist/clients/ldap.js",
     "radius": "node dist/clients/radius.js",
     "scim": "node dist/clients/scim.js",
-    "authz": "node dist/clients/authz.js"
+    "authz": "node dist/clients/authz.js",
+    "push": "node dist/clients/push-authenticator.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.0",
