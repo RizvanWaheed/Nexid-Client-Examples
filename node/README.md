@@ -15,6 +15,7 @@ Clients of every Nexid protocol, written in TypeScript (ESM, Node ≥ 22.12). Th
 | `src/clients/radius.ts` | RADIUS PAP with Message-Authenticator, Access-Challenge (MFA), Status-Server | — | node:dgram (no library) | `npm run radius -- [login] [password]` / `-- --status` |
 | `src/clients/scim.ts` | SCIM 2.0 joiner → mover → leaver, groups, PATCH, filter | — | fetch | `npm run scim [-- --keep]` |
 | `src/clients/authz.ts` | AuthZEN batch evaluations, consistency token, ReBAC lookup, explain | — | fetch | `npm run authz` |
+| `src/clients/push-authenticator.ts` | Reference phone authenticator for push MFA: device activation (P-256 key), signed polling, approve / deny with number matching | — | node:crypto (no library) | `npm run push -- activate "<link>"` / `-- watch` |
 
 ## Run
 

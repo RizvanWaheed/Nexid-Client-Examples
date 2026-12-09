@@ -22,6 +22,11 @@ local development stack and use the same seeded tenant. Each stack has its own R
 React, Android (Java and Kotlin), iOS, React Native and Flutter that register subjects, enroll, verify (1:1) and
 identify (1:N) through `/v1/biometrics/**` with the `biometrics.*` scopes, plus a mock server to try them offline.
 
+**Push approval** ([push-authenticator.ts](node/src/clients/push-authenticator.ts)): a reference phone authenticator
+for the otp module's push MFA. It activates from the link under the QR code in Account → Security, then approves or
+denies sign-ins with number matching, signing every request with its device key. It is the protocol reference for a
+branded phone app.
+
 **Mobile apps** ([mobile/](mobile/README.md)): [Android Java](mobile/android-java), [Android Kotlin](mobile/android-kotlin),
 [iOS Swift](mobile/ios-swift), [React Native](mobile/react-native) (Expo, Android and iOS) and [Flutter](mobile/flutter)
 (Android and iOS). They all use code + PKCE in the system browser with the public client "Examples · Mobile",
